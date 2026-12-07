@@ -64,14 +64,14 @@ async function main() {
       throw new Error(`Domain ${def.slug} has ${questions.length} questions, expected 200.`);
     }
 
-    // Check existing count for fast idempotent seeding
+    // Idempotent check: preserve existing questions and all student records on redeploy
     const existingCount = await prisma.question.count({
       where: { domainId: domain.id },
     });
 
-    if (existingCount === 200) {
-      console.log(`[SKIP] ${def.name} already has 200 questions.`);
-      totalInserted += 200;
+    if (existingCount >= 200) {
+      console.log(`[SKIP] ${def.name} already has ${existingCount} questions.`);
+      totalInserted += existingCount;
       continue;
     }
 

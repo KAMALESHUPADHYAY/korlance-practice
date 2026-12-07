@@ -65,7 +65,7 @@ interface AttemptSummary {
 export default function AttemptReviewPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { askWithContext } = useAiAssistant();
+  const { aiEnabled, askWithContext } = useAiAssistant();
 
   const [attempt, setAttempt] = useState<AttemptSummary | null>(null);
   const [questions, setQuestions] = useState<ReviewQuestion[]>([]);
@@ -355,27 +355,29 @@ export default function AttemptReviewPage() {
                       />
                       <span>{q.isBookmarked ? "Saved" : "Save"}</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        askWithContext(
-                          q.isCorrect
-                            ? "Explain why this answer is right and give an example"
-                            : "Explain why my chosen option is wrong and teach this concept simply",
-                          {
-                            questionId: q.questionId,
-                            attemptId: attempt.id,
-                            domainSlug: attempt.domain.slug,
-                            questionText: q.questionText,
-                            topic: q.topic,
-                          }
-                        )
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95 cursor-pointer"
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      <span>Ask Korlance AI</span>
-                    </button>
+                    {aiEnabled && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          askWithContext(
+                            q.isCorrect
+                              ? "Explain why this answer is right and give an example"
+                              : "Explain why my chosen option is wrong and teach this concept simply",
+                            {
+                              questionId: q.questionId,
+                              attemptId: attempt.id,
+                              domainSlug: attempt.domain.slug,
+                              questionText: q.questionText,
+                              topic: q.topic,
+                            }
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95 cursor-pointer"
+                      >
+                        <Sparkles className="h-3.5 w-3.5" />
+                        <span>Ask Korlance AI</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 

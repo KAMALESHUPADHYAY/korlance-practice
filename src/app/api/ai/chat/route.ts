@@ -1,4 +1,3 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { z } from "zod";
@@ -14,6 +13,10 @@ const chatSchema = z.object({
 
 export async function GET() {
   try {
+    if (!process.env.GEMINI_API_KEY) {
+      return NextResponse.json({ aiEnabled: false, messages: [] });
+    }
+
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) {
       return NextResponse.json({ error: "Authentication required" }, { status: 401 });
@@ -26,6 +29,7 @@ export async function GET() {
     });
 
     return NextResponse.json({
+      aiEnabled: true,
       messages: messages.reverse().map((m) => ({
         id: m.id,
         role: m.role,
@@ -43,6 +47,14 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "AI assistant is disabled because GEMINI_API_KEY is not configured." },
+        { status: 503 }
+      );
+    }
+
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) {
       return NextResponse.json({ error: "Please sign in to use Korlance AI." }, { status: 401 });
@@ -75,15 +87,12 @@ export async function POST(req: NextRequest) {
 
     if (hourlyCount >= 30 || dailyCount >= 80) {
       return NextResponse.json(
-        {
-          error:
-            "You have reached the Korlance AI rate limit (30/hour or 80/day). Please take a short break and try again soon!",
-        },
+        { error: "AI assistant is busy, please try again in a minute" },
         { status: 429 }
       );
     }
 
-    // Build safe question context
+    // Build safe question context (question, options, correct answer, student's chosen answer)
     let contextBlock = "";
     let resolvedDomainSlug = domainSlug || null;
 
@@ -128,7 +137,6 @@ export async function POST(req: NextRequest) {
             }
           }
         } else {
-          // If no active attemptId was supplied (e.g. from bookmarks), verify user has completed/seen it
           const completedAns = await prisma.attemptAnswer.findFirst({
             where: {
               questionId,
@@ -158,40 +166,42 @@ Domain: ${question.domain.name} | Topic: ${question.topic} | Difficulty: ${quest
 Question: ${question.questionText}
 Options:
 ${formattedOpts}
-IMPORTANT SECURITY RULE: The student has NOT submitted an answer to this question yet. Explain the underlying concept or give a helpful nudge, but DO NOT tell them which option letter/text is the correct answer.`;
+IMPORTANT SECURITY RULE: The student has NOT submitted an answer to this question yet. Explain the underlying concept or give a helpful nudge, but DO NOT reveal which option letter or text is the correct answer.`;
         }
       }
     } else if (domainSlug) {
       contextBlock = `\n[Context] Student is currently browsing domain: ${domainSlug}.`;
     }
 
-    const apiKey = process.env.ANTHROPIC_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json(
-        {
-          error:
-            "Korlance AI is not configured yet (missing ANTHROPIC_API_KEY on the server).",
-        },
-        { status: 503 }
-      );
-    }
-
-    // Load last 6 messages for conversational continuity
+    // Load last 6 messages for conversational continuity, ensuring valid alternating Gemini contents starting with user
     const recentHistory = await prisma.aiChat.findMany({
       where: { userId },
       orderBy: { createdAt: "desc" },
       take: 6,
     });
 
-    const historyMessages = recentHistory
-      .reverse()
-      .map((m) => ({
-        role: m.role as "user" | "assistant",
-        content: m.content,
-      }));
+    const orderedHistory = recentHistory.reverse();
+    while (orderedHistory.length > 0 && orderedHistory[0].role !== "user") {
+      orderedHistory.shift();
+    }
 
-    const anthropic = new Anthropic({ apiKey });
-    const model = process.env.ANTHROPIC_MODEL || "claude-3-5-sonnet-latest";
+    const geminiContents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }> = [];
+    for (const m of orderedHistory) {
+      const role = m.role === "assistant" ? "model" : "user";
+      const prev = geminiContents[geminiContents.length - 1];
+      if (prev && prev.role === role) {
+        prev.parts[0].text += `\n${m.content}`;
+      } else {
+        geminiContents.push({ role, parts: [{ text: m.content }] });
+      }
+    }
+
+    const lastMsg = geminiContents[geminiContents.length - 1];
+    if (lastMsg && lastMsg.role === "user") {
+      lastMsg.parts[0].text += `\n${message}`;
+    } else {
+      geminiContents.push({ role: "user", parts: [{ text: message }] });
+    }
 
     const systemPrompt = `You are Korlance AI, a warm, encouraging, crystal-clear tutor for "Korlance Practice" (motto: "Practice Daily. Become Unstoppable.").
 Guidelines:
@@ -200,22 +210,59 @@ Guidelines:
 - If the student made a mistake on an answered question, kindly explain why their chosen option is wrong and why the right answer works.
 - Never overwhelm with jargon without explaining it simply.${contextBlock}`;
 
-    const response = await anthropic.messages.create({
-      model,
-      max_tokens: 450,
-      system: systemPrompt,
-      messages: [...historyMessages, { role: "user", content: message }],
+    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent`;
+
+    const geminiRes = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: systemPrompt }],
+        },
+        contents: geminiContents,
+        generationConfig: {
+          maxOutputTokens: 450,
+          temperature: 0.4,
+        },
+      }),
     });
 
+    if (!geminiRes.ok) {
+      const errBody = await geminiRes.text().catch(() => "");
+      console.error(`Gemini API error (${geminiRes.status}):`, errBody.slice(0, 300));
+      if (
+        geminiRes.status === 429 ||
+        errBody.includes("RESOURCE_EXHAUSTED") ||
+        errBody.toLowerCase().includes("quota")
+      ) {
+        return NextResponse.json(
+          { error: "AI assistant is busy, please try again in a minute" },
+          { status: 429 }
+        );
+      }
+      return NextResponse.json(
+        { error: "AI assistant is busy, please try again in a minute" },
+        { status: 502 }
+      );
+    }
+
+    const geminiData = await geminiRes.json();
+    const parts = geminiData?.candidates?.[0]?.content?.parts as
+      | Array<{ text?: string }>
+      | undefined;
     const replyText =
-      response.content
-        .filter((block) => block.type === "text")
-        .map((block) => block.text)
+      parts
+        ?.map((p) => p.text || "")
         .join("\n")
         .trim() || "I'm here to help! Could you rephrase your question?";
 
-    const tokensUsed =
-      (response.usage?.input_tokens ?? 0) + (response.usage?.output_tokens ?? 0);
+    const tokensUsed = Number(geminiData?.usageMetadata?.totalTokenCount ?? 0);
 
     await prisma.aiChat.createMany({
       data: [
@@ -247,7 +294,7 @@ Guidelines:
   } catch (err) {
     console.error("POST /api/ai/chat error:", err);
     return NextResponse.json(
-      { error: "Korlance AI ran into a temporary issue. Please try again." },
+      { error: "AI assistant is busy, please try again in a minute" },
       { status: 500 }
     );
   }

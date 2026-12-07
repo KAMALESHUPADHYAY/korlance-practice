@@ -52,7 +52,7 @@ interface AttemptInfo {
 export default function PracticeSessionPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { setQuestionContext, askWithContext } = useAiAssistant();
+  const { aiEnabled, setQuestionContext, askWithContext } = useAiAssistant();
 
   const [attempt, setAttempt] = useState<AttemptInfo | null>(null);
   const [questions, setQuestions] = useState<PracticeQuestion[]>([]);
@@ -473,22 +473,24 @@ export default function PracticeSessionPage() {
                   )}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    askWithContext("Explain this question simply with an example", {
-                      questionId: currentQ.questionId,
-                      attemptId: attempt.id,
-                      domainSlug: attempt.domain.slug,
-                      questionText: currentQ.questionText,
-                      topic: currentQ.topic,
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95 cursor-pointer"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Ask Korlance AI</span>
-                </button>
+                {aiEnabled && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      askWithContext("Explain this question simply with an example", {
+                        questionId: currentQ.questionId,
+                        attemptId: attempt.id,
+                        domainSlug: attempt.domain.slug,
+                        questionText: currentQ.questionText,
+                        topic: currentQ.topic,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95 cursor-pointer"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>Ask Korlance AI</span>
+                  </button>
+                )}
               </div>
               <p className="mt-2 text-sm leading-relaxed text-slate-700">
                 {currentQ.explanation}

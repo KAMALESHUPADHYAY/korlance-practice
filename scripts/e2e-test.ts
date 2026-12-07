@@ -202,8 +202,11 @@ async function main() {
         attemptId: startJson.attemptId,
       }),
     });
-    // 200 if ANTHROPIC_API_KEY is configured, or 503 graceful message if not set yet
-    assert(aiRes.status === 200 || aiRes.status === 503, `Unexpected AI chat status: ${aiRes.status}`);
+    // 200 if GEMINI_API_KEY is configured, 429 if quota busy, or 503 if not set
+    assert(
+      aiRes.status === 200 || aiRes.status === 429 || aiRes.status === 503,
+      `Unexpected AI chat status: ${aiRes.status}`
+    );
     console.log(`[AI CHAT] /api/ai/chat responded safely (status ${aiRes.status})`);
   }
 

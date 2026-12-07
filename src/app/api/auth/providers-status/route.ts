@@ -5,5 +5,6 @@ export async function GET() {
     googleEnabled: Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
     smtpEnabled: Boolean(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD),
     adminPasscodeEnabled: Boolean(process.env.ADMIN_PASSCODE),
+    aiEnabled: Boolean(process.env.GEMINI_API_KEY),
   });
 }

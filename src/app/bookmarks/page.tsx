@@ -20,7 +20,7 @@ interface BookmarkItem {
 }
 
 export default function BookmarksPage() {
-  const { askWithContext } = useAiAssistant();
+  const { aiEnabled, askWithContext } = useAiAssistant();
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>([]);
   const [domainFilter, setDomainFilter] = useState("all");
   const [loading, setLoading] = useState(true);
@@ -115,21 +115,23 @@ export default function BookmarksPage() {
                     <Badge variant="warning">{b.difficulty}</Badge>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        askWithContext("Explain this question simply with an example", {
-                          questionId: b.questionId,
-                          domainSlug: b.domainSlug,
-                          questionText: b.questionText,
-                          topic: b.topic,
-                        })
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
-                    >
-                      <Sparkles className="h-3.5 w-3.5" />
-                      <span>Ask Korlance AI</span>
-                    </button>
+                    {aiEnabled && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          askWithContext("Explain this question simply with an example", {
+                            questionId: b.questionId,
+                            domainSlug: b.domainSlug,
+                            questionText: b.questionText,
+                            topic: b.topic,
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                      >
+                        <Sparkles className="h-3.5 w-3.5" />
+                        <span>Ask Korlance AI</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => removeBookmark(b.questionId)}

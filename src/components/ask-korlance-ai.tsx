@@ -23,6 +23,7 @@ const QUICK_PROMPTS = [
 export function AskKorlanceAiWidget() {
   const { status } = useSession();
   const {
+    aiEnabled,
     isOpen,
     setIsOpen,
     questionContext,
@@ -38,7 +39,7 @@ export function AskKorlanceAiWidget() {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isOpen && status === "authenticated" && !historyLoaded) {
+    if (aiEnabled && isOpen && status === "authenticated" && !historyLoaded) {
       fetch("/api/ai/chat")
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
@@ -49,7 +50,7 @@ export function AskKorlanceAiWidget() {
         })
         .catch(() => setHistoryLoaded(true));
     }
-  }, [isOpen, status, historyLoaded]);
+  }, [aiEnabled, isOpen, status, historyLoaded]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -57,7 +58,7 @@ export function AskKorlanceAiWidget() {
 
   const sendMessage = async (textToSend: string) => {
     const trimmed = textToSend.trim();
-    if (!trimmed || loading) return;
+    if (!trimmed || loading || !aiEnabled) return;
 
     setError(null);
     const optimisticUser: ChatMessage = {
@@ -80,9 +81,13 @@ export function AskKorlanceAiWidget() {
           domainSlug: questionContext?.domainSlug,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || "Failed to reach Korlance AI");
+        setError(
+          res.status === 429
+            ? "AI assistant is busy, please try again in a minute"
+            : data.error || "AI assistant is busy, please try again in a minute"
+        );
       } else {
         setMessages((prev) => [
           ...prev,
@@ -94,20 +99,25 @@ export function AskKorlanceAiWidget() {
         ]);
       }
     } catch {
-      setError("Network error while contacting Korlance AI.");
+      setError("AI assistant is busy, please try again in a minute");
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (isOpen && pendingPrompt && status === "authenticated") {
+    if (aiEnabled && isOpen && pendingPrompt && status === "authenticated") {
       const prompt = pendingPrompt;
       clearPendingPrompt();
       void sendMessage(prompt);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, pendingPrompt, status]);
+  }, [aiEnabled, isOpen, pendingPrompt, status]);
+
+  // Hide chat widget completely when GEMINI_API_KEY is missing
+  if (!aiEnabled) {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">

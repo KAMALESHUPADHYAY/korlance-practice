@@ -2,7 +2,7 @@
 
 **Practice Daily. Become Unstoppable.**
 
-Korlance Practice is a free, production-ready MCQ practice platform by Korlance covering **16 technical and business domains** with **3,200 curated questions** (200 unique MCQs per domain), smart unseen-question cycling, instant explanations, **Ask Korlance AI** (powered by Anthropic Claude), analytics dashboards, leaderboards, and a full Admin Command Center.
+Korlance Practice is a free, production-ready MCQ practice platform by Korlance covering **16 technical and business domains** with **3,200 curated questions** (200 unique MCQs per domain), smart unseen-question cycling, instant explanations, **Ask Korlance AI** (powered by Google Gemini), analytics dashboards, leaderboards, and a full Admin Command Center.
 
 ---
 
@@ -15,7 +15,7 @@ Korlance Practice is a free, production-ready MCQ practice platform by Korlance 
 - **Instant Feedback & Bookmarks**:
   Check answers immediately with detailed explanations, skip questions, bookmark tough items, and review full topic-wise breakdowns at the end.
 - **Ask Korlance AI**:
-  Context-aware floating AI tutor powered by Anthropic Claude API (server-side only, rate-limited per user, persistent chat history, safe against revealing unanswered questions).
+  Context-aware floating AI tutor powered by Google Gemini API (server-side only, rate-limited per user, persistent chat history, safe against revealing unanswered questions).
 - **Authentication**:
   Google Sign-In + Gmail 6-digit OTP login (via Gmail SMTP / Nodemailer) + Admin portal access.
 - **Student Dashboard & Leaderboard**:
@@ -31,7 +31,7 @@ Korlance Practice is a free, production-ready MCQ practice platform by Korlance 
 - **Database**: PostgreSQL (Neon) + Prisma ORM
 - **Auth**: NextAuth.js (Google OAuth + Gmail OTP Credentials)
 - **Charts**: Recharts
-- **AI**: Anthropic Claude API (`@anthropic-ai/sdk`)
+- **AI**: Google Gemini API (`GEMINI_API_KEY` / `GEMINI_MODEL`)
 - **Email**: Gmail SMTP (`nodemailer`)
 
 ---
@@ -75,8 +75,8 @@ Korlance Practice is a free, production-ready MCQ practice platform by Korlance 
 | `GOOGLE_CLIENT_SECRET` | Google OAuth 2.0 Client Secret |
 | `ADMIN_EMAIL` | Comma-separated admin Gmail(s), e.g. `korlance256@gmail.com` |
 | `ADMIN_PASSCODE` | Optional passcode for quick Admin tab login |
-| `ANTHROPIC_API_KEY` | Anthropic Claude API key for Ask Korlance AI |
-| `ANTHROPIC_MODEL` | Optional Claude model override (default `claude-3-5-sonnet-latest`) |
+| `GEMINI_API_KEY` | Google Gemini API key for Ask Korlance AI (optional; chat hides if unset) |
+| `GEMINI_MODEL` | Optional Gemini model override (default `gemini-2.5-flash`) |
 | `GMAIL_USER` | Gmail address for sending OTP & result emails |
 | `GMAIL_APP_PASSWORD` | Gmail 16-character App Password |
 
