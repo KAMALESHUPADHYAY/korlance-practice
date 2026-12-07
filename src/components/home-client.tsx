@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { DOMAIN_DEFINITIONS } from "@/lib/domains";
 import { DomainIcon } from "@/components/domain-icon";
+import { useAiAssistant } from "@/components/ai-context";
 import { Button, Card, Badge } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
@@ -70,6 +71,7 @@ export function HomeClient({
   initialDomains: DomainApiItem[];
 }) {
   const { data: session, status } = useSession();
+  const { aiEnabled } = useAiAssistant();
   const router = useRouter();
   const [domains, setDomains] = useState<DomainApiItem[]>(initialDomains);
   const [search, setSearch] = useState("");
@@ -189,7 +191,7 @@ export function HomeClient({
                 { value: "16", label: "Industry Domains" },
                 { value: "3,200+", label: "Unique Curated MCQs" },
                 { value: "100%", label: "Unseen Question Cycles" },
-                { value: "Free", label: "Unlimited Attempts + AI" },
+                { value: "Free", label: aiEnabled ? "Unlimited Attempts + AI" : "Unlimited Free Attempts" },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -358,7 +360,11 @@ export function HomeClient({
                 <h3 className="mt-4 font-display text-lg font-bold text-slate-900">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {item.title === "Learn From Mistakes" && !aiEnabled
+                  ? "Instant step-by-step explanations after every answer and full attempt review to master every topic."
+                  : item.desc}
+              </p>
               </Card>
             ))}
           </div>
@@ -374,7 +380,9 @@ export function HomeClient({
                 Pick 10 questions today. Watch your confidence compound.
               </h3>
               <p className="mt-1.5 text-sm text-indigo-100">
-                Free forever for students. Instant feedback, bookmarks, analytics, and Ask Korlance AI included.
+                {aiEnabled
+                  ? "Free forever for students. Instant feedback, bookmarks, analytics, and Ask Korlance AI included."
+                  : "Free forever for students. Instant feedback, saved explanations, bookmarks, and analytics included."}
               </p>
             </div>
             <a

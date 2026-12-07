@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Clock,
   LayoutDashboard,
+  Lightbulb,
   Loader2,
   RotateCcw,
   SkipForward,
@@ -182,7 +183,9 @@ export default function AttemptReviewPage() {
                     : "Great Practice! Review & Grow Stronger."}
               </h1>
               <p className="mt-1.5 text-sm text-white/90">
-                Every mistake reviewed is a skill unlocked. Use Korlance AI below for any tough question.
+                {aiEnabled
+                  ? "Every mistake reviewed is a skill unlocked. Review the explanations or ask Korlance AI below."
+                  : "Every mistake reviewed is a skill unlocked. Review the detailed explanations saved for every question below."}
               </p>
             </div>
 
@@ -417,9 +420,12 @@ export default function AttemptReviewPage() {
                   })}
                 </div>
 
-                <div className="mt-4 rounded-xl bg-indigo-50/70 p-3.5 text-xs leading-relaxed text-slate-700 border border-indigo-100">
-                  <strong className="text-indigo-900">Explanation: </strong>
-                  {q.explanation}
+                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50/75 p-3.5 text-xs leading-relaxed text-slate-700">
+                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                  <div>
+                    <strong className="text-indigo-900">Explanation: </strong>
+                    <span>{q.explanation}</span>
+                  </div>
                 </div>
               </Card>
             ))}
