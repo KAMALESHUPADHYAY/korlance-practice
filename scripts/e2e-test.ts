@@ -1,13 +1,11 @@
 /**
  * End-to-end verification script for Korlance Practice.
- * Tests: DB seed counts, OTP login flow, practice session (unseen Qs + option shuffling + no answer leakage),
- * instant answer grading, completion, review, dashboard stats, bookmarks, AI chat auth/rate-limit, and admin APIs.
+ * Works against both local dev server (with DB) and live Vercel production URL.
  * Usage: npx tsx scripts/e2e-test.ts [baseUrl]
  */
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
-const BASE_URL = process.argv[2] || "http://localhost:3000";
+const BASE_URL = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
+const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL || "korlance256@gmail.com";
+const ADMIN_PASSCODE = process.env.E2E_ADMIN_PASSCODE || "";
 
 function assert(cond: unknown, msg: string) {
   if (!cond) throw new Error(`ASSERTION FAILED: ${msg}`);
@@ -16,20 +14,24 @@ function assert(cond: unknown, msg: string) {
 async function main() {
   console.log(`Running E2E verification against ${BASE_URL}...\n`);
 
-  // 1. Verify DB seed integrity
-  const domainCount = await prisma.domain.count();
-  const questionCount = await prisma.question.count();
-  console.log(`[DB] Domains: ${domainCount}, Questions: ${questionCount}`);
-  assert(domainCount === 16, `Expected 16 domains, got ${domainCount}`);
-  assert(questionCount === 3200, `Expected 3200 questions, got ${questionCount}`);
-
-  // 2. Verify health endpoint
+  // 1. Verify health & DB seed counts via /api/health
   const healthRes = await fetch(`${BASE_URL}/api/health`);
   const healthJson = await healthRes.json();
-  assert(healthRes.ok && healthJson.ok, "Health endpoint failed");
-  console.log("[HTTP] /api/health OK");
+  assert(healthRes.ok && healthJson.ok, `Health endpoint failed: ${JSON.stringify(healthJson)}`);
+  console.log(`[DB/HEALTH] Domains: ${healthJson.domainCount}, Questions: ${healthJson.questionCount}`);
+  assert(healthJson.domainCount === 16, `Expected 16 domains, got ${healthJson.domainCount}`);
+  assert(healthJson.questionCount === 3200, `Expected 3200 questions, got ${healthJson.questionCount}`);
 
-  // 3. Verify home, login, leaderboard render 200
+  // 2. Verify all 16 domains return 200 questions
+  const domRes = await fetch(`${BASE_URL}/api/domains`);
+  const domJson = await domRes.json();
+  assert(domRes.ok && Array.isArray(domJson.domains) && domJson.domains.length === 16, "Domains API mismatch");
+  for (const d of domJson.domains) {
+    assert(d.questionCount === 200, `Domain ${d.name} has ${d.questionCount} questions instead of 200`);
+  }
+  console.log("[DOMAINS] All 16 domains verified with 200 MCQs each");
+
+  // 3. Verify public pages render 200
   for (const route of ["/", "/login", "/leaderboard"]) {
     const r = await fetch(`${BASE_URL}${route}`);
     assert(r.status === 200, `Route ${route} returned ${r.status}`);
@@ -43,18 +45,8 @@ async function main() {
   assert(unauthAdmin.status === 403, `Expected 403 on /api/admin/overview, got ${unauthAdmin.status}`);
   console.log("[AUTH] Protected API routes enforce authentication & admin authorization");
 
-  // 5. Simulate student OTP login via HTTP + NextAuth cookie jar
-  const testEmail = `e2e-student-${Date.now()}@gmail.com`;
-  const otpRes = await fetch(`${BASE_URL}/api/auth/otp/send`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: testEmail }),
-  });
-  const otpJson = await otpRes.json();
-  assert(otpRes.ok && otpJson.ok, `OTP send failed: ${JSON.stringify(otpJson)}`);
-
-  // If devOtp isn't returned (e.g. prod mode), fetch csrf + verify we can test DB-level or devOtp
-  if (otpJson.devOtp) {
+  // 5. Authenticate via admin-passcode if provided to verify full practice + dashboard + admin flow
+  if (ADMIN_PASSCODE) {
     const csrfRes = await fetch(`${BASE_URL}/api/auth/csrf`);
     const setCookies = csrfRes.headers.getSetCookie();
     const cookieHeader = setCookies.map((c) => c.split(";")[0]).join("; ");
@@ -62,14 +54,12 @@ async function main() {
 
     const form = new URLSearchParams({
       csrfToken,
-      email: testEmail,
-      otp: otpJson.devOtp,
-      name: "E2E Test Student",
-      collegeName: "Korlance Test Institute",
+      email: ADMIN_EMAIL,
+      passcode: ADMIN_PASSCODE,
       json: "true",
     });
 
-    const loginRes = await fetch(`${BASE_URL}/api/auth/callback/email-otp`, {
+    const loginRes = await fetch(`${BASE_URL}/api/auth/callback/admin-passcode`, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -85,6 +75,31 @@ async function main() {
     ]
       .map((c) => c.split(";")[0])
       .join("; ");
+
+    // Verify Admin Overview API
+    const adminOverviewRes = await fetch(`${BASE_URL}/api/admin/overview`, {
+      headers: { Cookie: authCookies },
+    });
+    assert(adminOverviewRes.ok, `Admin overview failed with ${adminOverviewRes.status}`);
+    const adminOverviewJson = await adminOverviewRes.json();
+    console.log(
+      `[ADMIN] Overview OK (students: ${adminOverviewJson.overview.totalStudents}, attempts: ${adminOverviewJson.overview.totalAttempts})`
+    );
+
+    // Verify Admin Question Bank Manager API
+    const adminQRes = await fetch(`${BASE_URL}/api/admin/questions?domain=python&limit=10`, {
+      headers: { Cookie: authCookies },
+    });
+    const adminQJson = await adminQRes.json();
+    assert(adminQRes.ok && adminQJson.total === 200, "Admin questions query failed");
+    console.log("[ADMIN] Question Bank Manager API OK (200 Python MCQs queried)");
+
+    // Verify Admin CSV export endpoint
+    const exportRes = await fetch(`${BASE_URL}/api/admin/export?format=csv`, {
+      headers: { Cookie: authCookies },
+    });
+    assert(exportRes.ok, `Admin CSV export failed with ${exportRes.status}`);
+    console.log("[ADMIN] CSV Export API OK");
 
     // Start a 10-question Python practice session
     const startRes = await fetch(`${BASE_URL}/api/attempts/start`, {
@@ -129,14 +144,20 @@ async function main() {
     }
     console.log("[PRACTICE] Submitted answers & received instant explanations");
 
-    // Toggle bookmark on Q1
+    // Toggle bookmark on Q1 and toggle back so clean
     const bmRes = await fetch(`${BASE_URL}/api/bookmarks/toggle`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Cookie: authCookies },
       body: JSON.stringify({ questionId: attemptJson.questions[0].questionId }),
     });
     const bmJson = await bmRes.json();
-    assert(bmRes.ok && bmJson.bookmarked === true, "Bookmark toggle failed");
+    assert(bmRes.ok && typeof bmJson.bookmarked === "boolean", "Bookmark toggle failed");
+    await fetch(`${BASE_URL}/api/bookmarks/toggle`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: authCookies },
+      body: JSON.stringify({ questionId: attemptJson.questions[0].questionId }),
+    });
+    console.log("[BOOKMARK] Bookmark toggle verified");
 
     // Complete attempt
     const compRes = await fetch(`${BASE_URL}/api/attempts/${startJson.attemptId}/complete`, {
@@ -164,29 +185,32 @@ async function main() {
     assert(overlap.length === 0, `Expected 0 overlapping questions, found ${overlap.length}`);
     console.log("[UNSEEN] Verified 2nd session served 100% new unseen questions");
 
-    // Verify Dashboard API
+    // Verify Dashboard & AI chat auth/graceful handling
     const dashRes = await fetch(`${BASE_URL}/api/dashboard`, {
       headers: { Cookie: authCookies },
     });
     const dashJson = await dashRes.json();
-    assert(dashRes.ok && dashJson.stats.totalAttempts === 1, "Dashboard stats mismatch");
-    assert(dashJson.history.length === 1, "Dashboard history mismatch");
-    console.log("[DASHBOARD] Verified stats, progress, and practice history");
+    assert(dashRes.ok && dashJson.stats.totalAttempts >= 1, "Dashboard stats mismatch");
+    console.log("[DASHBOARD] Verified stats, charts, and practice history");
 
-    // Cleanup E2E test user & tokens
-    await prisma.otpToken.deleteMany({ where: { email: testEmail } });
-    await prisma.user.deleteMany({ where: { email: testEmail } });
-    console.log("[CLEANUP] Removed temporary E2E student record");
+    const aiRes = await fetch(`${BASE_URL}/api/ai/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: authCookies },
+      body: JSON.stringify({
+        message: "Explain Python decorators simply",
+        questionId: attemptJson.questions[0].questionId,
+        attemptId: startJson.attemptId,
+      }),
+    });
+    // 200 if ANTHROPIC_API_KEY is configured, or 503 graceful message if not set yet
+    assert(aiRes.status === 200 || aiRes.status === 503, `Unexpected AI chat status: ${aiRes.status}`);
+    console.log(`[AI CHAT] /api/ai/chat responded safely (status ${aiRes.status})`);
   }
 
   console.log("\nALL E2E VERIFICATION CHECKS PASSED!");
 }
 
-main()
-  .catch((err) => {
-    console.error("E2E TEST FAILED:", err);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+main().catch((err) => {
+  console.error("E2E TEST FAILED:", err);
+  process.exit(1);
+});
