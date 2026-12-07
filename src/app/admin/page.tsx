@@ -45,6 +45,7 @@ interface AdminOverview {
     name: string;
     email: string;
     collegeName: string;
+    phone: string;
     role: string;
     domainsPracticed: string[];
     attemptsCount: number;
@@ -223,7 +224,7 @@ export default function AdminDashboardPage() {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search name, Gmail, or college..."
+                placeholder="Search name, Gmail, phone, or college..."
                 className="pl-9"
               />
             </div>
@@ -302,6 +303,7 @@ export default function AdminDashboardPage() {
                 <tr>
                   <th className="px-5 py-3.5">Student</th>
                   <th className="px-5 py-3.5">College</th>
+                  <th className="px-5 py-3.5">Phone</th>
                   <th className="px-5 py-3.5">Domains Practiced</th>
                   <th className="px-5 py-3.5">Attempts</th>
                   <th className="px-5 py-3.5">Avg Score</th>
@@ -318,6 +320,9 @@ export default function AdminDashboardPage() {
                       <div className="text-xs text-slate-500">{s.email}</div>
                     </td>
                     <td className="px-5 py-3.5 text-xs text-slate-700">{s.collegeName}</td>
+                    <td className="px-5 py-3.5 text-xs font-medium text-slate-700">
+                      {s.phone && s.phone !== "—" ? `+91 ${s.phone}` : "—"}
+                    </td>
                     <td className="px-5 py-3.5">
                       <div className="flex max-w-[220px] flex-wrap gap-1">
                         {s.domainsPracticed.length > 0 ? (

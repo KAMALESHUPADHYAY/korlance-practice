@@ -22,7 +22,7 @@ async function main() {
       update: { role: "ADMIN" },
       create: {
         email: adminEmail,
-        name: "Kamalesh Upadhyay",
+        name: "Korlance Admin",
         collegeName: "Korlance",
         role: "ADMIN",
         emailVerified: new Date(),

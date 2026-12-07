@@ -13,6 +13,7 @@ interface StudentDetailData {
     name: string;
     email: string;
     collegeName: string;
+    phone: string;
     role: string;
     lastActiveAt: string;
     createdAt: string;
@@ -96,7 +97,8 @@ export default function AdminStudentDetailPage() {
                 {student.name}
               </h1>
               <p className="text-sm text-slate-600">
-                {student.email} &bull; {student.collegeName || "College not set"}
+                {student.email} &bull; {student.collegeName || "College not set"} &bull;{" "}
+                {student.phone ? `+91 ${student.phone}` : "No phone"}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

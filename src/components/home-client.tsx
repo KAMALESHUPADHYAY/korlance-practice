@@ -369,6 +369,25 @@ export function HomeClient({
             ))}
           </div>
 
+          {/* Leadership Message */}
+          <Card className="mt-8 border-indigo-100 bg-gradient-to-r from-indigo-50/80 via-white to-violet-50/80 p-6 sm:p-7">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div className="max-w-3xl">
+                <p className="text-sm italic leading-relaxed text-slate-700 sm:text-base">
+                  &ldquo;True mastery is built one question at a time. Show up every day, embrace every challenge, and let consistent practice turn your ambition into an unstoppable career.&rdquo;
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-extrabold uppercase tracking-wider text-indigo-700">
+                  <span>Founder: Vasu</span>
+                  <span aria-hidden="true">&bull;</span>
+                  <span>CEO: Harish Kumar</span>
+                </div>
+              </div>
+              <Badge variant="purple" className="self-start sm:self-center">
+                Korlance Leadership
+              </Badge>
+            </div>
+          </Card>
+
           {/* Bottom Motivation Banner */}
           <div className="korlance-gradient mt-12 flex flex-col items-center justify-between gap-6 rounded-3xl p-8 text-white shadow-xl shadow-indigo-500/20 sm:flex-row sm:p-10">
             <div className="max-w-xl">

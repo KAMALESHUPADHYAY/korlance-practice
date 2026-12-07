@@ -17,7 +17,7 @@ Korlance Practice is a free, production-ready MCQ practice platform by Korlance 
 - **Ask Korlance AI**:
   Context-aware floating AI tutor powered by Google Gemini API (server-side only, rate-limited per user, persistent chat history, safe against revealing unanswered questions).
 - **Authentication**:
-  Google Sign-In + Gmail 6-digit OTP login (via Gmail SMTP / Nodemailer) + Admin portal access.
+  Direct 4-field Student Login (Full Name, `@gmail.com` address, College Name, 10-digit Indian mobile number) with DB-backed rate limiting and secure `httpOnly` session cookies, plus optional Google Sign-In and passcode-protected Admin portal.
 - **Student Dashboard & Leaderboard**:
   KPIs, daily streak, score trend chart, domain performance chart, weak-topics list, profile picture upload, and weekly/all-time leaderboards.
 - **Admin Command Center**:
@@ -29,7 +29,7 @@ Korlance Practice is a free, production-ready MCQ practice platform by Korlance 
 
 - **Framework**: Next.js 15 (App Router), TypeScript, Tailwind CSS
 - **Database**: PostgreSQL (Neon) + Prisma ORM
-- **Auth**: NextAuth.js (Google OAuth + Gmail OTP Credentials)
+- **Auth**: NextAuth.js (Direct 4-field Student Login, Admin Passcode, optional Google OAuth)
 - **Charts**: Recharts
 - **AI**: Google Gemini API (`GEMINI_API_KEY` / `GEMINI_MODEL`)
 - **Email**: Gmail SMTP (`nodemailer`)
@@ -77,14 +77,12 @@ Korlance Practice is a free, production-ready MCQ practice platform by Korlance 
 | `ADMIN_PASSCODE` | Optional passcode for quick Admin tab login |
 | `GEMINI_API_KEY` | Google Gemini API key for Ask Korlance AI (optional; chat hides if unset) |
 | `GEMINI_MODEL` | Optional Gemini model override (default `gemini-2.5-flash`) |
-| `GMAIL_USER` | Gmail address for sending OTP & result emails |
-| `GMAIL_APP_PASSWORD` | Gmail 16-character App Password |
 
 ---
 
 ## Credits & Contact
 
-- **Founder**: Kamalesh Upadhyay
+- **Leadership**: Founder: Vasu | CEO: Harish Kumar
 - **Developed by**: Kamalesh Upadhyay
 - **Phone**: 9963512006
 - **Email**: korlance256@gmail.com

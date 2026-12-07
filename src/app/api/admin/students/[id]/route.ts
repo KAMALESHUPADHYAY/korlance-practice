@@ -21,6 +21,7 @@ export async function GET(
         name: true,
         email: true,
         collegeName: true,
+        phone: true,
         image: true,
         role: true,
         lastActiveAt: true,

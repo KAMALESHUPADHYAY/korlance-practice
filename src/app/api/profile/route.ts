@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { z } from "zod";
-import { authOptions } from "@/lib/auth";
+import { authOptions, normalizeIndianPhone } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 const updateProfileSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(80),
   collegeName: z.string().trim().min(2, "College name must be at least 2 characters").max(140),
+  phone: z.string().trim().min(10, "Enter a valid 10-digit Indian mobile number"),
   image: z
     .string()
     .max(500000, "Profile picture is too large (max ~350KB).")
@@ -28,6 +29,7 @@ export async function GET() {
         name: true,
         email: true,
         collegeName: true,
+        phone: true,
         image: true,
         role: true,
         createdAt: true,
@@ -61,6 +63,14 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
+    const normalizedPhone = normalizeIndianPhone(parsed.data.phone);
+    if (!normalizedPhone) {
+      return NextResponse.json(
+        { error: "Please enter a valid 10-digit Indian mobile number." },
+        { status: 400 }
+      );
+    }
+
     const { name, collegeName, image } = parsed.data;
     if (image && !image.startsWith("data:image/") && !image.startsWith("https://")) {
       return NextResponse.json({ error: "Invalid image format" }, { status: 400 });
@@ -71,6 +81,7 @@ export async function PATCH(req: NextRequest) {
       data: {
         name,
         collegeName,
+        phone: normalizedPhone,
         ...(image !== undefined ? { image } : {}),
       },
       select: {
@@ -78,6 +89,7 @@ export async function PATCH(req: NextRequest) {
         name: true,
         email: true,
         collegeName: true,
+        phone: true,
         image: true,
         role: true,
       },

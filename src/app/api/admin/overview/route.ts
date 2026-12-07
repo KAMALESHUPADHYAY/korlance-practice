@@ -29,6 +29,7 @@ export async function GET(req: NextRequest) {
           name: true,
           email: true,
           collegeName: true,
+          phone: true,
           role: true,
           lastActiveAt: true,
           createdAt: true,
@@ -136,6 +137,7 @@ export async function GET(req: NextRequest) {
         name: u.name,
         email: u.email,
         collegeName: u.collegeName || "Not set",
+        phone: u.phone || "—",
         role: u.role,
         domainsPracticed,
         domainSlugs: Array.from(domainSlugs),
@@ -153,7 +155,8 @@ export async function GET(req: NextRequest) {
         (s) =>
           s.name.toLowerCase().includes(search) ||
           s.email.toLowerCase().includes(search) ||
-          s.collegeName.toLowerCase().includes(search)
+          s.collegeName.toLowerCase().includes(search) ||
+          s.phone.toLowerCase().includes(search)
       );
     }
 

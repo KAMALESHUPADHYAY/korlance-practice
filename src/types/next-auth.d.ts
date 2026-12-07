@@ -10,6 +10,7 @@ declare module "next-auth" {
       image?: string | null;
       role: string;
       collegeName: string;
+      phone: string;
     };
   }
 
@@ -17,6 +18,7 @@ declare module "next-auth" {
     id: string;
     role: string;
     collegeName: string;
+    phone: string;
   }
 }
 
@@ -25,5 +27,6 @@ declare module "next-auth/jwt" {
     id?: string;
     role?: string;
     collegeName?: string;
+    phone?: string;
   }
 }

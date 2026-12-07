@@ -17,11 +17,13 @@ export function Footer() {
                 <Quote className="mt-0.5 h-5 w-5 shrink-0 text-violet-400" />
                 <div>
                   <p className="text-sm italic leading-relaxed text-slate-200">
-                    &ldquo;Every concept you master today is a brick in the career you are building tomorrow. Stay curious, practice daily, and never fear getting a question wrong — that is how real growth begins.&rdquo;
+                    &ldquo;Every concept you master today is a brick in the career you are building tomorrow. Stay curious, practice daily, and turn every mistake into unstoppable momentum.&rdquo;
                   </p>
-                  <p className="mt-2.5 text-xs font-bold uppercase tracking-wider text-indigo-300">
-                    Founder: Kamalesh Upadhyay
-                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wider text-indigo-300">
+                    <span>Founder: Vasu</span>
+                    <span aria-hidden="true">&bull;</span>
+                    <span>CEO: Harish Kumar</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -95,7 +97,7 @@ export function Footer() {
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} Korlance. All rights reserved.</p>
           <p className="font-medium text-slate-300">
-            Developed by Kamalesh Upadhyay &bull; Founder: Kamalesh Upadhyay
+            Developed by Kamalesh Upadhyay
           </p>
         </div>
       </div>

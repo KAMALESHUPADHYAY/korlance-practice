@@ -5,10 +5,9 @@ import { signIn, useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Building2,
-  CheckCircle2,
-  KeyRound,
   Loader2,
   Mail,
+  Phone,
   ShieldCheck,
   User,
 } from "lucide-react";
@@ -23,22 +22,17 @@ function LoginContent() {
 
   const [providersStatus, setProvidersStatus] = useState({
     googleEnabled: false,
-    smtpEnabled: false,
     adminPasscodeEnabled: false,
   });
 
   const [mode, setMode] = useState<"student" | "admin">("student");
-  const [step, setStep] = useState<"email" | "otp">("email");
-  const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [collegeName, setCollegeName] = useState("");
-  const [isExistingUser, setIsExistingUser] = useState(false);
-  const [devOtpHint, setDevOtpHint] = useState<string | null>(null);
+  const [phone, setPhone] = useState("");
   const [adminPasscode, setAdminPasscode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
 
   useEffect(() => {
     if (status === "authenticated") {
@@ -53,52 +47,38 @@ function LoginContent() {
       .catch(() => {});
   }, []);
 
-  const handleSendOtp = async (e: React.FormEvent) => {
+  const handleStudentLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setInfo(null);
-    setDevOtpHint(null);
-    setLoading(true);
 
-    try {
-      const res = await fetch("/api/auth/otp/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Could not send OTP");
-      } else {
-        setIsExistingUser(Boolean(data.isExistingUser));
-        if (data.existingName) setName(data.existingName);
-        if (data.existingCollege) setCollegeName(data.existingCollege);
-        if (data.devOtp) setDevOtpHint(data.devOtp);
-        setInfo(data.message);
-        setStep("otp");
-      }
-    } catch {
-      setError("Network error while sending OTP.");
-    } finally {
-      setLoading(false);
+    const trimmedName = name.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+    const trimmedCollege = collegeName.trim();
+    const normalizedPhone = phone.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+
+    if (trimmedName.length < 2) {
+      setError("Please enter your full name (at least 2 characters).");
+      return;
     }
-  };
-
-  const handleVerifyOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-
-    if (!isExistingUser && (!name.trim() || !collegeName.trim())) {
-      setError("Please enter your full name and college name.");
+    if (!/^[a-z0-9._%+-]+@gmail\.com$/.test(normalizedEmail)) {
+      setError("Please enter a valid @gmail.com address.");
+      return;
+    }
+    if (trimmedCollege.length < 2) {
+      setError("Please enter your college name.");
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(normalizedPhone)) {
+      setError("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
 
     setLoading(true);
-    const res = await signIn("email-otp", {
-      email: email.trim().toLowerCase(),
-      otp: otp.trim(),
-      name: name.trim(),
-      collegeName: collegeName.trim(),
+    const res = await signIn("student-login", {
+      name: trimmedName,
+      email: normalizedEmail,
+      collegeName: trimmedCollege,
+      phone: normalizedPhone,
       redirect: false,
     });
 
@@ -107,6 +87,7 @@ function LoginContent() {
       setLoading(false);
       return;
     }
+
     router.push(callbackUrl);
     router.refresh();
   };
@@ -210,146 +191,107 @@ function LoginContent() {
 
                   <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
                     <div className="h-px flex-1 bg-slate-200" />
-                    <span>OR GMAIL + OTP</span>
+                    <span>OR ENTER DETAILS</span>
                     <div className="h-px flex-1 bg-slate-200" />
                   </div>
                 </>
               )}
 
-              {step === "email" ? (
-                <form onSubmit={handleSendOtp} className="space-y-4">
-                  <div>
-                    <label className="text-xs font-bold text-slate-700">
-                      Gmail Address
-                    </label>
-                    <div className="relative mt-1.5">
-                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                      <Input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@gmail.com"
-                        className="pl-10"
-                      />
-                    </div>
+              <form onSubmit={handleStudentLogin} className="space-y-4">
+                <div>
+                  <label className="text-xs font-bold text-slate-700">
+                    Full Name
+                  </label>
+                  <div className="relative mt-1.5">
+                    <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <Input
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your full name"
+                      className="pl-10"
+                    />
                   </div>
+                </div>
 
-                  {error && (
-                    <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
-                      {error}
-                    </div>
-                  )}
-
-                  <Button type="submit" className="w-full" disabled={loading}>
-                    {loading ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Sending Code...</span>
-                      </>
-                    ) : (
-                      <span>Send 6-Digit Verification Code</span>
-                    )}
-                  </Button>
-                </form>
-              ) : (
-                <form onSubmit={handleVerifyOtp} className="space-y-4">
-                  {info && (
-                    <div className="flex items-start gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs text-indigo-800">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
-                      <span>{info}</span>
-                    </div>
-                  )}
-
-                  {devOtpHint && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs text-amber-900">
-                      <strong>Local Dev OTP:</strong>{" "}
-                      <span className="font-mono font-bold tracking-wider">{devOtpHint}</span>
-                    </div>
-                  )}
-
-                  <div>
-                    <label className="text-xs font-bold text-slate-700">
-                      6-Digit OTP Code
-                    </label>
-                    <div className="relative mt-1.5">
-                      <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                      <Input
-                        type="text"
-                        required
-                        maxLength={6}
-                        value={otp}
-                        onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                        placeholder="123456"
-                        className="pl-10 font-mono tracking-widest"
-                      />
-                    </div>
+                <div>
+                  <label className="text-xs font-bold text-slate-700">
+                    Gmail Address
+                  </label>
+                  <div className="relative mt-1.5">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <Input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="yourname@gmail.com"
+                      className="pl-10"
+                    />
                   </div>
+                </div>
 
-                  <div>
-                    <label className="text-xs font-bold text-slate-700">
-                      Full Name
-                    </label>
-                    <div className="relative mt-1.5">
-                      <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                      <Input
-                        type="text"
-                        required={!isExistingUser}
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Your full name"
-                        className="pl-10"
-                      />
-                    </div>
+                <div>
+                  <label className="text-xs font-bold text-slate-700">
+                    College Name
+                  </label>
+                  <div className="relative mt-1.5">
+                    <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <Input
+                      type="text"
+                      required
+                      value={collegeName}
+                      onChange={(e) => setCollegeName(e.target.value)}
+                      placeholder="e.g. RV College of Engineering"
+                      className="pl-10"
+                    />
                   </div>
+                </div>
 
-                  <div>
-                    <label className="text-xs font-bold text-slate-700">
-                      College Name
-                    </label>
-                    <div className="relative mt-1.5">
-                      <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                      <Input
-                        type="text"
-                        required={!isExistingUser}
-                        value={collegeName}
-                        onChange={(e) => setCollegeName(e.target.value)}
-                        placeholder="e.g. RV College of Engineering"
-                        className="pl-10"
-                      />
-                    </div>
+                <div>
+                  <label className="text-xs font-bold text-slate-700">
+                    Phone Number (10-digit Indian mobile)
+                  </label>
+                  <div className="relative mt-1.5 flex items-center">
+                    <Phone className="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400" />
+                    <span className="pointer-events-none absolute left-9 text-xs font-bold text-slate-500">
+                      +91
+                    </span>
+                    <Input
+                      type="tel"
+                      required
+                      inputMode="numeric"
+                      maxLength={14}
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="9876543210"
+                      className="pl-16"
+                    />
                   </div>
+                </div>
 
-                  {error && (
-                    <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
-                      {error}
-                    </div>
+                {error && (
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
+                    {error}
+                  </div>
+                )}
+
+                <Button type="submit" className="w-full" disabled={loading}>
+                  {loading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Signing In...</span>
+                    </>
+                  ) : (
+                    <span>Start Practicing</span>
                   )}
+                </Button>
 
-                  <Button type="submit" className="w-full" disabled={loading}>
-                    {loading ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Verifying...</span>
-                      </>
-                    ) : (
-                      <span>Verify &amp; Start Practicing</span>
-                    )}
-                  </Button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStep("email");
-                      setOtp("");
-                      setError(null);
-                    }}
-                    className="w-full text-center text-xs font-semibold text-indigo-600 hover:underline"
-                  >
-                    Use a different Gmail address
-                  </button>
-                </form>
-              )}
+                <p className="text-center text-[11px] text-slate-500">
+                  Returning with the same Gmail restores your full practice history and scores.
+                </p>
+              </form>
             </>
           ) : (
             <div className="space-y-4">
@@ -357,7 +299,7 @@ function LoginContent() {
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
                 <span>
                   Admin access is restricted to the configured{" "}
-                  <strong>ADMIN_EMAIL</strong>. You can sign in via Google, Gmail OTP, or Admin Passcode.
+                  <strong>ADMIN_EMAIL</strong>. Sign in with your Admin Email and Passcode.
                 </span>
               </div>
 
@@ -402,7 +344,7 @@ function LoginContent() {
                 </form>
               ) : (
                 <p className="text-xs text-slate-600">
-                  Use Student Login with your admin Gmail (Google or OTP) to access the Admin Panel automatically.
+                  Set <code>ADMIN_PASSCODE</code> in your environment variables to sign in as Admin.
                 </p>
               )}
             </div>

@@ -12,6 +12,7 @@ model User {
   name          String
   email         String   @unique
   collegeName   String   @default("") @map("college_name")
+  phone         String   @default("")
   image         String?  @db.Text
   role          String   @default("STUDENT")
   emailVerified DateTime? @map("email_verified")
@@ -38,6 +39,14 @@ model OtpToken {
 
   @@index([email, createdAt])
   @@map("otp_tokens")
+}
+
+model LoginRateLimit {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime @map("reset_at")
+
+  @@map("login_rate_limits")
 }
 
 model Domain {

@@ -3,12 +3,9 @@ import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { formatDuration } from "@/lib/utils";
-import { sendPracticeResultEmail } from "@/lib/mailer";
 
 const completeSchema = z.object({
   timeTakenSec: z.number().int().min(0).max(86400).optional(),
-  sendEmail: z.boolean().optional().default(false),
 });
 
 export async function POST(
@@ -25,7 +22,6 @@ export async function POST(
     const body = await req.json().catch(() => ({}));
     const parsed = completeSchema.safeParse(body);
     const clientTimeTaken = parsed.success ? parsed.data.timeTakenSec : undefined;
-    const sendEmail = parsed.success ? parsed.data.sendEmail : false;
 
     const attempt = await prisma.attempt.findUnique({
       where: { id: attemptId },
@@ -103,20 +99,6 @@ export async function POST(
       where: { id: session.user.id },
       data: { lastActiveAt: new Date() },
     });
-
-    if (sendEmail && attempt.user.email) {
-      const origin = process.env.NEXTAUTH_URL || req.nextUrl.origin;
-      sendPracticeResultEmail({
-        toEmail: attempt.user.email,
-        studentName: attempt.user.name,
-        domainName: attempt.domain.name,
-        score: correctCount,
-        total,
-        percentage,
-        timeTakenFormatted: formatDuration(timeTakenSec),
-        reviewUrl: `${origin}/attempts/${attempt.id}/review`,
-      }).catch((err) => console.warn("Optional result email failed:", err));
-    }
 
     return NextResponse.json({
       attemptId: updated.id,

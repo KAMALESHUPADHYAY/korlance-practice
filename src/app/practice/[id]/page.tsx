@@ -62,7 +62,6 @@ export default function PracticeSessionPage() {
   const [submitting, setSubmitting] = useState(false);
   const [completing, setCompleting] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
-  const [sendEmailCopy, setSendEmailCopy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const questionStartRef = useRef<number>(Date.now());
@@ -120,14 +119,13 @@ export default function PracticeSessionPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           timeTakenSec: elapsedSec,
-          sendEmail: sendEmailCopy,
         }),
       });
       router.push(`/attempts/${id}/review`);
     } catch {
       setCompleting(false);
     }
-  }, [completing, id, elapsedSec, sendEmailCopy, router]);
+  }, [completing, id, elapsedSec, router]);
 
   // Timer tick
   useEffect(() => {
@@ -540,20 +538,9 @@ export default function PracticeSessionPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               ) : (
-                <div className="flex flex-wrap items-center gap-3">
-                  <label className="flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={sendEmailCopy}
-                      onChange={(e) => setSendEmailCopy(e.target.checked)}
-                      className="accent-indigo-600"
-                    />
-                    <span>Email report</span>
-                  </label>
-                  <Button onClick={handleFinishSession} disabled={completing}>
-                    {completing ? "Saving..." : "Finish & View Results"}
-                  </Button>
-                </div>
+                <Button onClick={handleFinishSession} disabled={completing}>
+                  {completing ? "Saving..." : "Finish & View Results"}
+                </Button>
               )}
             </div>
           </div>

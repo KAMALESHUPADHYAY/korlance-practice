@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { Building2, Camera, CheckCircle2, Loader2, Mail, User } from "lucide-react";
+import { Building2, Camera, CheckCircle2, Loader2, Mail, Phone, User } from "lucide-react";
 import { Badge, Button, Card, Input } from "@/components/ui/primitives";
 
 export default function ProfilePage() {
@@ -10,6 +10,7 @@ export default function ProfilePage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [collegeName, setCollegeName] = useState("");
+  const [phone, setPhone] = useState("");
   const [image, setImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -24,6 +25,7 @@ export default function ProfilePage() {
           setName(data.user.name || "");
           setEmail(data.user.email || "");
           setCollegeName(data.user.collegeName || "");
+          setPhone(data.user.phone || "");
           setImage(data.user.image || null);
         }
         setLoading(false);
@@ -69,7 +71,7 @@ export default function ProfilePage() {
       const res = await fetch("/api/profile", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, collegeName, image }),
+        body: JSON.stringify({ name, collegeName, phone, image }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -78,8 +80,10 @@ export default function ProfilePage() {
         await update({
           name: data.user.name,
           collegeName: data.user.collegeName,
+          phone: data.user.phone,
           image: data.user.image,
         });
+        setPhone(data.user.phone || "");
         setSavedMsg("Profile updated successfully!");
       }
     } catch {
@@ -105,7 +109,7 @@ export default function ProfilePage() {
           Your Korlance Profile
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Keep your name, college, and profile photo up to date for leaderboards and reports.
+          Keep your name, college, phone number, and profile photo up to date.
         </p>
 
         <Card className="mt-6 p-6 sm:p-8">
@@ -174,6 +178,28 @@ export default function ProfilePage() {
                   onChange={(e) => setCollegeName(e.target.value)}
                   placeholder="Enter your college or university name"
                   className="pl-10"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-slate-700">
+                Phone Number (10-digit Indian mobile)
+              </label>
+              <div className="relative mt-1.5 flex items-center">
+                <Phone className="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400" />
+                <span className="pointer-events-none absolute left-9 text-xs font-bold text-slate-500">
+                  +91
+                </span>
+                <Input
+                  type="tel"
+                  required
+                  inputMode="numeric"
+                  maxLength={14}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="9876543210"
+                  className="pl-16"
                 />
               </div>
             </div>
