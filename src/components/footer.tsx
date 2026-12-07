@@ -20,9 +20,9 @@ export function Footer() {
                     &ldquo;Every concept you master today is a brick in the career you are building tomorrow. Stay curious, practice daily, and turn every mistake into unstoppable momentum.&rdquo;
                   </p>
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wider text-indigo-300">
-                    <span>Founder: Vasu</span>
+                    <span>Founder: Dr. Vasu</span>
                     <span aria-hidden="true">&bull;</span>
-                    <span>CEO: Harish Kumar</span>
+                    <span>CEO: Dr. Harish Kumar</span>
                   </div>
                 </div>
               </div>

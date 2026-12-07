@@ -377,9 +377,9 @@ export function HomeClient({
                   &ldquo;True mastery is built one question at a time. Show up every day, embrace every challenge, and let consistent practice turn your ambition into an unstoppable career.&rdquo;
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-extrabold uppercase tracking-wider text-indigo-700">
-                  <span>Founder: Vasu</span>
+                  <span>Founder: Dr. Vasu</span>
                   <span aria-hidden="true">&bull;</span>
-                  <span>CEO: Harish Kumar</span>
+                  <span>CEO: Dr. Harish Kumar</span>
                 </div>
               </div>
               <Badge variant="purple" className="self-start sm:self-center">

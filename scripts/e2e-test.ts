@@ -37,8 +37,8 @@ async function main() {
     assert(r.status === 200, `Route ${route} returned ${r.status}`);
   }
   const homeHtml = await (await fetch(`${BASE_URL}/`)).text();
-  assert(homeHtml.includes("Founder: Vasu"), "Missing Founder: Vasu on home page");
-  assert(homeHtml.includes("CEO: Harish Kumar"), "Missing CEO: Harish Kumar on home page");
+  assert(homeHtml.includes("Founder: Dr. Vasu"), "Missing Founder: Dr. Vasu on home page");
+  assert(homeHtml.includes("CEO: Dr. Harish Kumar"), "Missing CEO: Dr. Harish Kumar on home page");
   assert(homeHtml.includes("Developed by Kamalesh Upadhyay"), "Missing Developed by Kamalesh Upadhyay in footer");
   assert(!homeHtml.includes("Founder: Kamalesh Upadhyay"), "Old Founder: Kamalesh Upadhyay still present!");
   console.log("[BRAND] Public pages 200 & leadership/footer text verified");

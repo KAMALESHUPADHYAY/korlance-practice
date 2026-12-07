@@ -82,7 +82,7 @@ Korlance Practice is a free, production-ready MCQ practice platform by Korlance 
 
 ## Credits & Contact
 
-- **Leadership**: Founder: Vasu | CEO: Harish Kumar
+- **Leadership**: Founder: Dr. Vasu | CEO: Dr. Harish Kumar
 - **Developed by**: Kamalesh Upadhyay
 - **Phone**: 9963512006
 - **Email**: korlance256@gmail.com
