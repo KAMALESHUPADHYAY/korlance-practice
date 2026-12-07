@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "Which measure of central tendency is least affected by extreme outliers in a skewed numerical dataset?",
+    "options": [
+      "Median",
+      "Midrange",
+      "Arithmetic mean",
+      "Geometric mean"
+    ],
+    "correctIndex": 0,
+    "explanation": "The median depends only on the middle ordered value(s) rather than the magnitude of extreme observations, making it robust to outliers.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "In a positively (right) skewed unimodal distribution, what is the typical order of the mean, median, and mode from smallest to largest?",
+    "options": [
+      "Mode < Median < Mean",
+      "Mode < Mean < Median",
+      "Mean < Median < Mode",
+      "Median < Mode < Mean"
+    ],
+    "correctIndex": 0,
+    "explanation": "A long right tail pulls the mean upward more than the median, while the mode remains at the peak on the left, giving Mode < Median < Mean.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "Why does the sample variance formula divide the sum of squared deviations by (n - 1) instead of n?",
+    "options": [
+      "To handle negative values in the dataset",
+      "To correct for downward bias and make the estimator unbiased for population variance",
+      "To convert the units of variance back to the original data units",
+      "To ensure the variance is always smaller than the population variance"
+    ],
+    "correctIndex": 1,
+    "explanation": "Using the sample mean consumes one degree of freedom and underestimates population variance on average; Bessel's correction (n - 1) removes this bias.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "For a dataset with Q1 = 24 and Q3 = 52, which upper threshold is used by Tukey's standard boxplot rule to flag high outliers?",
+    "options": [
+      "94",
+      "80",
+      "108",
+      "70"
+    ],
+    "correctIndex": 0,
+    "explanation": "The interquartile range is IQR = 52 - 24 = 28, and Tukey's upper fence is Q3 + 1.5 * IQR = 52 + 42 = 94.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "What does a Pearson correlation coefficient of r = 0 between two variables X and Y indicate?",
+    "options": [
+      "There is no linear relationship between X and Y",
+      "X and Y are completely statistically independent",
+      "X and Y have identical variances",
+      "The slope of the nonlinear regression curve is 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pearson's r measures only linear association; two variables can have r = 0 while still exhibiting a strong nonlinear relationship such as Y = X^2.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "Which correlation metric is most appropriate when assessing a monotonic but nonlinear relationship between two continuous variables with outliers?",
+    "options": [
+      "Spearman's rank correlation",
+      "Pearson's r",
+      "Coefficient of variation",
+      "Covariance"
+    ],
+    "correctIndex": 0,
+    "explanation": "Spearman's rho computes the Pearson correlation on ranked values, making it insensitive to nonlinear monotonic scaling and robust to extreme outliers.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "According to the empirical rule for a normal distribution, approximately what percentage of observations fall within two standard deviations of the mean?",
+    "options": [
+      "99.7%",
+      "68.2%",
+      "75.0%",
+      "95.4%"
+    ],
+    "correctIndex": 3,
+    "explanation": "For a Gaussian distribution, roughly 68.2% lie within 1 SD, 95.4% within 2 SD, and 99.7% within 3 SD of the mean.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "If every value in a dataset is multiplied by 3 and then increased by 10, how do the mean and standard deviation change?",
+    "options": [
+      "Mean is multiplied by 3 and increased by 10; standard deviation is multiplied by 3",
+      "Mean is multiplied by 3; standard deviation is multiplied by 9",
+      "Both mean and standard deviation are multiplied by 3 and increased by 10",
+      "Mean increases by 10 only; standard deviation stays unchanged"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adding a constant shifts location (mean) without affecting spread, while multiplying by 3 scales both the mean and the standard deviation by 3.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "A student scores 85 on a test with mean 70 and standard deviation 10. What is the student's z-score?",
+    "options": [
+      "1.0",
+      "2.0",
+      "1.5",
+      "0.75"
+    ],
+    "correctIndex": 2,
+    "explanation": "The z-score is (x - mean) / SD = (85 - 70) / 10 = 1.5, meaning the score is 1.5 standard deviations above the mean.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "Which statistic allows comparing the relative variability of two datasets measured in different units, such as height in centimeters and weight in kilograms?",
+    "options": [
+      "Sample variance",
+      "Interquartile range",
+      "Mean absolute deviation",
+      "Coefficient of variation"
+    ],
+    "correctIndex": 3,
+    "explanation": "The coefficient of variation (SD / mean) is a dimensionless ratio that expresses dispersion relative to the mean, enabling cross-unit comparisons.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "What is Simpson's Paradox in statistical analysis?",
+    "options": [
+      "Increasing sample size causes the sample mean to diverge from the population mean",
+      "A trend observed within separate subgroups reverses or disappears when the subgroups are combined",
+      "Two variables correlate strongly only because both are measured with zero variance",
+      "The median equals the mode only in uniform distributions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Simpson's Paradox occurs when a confounding variable and unequal subgroup sizes cause aggregated data to show the opposite association from stratified data.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "Which theorem guarantees that, regardless of the underlying distribution shape (with finite variance), at least 75% of data falls within 2 standard deviations of the mean?",
+    "options": [
+      "Chebyshev's Inequality",
+      "Gauss-Markov Theorem",
+      "Central Limit Theorem",
+      "Law of Large Numbers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chebyshev's inequality states that at least 1 - 1/k^2 of values lie within k standard deviations of the mean for any distribution; for k = 2, 1 - 1/4 = 75%.",
+    "difficulty": "Hard",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "An insurance company finds that a distribution of claim sizes has excess kurtosis of +6.5. What does this imply about the distribution compared to a normal distribution?",
+    "options": [
+      "It has lighter tails and fewer extreme claims",
+      "It has heavier tails and sharper peak, indicating more extreme outliers",
+      "It is strictly symmetric with zero skewness",
+      "Its variance is guaranteed to be less than 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Positive excess kurtosis (leptokurtic) indicates fatter tails and higher propensity for extreme values relative to a normal distribution (excess kurtosis 0).",
+    "difficulty": "Hard",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "When calculating the average speed over a round trip of equal distance outbound at 40 km/h and returning at 60 km/h, which average gives the true overall speed?",
+    "options": [
+      "Harmonic mean (48 km/h)",
+      "Quadratic mean (50.99 km/h)",
+      "Arithmetic mean (50 km/h)",
+      "Geometric mean (48.99 km/h)"
+    ],
+    "correctIndex": 0,
+    "explanation": "For rates averaged over equal distances (the denominator of speed), the harmonic mean 2 / (1/40 + 1/60) = 48 km/h yields the exact total distance divided by total time.",
+    "difficulty": "Hard",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "What is the primary distinction between descriptive statistics and inferential statistics?",
+    "options": [
+      "Descriptive statistics summarizes observed data, while inferential statistics draws conclusions about a population from a sample",
+      "Descriptive statistics requires hypothesis testing before computing a mean",
+      "Inferential statistics never uses probability distributions",
+      "Descriptive statistics only applies to categorical data, while inferential applies to numerical data"
+    ],
+    "correctIndex": 0,
+    "explanation": "Descriptive statistics organizes and summarizes the dataset at hand, whereas inferential statistics uses sample estimates and probability theory to generalize to a larger population.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "Which percentile corresponds directly to the median of a distribution?",
+    "options": [
+      "50th percentile",
+      "25th percentile",
+      "90th percentile",
+      "75th percentile"
+    ],
+    "correctIndex": 0,
+    "explanation": "The 50th percentile splits the ordered dataset into two equal halves, which is the definition of the median.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "In a dataset containing annual investment returns (+20%, -10%, +15%), which mean accurately computes the compound average annual growth rate?",
+    "options": [
+      "Harmonic mean",
+      "Arithmetic mean",
+      "Geometric mean of growth factors minus 1",
+      "Trimmed mean"
+    ],
+    "correctIndex": 2,
+    "explanation": "Compounded returns multiply sequentially, so the geometric mean of (1 + r_i) minus 1 gives the true compound annual growth rate.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "What happens to the standard error of the mean if you quadruple the sample size from n = 25 to n = 100?",
+    "options": [
+      "It remains constant",
+      "It doubles",
+      "It decreases by half",
+      "It decreases by a factor of four"
+    ],
+    "correctIndex": 2,
+    "explanation": "Standard error equals SD / sqrt(n). Multiplying n by 4 multiplies the denominator by sqrt(4) = 2, cutting the standard error in half.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "Which statement correctly describes covariance between two random variables X and Y?",
+    "options": [
+      "Covariance measures the direction of linear co-movement, but its magnitude depends on the units of X and Y",
+      "Zero covariance implies X and Y have identical distributions",
+      "Covariance is always bounded between -1 and +1",
+      "Covariance cannot be negative"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike correlation, covariance is unstandardized; its sign shows linear direction, while its scale depends directly on the units of both variables.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "What is the main advantage of using Median Absolute Deviation (MAD) over standard deviation when measuring spread?",
+    "options": [
+      "MAD always equals half of the variance",
+      "MAD can only be computed for categorical variables",
+      "MAD is far more resistant to extreme outliers because it uses medians instead of squared deviations from the mean",
+      "MAD is easier to differentiate in gradient descent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because MAD computes median(|x_i - median(x)|) without squaring deviations or using the mean, extreme outliers have minimal influence on it.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "If two variables have a Spearman correlation of +1.0 but a Pearson correlation of +0.86, what is the most likely explanation?",
+    "options": [
+      "The dataset has missing values in one variable",
+      "There is an inverse linear relationship",
+      "One variable is constant across all observations",
+      "The variables have a strictly increasing nonlinear relationship"
+    ],
+    "correctIndex": 3,
+    "explanation": "A Spearman correlation of +1.0 means the ranks match perfectly (strictly monotonic increasing), while Pearson < 1.0 indicates the relationship is curved rather than linear.",
+    "difficulty": "Hard",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "Which statistical property is described by the Law of Large Numbers?",
+    "options": [
+      "As the number of i.i.d. trials increases, the sample mean converges toward the expected population mean",
+      "The distribution of sample means approaches normality as n grows",
+      "Larger samples always produce smaller p-values even when the null hypothesis is true",
+      "Variance increases linearly with sample size"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Law of Large Numbers guarantees that with enough independent observations, the sample average stabilizes near the true expected value.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "In Anscombe's Quartet, four distinct datasets share nearly identical means, variances, and Pearson correlations. What crucial lesson does this illustrate?",
+    "options": [
+      "Summary statistics alone can mask radically different data patterns and must be paired with visualization",
+      "Standard deviation is always larger than the mean",
+      "Pearson correlation is only valid for binary variables",
+      "Ordinary least squares always fails when sample size is 11"
+    ],
+    "correctIndex": 0,
+    "explanation": "Anscombe's Quartet demonstrates that identical descriptive statistics can correspond to linear, curved, or outlier-driven patterns, making visual inspection essential.",
+    "difficulty": "Medium",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "A skewed dataset has sample skewness of -1.8. How is its distribution shaped?",
+    "options": [
+      "Left-skewed with a long tail extending toward smaller values",
+      "Right-skewed with a long tail extending toward larger values",
+      "Bimodal with equal peaks",
+      "Symmetric around the mean"
+    ],
+    "correctIndex": 0,
+    "explanation": "Negative skewness indicates that extreme values pull the tail to the left (negative direction), creating a left-skewed distribution.",
+    "difficulty": "Easy",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "When comparing two estimators of a population parameter, Estimator A has higher variance but zero bias, while Estimator B has slight bias and much lower variance. Which criterion combines both properties to evaluate overall accuracy?",
+    "options": [
+      "Interquartile Range",
+      "Mean Squared Error (Bias^2 + Variance)",
+      "Kendall's Tau",
+      "Skewness"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mean Squared Error decomposes cleanly into Variance + Bias^2, allowing direct comparison of estimators under the bias-variance tradeoff.",
+    "difficulty": "Hard",
+    "topic": "Statistics"
+  },
+  {
+    "questionText": "If events A and B are mutually exclusive with P(A) = 0.35 and P(B) = 0.25, what is P(A or B)?",
+    "options": [
+      "0.0875",
+      "0.10",
+      "0.5125",
+      "0.60"
+    ],
+    "correctIndex": 3,
+    "explanation": "For mutually exclusive events, P(A and B) = 0, so P(A or B) = P(A) + P(B) = 0.35 + 0.25 = 0.60.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "Two fair six-sided dice are rolled independently. What is the probability that the sum of the two dice is 7?",
+    "options": [
+      "5/36",
+      "7/36",
+      "1/12",
+      "1/6"
+    ],
+    "correctIndex": 3,
+    "explanation": "There are 6 outcomes summing to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) out of 36 equally likely pairs, giving 6/36 = 1/6.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "If events A and B are independent with P(A) = 0.4 and P(B) = 0.5, what is P(A | B)?",
+    "options": [
+      "0.50",
+      "0.20",
+      "0.90",
+      "0.40"
+    ],
+    "correctIndex": 3,
+    "explanation": "By definition of independence, knowing B occurred does not alter the probability of A, so P(A | B) = P(A) = 0.40.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "A rare disease affects 1% of a population. A diagnostic test has 95% sensitivity (true positive rate) and 90% specificity (true negative rate). Roughly what is the probability a person who tests positive actually has the disease?",
+    "options": [
+      "50.0%",
+      "95.0%",
+      "85.5%",
+      "8.8%"
+    ],
+    "correctIndex": 3,
+    "explanation": "By Bayes' theorem: P(D|+) = (0.95*0.01) / (0.95*0.01 + 0.10*0.99) = 0.0095 / 0.1085 ≈ 8.76%, illustrating the base-rate fallacy.",
+    "difficulty": "Hard",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "Which probability distribution models the number of successes in a fixed number n of independent Bernoulli trials with constant success probability p?",
+    "options": [
+      "Poisson distribution",
+      "Exponential distribution",
+      "Binomial distribution",
+      "Geometric distribution"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Binomial(n, p) distribution counts total successes across n independent trials each having probability p.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "A call center receives an average of 4 calls per minute independently at a constant rate. Which distribution best models the number of calls arriving in a single minute?",
+    "options": [
+      "Normal",
+      "Poisson",
+      "Uniform",
+      "Binomial"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Poisson distribution models counts of rare or independent events occurring in a fixed interval of time or space given an average rate lambda.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "In a Poisson process with average arrival rate lambda = 3 events per hour, what is the probability distribution of the waiting time until the next event?",
+    "options": [
+      "Binomial(3, 0.5)",
+      "Poisson(3)",
+      "Uniform(0, 3)",
+      "Exponential(rate = 3)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Waiting times between consecutive events in a homogeneous Poisson process follow an Exponential distribution with rate parameter lambda.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "What does the 'memoryless property' of the Exponential and Geometric distributions mean?",
+    "options": [
+      "The mean and variance are always equal to zero",
+      "The probability of waiting an additional t units does not depend on how long you have already waited",
+      "Every sample has identical observed values",
+      "Past events double the probability of future events"
+    ],
+    "correctIndex": 1,
+    "explanation": "Memorylessness means P(T > s + t | T > s) = P(T > t), so elapsed waiting time provides no information about remaining wait time.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "For a continuous random variable X with probability density function f(x), what is the probability P(X = 5)?",
+    "options": [
+      "0.5",
+      "0",
+      "f(5)",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Probability for a continuous variable is the area under the density curve; a single point has zero width, so P(X = 5) = 0.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "If X and Y are independent random variables with Var(X) = 9 and Var(Y) = 16, what is the standard deviation of (X - Y)?",
+    "options": [
+      "1",
+      "25",
+      "5",
+      "7"
+    ],
+    "correctIndex": 2,
+    "explanation": "For independent variables, variances add even when subtracting: Var(X - Y) = Var(X) + Var(Y) = 9 + 16 = 25, so SD = sqrt(25) = 5.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "Which distribution is commonly used as a conjugate prior for the success probability p in a Binomial likelihood?",
+    "options": [
+      "Beta distribution",
+      "Student's t distribution",
+      "Gamma distribution",
+      "Chi-square distribution"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because the Beta distribution is supported on [0, 1] and shares the p^a (1-p)^b kernel with the Binomial likelihood, the posterior remains a Beta distribution.",
+    "difficulty": "Hard",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "What is the expected value of a Geometric random variable counting the number of independent trials up to and including the first success with probability p = 0.2?",
+    "options": [
+      "5",
+      "20",
+      "4",
+      "0.2"
+    ],
+    "correctIndex": 0,
+    "explanation": "For trials until the first success, E[X] = 1 / p = 1 / 0.2 = 5 trials.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "A bag contains 4 red balls and 6 blue balls. Two balls are drawn without replacement. What is the probability that both balls are red?",
+    "options": [
+      "4/15",
+      "8/45",
+      "2/15",
+      "4/25"
+    ],
+    "correctIndex": 2,
+    "explanation": "P(first red) = 4/10, and P(second red | first red) = 3/9. Multiplying gives (4/10)*(3/9) = 12/90 = 2/15.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "Which condition must hold for a function F(x) to be a valid Cumulative Distribution Function (CDF)?",
+    "options": [
+      "F(x) can decrease over intervals with zero probability",
+      "F(x) must always be symmetric around 0",
+      "F(x) is non-decreasing, right-continuous, approaches 0 as x -> -infinity and 1 as x -> +infinity",
+      "F(x) integrates to 1 over (-infinity, +infinity)"
+    ],
+    "correctIndex": 2,
+    "explanation": "A CDF maps x to P(X <= x), so it must remain between 0 and 1, never decrease, be right-continuous, and approach 0 and 1 at the extremes.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "If P(A) = 0.6, P(B) = 0.5, and P(A and B) = 0.3, what is P(A or B)?",
+    "options": [
+      "0.9",
+      "0.8",
+      "1.1",
+      "0.2"
+    ],
+    "correctIndex": 1,
+    "explanation": "Using the inclusion-exclusion principle, P(A or B) = P(A) + P(B) - P(A and B) = 0.6 + 0.5 - 0.3 = 0.8.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "A coin is biased so that P(Heads) = 0.7. If tossed 3 times independently, what is the probability of getting at least one Tail?",
+    "options": [
+      "0.343",
+      "0.657",
+      "0.027",
+      "0.900"
+    ],
+    "correctIndex": 1,
+    "explanation": "P(at least one Tail) = 1 - P(all Heads) = 1 - 0.7^3 = 1 - 0.343 = 0.657.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "For a Binomial(n = 100, p = 0.3) random variable, what are its mean and variance?",
+    "options": [
+      "Mean = 30, Variance = 4.58",
+      "Mean = 70, Variance = 21",
+      "Mean = 30, Variance = 21",
+      "Mean = 30, Variance = 30"
+    ],
+    "correctIndex": 2,
+    "explanation": "For Binomial(n, p), the mean is np = 100 * 0.3 = 30 and the variance is np(1 - p) = 30 * 0.7 = 21.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "When are two events A and B both mutually exclusive and independent (assuming P(A) > 0 and P(B) > 0)?",
+    "options": [
+      "Whenever P(A) + P(B) = 1",
+      "Always, because mutual exclusivity is a stronger form of independence",
+      "Never; if both have nonzero probability, mutual exclusivity implies dependence",
+      "Whenever P(A) = P(B) = 0.5"
+    ],
+    "correctIndex": 2,
+    "explanation": "If A and B are mutually exclusive, P(A and B) = 0, whereas independence requires P(A and B) = P(A)P(B) > 0, which is impossible when both probabilities are positive.",
+    "difficulty": "Hard",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "In Bayesian inference, what is the role of the normalizing constant P(D) in the denominator of Bayes' theorem?",
+    "options": [
+      "It scales the prior to match the sample mean",
+      "It converts posterior probabilities into p-values",
+      "It eliminates the need for a likelihood function",
+      "It ensures the posterior distribution integrates or sums to 1 across all parameter values"
+    ],
+    "correctIndex": 3,
+    "explanation": "The marginal likelihood (evidence) P(D) normalizes the product of prior and likelihood so the resulting posterior is a proper probability distribution.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "What is the Law of Total Probability used for?",
+    "options": [
+      "Testing whether two samples come from the same distribution",
+      "Computing the probability of an event by summing its conditional probabilities weighted by a partition of the sample space",
+      "Converting a discrete distribution into a uniform distribution",
+      "Calculating the maximum likelihood estimate of a normal mean"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Law of Total Probability expresses P(A) = sum_i P(A | B_i) P(B_i) across mutually exclusive, exhaustive events B_i.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "If X follows a Uniform(2, 10) continuous distribution, what is P(4 <= X <= 6)?",
+    "options": [
+      "0.50",
+      "0.40",
+      "0.25",
+      "0.20"
+    ],
+    "correctIndex": 2,
+    "explanation": "The interval length is 10 - 2 = 8, and the sub-interval [4, 6] has width 2, so P(4 <= X <= 6) = 2 / 8 = 0.25.",
+    "difficulty": "Easy",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "Which distribution naturally models the sum of squares of k independent standard normal random variables?",
+    "options": [
+      "Student's t distribution",
+      "Chi-square distribution with k degrees of freedom",
+      "F-distribution",
+      "Log-normal distribution"
+    ],
+    "correctIndex": 1,
+    "explanation": "If Z_1, ..., Z_k are i.i.d. N(0, 1), their sum of squares follows a chi-square distribution with k degrees of freedom.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "In a Markov chain, what does the Markov property state?",
+    "options": [
+      "All transition probabilities must be equal",
+      "The probability of future states depends only on the current state, not on the sequence of past states",
+      "The chain must always return to the starting state in two steps",
+      "State space must be continuous and unbounded"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Markov process satisfies conditional independence of the future from the past given the present state: P(X_{t+1} | X_t, ..., X_0) = P(X_{t+1} | X_t).",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "Suppose E[X] = 5 and E[X^2] = 34. What is the variance of X?",
+    "options": [
+      "29",
+      "3",
+      "59",
+      "9"
+    ],
+    "correctIndex": 3,
+    "explanation": "Using Var(X) = E[X^2] - (E[X])^2, we get 34 - 5^2 = 34 - 25 = 9.",
+    "difficulty": "Medium",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "What is the Kullback-Leibler (KL) divergence D_KL(P || Q) primarily used to measure?",
+    "options": [
+      "The symmetric Euclidean distance between two vectors",
+      "The exact correlation between two categorical features",
+      "The area under the ROC curve",
+      "How much one probability distribution Q diverges from a reference probability distribution P"
+    ],
+    "correctIndex": 3,
+    "explanation": "KL divergence measures relative entropy (information lost when approximating distribution P with Q); notably, it is asymmetric.",
+    "difficulty": "Hard",
+    "topic": "Probability"
+  },
+  {
+    "questionText": "In NumPy, what is the shape of the result when adding a 2D array of shape (4, 3) and a 1D array of shape (3,) using broadcasting?",
+    "options": [
+      "(4, 1)",
+      "Raises a ValueError",
+      "(4, 3)",
+      "(3, 4)"
+    ],
+    "correctIndex": 2,
+    "explanation": "NumPy aligns dimensions from the right: (4, 3) and (3,) become compatible by stretching the 1D array across the 4 rows, yielding shape (4, 3).",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "Which Pandas accessor selects rows and columns strictly by integer position rather than label?",
+    "options": [
+      "df.loc[]",
+      "df.iloc[]",
+      "df.ix[]",
+      "df.at[]"
+    ],
+    "correctIndex": 1,
+    "explanation": "iloc performs purely integer-location-based indexing, whereas loc selects by index/column labels.",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "What is the difference between `df.loc[0:2]` and `df.iloc[0:2]` in Pandas when the DataFrame has default RangeIndex 0, 1, 2, 3?",
+    "options": [
+      "`iloc[0:2]` includes index 2 (3 rows), while `loc[0:2]` returns 2 rows",
+      "`loc[0:2]` raises a KeyError on RangeIndex",
+      "`loc[0:2]` includes label 2 (3 rows), while `iloc[0:2]` excludes index 2 (2 rows)",
+      "Both return rows 0 and 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "In Pandas, label slicing with `.loc` is inclusive of both endpoints, whereas positional slicing with `.iloc` follows Python convention and excludes the stop index.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "Why is `np.dot` or vectorized NumPy operations dramatically faster than Python `for` loops over lists?",
+    "options": [
+      "NumPy skips floating-point arithmetic precision",
+      "NumPy uses contiguous typed memory buffers and delegates loops to compiled C/SIMD routines without per-element Python type checking",
+      "NumPy runs inside a separate web browser thread",
+      "NumPy automatically converts all arrays to strings"
+    ],
+    "correctIndex": 1,
+    "explanation": "Homogeneous contiguous memory eliminates pointer chasing and Python object overhead, allowing vectorized C/BLAS instructions to process elements rapidly.",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "In Pandas, what does `df.groupby('dept')['salary'].transform('mean')` return compared to `.agg('mean')`?",
+    "options": [
+      "A DataFrame containing only rows where salary equals the mean",
+      "A Series aligned to the original DataFrame's index where each row contains its department's mean salary",
+      "A Series with one row per unique department",
+      "An integer count of unique departments"
+    ],
+    "correctIndex": 1,
+    "explanation": "`.transform()` broadcasts group-level aggregates back to the original index length, making it ideal for adding group-mean columns or computing deviations.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "What happens when you slice a NumPy array (`b = a[1:4]`) and modify `b[0] = 99`?",
+    "options": [
+      "`a` is converted to a Python list",
+      "NumPy raises an ImmutabilityError",
+      "Only `b` changes because slicing always creates a deep copy",
+      "`a[1]` also becomes 99 because basic NumPy slicing returns a view sharing underlying memory"
+    ],
+    "correctIndex": 3,
+    "explanation": "Basic slicing in NumPy creates a view rather than a copy; mutating the view modifies the original array unless `.copy()` is explicitly called.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "Which Pandas method reshapes a wide DataFrame with multiple metric columns into a long (tidy) format with variable and value columns?",
+    "options": [
+      "df.melt()",
+      "df.transpose()",
+      "df.pivot()",
+      "df.crosstab()"
+    ],
+    "correctIndex": 0,
+    "explanation": "`pd.melt()` unpivots columns into rows, turning wide feature columns into key-value pairs (`variable` and `value`).",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "What does `np.where(arr > 0, arr, 0)` do on a NumPy array `arr`?",
+    "options": [
+      "Returns a new array replacing negative or zero values with 0 while keeping positive values unchanged",
+      "Deletes all negative elements and shrinks the array",
+      "Sorts `arr` in ascending order",
+      "Returns the indices where `arr > 0` without values"
+    ],
+    "correctIndex": 0,
+    "explanation": "With three arguments `(condition, x, y)`, `np.where` selects from `x` where condition is True and `y` where False, effectively acting as vectorized ReLU/clipping.",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "In Pandas, why should you avoid chaining indexing like `df[df['age'] > 30]['score'] = 100`?",
+    "options": [
+      "It always sorts the DataFrame unexpectedly",
+      "It may operate on a temporary copy and trigger a SettingWithCopyWarning without reliably updating `df`",
+      "Chained indexing is deprecated for read operations",
+      "It automatically drops NaN values"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chained indexing can return a copy rather than a view; using `df.loc[df['age'] > 30, 'score'] = 100` guarantees in-place assignment on the original DataFrame.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "Which Pandas function combines two DataFrames horizontally by matching on shared key columns, similar to SQL JOINs?",
+    "options": [
+      "pd.merge()",
+      "df.append()",
+      "pd.concat()",
+      "df.explode()"
+    ],
+    "correctIndex": 0,
+    "explanation": "`pd.merge()` performs relational inner, left, right, or outer joins on specified columns or indices.",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "What is the result of `np.array([1, 2, np.nan]).mean()` in NumPy compared to `pd.Series([1, 2, np.nan]).mean()` in Pandas?",
+    "options": [
+      "NumPy returns 1.5, while Pandas raises a ValueError",
+      "Both return 1.0",
+      "Both return 1.5",
+      "NumPy returns `nan`, while Pandas skips NaN by default and returns 1.5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standard `np.mean` propagates NaNs (requiring `np.nanmean` to ignore them), whereas Pandas aggregations default to `skipna=True`.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "How can you reduce memory usage of a Pandas DataFrame containing a string column with only 5 unique values across 10 million rows?",
+    "options": [
+      "Store the column inside a Python dictionary",
+      "Convert the column dtype to `float64`",
+      "Reset the DataFrame index twice",
+      "Convert the column dtype from `object` to `category`"
+    ],
+    "correctIndex": 3,
+    "explanation": "The `category` dtype stores an integer code per row referencing a small lookup table of unique categories, drastically cutting memory for low-cardinality strings.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "What does `arr.reshape(-1, 1)` accomplish on a 1D NumPy array of length 100?",
+    "options": [
+      "Removes the last element to make length 99",
+      "Reshapes it into shape (1, 100)",
+      "Reverses the elements of the array",
+      "Reshapes it into a 2D column vector of shape (100, 1)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Specifying `-1` tells NumPy to infer that dimension automatically from the total element count, producing shape (100, 1) required by many scikit-learn estimators.",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "In Pandas, what does `df.dropna(subset=['email'], how='any')` do?",
+    "options": [
+      "Drops the `'email'` column entirely",
+      "Replaces missing `'email'` values with empty strings",
+      "Removes rows only if every column in the row is missing",
+      "Removes only rows where `'email'` is missing (NaN/None)"
+    ],
+    "correctIndex": 3,
+    "explanation": "The `subset` parameter restricts the missing-value check to the specified column(s) rather than dropping rows with NaNs in unrelated columns.",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "Which NumPy expression creates a 3x3 identity matrix?",
+    "options": [
+      "np.ones((3, 3))",
+      "np.zeros((3, 3))",
+      "np.diag(3)",
+      "np.eye(3)"
+    ],
+    "correctIndex": 3,
+    "explanation": "`np.eye(n)` generates an n x n 2D array with ones on the main diagonal and zeros elsewhere.",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "What is the purpose of `df.explode('tags')` in Pandas when `'tags'` holds lists like `['python', 'sql']`?",
+    "options": [
+      "Splits the DataFrame into multiple CSV files",
+      "Deletes rows with empty lists",
+      "Transforms each element of a list into its own row, duplicating the other column values",
+      "Converts each list into a JSON string"
+    ],
+    "correctIndex": 2,
+    "explanation": "`explode()` normalizes list-like entries into separate rows while replicating index and scalar column values.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "In Pandas, when merging two DataFrames on `id`, how can you validate that the right DataFrame has no duplicate `id` keys (preventing unintended row explosion)?",
+    "options": [
+      "Pass `suffixes=('_l', '_r')` to `pd.merge()`",
+      "Pass `validate='many_to_one'` to `pd.merge()`",
+      "Pass `sort=True` to `pd.merge()`",
+      "Pass `how='outer'` to `pd.merge()`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`validate='many_to_one'` checks that merge keys are unique in the right dataset and raises a `MergeError` if duplicates exist.",
+    "difficulty": "Hard",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "What does `df['price'].rolling(window=7).mean()` compute?",
+    "options": [
+      "The mean of every 7th row only",
+      "The global average price repeated 7 times",
+      "A 7-period moving average over consecutive rows",
+      "The cumulative sum divided by 7"
+    ],
+    "correctIndex": 2,
+    "explanation": "`rolling(window=7)` creates a sliding window of 7 rows, computing the moving average at each position (with NaN for the first 6 positions by default).",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "In NumPy, what is the difference between `a * b` and `a @ b` for two 2D matrices of shape (3, 3)?",
+    "options": [
+      "`a @ b` only works on 1D vectors",
+      "Both perform dot products",
+      "`a * b` performs element-wise multiplication, while `a @ b` performs matrix multiplication",
+      "`a * b` performs matrix multiplication, while `a @ b` performs element-wise multiplication"
+    ],
+    "correctIndex": 2,
+    "explanation": "The `*` operator multiplies corresponding elements (Hadamard product), whereas `@` invokes matrix multiplication (`np.matmul`).",
+    "difficulty": "Easy",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "Why does `df.apply(func, axis=1)` often run significantly slower than vectorized Pandas or NumPy operations?",
+    "options": [
+      "Because `apply()` forces single-precision float conversion",
+      "Because `axis=1` executes a Python-level loop creating a Series object for every row",
+      "Because `axis=1` automatically sorts the index on each iteration",
+      "Because `axis=1` writes temporary files to disk"
+    ],
+    "correctIndex": 1,
+    "explanation": "Row-wise `.apply(..., axis=1)` iterates row by row in Python and constructs intermediate Series objects, losing C-level vectorization benefits.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "Which Pandas method performs an ordered merge matching each timestamp in a trades DataFrame to the nearest preceding quote timestamp?",
+    "options": [
+      "pd.merge_asof()",
+      "pd.concat()",
+      "df.join()",
+      "pd.merge_ordered()"
+    ],
+    "correctIndex": 0,
+    "explanation": "`pd.merge_asof()` matches on the nearest key (default `direction='backward'`) rather than exact equality, which is essential for time-series alignment.",
+    "difficulty": "Hard",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "In NumPy, which technique selects elements `[10, 30]` from `arr = np.array([10, 20, 30, 40])` using an integer index list `arr[[0, 2]]`, and does it return a view or a copy?",
+    "options": [
+      "Broadcasting; returns a view",
+      "Fancy indexing; returns a copy",
+      "Boolean masking; returns a view",
+      "Basic slicing; returns a view"
+    ],
+    "correctIndex": 1,
+    "explanation": "Passing an array/list of integer indices is fancy indexing, which always returns a new copy rather than a view.",
+    "difficulty": "Hard",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "What does `df.groupby('user_id')['amount'].agg(total='sum', orders='count')` produce?",
+    "options": [
+      "A MultiIndex Series with tuples",
+      "Two separate DataFrames",
+      "A DataFrame indexed by `user_id` with named columns `total` and `orders`",
+      "An error because strings cannot be passed to `.agg()`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Named aggregation on a grouped Series/DataFrame cleanly assigns custom output column names in a flat DataFrame.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "In NumPy, what is the effect of `np.random.default_rng(42)` compared to legacy `np.random.seed(42)`?",
+    "options": [
+      "It only generates integers between 0 and 42",
+      "It shares global state across all modules automatically",
+      "It creates an isolated Generator instance with modern PCG64 PRNG without mutating global random state",
+      "It generates non-reproducible hardware random numbers"
+    ],
+    "correctIndex": 2,
+    "explanation": "`np.random.default_rng` encapsulates state in a local `Generator` object using the faster, statistically superior PCG64 algorithm.",
+    "difficulty": "Hard",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "How do you resample a DatetimeIndex Pandas Series `sales` from daily frequency to monthly sum?",
+    "options": [
+      "sales.groupby('M').sum()",
+      "sales.asfreq('ME')",
+      "sales.resample('ME').sum()",
+      "sales.rolling('M').sum()"
+    ],
+    "correctIndex": 2,
+    "explanation": "`resample('ME').sum()` (or `'M'` in older Pandas) groups time-series observations into calendar month-end bins and sums each bin.",
+    "difficulty": "Medium",
+    "topic": "Pandas & NumPy"
+  },
+  {
+    "questionText": "Why is it critical to fit a `StandardScaler` only on the training set and then call `.transform()` on the validation and test sets?",
+    "options": [
+      "Test data cannot have zero mean",
+      "Fitting on the full dataset leaks test-set mean and variance into training, biasing evaluation metrics",
+      "Calling `.fit()` on the test set causes syntax errors in scikit-learn",
+      "`.transform()` automatically drops outliers from the test set"
+    ],
+    "correctIndex": 1,
+    "explanation": "Using statistics from the test set during preprocessing introduces data leakage, giving overly optimistic performance estimates.",
+    "difficulty": "Easy",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "When encoding a nominal categorical feature like `'color'` with values `['red', 'blue', 'green']` for a linear regression model, why is One-Hot Encoding preferred over Label Encoding (0, 1, 2)?",
+    "options": [
+      "One-Hot Encoding prevents multicollinearity automatically without dropping a level",
+      "One-Hot Encoding always reduces the number of columns",
+      "Label Encoding imposes an artificial ordinal relationship (green > blue > red) that misleads linear models",
+      "Linear regression cannot accept integer inputs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Assigning integers 0, 1, 2 to unordered categories implies numeric spacing and ordering; one-hot binary indicators represent each category independently.",
+    "difficulty": "Easy",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "What is the 'dummy variable trap' when using One-Hot Encoding in unregularized linear regression?",
+    "options": [
+      "Using boolean values instead of integers",
+      "Perfect multicollinearity caused by including all k dummy columns alongside an intercept term",
+      "Creating too few categories during encoding",
+      "Having missing values in a binary column"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since the k one-hot columns sum to 1 for every row, they are linearly dependent with the intercept; dropping one reference category (`drop='first'`) avoids singular design matrices.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "Which feature scaling method is least sensitive to extreme outliers?",
+    "options": [
+      "MinMaxScaler",
+      "MaxAbsScaler",
+      "StandardScaler",
+      "RobustScaler"
+    ],
+    "correctIndex": 3,
+    "explanation": "RobustScaler centers using the median and scales by the interquartile range (IQR), preventing extreme outliers from compressing the bulk of the data.",
+    "difficulty": "Easy",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "A cyclical feature like `hour_of_day` (0 to 23) places hour 23 far from hour 0 numerically. How is it best encoded so models understand their adjacency?",
+    "options": [
+      "Standardize with z-scores",
+      "Compute `sin(2 * pi * hour / 24)` and `cos(2 * pi * hour / 24)`",
+      "Log-transform `log(hour + 1)`",
+      "One-hot encode every minute"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mapping cyclical quantities onto sine and cosine components places 23:00 right next to 00:00 in 2D Euclidean space.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "Which transformation is commonly applied to right-skewed positive features such as transaction amount or income before fitting linear models?",
+    "options": [
+      "Square transformation (x^2)",
+      "Logarithmic transformation (log(1 + x))",
+      "Min-max scaling only",
+      "Rounding to the nearest integer"
+    ],
+    "correctIndex": 1,
+    "explanation": "`log1p` compresses large upper-tail values, reduces positive skewness, and often stabilizes variance across scales.",
+    "difficulty": "Easy",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "When encoding a high-cardinality categorical column (e.g., 15,000 postal codes) with target encoding, what major risk arises if computed naively on the training set?",
+    "options": [
+      "Target leakage and severe overfitting to rare categories",
+      "Inability to compute tree splits",
+      "Underflow of floating-point numbers",
+      "Loss of all numerical features"
+    ],
+    "correctIndex": 0,
+    "explanation": "Encoding rare categories directly with their observed target mean lets the model memorize labels; out-of-fold encoding and smoothing toward the global mean mitigate this.",
+    "difficulty": "Hard",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "Which type of machine learning models are generally invariant to monotonic scaling transformations (such as StandardScaler or MinMaxScaler) of individual numeric features?",
+    "options": [
+      "Support Vector Machines with RBF kernel",
+      "Decision Trees and Gradient Boosted Trees",
+      "K-Nearest Neighbors (KNN)",
+      "Ridge Regression"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tree-based models split on rank thresholds of single features; monotonic scaling preserves ordering and yields identical split structures.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "What is the key difference between Box-Cox and Yeo-Johnson power transformations?",
+    "options": [
+      "Yeo-Johnson always outputs binary indicators",
+      "Yeo-Johnson is only for categorical features",
+      "Box-Cox works only on strictly positive values, whereas Yeo-Johnson supports zero and negative values",
+      "Box-Cox requires knowing the target variable"
+    ],
+    "correctIndex": 2,
+    "explanation": "Box-Cox uses log/power terms undefined for x <= 0, while Yeo-Johnson extends the power transform smoothly to zero and negative inputs.",
+    "difficulty": "Hard",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "In text feature engineering, what does TF-IDF assign higher weights to?",
+    "options": [
+      "Stopwords like 'the' and 'and'",
+      "Words that appear frequently in every document in the corpus",
+      "The shortest words in a sentence",
+      "Words that appear frequently in a specific document but rarely across other documents"
+    ],
+    "correctIndex": 3,
+    "explanation": "TF-IDF multiplies Term Frequency by Inverse Document Frequency, emphasizing terms that are characteristic of a document rather than ubiquitous across the corpus.",
+    "difficulty": "Easy",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "Why is creating a binary 'missingness indicator' column alongside median imputation sometimes beneficial?",
+    "options": [
+      "It removes the need to impute the missing values",
+      "It guarantees 100% accuracy",
+      "It preserves the signal if the fact that a value was missing is itself informative (MNAR/MAR)",
+      "It automatically converts numeric columns into categories"
+    ],
+    "correctIndex": 2,
+    "explanation": "When missingness is non-random (e.g., unstated income correlates with default risk), an indicator column retains that predictive signal after imputation.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "What does `PolynomialFeatures(degree=2, include_bias=False)` generate from two features `[a, b]`?",
+    "options": [
+      "`[log(a), log(b)]`",
+      "`[a, b, a^2, ab, b^2]`",
+      "`[1, a, b]`",
+      "`[a^2, b^2]` only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Degree-2 polynomial expansion without bias produces the original features plus all degree-2 terms including interaction `ab` and squared terms `a^2`, `b^2`.",
+    "difficulty": "Easy",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "When using K-Nearest Neighbors (KNN) on features spanning 0-1 (ratio) and 20,000-200,000 (salary), why is feature scaling mandatory?",
+    "options": [
+      "Unscaled Euclidean distances are completely dominated by the large-magnitude salary feature",
+      "KNN cannot process numbers larger than 100",
+      "KNN requires features to follow a Poisson distribution",
+      "Scaling speeds up label decoding"
+    ],
+    "correctIndex": 0,
+    "explanation": "Distance-based algorithms weigh differences across dimensions directly; without scaling, small differences in salary dwarf the entire 0-1 range of the ratio feature.",
+    "difficulty": "Easy",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "What is the primary benefit of wrapping preprocessing steps inside a scikit-learn `ColumnTransformer` and `Pipeline`?",
+    "options": [
+      "It trains models without needing a target variable",
+      "It reduces dataset row count by 50%",
+      "It automatically selects the best neural network architecture",
+      "It prevents data leakage during cross-validation and ensures identical transformations at inference time"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pipelines fit transformers strictly on each CV training fold and apply the learned parameters cleanly to validation/test folds and production inputs.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "Which dimensionality reduction technique finds orthogonal linear combinations of features that maximize variance, without using target labels?",
+    "options": [
+      "Recursive Feature Elimination (RFE)",
+      "Linear Discriminant Analysis (LDA)",
+      "Principal Component Analysis (PCA)",
+      "Target Encoding"
+    ],
+    "correctIndex": 2,
+    "explanation": "PCA is an unsupervised projection onto orthogonal directions of maximal variance, whereas LDA is supervised and maximizes class separability.",
+    "difficulty": "Easy",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "Why must numerical features be standardized before applying PCA?",
+    "options": [
+      "PCA requires features to be integers",
+      "Features with larger numeric scales or units will otherwise dominate the principal components regardless of true information content",
+      "PCA fails if any value is negative",
+      "Standardization makes all features linearly independent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because PCA maximizes variance, a feature measured in millimeters instead of meters has 1,000,000x larger variance and would dominate PC1 unless scaled.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "What is 'feature hashing' (the hashing trick) best suited for?",
+    "options": [
+      "Mapping ultra-high-cardinality categorical or text tokens into a fixed-size vector without storing a dictionary",
+      "Computing exact feature importance scores",
+      "Imputing missing numerical values",
+      "Encrypting passwords in a database"
+    ],
+    "correctIndex": 0,
+    "explanation": "Feature hashing applies a hash function modulo vector size to map arbitrary strings to fixed indices in O(1) memory, at the cost of occasional hash collisions.",
+    "difficulty": "Hard",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "In credit scoring, what does Weight of Evidence (WoE) encoding measure for a binned feature?",
+    "options": [
+      "The Euclidean norm of each observation",
+      "The variance inflation factor of the feature",
+      "The p-value from a t-test",
+      "The log ratio of the proportion of non-events (goods) to events (bads) within each bin"
+    ],
+    "correctIndex": 3,
+    "explanation": "WoE = ln(% Good / % Bad) transforms binned features into a monotonic log-odds-aligned scale tailored for logistic regression scorecards.",
+    "difficulty": "Hard",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "What is a potential pitfall of using KNN Imputer or IterativeImputer on a dataset with millions of rows and hundreds of columns?",
+    "options": [
+      "It only works on categorical columns",
+      "It deletes columns with no missing values",
+      "It always produces constant values",
+      "High computational and memory cost during pairwise distance calculations or iterative regressions"
+    ],
+    "correctIndex": 3,
+    "explanation": "KNN imputation requires computing distances across many samples (O(n^2)), and iterative imputation fits multiple regression models per incomplete column.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "How does discretization (binning) of a continuous feature like `age` help a linear model?",
+    "options": [
+      "It turns a regression problem into clustering",
+      "It guarantees zero multicollinearity",
+      "It eliminates the need for an intercept",
+      "It allows the linear model to capture non-linear step effects across age brackets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Converting continuous variables into binned one-hot indicators lets linear models assign separate coefficients per range, modeling non-monotonic patterns.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "Which feature selection method evaluates subsets of features by repeatedly training a model and pruning the least important features?",
+    "options": [
+      "Chi-square filter",
+      "Variance Threshold",
+      "Pearson correlation filter",
+      "Recursive Feature Elimination (RFE)"
+    ],
+    "correctIndex": 3,
+    "explanation": "RFE is a wrapper method that fits an estimator, ranks features by coefficients or importances, removes the weakest ones, and repeats recursively.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "If a numerical column has near-zero variance (e.g., 99.95% of rows equal 0), when should you be cautious before dropping it with `VarianceThreshold`?",
+    "options": [
+      "Never; near-zero variance columns are always useless",
+      "When training a linear regression with many observations",
+      "When the column has more than 5 unique integers",
+      "When the rare non-zero value strongly predicts a rare positive class like fraud"
+    ],
+    "correctIndex": 3,
+    "explanation": "In imbalanced classification (e.g., 0.1% fraud rate), a sparse indicator active only on 0.05% of rows may still have massive precision for identifying fraud.",
+    "difficulty": "Hard",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "What happens if you pass unseen categories during `.transform()` to `OneHotEncoder(handle_unknown='ignore')`?",
+    "options": [
+      "It drops the entire row from the dataset",
+      "It adds a new column dynamically to the test matrix",
+      "It encodes the unseen category as an all-zero vector across the known category columns",
+      "It raises a ValueError immediately"
+    ],
+    "correctIndex": 2,
+    "explanation": "`handle_unknown='ignore'` prevents inference-time crashes by outputting zeros in all fitted indicator columns when an unfamiliar label appears.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "In time-series forecasting, why is creating lag features (e.g., `sales_t-1`, `sales_t-7`) and rolling averages useful for tree models?",
+    "options": [
+      "Tabular models treat rows independently, so lag and rolling features explicitly encode temporal autocorrelation and seasonality",
+      "Lag features convert time series into unsupervised clusters",
+      "Tree models natively track temporal sequence order without explicit lag columns",
+      "Rolling averages remove the need to split train and test chronologically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standard supervised tabular models lack built-in recurrence; lagged values and moving summaries inject historical context into each row.",
+    "difficulty": "Medium",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "Which problem arises when constructing features for a churn model using total lifetime purchases recorded *after* the prediction cutoff date?",
+    "options": [
+      "Temporal target leakage, causing unrealistic offline metrics that fail in production",
+      "Curse of dimensionality",
+      "Multicollinearity between target and intercept",
+      "Feature underfitting"
+    ],
+    "correctIndex": 0,
+    "explanation": "Including information generated after the prediction timestamp leaks future outcomes into training features that will be unavailable at inference time.",
+    "difficulty": "Hard",
+    "topic": "Feature Engineering"
+  },
+  {
+    "questionText": "What does a p-value of 0.03 represent in a classical hypothesis test?",
+    "options": [
+      "There is a 97% probability that the alternative hypothesis is true",
+      "There is a 3% probability that the null hypothesis is true",
+      "3% of the sample data was measured incorrectly",
+      "Assuming the null hypothesis is true, there is a 3% probability of observing a test statistic at least as extreme as the sample result"
+    ],
+    "correctIndex": 3,
+    "explanation": "A p-value is P(data >= observed | H0 is true); it never directly gives the posterior probability that H0 itself is true or false.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Which error occurs when a researcher rejects a null hypothesis that is actually true in the population?",
+    "options": [
+      "Statistical power",
+      "Type II error (beta)",
+      "Type I error (alpha)",
+      "Sampling bias"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Type I error is a false positive—rejecting a true null hypothesis—and its maximum acceptable rate is controlled by the significance level alpha.",
+    "difficulty": "Easy",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "How is statistical power (1 - beta) defined in hypothesis testing?",
+    "options": [
+      "The probability of rejecting the null hypothesis when the null hypothesis is true",
+      "The probability of correctly rejecting the null hypothesis when a specific alternative hypothesis is true",
+      "The ratio of sample mean to sample standard deviation",
+      "The probability of failing to reject a false null hypothesis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Power = 1 - beta measures a test's sensitivity to detect a true effect of a given magnitude when it actually exists.",
+    "difficulty": "Easy",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Which action will increase the statistical power of a hypothesis test without changing the true effect size?",
+    "options": [
+      "Switching from a one-tailed test to a two-tailed test",
+      "Increasing the sample size",
+      "Lowering alpha from 0.05 to 0.001",
+      "Decreasing the sample size"
+    ],
+    "correctIndex": 1,
+    "explanation": "A larger sample size shrinks the standard error, making true differences stand out more clearly from sampling noise and raising statistical power.",
+    "difficulty": "Easy",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "When comparing the means of two independent groups with unequal variances and unequal sample sizes, which test is preferred over Student's standard two-sample t-test?",
+    "options": [
+      "Chi-square goodness-of-fit test",
+      "Welch's t-test",
+      "Paired t-test",
+      "McNemar's test"
+    ],
+    "correctIndex": 1,
+    "explanation": "Welch's t-test adjusts degrees of freedom using the Welch-Satterthwaite equation and does not assume equal population variances (homoscedasticity).",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "A medical study measures patients' blood pressure before and after taking a drug. Which parametric test is appropriate for comparing the before and after measurements?",
+    "options": [
+      "Chi-square test of independence",
+      "Independent two-sample t-test",
+      "Paired t-test",
+      "One-way ANOVA"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because the before and after observations come from the same subjects, they are dependent; a paired t-test analyzes the within-subject differences.",
+    "difficulty": "Easy",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Why is performing 20 separate pairwise t-tests at alpha = 0.05 instead of a single ANOVA problematic?",
+    "options": [
+      "It guarantees Type II error drops to zero",
+      "It dramatically inflates the family-wise Type I error rate (false positive probability)",
+      "t-tests cannot compare positive numbers",
+      "It shrinks the degrees of freedom to zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "Under 20 independent tests when all nulls are true, the chance of at least one false positive rises to 1 - 0.95^20 ≈ 64%, requiring multiple-testing corrections.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "What does the Bonferroni correction do when testing m simultaneous hypotheses at overall family-wise error rate alpha?",
+    "options": [
+      "Doubles the sample size for each test",
+      "Ignores the smallest p-value",
+      "Tests each individual hypothesis against threshold alpha / m",
+      "Multiplies each p-value by sqrt(m)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bonferroni divides the significance threshold by the number of tests (alpha / m) to bound the family-wise false positive rate below alpha.",
+    "difficulty": "Easy",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Which multiple-testing procedure controls the False Discovery Rate (FDR)—the expected proportion of false positives among rejected hypotheses—rather than the stricter family-wise error rate?",
+    "options": [
+      "Scheffe's test",
+      "Benjamini-Hochberg procedure",
+      "Dunnett's test",
+      "Tukey's HSD"
+    ],
+    "correctIndex": 1,
+    "explanation": "Benjamini-Hochberg controls FDR, offering significantly higher power than Bonferroni in high-dimensional settings such as genomics or feature screening.",
+    "difficulty": "Hard",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Which non-parametric test serves as the alternative to the independent two-sample t-test when data are heavily skewed or ordinal?",
+    "options": [
+      "Kruskal-Wallis test",
+      "Bartlett's test",
+      "Wilcoxon signed-rank test",
+      "Mann-Whitney U test"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Mann-Whitney U (Wilcoxon rank-sum) test compares rank sums of two independent samples without assuming normality.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Which test evaluates whether two categorical variables in a contingency table are statistically independent?",
+    "options": [
+      "Chi-square test of independence",
+      "One-way ANOVA",
+      "Levene's test",
+      "Shapiro-Wilk test"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Pearson chi-square test compares observed cell counts against expected counts under the independence assumption.",
+    "difficulty": "Easy",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "What should you use instead of Pearson's chi-square test when analyzing a 2x2 contingency table that has expected cell counts smaller than 5?",
+    "options": [
+      "Fisher's exact test",
+      "Kruskal-Wallis test",
+      "Paired t-test",
+      "F-test"
+    ],
+    "correctIndex": 0,
+    "explanation": "The chi-square approximation breaks down with small expected frequencies; Fisher's exact test calculates exact hypergeometric probabilities.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "What is the purpose of the Shapiro-Wilk test?",
+    "options": [
+      "Testing autocorrelation in regression residuals",
+      "Testing equality of variances across three groups",
+      "Comparing medians of two paired samples",
+      "Testing whether a sample likely comes from a normal distribution"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shapiro-Wilk evaluates departures from normality, where a small p-value rejects the null hypothesis that the data are normally distributed.",
+    "difficulty": "Easy",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "In a one-way ANOVA across four marketing channels, you obtain an F-statistic with p = 0.004. What can you conclude?",
+    "options": [
+      "At least one channel mean differs significantly from the others, requiring post-hoc tests to locate which pairs differ",
+      "The variances are unequal",
+      "Channel 1 has the highest mean",
+      "All four channels have different means from each other"
+    ],
+    "correctIndex": 0,
+    "explanation": "ANOVA is an omnibus test; rejecting H0 indicates at least one group mean differs, and post-hoc comparisons (e.g., Tukey HSD) identify specific pairs.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "What is the relationship between a 95% two-sided confidence interval for a parameter and a two-sided hypothesis test at alpha = 0.05?",
+    "options": [
+      "A 95% confidence interval means there is a 95% chance the sample mean lies in it",
+      "They are completely unrelated mathematically",
+      "Wider confidence intervals correspond to smaller p-values",
+      "If the null value falls outside the 95% confidence interval, the two-sided test rejects H0 at alpha = 0.05"
+    ],
+    "correctIndex": 3,
+    "explanation": "Confidence intervals and two-sided tests are duals: any hypothesized value outside the (1 - alpha) interval is rejected at significance level alpha.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Suppose a study with n = 500,000 users finds a 0.02% increase in click-through rate with p = 0.0001. What crucial distinction should the analyst highlight?",
+    "options": [
+      "Statistical significance does not imply practical or business significance",
+      "Large sample sizes increase Type I error",
+      "The p-value must be wrong because 0.02% is small",
+      "The test violated the Central Limit Theorem"
+    ],
+    "correctIndex": 0,
+    "explanation": "With massive sample sizes, tiny trivial effects yield minuscule p-values; effect size (e.g., Cohen's d or absolute lift) must guide business decisions.",
+    "difficulty": "Easy",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Which non-parametric test is used to compare three or more independent groups when ANOVA's normality assumption is violated?",
+    "options": [
+      "Mann-Whitney U test",
+      "Friedman test",
+      "Wilcoxon signed-rank test",
+      "Kruskal-Wallis H test"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kruskal-Wallis generalizes the Mann-Whitney U rank test to three or more independent samples.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "What does Levene's test specifically check?",
+    "options": [
+      "Equal group sample sizes",
+      "Normality of residuals",
+      "Homogeneity of variances (homoscedasticity) across groups",
+      "Independence of observations over time"
+    ],
+    "correctIndex": 2,
+    "explanation": "Levene's test assesses whether different groups have equal variances and is much more robust to non-normality than Bartlett's test.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "In a study testing a new cancer screening test, the null hypothesis states the patient has no cancer. Which error represents a missed diagnosis (false negative)?",
+    "options": [
+      "Type I error",
+      "Type II error",
+      "Selection bias",
+      "Standard error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Failing to reject H0 (healthy) when H1 (cancer present) is actually true is a false negative, i.e., a Type II error.",
+    "difficulty": "Easy",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "When running a permutation (randomization) test comparing two group means, how is the null distribution of the test statistic generated?",
+    "options": [
+      "By sampling from a standard normal table",
+      "By fitting an OLS regression line",
+      "By repeatedly shuffling group labels across all observations and recomputing the difference in means",
+      "By assuming both groups follow exact Student's t distributions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Under H0 of exchangeability, group labels are arbitrary; shuffling labels empirically builds the exact or Monte Carlo null distribution without parametric assumptions.",
+    "difficulty": "Hard",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Why is choosing a one-tailed test *after* inspecting the sample data and seeing which direction the mean shifted considered bad statistical practice?",
+    "options": [
+      "It doubles the effective false positive rate (Type I error) relative to the nominal alpha",
+      "It makes standard deviation negative",
+      "It reduces statistical power to zero",
+      "It requires paired observations"
+    ],
+    "correctIndex": 0,
+    "explanation": "Selecting the tail after peeking at the data allows rejection in either direction at alpha, inflating the true Type I error rate to 2*alpha.",
+    "difficulty": "Hard",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "What does Cohen's d measure?",
+    "options": [
+      "The p-value adjusted for multiple comparisons",
+      "The variance inflation factor",
+      "The standardized difference between two means expressed in pooled standard deviation units",
+      "The chi-square degrees of freedom"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cohen's d = (mean1 - mean2) / s_pooled quantifies effect size independently of sample size.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Which test is used to compare paired binary outcomes (e.g., before vs. after treatment success/failure on the same subjects)?",
+    "options": [
+      "Kolmogorov-Smirnov test",
+      "Pearson's chi-square test",
+      "Welch's t-test",
+      "McNemar's test"
+    ],
+    "correctIndex": 3,
+    "explanation": "McNemar's test focuses on the discordant pairs in a 2x2 table of matched binary measurements.",
+    "difficulty": "Hard",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "What does the two-sample Kolmogorov-Smirnov (KS) test compare?",
+    "options": [
+      "Only the sample means of two groups",
+      "The maximum vertical distance between the empirical cumulative distribution functions (ECDFs) of two samples",
+      "Only the variances of two samples",
+      "The correlation between two ranked columns"
+    ],
+    "correctIndex": 1,
+    "explanation": "The two-sample KS test is a non-parametric test sensitive to differences in location, spread, or shape across the entire distribution via ECDF distance.",
+    "difficulty": "Hard",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "In a bootstrap confidence interval, how are resamples drawn from the original sample of size n?",
+    "options": [
+      "By removing the top and bottom 10% first",
+      "With replacement, selecting n observations per bootstrap replicate",
+      "Without replacement, selecting n/2 observations",
+      "From a theoretical normal distribution with mean 0"
+    ],
+    "correctIndex": 1,
+    "explanation": "Non-parametric bootstrapping draws samples of size n *with replacement* from the empirical sample to approximate the sampling distribution of a statistic.",
+    "difficulty": "Medium",
+    "topic": "Hypothesis Testing"
+  },
+  {
+    "questionText": "Which chart type is most effective for visualizing the relationship between two continuous variables and spotting clusters or outliers?",
+    "options": [
+      "Pie chart",
+      "Radar chart",
+      "Stacked bar chart",
+      "Scatter plot"
+    ],
+    "correctIndex": 3,
+    "explanation": "Scatter plots map each observation onto Cartesian (x, y) coordinates, revealing correlation, curvature, clusters, and bivariate outliers.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "Why is a violin plot often more informative than a standard boxplot for comparing distributions across groups?",
+    "options": [
+      "Violin plots display the exact sample size in each bin",
+      "Violin plots work only for categorical variables",
+      "Violin plots combine summary statistics with a kernel density estimate, revealing multimodality that boxplots hide",
+      "Boxplots cannot show medians"
+    ],
+    "correctIndex": 2,
+    "explanation": "A boxplot summarizes quartiles and range, which can look identical for unimodal and bimodal data; a violin plot visualizes the full density shape.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "In a bar chart comparing category totals, why must the y-axis baseline start at zero?",
+    "options": [
+      "All charts—including line charts—must always start at zero",
+      "Bar length visually encodes magnitude; truncating the baseline exaggerates small relative differences",
+      "Otherwise bars cannot be sorted alphabetically",
+      "Zero baselines prevent gridlines from overlapping"
+    ],
+    "correctIndex": 1,
+    "explanation": "Readers judge bar charts by proportional bar lengths/areas; a non-zero baseline visually distorts ratios between categories.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "Which colormap family in Matplotlib or Seaborn is best suited for representing a continuous numeric variable from low to high (such as elevation or probability)?",
+    "options": [
+      "Diverging colormap centered arbitrarily",
+      "Rainbow colormap (`jet`)",
+      "Qualitative colormap (e.g., `tab10`)",
+      "Perceptually uniform sequential colormap (e.g., `viridis`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Perceptually uniform sequential palettes like `viridis` increase monotonically in luminance, accurately reflecting numeric order and remaining colorblind-friendly.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "When should you choose a diverging colormap (e.g., `coolwarm` or `RdBu`) over a sequential colormap?",
+    "options": [
+      "When plotting nominal categories like product brands",
+      "When data has a meaningful midpoint (such as 0, correlation, or temperature anomaly) and extremes deviate in opposite directions",
+      "Whenever creating a pie chart",
+      "When plotting strictly positive counts starting at zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "Diverging palettes emphasize both the neutral center and deviations above and below that reference value.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "What visual problem occurs in a scatter plot with 500,000 overlapping points, and what is a standard remedy?",
+    "options": [
+      "Underfitting; fix by removing labels",
+      "Binning bias; fix by switching to a pie chart",
+      "Overplotting; fix using alpha transparency, 2D hexbin/density plots, or downsampling",
+      "Multicollinearity; fix by normalizing axes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Overplotting hides dense regions as a solid blob; adjusting alpha opacity, using hexbin/contour density plots, or jittering reveals the true density.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "What does a Q-Q (Quantile-Quantile) plot help diagnose?",
+    "options": [
+      "Missing value counts per column",
+      "The optimal number of k-means clusters",
+      "Whether a dataset's quantiles align with a theoretical distribution (commonly Normal), highlighting skewness or heavy tails",
+      "The exact correlation coefficient between two time series"
+    ],
+    "correctIndex": 2,
+    "explanation": "In a Normal Q-Q plot, points lying near the 45-degree diagonal indicate normality, while S-curves or curved tails expose skewness or kurtosis.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "Why is the classic `jet` rainbow colormap discouraged in scientific data visualization?",
+    "options": [
+      "It takes 10x longer to render in Matplotlib",
+      "Its luminance changes unevenly, creating artificial visual bands and failing for color-vision deficiency",
+      "It only supports 5 colors",
+      "It cannot display negative numbers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rainbow maps have bright yellow/cyan spikes that draw false attention to mid-range values and confuse readers with red-green colorblindness.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "In Seaborn, what is the key difference between `sns.histplot()` and `sns.kdeplot()`?",
+    "options": [
+      "`histplot` requires two variables, while `kdeplot` takes one",
+      "`histplot` bins counts into discrete bars, while `kdeplot` estimates a smooth continuous probability density curve",
+      "`histplot` always normalizes area to 1 by default",
+      "`kdeplot` is only for categorical data"
+    ],
+    "correctIndex": 1,
+    "explanation": "Histograms discretize values into bins (sensitive to bin width), whereas Kernel Density Estimation places smooth kernels over points to draw a continuous density estimate.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "Which chart is best suited to show the distribution of a continuous variable across 12 subgroups without cluttering a single axis?",
+    "options": [
+      "12-slice pie chart",
+      "Dual-axis line chart",
+      "3D stacked bar chart",
+      "Small multiples (faceted histograms/KDEs or ridgeline plot)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Small multiples (trellis/facet grids) share consistent scales across aligned panels, making cross-group comparison clean and legible.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "What does Edward Tufte's 'data-ink ratio' principle recommend?",
+    "options": [
+      "Maximizing the share of ink devoted to displaying actual data while removing redundant chartjunk and heavy gridlines",
+      "Adding 3D shadows and decorative gradients to maximize engagement",
+      "Using as many colors as possible in every plot",
+      "Always printing labels inside data points"
+    ],
+    "correctIndex": 0,
+    "explanation": "High data-ink ratio eliminates unnecessary borders, backgrounds, and 3D effects so the viewer focuses directly on patterns in the data.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "When visualizing a dataset spanning several orders of magnitude (e.g., city populations from 1,000 to 20,000,000), which axis scale prevents small values from squashing onto the baseline?",
+    "options": [
+      "Inverted linear scale",
+      "Categorical axis",
+      "Logarithmic scale",
+      "Percentage stacked scale"
+    ],
+    "correctIndex": 2,
+    "explanation": "A log scale maps multiplicative factors to equal visual steps, making both small and huge values readable simultaneously.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "Why are 3D pie charts and 3D bar charts generally avoided in analytical reporting?",
+    "options": [
+      "Software cannot export 3D charts to PDF",
+      "Perspective tilt distorts slice angles and bar heights, making accurate visual comparison difficult",
+      "They hide axis titles",
+      "They only work for negative values"
+    ],
+    "correctIndex": 1,
+    "explanation": "3D perspective foreshortens distant slices/bars and enlarges foreground ones, distorting quantitative perception.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "In Seaborn, which function creates a grid of pairwise scatter plots and diagonal univariate distributions across all numerical columns in a DataFrame?",
+    "options": [
+      "sns.jointplot()",
+      "sns.heatmap()",
+      "sns.pairplot()",
+      "sns.catplot()"
+    ],
+    "correctIndex": 2,
+    "explanation": "`sns.pairplot()` plots pairwise relationships on off-diagonal panels and marginal histograms/KDEs along the diagonal.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "What is a major risk of using a dual y-axis line chart (two different scales on the left and right axes)?",
+    "options": [
+      "Arbitrarily rescaling either y-axis can fabricate or hide visual crossings and misleadingly imply correlation",
+      "Both lines must have identical slopes",
+      "Dual axes cannot display legend entries",
+      "It prevents plotting dates on the x-axis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Changing the range of either axis shifts line intersections and apparent co-movement arbitrarily; indexed growth charts or stacked panels are usually clearer.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "What does an ECDF (Empirical Cumulative Distribution Function) plot show that avoids the arbitrary binning problem of histograms?",
+    "options": [
+      "Residual errors from linear regression",
+      "Only the mean and standard deviation",
+      "The exact proportion of observations less than or equal to each value x",
+      "Pairwise correlations among features"
+    ],
+    "correctIndex": 2,
+    "explanation": "An ECDF steps monotonically from 0 to 1 at every observed data point without requiring bin-width or bandwidth tuning.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "When visualizing a 20x20 correlation matrix as a heatmap, what ordering technique makes block structures and feature clusters much easier to spot?",
+    "options": [
+      "Hierarchical clustering of rows and columns (e.g., `sns.clustermap`)",
+      "Randomizing row order",
+      "Removing the diagonal",
+      "Sorting columns alphabetically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reordering rows and columns via hierarchical clustering groups strongly correlated variables adjacent to one another, revealing latent blocks.",
+    "difficulty": "Hard",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "In Matplotlib, what is the difference between the `pyplot` state-machine interface (`plt.plot`) and the object-oriented interface (`fig, ax = plt.subplots()`)?",
+    "options": [
+      "`plt.plot` is faster than `ax.plot`",
+      "The object-oriented interface cannot save PNG files",
+      "`plt.plot` only supports 3D plots",
+      "The object-oriented interface gives explicit control over specific Figure and Axes instances, crucial for complex multi-panel layouts"
+    ],
+    "correctIndex": 3,
+    "explanation": "Explicitly referencing `fig` and `ax` objects avoids ambiguity over which subplot is currently active when building multi-panel or reusable plotting functions.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "Which plot is specifically used to inspect whether a regression model's error variance is constant across predicted values?",
+    "options": [
+      "Stacked area chart",
+      "Scree plot",
+      "Residuals vs. Fitted Values plot",
+      "ROC curve"
+    ],
+    "correctIndex": 2,
+    "explanation": "Plotting residuals against fitted values exposes funnel shapes (heteroscedasticity) or curved patterns (nonlinearity).",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "What is a Scree plot used to visualize in Principal Component Analysis (PCA)?",
+    "options": [
+      "The Euclidean distance between clusters",
+      "The eigenvalue or proportion of variance explained by each principal component in descending order",
+      "The distribution of target labels",
+      "The missing values in each raw column"
+    ],
+    "correctIndex": 1,
+    "explanation": "A scree plot helps identify the 'elbow' where marginal variance explained by additional components levels off.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "Why is a horizontal bar chart generally preferred over a vertical bar chart when category labels are long text strings (e.g., product names or job titles)?",
+    "options": [
+      "Horizontal bars allow labels to be read naturally left-to-right without rotating or overlapping text",
+      "Horizontal bars do not require a zero baseline",
+      "Horizontal bars double the precision of numbers",
+      "Horizontal bar charts can display negative values while vertical ones cannot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Horizontal orientation gives ample room along the y-axis for full, readable labels without tilted 45-degree text or truncation.",
+    "difficulty": "Easy",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "In a Bland-Altman plot, what is plotted on the x-axis and y-axis to assess agreement between two measurement methods?",
+    "options": [
+      "Mean of the two measurements on x-axis, difference between the two measurements on y-axis",
+      "Variance on x-axis, skewness on y-axis",
+      "Sample index on x-axis, p-value on y-axis",
+      "Method A on x-axis, Method B on y-axis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bland-Altman plots display (A - B) versus (A + B)/2 along with limits of agreement, revealing systematic bias and scale-dependent disagreement far better than correlation.",
+    "difficulty": "Hard",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "What distortion can occur when choosing too wide a bin width in a histogram or too large a bandwidth in a KDE plot?",
+    "options": [
+      "Turning negative values positive",
+      "Inverting the x-axis",
+      "Oversmoothing that hides genuine multimodal peaks or fine structure",
+      "Overfitting every single point into a narrow spike"
+    ],
+    "correctIndex": 2,
+    "explanation": "Excessive bin width/bandwidth smooths over important features like two distinct peaks, whereas too narrow a setting adds noisy spikes.",
+    "difficulty": "Medium",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "When plotting high-dimensional embeddings using t-SNE or UMAP, what caution must be observed when interpreting cluster distances?",
+    "options": [
+      "t-SNE preserves exact global Euclidean distances perfectly",
+      "Both algorithms require labeled target classes",
+      "UMAP can only visualize 2 features",
+      "Cluster sizes and distances between widely separated clusters in t-SNE are often distorted and do not faithfully reflect global distances"
+    ],
+    "correctIndex": 3,
+    "explanation": "t-SNE prioritizes local neighborhood preservation, so apparent cluster diameters and inter-cluster gaps depend heavily on perplexity and should not be over-interpreted globally.",
+    "difficulty": "Hard",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "Which visualization helps diagnose potential Simpson's Paradox in bivariate data?",
+    "options": [
+      "A scatter plot colored/faceted by the suspected confounding subgroup with subgroup regression lines",
+      "A univariate histogram of the target",
+      "A pie chart of sample counts",
+      "A single overall bar chart"
+    ],
+    "correctIndex": 0,
+    "explanation": "Coloring or faceting by subgroup reveals when within-group slopes point in the opposite direction of the aggregated trend.",
+    "difficulty": "Hard",
+    "topic": "Data Visualization"
+  },
+  {
+    "questionText": "What defines a Simple Random Sample (SRS) of size n from a population of size N?",
+    "options": [
+      "Every possible subset of size n has an equal probability of being selected",
+      "The population is first divided into homogeneous groups before selecting",
+      "Every individual volunteers to participate",
+      "Every k-th item is chosen from an ordered list"
+    ],
+    "correctIndex": 0,
+    "explanation": "SRS guarantees equal selection probability for every observation and every combination of n units, eliminating systematic selection bias.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "In a fraud detection dataset where only 0.5% of transactions are fraudulent, why is Stratified Sampling preferred over Simple Random Sampling when creating train/test splits?",
+    "options": [
+      "Stratified sampling removes duplicate rows",
+      "Stratified sampling automatically balances the dataset to 50/50",
+      "Stratified sampling preserves the exact class proportion (0.5%) in both train and test splits, reducing evaluation variance",
+      "Simple random sampling cannot split Pandas DataFrames"
+    ],
+    "correctIndex": 2,
+    "explanation": "With rare classes, random splitting can leave too few positives in the test fold; stratification locks class proportions across splits.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "How does Cluster Sampling differ fundamentally from Stratified Sampling?",
+    "options": [
+      "Cluster sampling is always more precise than simple random sampling",
+      "Cluster sampling cannot be probability-based",
+      "Stratified sampling requires geographic proximity",
+      "In stratified sampling, you sample from *every* stratum; in cluster sampling, you randomly select *some* natural clusters and survey all (or a sample of) units inside them"
+    ],
+    "correctIndex": 3,
+    "explanation": "Stratification ensures representation across every subgroup (reducing variance), whereas clustering samples whole intact groups primarily to reduce field cost.",
+    "difficulty": "Medium",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "What hidden flaw can ruin Systematic Sampling (picking every 10th record from a list)?",
+    "options": [
+      "It always produces a sample size of 10",
+      "If the list has a periodic pattern matching the sampling interval k, the sample becomes severely biased",
+      "Systematic sampling requires a normal population",
+      "It cannot be used on numeric IDs"
+    ],
+    "correctIndex": 1,
+    "explanation": "If records follow a cycle (e.g., every 7th row is a Sunday in daily logs and k = 7), systematic sampling captures only one phase of the cycle.",
+    "difficulty": "Medium",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "What does the Central Limit Theorem (CLT) state about the sampling distribution of the sample mean as sample size n grows large?",
+    "options": [
+      "Every individual sample must contain at least 1,000 outliers",
+      "The original population data itself becomes normally distributed",
+      "The sample standard deviation becomes zero",
+      "The sampling distribution of the sample mean approaches a Normal distribution regardless of the population's shape (given finite variance)"
+    ],
+    "correctIndex": 3,
+    "explanation": "CLT applies to the distribution of sample *means* (or sums) across repeated samples, explaining why normal-based inference works even for non-normal populations at sufficient n.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "During World War II, engineers examined bullet holes on returning bombers to decide where to add armor. Why was focusing solely on returning planes a classic error?",
+    "options": [
+      "Survivorship bias—planes hit in critical areas like engines never returned to be sampled",
+      "Undercoverage of night flights",
+      "Instrument calibration drift",
+      "Multicollinearity between armor weight and speed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Survivorship bias occurs when only subjects that survived a selection filter are observed, inverting conclusions about failure causes.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "A university surveys alumni salaries via an optional LinkedIn poll and receives a 12% response rate. What type of bias most severely threatens the average salary estimate?",
+    "options": [
+      "Non-response / self-selection bias",
+      "Recall bias",
+      "Confirmation bias",
+      "Lead-time bias"
+    ],
+    "correctIndex": 0,
+    "explanation": "People who voluntarily respond to optional salary surveys often differ systematically (e.g., higher earners more willing to report) from non-respondents.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "When does the Finite Population Correction (FPC) factor become important in computing the standard error of a sample mean?",
+    "options": [
+      "When sampling without replacement and the sample constitutes a substantial fraction (typically > 5%) of a finite population N",
+      "Whenever the population is infinite",
+      "Only when sampling with replacement",
+      "When the sample size n is very small (< 1% of population N)"
+    ],
+    "correctIndex": 0,
+    "explanation": "FPC, sqrt((N - n)/(N - 1)), shrinks the standard error when sampling without replacement exhausts a noticeable share of a finite population.",
+    "difficulty": "Hard",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "Why is Reservoir Sampling used in data engineering and streaming analytics?",
+    "options": [
+      "To sort streaming events in real time",
+      "To compute exact medians using zero memory",
+      "To select a uniform random sample of fixed size k from a stream of unknown or unbounded length in a single pass with O(k) memory",
+      "To impute missing timestamps in Kafka streams"
+    ],
+    "correctIndex": 2,
+    "explanation": "Algorithm R (reservoir sampling) maintains a buffer of size k and replaces elements with decreasing probability k/i, guaranteeing uniform selection without knowing total stream size N.",
+    "difficulty": "Hard",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "In imbalanced classification, what is the key difference between Random Oversampling and SMOTE?",
+    "options": [
+      "Random oversampling duplicates existing minority rows verbatim, while SMOTE synthesizes new minority examples by interpolating between nearest minority neighbors",
+      "Random oversampling drops majority samples, while SMOTE drops minority samples",
+      "Random oversampling changes feature scales",
+      "SMOTE only works on text strings"
+    ],
+    "correctIndex": 0,
+    "explanation": "SMOTE creates synthetic instances along line segments connecting minority-class k-nearest neighbors, reducing exact-duplicate memorization.",
+    "difficulty": "Medium",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "If you apply SMOTE *before* performing k-fold cross-validation on your dataset, what severe mistake occurs?",
+    "options": [
+      "Cross-validation becomes slower",
+      "Data leakage—synthetic points generated using validation-fold neighbors leak into training folds, inflating CV scores",
+      "Accuracy always drops to 50%",
+      "The minority class disappears completely"
+    ],
+    "correctIndex": 1,
+    "explanation": "Resampling must occur strictly inside each training fold (e.g., via `imblearn.pipeline.Pipeline`) so validation folds remain untouched real observations.",
+    "difficulty": "Hard",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "Which sampling method assigns unequal selection probabilities (e.g., oversampling high-spend customers) and then applies inverse probability weights during estimation?",
+    "options": [
+      "Importance / probability-weighted sampling (Horvitz-Thompson)",
+      "Convenience sampling",
+      "Quota sampling",
+      "Snowball sampling"
+    ],
+    "correctIndex": 0,
+    "explanation": "Weighting each sampled unit by the inverse of its inclusion probability (1 / p_i) yields unbiased population total and mean estimates despite unequal sampling rates.",
+    "difficulty": "Hard",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "When evaluating a model on longitudinal medical records where the same patient appears multiple times, how should data be split between train and test?",
+    "options": [
+      "Stratified split ignoring `patient_id`",
+      "Simple random row split",
+      "Group-based split (`GroupKFold` / `GroupShuffleSplit`) by `patient_id` so all records of a patient stay in one split",
+      "Bootstrap split"
+    ],
+    "correctIndex": 2,
+    "explanation": "Splitting at the row level leaks patient-specific traits across train and test; grouping by `patient_id` tests generalization to unseen patients.",
+    "difficulty": "Medium",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "What is the main drawback of Convenience Sampling (e.g., interviewing shoppers outside one store at noon)?",
+    "options": [
+      "It requires stratified weights",
+      "It requires complex probability tables",
+      "It always produces too large a sample",
+      "It cannot support valid statistical inference to the broader population due to unmeasured selection bias"
+    ],
+    "correctIndex": 3,
+    "explanation": "Non-probability convenience samples systematically exclude people not present at that place/time, invalidating standard error and confidence interval assumptions.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "In time-series model validation, why is standard k-fold cross-validation inappropriate?",
+    "options": [
+      "K-fold shuffles future observations into training folds to predict past observations, violating temporal order",
+      "K-fold deletes timestamps",
+      "K-fold requires equal-length months",
+      "K-fold only works for classification"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using future data to predict the past causes look-ahead leakage; expanding-window or rolling-origin validation (`TimeSeriesSplit`) preserves chronology.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "Which non-probability sampling technique relies on existing study participants to recruit future subjects from among their acquaintances, often used for hidden or hard-to-reach populations?",
+    "options": [
+      "Cluster sampling",
+      "Systematic sampling",
+      "Snowball sampling",
+      "Stratified random sampling"
+    ],
+    "correctIndex": 2,
+    "explanation": "Snowball sampling uses chain-referral networks to locate rare or hard-to-reach populations when no complete sampling frame exists.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "In Stratified Sampling, what is 'Neyman (optimal) allocation'?",
+    "options": [
+      "Allocating sample sizes proportional to both stratum size N_h and within-stratum standard deviation S_h to minimize estimator variance",
+      "Sampling strictly with replacement",
+      "Allocating equal sample sizes to every stratum regardless of size",
+      "Sampling only the largest stratum"
+    ],
+    "correctIndex": 0,
+    "explanation": "Neyman allocation draws more samples from larger and more heterogeneous strata, minimizing overall variance for a fixed total sample size.",
+    "difficulty": "Hard",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "What is 'sampling error' vs. 'non-sampling error'?",
+    "options": [
+      "Increasing sample size increases sampling error",
+      "Sampling error is the natural variability from observing a subset rather than the whole population; non-sampling error covers measurement, processing, and non-response biases",
+      "Both errors vanish whenever n = 30",
+      "Sampling error is caused by survey typos; non-sampling error comes from randomness"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sampling error shrinks as sample size n increases, whereas non-sampling biases (bad questions, missing frame, measurement error) persist regardless of n.",
+    "difficulty": "Medium",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "A survey frame lists households only from landline telephone directories. Which specific bias does this introduce?",
+    "options": [
+      "Attrition bias",
+      "Omitted variable bias",
+      "Look-ahead bias",
+      "Undercoverage bias"
+    ],
+    "correctIndex": 3,
+    "explanation": "Undercoverage occurs when segments of the target population (such as mobile-only younger households) are left out of the sampling frame.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "In Monte Carlo simulation, how does the standard error of an estimated expectation scale with the number of independent draws N?",
+    "options": [
+      "1 / sqrt(N)",
+      "1 / log(N)",
+      "Independent of N",
+      "1 / N"
+    ],
+    "correctIndex": 0,
+    "explanation": "Monte Carlo standard error is sigma / sqrt(N), meaning cutting error by 10x requires 100x as many random draws.",
+    "difficulty": "Medium",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "Why is 'undersampling the majority class' sometimes risky if applied blindly before training a probability classifier?",
+    "options": [
+      "It causes training time to increase exponentially",
+      "It converts binary labels into continuous targets",
+      "It discards potentially informative majority-class data and shifts predicted probabilities away from true population base rates unless calibrated",
+      "It prevents tree models from splitting"
+    ],
+    "correctIndex": 2,
+    "explanation": "Changing class priors distorts predicted probabilities (calibration); if calibrated probabilities are needed, post-hoc prior adjustment or class weights are preferred.",
+    "difficulty": "Medium",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "In Leave-One-Out Cross-Validation (LOOCV) on n samples, what is a notable trade-off compared to 10-fold CV?",
+    "options": [
+      "LOOCV is always faster than 5-fold CV",
+      "LOOCV drops 50% of the data in each fold",
+      "LOOCV has very low bias for estimating prediction error on size n, but can have higher variance and is computationally expensive for non-linear models",
+      "LOOCV cannot be used for regression"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because the n training sets overlap by n-2 points, fold errors are highly correlated (increasing variance), and fitting n models is costly.",
+    "difficulty": "Hard",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "When using Latin Hypercube Sampling (LHS) instead of pure random sampling over a multi-dimensional hyperparameter space, what advantage do you gain?",
+    "options": [
+      "LHS requires no random number generator",
+      "LHS stratifies each dimension evenly so projections cover the full range uniformly without clumping",
+      "LHS guarantees finding the global minimum in 2 iterations",
+      "LHS only evaluates corner points"
+    ],
+    "correctIndex": 1,
+    "explanation": "Latin Hypercube Sampling ensures each parameter's range is divided into n equally probable intervals sampled once, giving better space-filling coverage than pure Monte Carlo.",
+    "difficulty": "Hard",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "What happens in Out-of-Bag (OOB) sampling for a single decision tree in a Random Forest trained on n rows?",
+    "options": [
+      "Exactly 50% of rows are excluded deterministically",
+      "Roughly 36.8% of original rows are left out of the bootstrap sample and serve as an internal validation set for that tree",
+      "OOB samples are generated synthetically",
+      "Every row appears at least once in every tree"
+    ],
+    "correctIndex": 1,
+    "explanation": "With n draws with replacement, the probability an observation is never picked is (1 - 1/n)^n ≈ e^-1 ≈ 0.368, yielding a natural validation subset.",
+    "difficulty": "Medium",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "Why is Stratified K-Fold preferred over regular K-Fold for multi-class datasets with small class counts?",
+    "options": [
+      "Stratified K-Fold duplicates minority samples",
+      "Regular K-Fold might create a fold missing a rare class entirely, whereas Stratified K-Fold guarantees every class appears proportionally in each fold",
+      "Stratified K-Fold shuffles columns as well as rows",
+      "Regular K-Fold cannot compute accuracy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stratification prevents degenerate folds lacking minority labels, ensuring reliable per-fold metric evaluation.",
+    "difficulty": "Easy",
+    "topic": "Sampling"
+  },
+  {
+    "questionText": "In Ordinary Least Squares (OLS) linear regression, what quantity is minimized to find the best-fitting coefficients?",
+    "options": [
+      "Sum of absolute residuals",
+      "Sum of residuals",
+      "Maximum absolute residual",
+      "Sum of squared residuals (RSS)"
+    ],
+    "correctIndex": 3,
+    "explanation": "OLS chooses parameters beta that minimize sum_i (y_i - y_hat_i)^2, giving the Best Linear Unbiased Estimator under Gauss-Markov assumptions.",
+    "difficulty": "Easy",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "In a multiple linear regression model `Sales = 120 + 4.5 * AdSpend + 0.8 * Price`, how is the coefficient 4.5 interpreted?",
+    "options": [
+      "When AdSpend is 0, Sales equals 4.5",
+      "Sales increase by 4.5 units for every 1-unit increase in AdSpend, holding Price constant",
+      "AdSpend causes 4.5% of total Sales variance",
+      "Price and AdSpend have correlation 4.5"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each partial slope coefficient represents the expected change in Y per 1-unit increase in that predictor while all other predictors in the model remain fixed.",
+    "difficulty": "Easy",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "Why is Adjusted R-squared preferred over standard R-squared when comparing linear regression models with different numbers of predictors?",
+    "options": [
+      "Standard R-squared can decrease when relevant variables are added",
+      "Standard R-squared never decreases when any variable—even pure noise—is added, whereas Adjusted R-squared penalizes unnecessary predictors",
+      "Adjusted R-squared is always between 0 and 1 even for terrible nonlinear fits",
+      "Standard R-squared cannot be computed with more than 2 predictors"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adding any feature weakly improves or leaves RSS unchanged, inflating R^2; Adjusted R^2 adjusts for degrees of freedom (n - p - 1) and drops if a feature adds too little explanatory value.",
+    "difficulty": "Easy",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "What problem arises in OLS regression when two or more predictor variables are strongly linearly correlated with one another (multicollinearity)?",
+    "options": [
+      "OLS residuals no longer sum to zero",
+      "Predicted y_hat values become severely biased",
+      "R-squared automatically drops to zero",
+      "Coefficient estimates become unstable with inflated standard errors, making individual effects hard to isolate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multicollinearity inflates Var(beta_hat), causing wide confidence intervals and wild sign flips on correlated predictors, even though overall predictions may remain accurate.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "Which diagnostic metric specifically quantifies how much the variance of an estimated regression coefficient is inflated due to multicollinearity?",
+    "options": [
+      "Cook's distance",
+      "Durbin-Watson statistic",
+      "Akaike Information Criterion (AIC)",
+      "Variance Inflation Factor (VIF)"
+    ],
+    "correctIndex": 3,
+    "explanation": "VIF_j = 1 / (1 - R_j^2), where R_j^2 comes from regressing predictor j on all other predictors; VIF > 5 or 10 signals notable collinearity.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "How does Ridge Regression (L2 regularization) differ from Lasso Regression (L1 regularization) in linear models?",
+    "options": [
+      "Ridge shrinks coefficients smoothly toward zero without forcing them to exact zero; Lasso can shrink some coefficients to exact zero, performing feature selection",
+      "Ridge performs feature selection while Lasso never zeros out coefficients",
+      "Neither method requires tuning a regularization hyperparameter",
+      "Lasso uses squared penalties while Ridge uses absolute penalties"
+    ],
+    "correctIndex": 0,
+    "explanation": "The L1 diamond constraint corners yield sparse solutions with exact zeros (variable selection), whereas the circular L2 penalty distributes shrinkage across correlated predictors.",
+    "difficulty": "Easy",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "Why is Elastic Net often chosen over pure Lasso when predictors contain groups of highly correlated variables?",
+    "options": [
+      "Lasso cannot handle more than 10 features",
+      "Elastic Net requires no hyperparameter tuning",
+      "Elastic Net always achieves lower training MSE than OLS",
+      "Lasso arbitrarily picks one variable from a correlated group and drops the rest, whereas Elastic Net's L2 term encourages grouped selection"
+    ],
+    "correctIndex": 3,
+    "explanation": "Combining L1 and L2 penalties gives Elastic Net both sparsity and the grouping stability of Ridge when predictors are strongly correlated or p > n.",
+    "difficulty": "Hard",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "In OLS regression, what does heteroscedasticity mean, and what is its primary consequence?",
+    "options": [
+      "Errors have non-constant variance across fitted values; OLS coefficients remain unbiased, but standard errors and p-values become invalid",
+      "Predictors are correlated; coefficients become biased",
+      "Errors follow a normal distribution; R-squared becomes negative",
+      "Observations are duplicated; intercept becomes infinite"
+    ],
+    "correctIndex": 0,
+    "explanation": "Under heteroscedasticity, OLS point estimates remain unbiased, but conventional standard errors are wrong—requiring White/Huber-White robust standard errors or weighted least squares.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "What does the Durbin-Watson test evaluate in regression residuals?",
+    "options": [
+      "Multicollinearity among predictors",
+      "High-leverage outliers",
+      "First-order autocorrelation of residuals, especially in time-ordered data",
+      "Normality of residuals"
+    ],
+    "correctIndex": 2,
+    "explanation": "Durbin-Watson values near 2 indicate no first-order serial correlation, whereas values much lower than 2 indicate positive autocorrelation.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "Which metric combines both leverage (extreme predictor values) and residual size to measure how strongly a single observation alters fitted regression coefficients?",
+    "options": [
+      "VIF",
+      "Adjusted R-squared",
+      "Spearman's rho",
+      "Cook's distance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cook's distance measures the change in all fitted values when observation i is deleted, capturing both outlying y and high-leverage x.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "In Logistic Regression, what does the model directly output as a linear combination of features `beta_0 + beta_1 * x`?",
+    "options": [
+      "The exact probability bounded in [0, 1]",
+      "The odds ratio directly",
+      "The squared error of classification",
+      "The log-odds (logit), ln(p / (1 - p))"
+    ],
+    "correctIndex": 3,
+    "explanation": "Logistic regression models the log-odds linearly and passes it through the sigmoid function `1 / (1 + e^-z)` to map onto probabilities in (0, 1).",
+    "difficulty": "Easy",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "In a Logistic Regression model, if a binary predictor `is_vip` has coefficient beta = 0.693, what is the odds ratio associated with `is_vip = 1` vs `0`?",
+    "options": [
+      "0.693",
+      "0.500",
+      "1.693",
+      "2.000"
+    ],
+    "correctIndex": 3,
+    "explanation": "Exponentiating the log-odds coefficient gives the odds ratio: exp(0.693) ≈ 2.0, meaning VIP status doubles the odds of the positive outcome holding other predictors fixed.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "Why is OLS linear regression generally inappropriate for predicting binary outcomes (0 or 1)?",
+    "options": [
+      "OLS always predicts 0.5 for every point",
+      "OLS requires Poisson-distributed residuals",
+      "OLS cannot take categorical predictors",
+      "OLS can predict values outside [0, 1], violates homoscedasticity, and assumes linear probability jumps across extremes"
+    ],
+    "correctIndex": 3,
+    "explanation": "A linear probability model produces nonsensical probabilities (<0 or >1) and inherent variance p(1-p) that varies with x, whereas logistic regression bounds predictions smoothly in (0, 1).",
+    "difficulty": "Easy",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "What happens in unregularized Logistic Regression when the two classes are perfectly linearly separable?",
+    "options": [
+      "Log-loss becomes positive infinity",
+      "Accuracy drops to 0%",
+      "Coefficients diverge toward +/- infinity because the likelihood keeps increasing as the decision boundary steepens",
+      "Coefficients converge uniquely to 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "With complete separation, scaling weights up pushes predicted probabilities arbitrarily close to 0 and 1, causing MLE weights to blow up unless L1/L2 regularization is applied.",
+    "difficulty": "Hard",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "What is Omitted Variable Bias in linear regression?",
+    "options": [
+      "Including too many interaction terms",
+      "Leaving out a predictor that is both correlated with an included predictor and affects the target Y, biasing the included predictor's coefficient",
+      "Dropping observations with missing values",
+      "Forgetting to scale features before Ridge regression"
+    ],
+    "correctIndex": 1,
+    "explanation": "When a confounding variable is omitted, the included correlated variable absorbs part of its effect, yielding a biased slope estimate.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "When comparing two non-nested regression models (or penalizing model complexity during likelihood-based selection), which criterion estimates relative information loss by balancing goodness-of-fit against parameter count?",
+    "options": [
+      "Durbin-Watson statistic",
+      "Pearson correlation",
+      "Akaike Information Criterion (AIC)",
+      "Cook's distance"
+    ],
+    "correctIndex": 2,
+    "explanation": "AIC = 2k - 2*ln(L_hat) rewards higher log-likelihood while penalizing extra parameters k; lower AIC indicates a better trade-off.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "How does Quantile Regression differ from OLS regression?",
+    "options": [
+      "It requires predictors to be normally distributed",
+      "It minimizes squared errors after log transformation",
+      "It estimates conditional quantiles (such as the median, 50th percentile, or 90th percentile) by minimizing asymmetrically weighted absolute residuals",
+      "It predicts only binary classes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Quantile regression uses pinball (check) loss to model any conditional percentile, providing outlier robustness at the median and insight into tail behavior.",
+    "difficulty": "Hard",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "In Poisson Regression (a Generalized Linear Model for count data), what is the canonical link function?",
+    "options": [
+      "Identity link",
+      "Logit link",
+      "Probit link",
+      "Log link"
+    ],
+    "correctIndex": 3,
+    "explanation": "Poisson regression uses `log(lambda) = X * beta` so predicted counts `lambda = exp(X * beta)` are guaranteed strictly positive.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "When modeling count data with Poisson regression, you notice the residual variance far exceeds the mean ('overdispersion'). Which model is a better alternative?",
+    "options": [
+      "Negative Binomial regression",
+      "Ordinary Least Squares",
+      "K-Means clustering",
+      "Ridge classification"
+    ],
+    "correctIndex": 0,
+    "explanation": "Poisson assumes Variance = Mean; Negative Binomial adds a dispersion parameter to flexibly handle overdispersed counts.",
+    "difficulty": "Hard",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "In the Gauss-Markov Theorem, what does 'BLUE' stand for?",
+    "options": [
+      "Best Linear Unbiased Estimator",
+      "Bayesian Linear Unified Estimate",
+      "Bounded Logistic Unbiased Equation",
+      "Balanced Least-Squares Uncorrelated Error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Under linearity, strict exogeneity, no perfect multicollinearity, and spherical errors (homoscedasticity + no autocorrelation), OLS has minimum variance among all linear unbiased estimators.",
+    "difficulty": "Easy",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "If you double the scale of a predictor X (e.g., converting meters to 50-cm units) in unregularized OLS, what happens to its estimated slope and its t-statistic?",
+    "options": [
+      "The slope halves, while the t-statistic and p-value remain completely unchanged",
+      "Both slope and t-statistic double",
+      "The t-statistic doubles while the slope halves",
+      "Both slope and p-value stay unchanged"
+    ],
+    "correctIndex": 0,
+    "explanation": "Both the slope and its standard error scale inversely by the same factor, leaving their ratio (the t-statistic) and statistical significance invariant.",
+    "difficulty": "Hard",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "Why must you standardize features before fitting Ridge or Lasso regression, even though unregularized OLS doesn't require scaling for prediction?",
+    "options": [
+      "Gradient descent cannot run on unscaled floats",
+      "Lasso removes intercepts if features are unscaled",
+      "Regularization divides by feature variance automatically",
+      "L1/L2 penalties depend on coefficient magnitudes; unscaled features with tiny units would have huge coefficients and be unfairly penalized"
+    ],
+    "correctIndex": 3,
+    "explanation": "Penalizing sum(beta_j^2) or sum(|beta_j|) treats all coefficients equally; putting features on comparable variance scales ensures the penalty acts fairly regardless of measurement units.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "Which loss function behaves quadratically for small errors (like MSE) and linearly for large errors (like MAE), making regression robust to outliers while remaining smooth near zero?",
+    "options": [
+      "KL divergence",
+      "Hinge loss",
+      "Huber loss",
+      "Binary cross-entropy"
+    ],
+    "correctIndex": 2,
+    "explanation": "Huber loss transitions at threshold delta from 0.5 * r^2 to linear delta*(|r| - 0.5*delta), combining outlier resistance with differentiability at 0.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "In regression evaluation, what does a negative R-squared value on a test set indicate?",
+    "options": [
+      "The residuals are strictly zero",
+      "The model performs worse than simply predicting the constant mean of the test target",
+      "There is a calculation bug because R-squared cannot be negative",
+      "The predictors are negatively correlated with the target"
+    ],
+    "correctIndex": 1,
+    "explanation": "R^2 = 1 - SSE/SST; on out-of-sample data (or models without an intercept), SSE can exceed SST, meaning a horizontal baseline mean outperforms the model.",
+    "difficulty": "Medium",
+    "topic": "Regression Analysis"
+  },
+  {
+    "questionText": "What is the purpose of adding an interaction term `X1 * X2` in a linear regression model?",
+    "options": [
+      "To eliminate multicollinearity between X1 and X2",
+      "To guarantee normally distributed residuals",
+      "To allow the effect (slope) of X1 on Y to vary depending on the value of X2",
+      "To replace the intercept term"
+    ],
+    "correctIndex": 2,
+    "explanation": "An interaction term captures moderation—where two predictors combine non-additively so the marginal effect of one depends on the level of the other.",
+    "difficulty": "Easy",
+    "topic": "Regression Analysis"
+  }
+]

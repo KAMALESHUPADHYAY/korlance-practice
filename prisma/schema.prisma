@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  collegeName   String   @default("") @map("college_name")
+  image         String?  @db.Text
+  role          String   @default("STUDENT")
+  emailVerified DateTime? @map("email_verified")
+  lastActiveAt  DateTime @default(now()) @map("last_active_at")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  attempts      Attempt[]
+  seenQuestions SeenQuestion[]
+  bookmarks     Bookmark[]
+  aiChats       AiChat[]
+
+  @@map("users")
+}
+
+model OtpToken {
+  id        String   @id @default(cuid())
+  email     String
+  codeHash  String   @map("code_hash")
+  expiresAt DateTime @map("expires_at")
+  attempts  Int      @default(0)
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([email, createdAt])
+  @@map("otp_tokens")
+}
+
+model Domain {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String   @unique
+  description String
+  icon        String
+  gradient    String
+  accentColor String   @map("accent_color")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  questions     Question[]
+  attempts      Attempt[]
+  seenQuestions SeenQuestion[]
+
+  @@map("domains")
+}
+
+model Question {
+  id           String   @id @default(cuid())
+  domainId     String   @map("domain_id")
+  questionText String   @map("question_text") @db.Text
+  options      Json
+  correctIndex Int      @map("correct_index")
+  explanation  String   @db.Text
+  difficulty   String   @default("Medium")
+  topic        String
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  domain         Domain          @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  attemptAnswers AttemptAnswer[]
+  seenBy         SeenQuestion[]
+  bookmarks      Bookmark[]
+
+  @@unique([domainId, questionText])
+  @@index([domainId, difficulty])
+  @@index([domainId, topic])
+  @@map("questions")
+}
+
+model Attempt {
+  id            String    @id @default(cuid())
+  userId        String    @map("user_id")
+  domainId      String    @map("domain_id")
+  questionCount Int       @map("question_count")
+  score         Int       @default(0)
+  correctCount  Int       @default(0) @map("correct_count")
+  wrongCount    Int       @default(0) @map("wrong_count")
+  skippedCount  Int       @default(0) @map("skipped_count")
+  percentage    Float     @default(0)
+  timedMode     Boolean   @default(false) @map("timed_mode")
+  timeLimitSec  Int?      @map("time_limit_sec")
+  timeTakenSec  Int       @default(0) @map("time_taken_sec")
+  status        String    @default("IN_PROGRESS")
+  startedAt     DateTime  @default(now()) @map("started_at")
+  completedAt   DateTime? @map("completed_at")
+
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  domain  Domain          @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  answers AttemptAnswer[]
+
+  @@index([userId, startedAt])
+  @@index([domainId, completedAt])
+  @@map("attempts")
+}
+
+model AttemptAnswer {
+  id                    String    @id @default(cuid())
+  attemptId             String    @map("attempt_id")
+  questionId            String    @map("question_id")
+  orderIndex            Int       @map("order_index")
+  optionOrder           Json      @map("option_order")
+  selectedShuffledIndex Int?      @map("selected_shuffled_index")
+  isSkipped             Boolean   @default(false) @map("is_skipped")
+  isCorrect             Boolean?  @map("is_correct")
+  timeSpentSec          Int       @default(0) @map("time_spent_sec")
+  answeredAt            DateTime? @map("answered_at")
+
+  attempt  Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, orderIndex])
+  @@unique([attemptId, questionId])
+  @@map("attempt_answers")
+}
+
+model SeenQuestion {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  domainId   String   @map("domain_id")
+  questionId String   @map("question_id")
+  seenAt     DateTime @default(now()) @map("seen_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  domain   Domain   @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, domainId, questionId])
+  @@index([userId, domainId])
+  @@map("seen_questions")
+}
+
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  questionId String   @map("question_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@map("bookmarks")
+}
+
+model AiChat {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  questionId String?  @map("question_id")
+  attemptId  String?  @map("attempt_id")
+  domainSlug String?  @map("domain_slug")
+  role       String
+  content    String   @db.Text
+  tokensUsed Int      @default(0) @map("tokens_used")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("ai_chats")
+}

@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "Which vulnerability occurs when an application allows users to access another user's records simply by changing a numeric ID in a URL parameter without server-side ownership checks?",
+    "options": [
+      "Cross-Site Request Forgery",
+      "Broken Object Level Authorization (IDOR)",
+      "Server-Side Template Injection",
+      "XML External Entity Processing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Insecure Direct Object Reference (IDOR) is a form of Broken Access Control where the server fails to verify that the authenticated user is authorized to access the requested object identifier.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "In the OWASP Top 10 (2021), which category was introduced to emphasize addressing architectural flaws and missing threat modeling before code is written?",
+    "options": [
+      "Insecure Design",
+      "Security Misconfiguration",
+      "Software and Data Integrity Failures",
+      "Vulnerable and Outdated Components"
+    ],
+    "correctIndex": 0,
+    "explanation": "Insecure Design (A04:2021) focuses on risks related to design and architectural flaws, advocating threat modeling, secure design patterns, and reference architectures rather than mere implementation fixes.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "What is the primary defense against SQL Injection when executing dynamic database queries from user-supplied input?",
+    "options": [
+      "Base64-encoding the input before concatenation",
+      "Storing database credentials in environment variables",
+      "Stripping single quotes in client-side JavaScript",
+      "Using parameterized queries (prepared statements)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Parameterized queries separate SQL code from data at the database driver level, ensuring user input is never interpreted as executable SQL syntax.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "An API endpoint accepts a user-supplied image URL, fetches it from the backend server, and returns the image dimensions. An attacker supplies http://169.254.169.254/latest/meta-data/ to read cloud instance metadata. Which OWASP Top 10 risk is this?",
+    "options": [
+      "Cross-Site Scripting",
+      "Cryptographic Failures",
+      "Server-Side Request Forgery (SSRF)",
+      "Broken Function Level Authorization"
+    ],
+    "correctIndex": 2,
+    "explanation": "SSRF occurs when a web application fetches a remote resource without validating the user-supplied URL, enabling attackers to reach internal services such as cloud metadata endpoints.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Why is storing passwords using an unsalted SHA-256 hash considered an OWASP Cryptographic Failure?",
+    "options": [
+      "SHA-256 produces variable-length outputs that leak password length",
+      "Fast hashes without per-user salts are vulnerable to rainbow tables and high-speed GPU brute-force attacks",
+      "SHA-256 is a symmetric encryption algorithm whose key can be reversed",
+      "SHA-256 cannot hash strings containing special characters"
+    ],
+    "correctIndex": 1,
+    "explanation": "General-purpose hashes like SHA-256 are designed for speed, making offline brute-forcing trivial on GPUs, and lacking unique salts allows precomputed rainbow table lookups.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Which OWASP Top 10 category covers deploying an application with default admin passwords, verbose stack traces enabled in production, and unnecessary open ports?",
+    "options": [
+      "Security Misconfiguration",
+      "Insecure Design",
+      "Identification and Authentication Failures",
+      "Security Logging and Monitoring Failures"
+    ],
+    "correctIndex": 0,
+    "explanation": "Security Misconfiguration encompasses insecure default settings, exposed error details, unpatched features, and overly permissive configurations across the stack.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "A web application deserializes untrusted binary objects from a cookie without integrity verification or class allowlisting. Which OWASP Top 10 category does this directly illustrate?",
+    "options": [
+      "Broken Access Control",
+      "Server-Side Request Forgery",
+      "Cryptographic Failures",
+      "Software and Data Integrity Failures"
+    ],
+    "correctIndex": 3,
+    "explanation": "Insecure deserialization falls under Software and Data Integrity Failures (A08:2021) because the application trusts serialized data or code updates without verifying authenticity or integrity.",
+    "difficulty": "Medium",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Which practice best mitigates OWASP A06:2021 (Vulnerable and Outdated Components) in a modern CI/CD pipeline?",
+    "options": [
+      "Disabling all third-party libraries and writing custom cryptography",
+      "Obfuscating frontend JavaScript bundles before deployment",
+      "Maintaining an SBOM and running automated Software Composition Analysis (SCA) on dependencies",
+      "Enforcing HTTP Strict Transport Security headers on the load balancer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Generating a Software Bill of Materials (SBOM) and scanning dependencies with SCA tools continuously identifies known CVEs and unmaintained packages.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "How does Broken Function Level Authorization differ from Broken Object Level Authorization in APIs?",
+    "options": [
+      "Function-level flaws only affect GraphQL APIs, whereas object-level flaws only affect REST APIs",
+      "Function-level flaws allow calling privileged endpoints (e.g., admin routes) without role checks, whereas object-level flaws allow accessing another user's specific record",
+      "Function-level flaws are caused by weak TLS ciphers, whereas object-level flaws stem from XSS",
+      "Function-level flaws occur exclusively during user registration"
+    ],
+    "correctIndex": 1,
+    "explanation": "Broken Function Level Authorization fails to restrict who can invoke a given operation or administrative endpoint, while object-level authorization fails to verify ownership of a specific resource ID.",
+    "difficulty": "Medium",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Which logging practice violates OWASP Security Logging and Monitoring Failures principles?",
+    "options": [
+      "Writing raw session tokens and user passwords into application debug logs",
+      "Recording failed login attempts with timestamps and source IPs",
+      "Forwarding audit events to a centralized, append-only SIEM",
+      "Using structured JSON logs with correlation IDs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Logging sensitive secrets like passwords or active session tokens exposes credentials to anyone with log access; logs should sanitize secrets while capturing security-relevant events.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "An application checks authorization in the frontend UI by hiding the 'Delete User' button for non-admins, but the backend endpoint POST /api/users/delete only verifies that a valid JWT is present. What is the security gap?",
+    "options": [
+      "Improper output encoding",
+      "Cross-Origin Resource Sharing misconfiguration",
+      "Insufficient entropy in JWT signing keys",
+      "Missing server-side role enforcement (Broken Access Control)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Client-side UI restrictions are purely cosmetic and can be bypassed directly via curl or proxy tools; authorization must always be enforced server-side.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Why is an allowlist of permitted hostnames and IP ranges stronger than a blocklist (denying 127.0.0.1 and 169.254.169.254) for preventing SSRF?",
+    "options": [
+      "Blocklists cannot be implemented in compiled languages",
+      "Allowlists automatically encrypt outbound HTTP traffic",
+      "Blocklists can often be bypassed using alternative IP encodings, IPv6 mappings, or DNS rebinding",
+      "Blocklists break TLS certificate validation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Attackers bypass naive SSRF blocklists using decimal/octal IP representations, IPv6-mapped addresses, HTTP redirects, or DNS rebinding; strict allowlists and network-layer egress controls are far safer.",
+    "difficulty": "Medium",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Which scenario exemplifies OWASP A07:2021 (Identification and Authentication Failures)?",
+    "options": [
+      "A database server is configured with a weak backup schedule",
+      "An application allows unlimited login attempts without rate limiting or account lockout controls",
+      "A microservice returns stack traces on 500 errors",
+      "An S3 bucket has public read ACLs enabled"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lack of brute-force protections, weak password policies, and exposed session identifiers in URLs are classic Identification and Authentication Failures.",
+    "difficulty": "Easy",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "When an application must accept user-selected sorting columns (e.g., ORDER BY ?), why don't standard SQL prepared statement placeholders work for the column name?",
+    "options": [
+      "Bind parameters only represent literal values, not SQL identifiers like table or column names",
+      "Database engines do not support sorting by varchar columns",
+      "Prepared statements disable database indexes",
+      "Column names are automatically encrypted by the JDBC driver"
+    ],
+    "correctIndex": 0,
+    "explanation": "SQL parameters cannot substitute identifiers such as column or table names, so developers must validate user-supplied sort fields against a strict hardcoded allowlist.",
+    "difficulty": "Medium",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "What makes XML External Entity (XXE) vulnerabilities dangerous when parsing untrusted XML documents?",
+    "options": [
+      "XML parsers automatically execute embedded JavaScript",
+      "XXE converts GET requests into POST requests",
+      "XML documents bypass TLS encryption at the load balancer",
+      "External entity declarations can cause the parser to read local server files or perform internal network requests"
+    ],
+    "correctIndex": 3,
+    "explanation": "If DTDs and external entities are enabled, an XML parser can resolve file:// or http:// URIs, leading to arbitrary local file disclosure, SSRF, or denial of service.",
+    "difficulty": "Medium",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "A developer disables DTD processing and external general/parameter entities in a Java DocumentBuilderFactory. Which class of vulnerabilities does this prevent?",
+    "options": [
+      "DOM-based XSS",
+      "Prototype pollution",
+      "XML External Entity (XXE) injection",
+      "HTTP response splitting"
+    ],
+    "correctIndex": 2,
+    "explanation": "Disabling Document Type Definitions (DTDs) and external entity resolution in the XML parser configuration is the primary defense against XXE attacks.",
+    "difficulty": "Medium",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "In a multi-tenant SaaS application, an engineer forgets to filter database queries by tenant_id on a secondary reporting microservice. Which OWASP Top 10 category applies?",
+    "options": [
+      "Cryptographic Failures",
+      "Broken Access Control",
+      "Vulnerable and Outdated Components",
+      "Security Logging and Monitoring Failures"
+    ],
+    "correctIndex": 1,
+    "explanation": "Failing to enforce tenant isolation allows cross-tenant data exposure, which is a critical Broken Access Control failure.",
+    "difficulty": "Medium",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Which flaw allows an attacker to change a password reset workflow's business logic so that entering a valid user's email and intercepting the 200 OK response lets them skip the OTP verification step?",
+    "options": [
+      "Insecure Design / Broken Authentication workflow",
+      "Reflected Cross-Site Scripting",
+      "Buffer Overflow",
+      "ARP Cache Poisoning"
+    ],
+    "correctIndex": 0,
+    "explanation": "Relying on client-side state transitions or unverified multi-step flows without server-side session state enforcement represents both Insecure Design and Authentication Failure.",
+    "difficulty": "Medium",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Why does OWASP recommend validating software update integrity with digital signatures rather than relying solely on HTTPS transport?",
+    "options": [
+      "HTTPS does not encrypt binary files",
+      "HTTPS certificates expire every 24 hours",
+      "Digital signatures compress updates by 50%",
+      "If the distribution server or CDN is compromised, HTTPS will faithfully deliver tampered binaries unless signatures are verified"
+    ],
+    "correctIndex": 3,
+    "explanation": "TLS protects data in transit between client and server, whereas cryptographic code signing ensures end-to-end authenticity even if the hosting repository or mirror is breached.",
+    "difficulty": "Medium",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "A template engine renders user input via Jinja2's render_template_string(f'Hello {username}') instead of passing username as a template variable. Which risk does this introduce?",
+    "options": [
+      "DNS Cache Poisoning",
+      "Clickjacking",
+      "Server-Side Template Injection (SSTI)",
+      "Insecure Direct Object Reference"
+    ],
+    "correctIndex": 2,
+    "explanation": "Concatenating untrusted input directly into a template string lets an attacker inject template directives that may escalate to remote code execution.",
+    "difficulty": "Hard",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Which architectural control enforces 'deny by default' across database rows in PostgreSQL so even a buggy application query cannot leak another tenant's records?",
+    "options": [
+      "Column-level Base64 encoding",
+      "Row-Level Security (RLS) policies bound to the active session tenant context",
+      "Disabling database connection pooling",
+      "Using UUIDv4 primary keys instead of sequential integers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Database Row-Level Security enforces tenant isolation inside the database engine itself, providing defense-in-depth even if an ORM query omits a WHERE clause.",
+    "difficulty": "Hard",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "During an e-commerce checkout, a user submits two simultaneous requests to redeem a single-use gift card before the balance is decremented. What vulnerability is being abused?",
+    "options": [
+      "Time-of-Check to Time-of-Use (TOCTOU) race condition",
+      "HTTP Request Smuggling",
+      "LDAP Injection",
+      "Cryptographic Padding Oracle"
+    ],
+    "correctIndex": 0,
+    "explanation": "A race condition (TOCTOU) occurs when concurrent requests pass the balance check before the database transaction atomically updates the redeemed state.",
+    "difficulty": "Hard",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Why can mass assignment (auto-binding JSON request payloads directly to ORM model fields) lead to privilege escalation?",
+    "options": [
+      "It forces the ORM to use raw SQL strings",
+      "It causes integer overflow in JSON parsers",
+      "It disables TLS certificate verification on the API gateway",
+      "An attacker can supply unexposed fields like isAdmin=true or accountBalance=9999 that the model binds automatically"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without explicit DTO allowlists of permitted input fields, attackers can overwrite sensitive internal model attributes during object creation or update.",
+    "difficulty": "Hard",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "A developer prevents SSRF by resolving the target hostname in application code, checking that the IP is public, and then passing the original URL string to an HTTP client. How can this check still fail?",
+    "options": [
+      "TLS SNI overrides the DNS resolution result",
+      "HTTP clients automatically convert public IPs to private IPs",
+      "DNS rebinding returns a public IP during validation and a private IP (e.g., 127.0.0.1) when the HTTP client resolves it again",
+      "IPv4 addresses cannot be validated in application code"
+    ],
+    "correctIndex": 2,
+    "explanation": "Performing two separate DNS lookups introduces a DNS rebinding TOCTOU flaw; the HTTP client must pin and connect directly to the validated IP or use an isolated egress proxy.",
+    "difficulty": "Hard",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "Why is Subresource Integrity (SRI) recommended when loading third-party JavaScript libraries from external CDNs?",
+    "options": [
+      "SRI prevents the browser from caching third-party scripts",
+      "SRI ensures the browser rejects the script if its cryptographic hash does not match, blocking tampered CDN assets",
+      "SRI hides the Referer header from third-party servers",
+      "SRI automatically upgrades HTTP script URLs to HTTPS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subresource Integrity verifies a cryptographic digest in the script tag's integrity attribute, mitigating supply-chain tampering on external CDNs.",
+    "difficulty": "Hard",
+    "topic": "OWASP Top 10"
+  },
+  {
+    "questionText": "What is the primary distinction between symmetric and asymmetric encryption?",
+    "options": [
+      "Symmetric encryption uses the same secret key for encryption and decryption, while asymmetric uses a mathematically linked public/private key pair",
+      "Symmetric encryption only protects data in transit, while asymmetric only protects data at rest",
+      "Asymmetric encryption is faster than symmetric encryption for gigabyte-sized files",
+      "Symmetric encryption does not require keeping any key secret"
+    ],
+    "correctIndex": 0,
+    "explanation": "Symmetric ciphers (like AES) share one secret key and are very fast, whereas asymmetric algorithms (like RSA or ECC) use a public/private pair to solve key distribution and enable digital signatures.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Which property ensures that a cryptographic hash function cannot feasibly be inverted to find the original input from its digest?",
+    "options": [
+      "Collision resistance",
+      "Diffusion",
+      "Key wrapping",
+      "Preimage resistance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Preimage resistance (one-wayness) means given a hash output h, it is computationally infeasible to find any input m such that hash(m) = h.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Why is AES in ECB (Electronic Codebook) mode unsuitable for encrypting structured data such as images or multi-block records?",
+    "options": [
+      "ECB requires an Initialization Vector larger than the plaintext",
+      "ECB cannot encrypt data longer than 128 bits",
+      "Identical plaintext blocks produce identical ciphertext blocks, leaking patterns",
+      "ECB relies on asymmetric RSA padding"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because ECB encrypts each block independently with no chaining or nonce, repeated plaintext blocks yield identical ciphertext blocks and reveal structural patterns.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Which algorithm is specifically designed as a memory-hard password hashing function to resist GPU and ASIC cracking?",
+    "options": [
+      "SHA-512",
+      "Argon2id",
+      "AES-GCM",
+      "HMAC-SHA256"
+    ],
+    "correctIndex": 1,
+    "explanation": "Argon2id combines resistance to side-channel attacks and GPU/ASIC parallelization by requiring configurable memory, iterations, and parallelism.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "What does an HMAC (Hash-based Message Authentication Code) verify that a plain SHA-256 hash alone cannot?",
+    "options": [
+      "Both data integrity and authenticity using a shared secret key",
+      "Data compression ratio",
+      "Non-repudiation via a public key certificate",
+      "Confidentiality of the message payload"
+    ],
+    "correctIndex": 0,
+    "explanation": "Anyone can recompute an unkeyed SHA-256 hash over tampered data, whereas an HMAC requires knowledge of the shared secret key to produce a valid tag.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "According to Kerckhoffs's principle, the security of a cryptographic system should rely entirely on what?",
+    "options": [
+      "Keeping the encryption algorithm's source code secret",
+      "Limiting the maximum message length to 64 bytes",
+      "Using custom proprietary mathematical primitives",
+      "The secrecy of the cryptographic key, even if the algorithm is publicly known"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kerckhoffs's principle holds that a cryptosystem should remain secure even if everything about the algorithm is public, provided the key stays secret.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Why is AES-GCM generally preferred over unauthenticated AES-CBC in modern protocols?",
+    "options": [
+      "AES-GCM uses 1024-bit block sizes",
+      "AES-GCM does not use a nonce or IV",
+      "AES-GCM provides both confidentiality and built-in integrity/authenticity (AEAD) in a single pass",
+      "AES-GCM works without any secret key"
+    ],
+    "correctIndex": 2,
+    "explanation": "AES-GCM is an Authenticated Encryption with Associated Data (AEAD) mode, preventing ciphertext tampering and padding oracle attacks that affect unauthenticated CBC.",
+    "difficulty": "Medium",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "What happens if the same nonce (IV) is reused with the same key in AES-GCM or ChaCha20-Poly1305?",
+    "options": [
+      "Encryption slows down slightly due to key renegotiation",
+      "XORing two ciphertexts cancels out the keystream, revealing plaintext relationships and risking authentication key recovery",
+      "The cipher automatically upgrades to 256-bit keys",
+      "Nothing happens as long as the plaintexts are different lengths"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stream/CTR-based AEAD ciphers derive a keystream from (key, nonce); nonce reuse leaks the XOR of plaintexts and, in GCM, enables forgery by exposing the GHASH authentication key.",
+    "difficulty": "Medium",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "How do digital signatures provide non-repudiation and integrity?",
+    "options": [
+      "The sender signs a cryptographic hash of the message using their private key, verifiable by anyone with the public key",
+      "The sender encrypts the full message with their public key",
+      "The sender and receiver exchange a symmetric key over plaintext",
+      "The receiver hashes the message with a random salt"
+    ],
+    "correctIndex": 0,
+    "explanation": "Only the holder of the private key can generate a valid signature over the message digest, while anyone with the corresponding public key can verify it.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Why do modern systems like TLS 1.3 use hybrid encryption (asymmetric key exchange + symmetric AEAD) instead of encrypting payloads directly with RSA?",
+    "options": [
+      "RSA cannot encrypt data smaller than 2048 bits",
+      "Symmetric ciphers provide public-key non-repudiation",
+      "RSA ciphertexts are unauthenticated by default and require ECB mode",
+      "Asymmetric operations are orders of magnitude slower and bound to small message sizes, so they securely establish a fast symmetric session key"
+    ],
+    "correctIndex": 3,
+    "explanation": "Asymmetric cryptography is computationally expensive and limited by modulus size; protocols use it to negotiate or encapsulate a symmetric key for high-speed bulk encryption.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "What advantage does Elliptic Curve Cryptography (ECC), such as Curve25519 or P-256, offer over RSA at equivalent security levels?",
+    "options": [
+      "ECC requires no random number generation for signatures",
+      "ECC is completely immune to quantum computing attacks",
+      "ECC achieves equivalent security with much smaller key sizes, reducing bandwidth and CPU/battery overhead",
+      "ECC eliminates the need for digital certificates"
+    ],
+    "correctIndex": 2,
+    "explanation": "A 256-bit ECC key offers roughly the same security strength as a 3072-bit RSA key, yielding faster handshakes and smaller signatures.",
+    "difficulty": "Medium",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "What is the purpose of HKDF (HMAC-based Key Derivation Function) in protocols like TLS 1.3 and Signal?",
+    "options": [
+      "Slowing down user password verification with memory-hard loops",
+      "Expanding high-entropy shared secrets (like an ECDH output) into multiple independent cryptographic keys",
+      "Compressing X.509 certificates before transmission",
+      "Generating prime numbers for RSA key pairs"
+    ],
+    "correctIndex": 1,
+    "explanation": "HKDF extracts uniform entropy from an input keying material and expands it with context info labels into distinct keys for encryption, MACs, and IVs.",
+    "difficulty": "Medium",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Why should developers use a CSPRNG (like OS getrandom or crypto.randomBytes) instead of standard Math.random() for generating session tokens?",
+    "options": [
+      "Standard non-cryptographic PRNGs have predictable internal state that allows attackers to deduce future tokens from observed outputs",
+      "Math.random() only generates integers between 0 and 100",
+      "CSPRNGs automatically hash outputs with SHA-1",
+      "Math.random() is blocking and crashes Node.js event loops"
+    ],
+    "correctIndex": 0,
+    "explanation": "Non-cryptographic PRNGs optimize for statistical distribution and speed, not unpredictability; observing outputs can allow state recovery and prediction of subsequent tokens.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "What security property is achieved by using Ephemeral Diffie-Hellman (DHE / ECDHE) key exchange?",
+    "options": [
+      "Stateless session resumption",
+      "Zero-knowledge proof authentication",
+      "Quantum resistance",
+      "Perfect Forward Secrecy (PFS)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ephemeral Diffie-Hellman generates temporary per-session keys that are discarded afterward, so compromising a server's long-term private key later cannot decrypt past recorded sessions.",
+    "difficulty": "Medium",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Why is SHA-3 (Keccak) immune to length-extension attacks that affect unkeyed Merkle-Damgård hashes like SHA-256 when misused as H(secret || message)?",
+    "options": [
+      "SHA-3 encrypts the output digest with AES",
+      "SHA-3 automatically prepends a random salt to every message",
+      "SHA-3 uses a sponge construction whose internal capacity state is never fully exposed in the output",
+      "SHA-3 only hashes inputs up to 512 bits"
+    ],
+    "correctIndex": 2,
+    "explanation": "Merkle-Damgård hashes output their entire chaining state, enabling length extension; SHA-3's sponge design hides part of the state (the capacity), preventing length-extension.",
+    "difficulty": "Hard",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "In AES-CBC with PKCS#7 padding, what causes a Padding Oracle vulnerability?",
+    "options": [
+      "Using a 256-bit key instead of a 128-bit key",
+      "The server reveals whether decrypted ciphertext had valid padding (via distinct error messages or timing), allowing byte-by-byte plaintext recovery",
+      "The client sends an odd number of bytes in the URL",
+      "The IV is transmitted alongside the ciphertext"
+    ],
+    "correctIndex": 1,
+    "explanation": "When an unauthenticated CBC endpoint leaks padding validity errors, an attacker can flip ciphertext bytes iteratively and recover the plaintext without knowing the key.",
+    "difficulty": "Hard",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Why is constant-time comparison (e.g., crypto.timingSafeEqual) necessary when verifying HMAC tags or API tokens?",
+    "options": [
+      "Standard string equality short-circuits on the first mismatched byte, leaking correct prefix bytes via response timing differences",
+      "Standard string equality cannot compare hexadecimal strings",
+      "Constant-time comparison compresses memory usage by 90%",
+      "Standard equality operators ignore uppercase/lowercase differences"
+    ],
+    "correctIndex": 0,
+    "explanation": "Early-exit string comparisons create a timing side channel that lets an attacker guess an authentication tag byte-by-byte by measuring response latencies.",
+    "difficulty": "Medium",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "How does envelope encryption protect large volumes of data stored in cloud object storage?",
+    "options": [
+      "Data is compressed into a password-protected ZIP archive",
+      "Data is sent in plaintext to the KMS for full encryption on every read",
+      "Files are split across three regions without any keys",
+      "Data is encrypted locally with a unique Data Encryption Key (DEK), and only the DEK is encrypted by a Key Encryption Key (KEK) in a KMS"
+    ],
+    "correctIndex": 3,
+    "explanation": "Envelope encryption avoids sending large payloads over the network to a KMS and simplifies key rotation, since rotating a KEK only requires re-wrapping DEKs.",
+    "difficulty": "Medium",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Which risk arises when using ECDSA (such as secp256k1 or P-256) if the per-signature random value k is reused across two different messages?",
+    "options": [
+      "The two signatures become identical",
+      "The public key changes permanently",
+      "An attacker can algebraically solve for the signer's long-term private key from the two signatures",
+      "The message hash collides with SHA-1"
+    ],
+    "correctIndex": 2,
+    "explanation": "In ECDSA, reusing the ephemeral nonce k across two distinct messages allows trivial algebraic extraction of the private key; deterministic RFC 6979 nonces or Ed25519 eliminate this pitfall.",
+    "difficulty": "Hard",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "What is the primary goal of Post-Quantum Cryptography (PQC) standards such as ML-KEM (Kyber) and ML-DSA (Dilithium)?",
+    "options": [
+      "To eliminate symmetric encryption like AES-256 entirely",
+      "To replace RSA and ECC algorithms vulnerable to Shor's algorithm on future cryptographically relevant quantum computers",
+      "To make hash functions reversible using qubits",
+      "To double the speed of TLS handshakes over 2G networks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shor's algorithm breaks integer factorization (RSA) and discrete logarithms (ECC), so NIST standardized lattice-based PQC primitives for key encapsulation and signatures.",
+    "difficulty": "Medium",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Why does NIST consider AES-256 broadly resistant to quantum attacks compared to RSA-2048?",
+    "options": [
+      "Grover's quantum algorithm only gives a quadratic speedup for brute-force search, leaving AES-256 with ~128 bits of effective security",
+      "Symmetric keys cannot be represented in quantum circuits",
+      "AES-256 uses elliptic curve pairings internally",
+      "Quantum computers can only attack asymmetric public keys over UDP"
+    ],
+    "correctIndex": 0,
+    "explanation": "While Shor's algorithm breaks RSA/ECC in polynomial time, Grover's algorithm only halves the effective bit strength of symmetric ciphers and hashes, making AES-256 resilient.",
+    "difficulty": "Hard",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "What is the difference between encryption and encoding (e.g., Base64)?",
+    "options": [
+      "Encoding protects confidentiality with a secret key, while encryption formats binary data for text transport",
+      "Encryption is only used in web browsers",
+      "Base64 is a one-way cryptographic hash",
+      "Encoding uses a public reversible format with no secret key for interoperability, while encryption provides confidentiality using a secret key"
+    ],
+    "correctIndex": 3,
+    "explanation": "Base64 encoding is trivially reversible by anyone without a key and offers zero confidentiality, whereas encryption requires a secret key to recover plaintext.",
+    "difficulty": "Easy",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "In RSA cryptography, why must raw textbook RSA (m^e mod n) never be used directly without padding schemes like OAEP or PSS?",
+    "options": [
+      "Textbook RSA only works on prime-length ASCII strings",
+      "Textbook RSA requires a 128-bit initialization vector",
+      "Textbook RSA is deterministic, malleable, and leaks information for small plaintexts or exponents",
+      "Padding makes RSA keys immune to Shor's algorithm"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without randomized padding like RSA-OAEP (encryption) or RSA-PSS (signatures), textbook RSA exhibits deterministic ciphertexts and homomorphic malleability.",
+    "difficulty": "Hard",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "Why do modern protocols prefer XChaCha20-Poly1305 over standard AES-GCM when randomly generated nonces must be used without a stateful counter?",
+    "options": [
+      "XChaCha20 does not verify message integrity",
+      "XChaCha20 uses a 192-bit nonce, making random nonce collision probability negligible compared to GCM's 96-bit nonce",
+      "AES-GCM cannot run on 64-bit CPUs",
+      "XChaCha20 uses asymmetric keys"
+    ],
+    "correctIndex": 1,
+    "explanation": "With a 96-bit random nonce, the birthday bound limits safe encryptions under one key; XChaCha20's extended 192-bit nonce makes random collisions practically impossible.",
+    "difficulty": "Hard",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "What is the 'birthday paradox' implication for a 128-bit cryptographic hash function?",
+    "options": [
+      "Finding a collision takes roughly 2^64 operations rather than 2^128",
+      "Preimage attacks succeed after 128 attempts",
+      "The hash output doubles in size every year",
+      "Two identical inputs produce different digests 50% of the time"
+    ],
+    "correctIndex": 0,
+    "explanation": "Due to the birthday bound, finding any two colliding inputs for an n-bit hash requires around 2^(n/2) evaluations, which is why 256-bit hashes (2^128 collision resistance) are standard.",
+    "difficulty": "Medium",
+    "topic": "Cryptography"
+  },
+  {
+    "questionText": "How does a stateful packet-filtering firewall improve upon a stateless packet filter?",
+    "options": [
+      "It decrypts all TLS traffic without certificates",
+      "It operates exclusively at Layer 1 of the OSI model",
+      "It replaces DNS resolution on client endpoints",
+      "It tracks active connection states (e.g., TCP handshake tables) so return traffic for established sessions is permitted dynamically"
+    ],
+    "correctIndex": 3,
+    "explanation": "A stateful firewall maintains a connection state table, distinguishing legitimate reply packets belonging to an established session from unsolicited inbound traffic.",
+    "difficulty": "Easy",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "What is the primary difference between an Intrusion Detection System (IDS) and an Intrusion Prevention System (IPS)?",
+    "options": [
+      "An IDS blocks packets inline, whereas an IPS only archives pcaps",
+      "An IDS inspects only Layer 2 frames, whereas an IPS inspects only Layer 7 HTTP",
+      "An IDS operates out-of-band to alert on suspicious traffic, whereas an IPS sits inline and can actively drop or block malicious packets",
+      "An IPS cannot detect signature-based attacks"
+    ],
+    "correctIndex": 2,
+    "explanation": "An IDS passively monitors mirrored traffic and raises alerts, while an IPS sits inline in the traffic path to automatically drop malicious flows.",
+    "difficulty": "Easy",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Which protocol provides cryptographic authentication of DNS records to prevent attackers from forging DNS responses in transit or cache?",
+    "options": [
+      "DHCP Snooping",
+      "DNSSEC",
+      "ARP Inspection",
+      "SNMPv1"
+    ],
+    "correctIndex": 1,
+    "explanation": "DNSSEC attaches digital signatures (RRSIG) and public keys (DNSKEY) to DNS zones, allowing resolvers to verify record authenticity and integrity.",
+    "difficulty": "Easy",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "How do DNS over HTTPS (DoH) and DNS over TLS (DoT) differ from DNSSEC in what they protect?",
+    "options": [
+      "DoH and DoT encrypt the DNS query/response channel between client and resolver, whereas DNSSEC signs records for authenticity without encrypting queries",
+      "DNSSEC encrypts DNS queries, while DoH removes the need for root servers",
+      "DoT only works for IPv6 networks",
+      "DoH and DoT replace authoritative name servers with peer-to-peer hashes"
+    ],
+    "correctIndex": 0,
+    "explanation": "DoH and DoT provide confidentiality and transit integrity between stub and recursive resolvers, while DNSSEC provides end-to-end cryptographic authenticity of DNS data.",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Which attack involves an adversary on the same LAN sending forged ARP replies to associate their MAC address with the default gateway's IP address?",
+    "options": [
+      "BGP Hijacking",
+      "SYN Flood",
+      "VLAN Hopping",
+      "ARP Spoofing (ARP Cache Poisoning)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because ARP is stateless and unauthenticated, hosts accept unsolicited ARP replies, enabling an attacker on the local broadcast domain to intercept traffic as an on-path adversary.",
+    "difficulty": "Easy",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Which managed switch security feature mitigates ARP spoofing by validating ARP packets against a trusted DHCP snooping binding table?",
+    "options": [
+      "PortFast",
+      "Spanning Tree Protocol",
+      "Dynamic ARP Inspection (DAI)",
+      "Link Aggregation (LACP)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dynamic ARP Inspection intercepts ARP packets on untrusted ports and drops any whose IP-to-MAC mapping fails validation against the DHCP snooping database.",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "In IPsec, what is the key difference between the Authentication Header (AH) and Encapsulating Security Payload (ESP) protocols?",
+    "options": [
+      "AH works only in tunnel mode, whereas ESP works only in transport mode",
+      "AH provides integrity/authentication without encryption, whereas ESP provides encryption and optional authentication",
+      "ESP uses asymmetric RSA for every packet payload",
+      "AH encrypts the TCP payload while leaving headers unauthenticated"
+    ],
+    "correctIndex": 1,
+    "explanation": "AH authenticates the IP payload and immutable IP header fields without encrypting data, whereas ESP encrypts the payload (and can provide integrity/authentication).",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Why does a TCP SYN flood exhaust server resources, and how do SYN cookies mitigate it?",
+    "options": [
+      "SYN floods fill the half-open connection backlog; SYN cookies encode connection state in the initial sequence number without allocating memory until the final ACK arrives",
+      "SYN floods fill disk space; SYN cookies compress log files",
+      "SYN floods exploit UDP port 53; SYN cookies block all UDP traffic",
+      "SYN floods corrupt TLS certificates; SYN cookies enforce HTTP/2"
+    ],
+    "correctIndex": 0,
+    "explanation": "SYN cookies allow a server to respond to SYN packets without storing half-open TCB state in memory, reconstructing the state only if the client completes the handshake with a valid ACK.",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "What is the core architectural principle of Zero Trust Network Architecture (ZTNA)?",
+    "options": [
+      "Trust all devices connected to the corporate office LAN implicitly",
+      "Route all internet traffic through a single legacy VPN concentrator",
+      "Disable all firewalls and rely solely on endpoint antivirus",
+      "Never trust implicitly based on network location; continuously authenticate and authorize every user, device, and workload per request"
+    ],
+    "correctIndex": 3,
+    "explanation": "Zero Trust eliminates implicit network-perimeter trust, enforcing explicit identity, device posture verification, least privilege, and micro-segmentation for every access request.",
+    "difficulty": "Easy",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Which standard provides port-based Network Access Control (NAC) on wired and wireless switches, authenticating devices via EAP and RADIUS before granting LAN access?",
+    "options": [
+      "IEEE 802.1Q",
+      "IEEE 802.3af",
+      "IEEE 802.1X",
+      "IEEE 802.11r"
+    ],
+    "correctIndex": 2,
+    "explanation": "IEEE 802.1X enforces authentication at the switch port or access point (authenticator) using an authentication server (RADIUS) before permitting traffic beyond EAPOL.",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Which type of firewall specifically inspects HTTP/HTTPS application-layer payloads to detect patterns like SQL injection, XSS, and protocol anomalies?",
+    "options": [
+      "Packet-filtering router",
+      "Web Application Firewall (WAF)",
+      "Circuit-level gateway",
+      "Network Address Translator"
+    ],
+    "correctIndex": 1,
+    "explanation": "A WAF operates at Layer 7 to parse HTTP requests, headers, cookies, and bodies, blocking web-specific exploits and rate-abuse patterns.",
+    "difficulty": "Easy",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Why is a DMZ (demilitarized zone) perimeter subnet used when hosting public-facing web servers?",
+    "options": [
+      "To isolate internet-accessible services from the internal corporate network so a compromised web host cannot directly reach internal databases",
+      "To eliminate the need for TLS certificates on web servers",
+      "To double the bandwidth of the ISP uplink",
+      "To allow employees to bypass MFA from home"
+    ],
+    "correctIndex": 0,
+    "explanation": "A DMZ segments publicly reachable hosts behind firewall rules restricting outbound and lateral connections into trusted internal subnets.",
+    "difficulty": "Easy",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "What makes UDP-based protocols like DNS, NTP, and Memcached attractive for Distributed Denial of Service (DDoS) amplification attacks?",
+    "options": [
+      "UDP enforces strict three-way handshakes that slow down routers",
+      "UDP packets carry built-in encryption keys",
+      "UDP packets automatically bypass all BGP filters",
+      "Stateless UDP allows IP source spoofing, and small requests can trigger disproportionately large responses sent to the victim's spoofed IP"
+    ],
+    "correctIndex": 3,
+    "explanation": "Attackers spoof the victim's source IP in small UDP queries; vulnerable reflectors send massive replies to the victim, amplifying traffic volume.",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Which BCP 38 / ingress filtering control helps ISPs and enterprise edge routers stop IP source-address spoofing used in amplification DDoS attacks?",
+    "options": [
+      "Split-horizon DNS",
+      "Port Address Translation (PAT)",
+      "Reverse Path Forwarding (uRPF)",
+      "TLS Session Tickets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unicast Reverse Path Forwarding checks whether an incoming packet's source IP is reachable via the interface on which it arrived, dropping spoofed packets.",
+    "difficulty": "Hard",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "How does WireGuard simplify VPN security compared to legacy IPsec/IKEv2 stacks?",
+    "options": [
+      "It removes encryption entirely in favor of plaintext GRE tunnels",
+      "It uses a compact codebase with modern opinionated cryptography (Noise protocol, Curve25519, ChaCha20-Poly1305) and Cryptokey Routing",
+      "It runs only over TCP port 443 to avoid UDP",
+      "It stores all peer keys inside public DNS TXT records"
+    ],
+    "correctIndex": 1,
+    "explanation": "WireGuard eliminates cipher-suite negotiation complexity by fixing modern cryptographic primitives and binding each peer's public key directly to allowed tunnel IPs.",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "What security mechanism prevents unauthorized autonomous systems from announcing IP prefixes they do not own via BGP?",
+    "options": [
+      "RPKI (Resource Public Key Infrastructure) with Route Origin Validation (ROV)",
+      "MPLS Traffic Engineering",
+      "OSPF Area 0 authentication",
+      "GRE Keepalives"
+    ],
+    "correctIndex": 0,
+    "explanation": "RPKI lets IP address holders sign Route Origin Authorizations (ROAs) mapping prefixes to authorized origin ASNs, allowing routers performing ROV to drop invalid BGP announcements.",
+    "difficulty": "Hard",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Why is enabling 'Port Security' (limiting learned MAC addresses per switch port) important in enterprise campus networks?",
+    "options": [
+      "It replaces the need for VLANs",
+      "It encrypts Ethernet frames with AES-256",
+      "It increases Ethernet frame MTU to 9000 bytes",
+      "It prevents CAM table overflow attacks and unauthorized switches/devices from plugging into wall jacks"
+    ],
+    "correctIndex": 3,
+    "explanation": "Limiting MAC addresses per port stops attackers from flooding the switch's CAM table (which can force the switch to fail open and broadcast frames like a hub).",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "In a double-tagging 802.1Q VLAN hopping attack, what misconfiguration allows an attacker's inner VLAN tag to reach a restricted VLAN?",
+    "options": [
+      "Using SSH instead of Telnet on the management interface",
+      "Enabling BPDU Guard on access ports",
+      "The attacker's access port is placed in the same native (untagged) VLAN used on the trunk link",
+      "Disabling CDP on trunk interfaces"
+    ],
+    "correctIndex": 2,
+    "explanation": "When an access port shares the trunk's native VLAN, the first switch strips the outer native VLAN tag and forwards the frame across the trunk with the attacker's inner tag intact.",
+    "difficulty": "Hard",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "What is network micro-segmentation primarily designed to prevent after an attacker compromises a single workload?",
+    "options": [
+      "Initial phishing emails reaching employee inboxes",
+      "Unrestricted east-west lateral movement across internal hosts and services",
+      "Physical theft of datacenter hard drives",
+      "Domain name expiration"
+    ],
+    "correctIndex": 1,
+    "explanation": "Micro-segmentation enforces granular workload-to-workload policies (even within the same subnet), severely limiting lateral movement after a breach.",
+    "difficulty": "Easy",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Which protocol is commonly exploited by default if left on SNMPv1 or SNMPv2c with weak 'public'/'private' community strings?",
+    "options": [
+      "Network device monitoring and configuration management",
+      "File sharing over SMB",
+      "Database replication",
+      "Time synchronization"
+    ],
+    "correctIndex": 0,
+    "explanation": "SNMPv1/v2c transmit community strings in cleartext without strong encryption or per-user auth; SNMPv3 adds authentication and AES encryption.",
+    "difficulty": "Easy",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "What is the security risk of split-tunneling on a corporate remote-access VPN?",
+    "options": [
+      "It forces all personal traffic through corporate proxies, overloading bandwidth",
+      "It prevents TLS certificates from validating",
+      "It disables IPv4 routing on the endpoint",
+      "Because non-corporate traffic exits directly to the local ISP, an infected endpoint can bridge threats between the untrusted internet and the corporate intranet, bypassing corporate egress inspection"
+    ],
+    "correctIndex": 3,
+    "explanation": "Split tunneling allows simultaneous access to untrusted local/internet networks and the internal VPN, bypassing centralized DNS filtering, DLP, and firewall visibility.",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "When configuring an IPsec site-to-site VPN behind a NAT router, why is NAT Traversal (NAT-T, UDP port 4500) needed?",
+    "options": [
+      "IPsec cannot carry TCP traffic without port 4500",
+      "UDP 4500 automatically generates RSA keys",
+      "Native ESP packets (IP protocol 50) have no TCP/UDP port numbers for PAT routers to multiplex, and NAT breaks AH header checksums",
+      "NAT-T disables IKE Phase 1 authentication"
+    ],
+    "correctIndex": 2,
+    "explanation": "NAT-T encapsulates ESP packets inside UDP port 4500 so Port Address Translation devices can track sessions and rewrite outer headers without invalidating inner protections.",
+    "difficulty": "Hard",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Why does disabling SMBv1 across internal networks dramatically reduce worm propagation risk (such as WannaCry)?",
+    "options": [
+      "SMBv1 transmits traffic over unencrypted ICMP",
+      "SMBv1 lacks modern security features and suffered from critical remote code execution flaws like EternalBlue",
+      "SMBv1 forces all users to become local administrators",
+      "SMBv1 disables Windows Defender automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "SMBv1 is an obsolete protocol vulnerable to severe exploits such as EternalBlue; modern SMBv3 supports encryption, pre-authentication integrity, and signing.",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Which DNS record type helps prevent email spoofing by specifying which mail servers are authorized to send mail for a domain?",
+    "options": [
+      "SPF (Sender Policy Framework) TXT record",
+      "SRV record",
+      "PTR record",
+      "CNAME record"
+    ],
+    "correctIndex": 0,
+    "explanation": "SPF publishes authorized sending IP ranges in a DNS TXT record, working alongside DKIM (cryptographic signing) and DMARC (alignment and policy enforcement).",
+    "difficulty": "Medium",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "In a service mesh (e.g., Istio or Linkerd) running in Kubernetes, how is pod-to-pod traffic authenticated and encrypted transparently?",
+    "options": [
+      "By placing every pod on a separate physical switch",
+      "Through ARP inspection on the container bridge",
+      "By storing shared AES keys in Kubernetes ConfigMaps",
+      "Through sidecar proxies enforcing automatic mutual TLS (mTLS) with SPIFFE workload identities"
+    ],
+    "correctIndex": 3,
+    "explanation": "Service meshes inject sidecar proxies that automatically provision short-lived X.509 SPIFFE certificates and enforce mTLS between microservices.",
+    "difficulty": "Hard",
+    "topic": "Network Security"
+  },
+  {
+    "questionText": "Which three factor categories define true Multi-Factor Authentication (MFA)?",
+    "options": [
+      "Password, security question, and PIN",
+      "Username, email address, and CAPTCHA",
+      "Something you know (knowledge), something you have (possession), and something you are (inherence)",
+      "IP address, browser user-agent, and TLS version"
+    ],
+    "correctIndex": 2,
+    "explanation": "True MFA requires at least two independent factor categories—for example, a password (knowledge) plus a hardware security key (possession) or biometric (inherence).",
+    "difficulty": "Easy",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "Why is FIDO2 / WebAuthn (passkeys or hardware security keys) resistant to Adversary-in-the-Middle (AiTM) phishing proxies compared to SMS or TOTP codes?",
+    "options": [
+      "WebAuthn keys expire every 5 seconds",
+      "The authenticator cryptographically binds the challenge signature to the exact TLS origin (RP ID) verified by the browser",
+      "WebAuthn sends OTP codes over encrypted DNS",
+      "WebAuthn disables cookies on all domains"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because the client browser supplies the true origin (Relying Party ID) to the authenticator, a credential registered for example.com will not produce a valid signature on evil-example.com.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "In OAuth 2.0, why is Proof Key for Code Exchange (PKCE) mandatory for public clients like mobile apps and single-page applications (and recommended for all clients)?",
+    "options": [
+      "It prevents authorization code interception attacks by binding the token exchange to a cryptographic code_verifier held only by the initiating client",
+      "It encrypts the user's password inside the browser URL",
+      "It replaces HTTPS with Base64 encoding",
+      "It eliminates the need for redirect URIs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Even if an attacker intercepts an authorization code via a malicious custom URL scheme or browser history, they cannot exchange it for tokens without the original code_verifier.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "What is the primary distinction between OAuth 2.0 and OpenID Connect (OIDC)?",
+    "options": [
+      "OIDC cannot work with HTTPS",
+      "OIDC uses XML assertions, whereas OAuth 2.0 uses binary Kerberos tickets",
+      "OAuth 2.0 is only for enterprise SSO, whereas OIDC is only for APIs",
+      "OAuth 2.0 is an authorization delegation framework (access tokens), whereas OIDC adds an authentication layer on top of OAuth 2.0 (ID tokens)"
+    ],
+    "correctIndex": 3,
+    "explanation": "OAuth 2.0 delegates scoped API access without standardizing user identity proof; OpenID Connect builds on OAuth 2.0 by introducing signed JWT ID tokens and UserInfo endpoints for authentication.",
+    "difficulty": "Easy",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "Why should a relying application never trust an OAuth 2.0 access token directly as proof of user login without OIDC or proper validation?",
+    "options": [
+      "Access tokens are always unencrypted plaintext passwords",
+      "Access tokens cannot expire",
+      "Access tokens are meant for resource servers (APIs), may be opaque to the client, and lack standardized audience/nonce guarantees for client login",
+      "Access tokens are only valid for GET requests"
+    ],
+    "correctIndex": 2,
+    "explanation": "In OAuth 2.0, access tokens authorize API calls and are targeted at resource servers; OIDC ID tokens are specifically signed for the client with aud, iss, and nonce claims proving authentication.",
+    "difficulty": "Hard",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "Which cookie attribute prevents client-side JavaScript (such as an XSS payload) from reading a session cookie via document.cookie?",
+    "options": [
+      "Secure",
+      "HttpOnly",
+      "SameSite=Lax",
+      "Max-Age"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setting the HttpOnly flag ensures the browser transmits the cookie on HTTP requests while hiding it from JavaScript DOM APIs.",
+    "difficulty": "Easy",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "What is a Session Fixation attack, and how is it prevented?",
+    "options": [
+      "An attacker forces a known session ID onto a victim before login; prevented by regenerating a fresh session ID upon authentication",
+      "An attacker floods the server with cookies; prevented by disabling HTTPS",
+      "An attacker guesses sequential user IDs; prevented by using JWTs with alg=none",
+      "An attacker steals cookies via Wi-Fi; prevented by setting Path=/"
+    ],
+    "correctIndex": 0,
+    "explanation": "If a server reuses a pre-login session identifier after authentication, an attacker who planted that ID gains access; rotating the session ID on every privilege change defeats it.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "In Role-Based Access Control (RBAC) vs Attribute-Based Access Control (ABAC), when is ABAC particularly advantageous?",
+    "options": [
+      "When permissions depend solely on static job titles",
+      "When eliminating all identity providers",
+      "When the system has fewer than three users",
+      "When access decisions depend on dynamic contextual attributes such as resource owner, time of day, device compliance, or data classification"
+    ],
+    "correctIndex": 3,
+    "explanation": "ABAC evaluates policies over rich user, resource, action, and environment attributes, avoiding 'role explosion' when complex conditional rules are needed.",
+    "difficulty": "Easy",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "In a JWT (JSON Web Token) using HS256 or RS256, what happens if a server fails to enforce an expected signature algorithm allowlist and honors the token header's 'alg' field?",
+    "options": [
+      "The token automatically upgrades to AES-GCM",
+      "The JWT expiration claim (exp) is ignored by the browser",
+      "An attacker may exploit 'alg: none' bypasses or RS256-to-HS256 algorithm confusion using the server's public key as an HMAC secret",
+      "The JSON payload becomes encrypted"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trusting the untrusted JWT header's alg claim allows algorithm confusion attacks; servers must explicitly pin the expected verification algorithm and key type.",
+    "difficulty": "Hard",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "What does the Principle of Least Privilege (PoLP) mandate in Identity and Access Management?",
+    "options": [
+      "Every user receives admin rights temporarily during onboarding",
+      "Users, services, and processes are granted only the minimum permissions and duration required to perform their intended tasks",
+      "Passwords must never expire for service accounts",
+      "All microservices share a single database superuser role"
+    ],
+    "correctIndex": 1,
+    "explanation": "Least privilege minimizes blast radius by ensuring compromised identities or services cannot access unrelated data or perform unnecessary privileged actions.",
+    "difficulty": "Easy",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "Which OAuth 2.0 parameter binds an authorization request to the client's browser session to defend against login CSRF attacks?",
+    "options": [
+      "state",
+      "grant_type",
+      "scope",
+      "aud"
+    ],
+    "correctIndex": 0,
+    "explanation": "The state parameter carries an unguessable per-session value validated upon callback, ensuring the authorization response corresponds to a request initiated by that user's browser.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "In Kerberos authentication, what is the role of the Ticket Granting Ticket (TGT)?",
+    "options": [
+      "It directly grants root SSH access to all domain controllers",
+      "It acts as an SSL/TLS root certificate",
+      "It stores plaintext passwords in Active Directory",
+      "It proves the user authenticated to the Authentication Server so they can request Service Tickets from the TGS without re-entering their password"
+    ],
+    "correctIndex": 3,
+    "explanation": "After initial authentication with the AS, the client receives an encrypted TGT used to obtain short-lived Service Tickets for individual resources via the Ticket Granting Server.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "Why is SMS-based One-Time Passcode (OTP) delivery considered weaker than authenticator apps (TOTP) or hardware keys?",
+    "options": [
+      "SMS messages are always longer than 6 digits",
+      "SMS codes do not expire",
+      "SMS is vulnerable to SIM-swapping, SS7 interception, and social engineering of mobile carriers",
+      "SMS requires Bluetooth pairing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Carriers can be socially engineered into porting a victim's phone number (SIM swap), and cellular signaling lacks end-to-end cryptographic protection.",
+    "difficulty": "Easy",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "In SAML 2.0, what is an 'XML Signature Wrapping' (XSW) attack attempting to exploit?",
+    "options": [
+      "Slow network speeds on IdP servers",
+      "A mismatch between the XML element verified by the signature validator and the unsigned assertion element consumed by the application parser",
+      "Weak SHA-256 hashing of passwords",
+      "Unencrypted HTTP cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "In XSW, an attacker keeps a legitimately signed assertion element in the XML document while injecting a forged unsigned assertion elsewhere that the Service Provider processes.",
+    "difficulty": "Hard",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "What is Just-In-Time (JIT) Privileged Access Management (PAM)?",
+    "options": [
+      "Granting elevated privileges only on demand for a bounded, audited time window after approval/MFA, then automatically revoking them",
+      "Keeping permanent Domain Admin credentials cached in memory",
+      "Allowing developers to push directly to production without code review",
+      "Disabling audit logging during maintenance windows"
+    ],
+    "correctIndex": 0,
+    "explanation": "JIT PAM eliminates standing privileged access, shrinking the window of opportunity for credential theft and lateral escalation.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "Why is OAuth 2.0's Implicit Flow (response_type=token) deprecated in OAuth 2.1?",
+    "options": [
+      "It cannot issue refresh tokens over TLS 1.3",
+      "It requires a client secret inside mobile binaries",
+      "It only supports SAML assertions",
+      "It exposes access tokens directly in the browser URL fragment, risking leakage via browser history, Referer headers, and malicious scripts"
+    ],
+    "correctIndex": 3,
+    "explanation": "Returning access tokens in the URL fragment increases exposure risks and lacks sender/PKCE binding; OAuth 2.1 mandates Authorization Code Flow with PKCE instead.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "What security mechanism mitigates the risk of a stolen OAuth 2.0 refresh token being reused silently by an attacker?",
+    "options": [
+      "Setting refresh token TTL to 10 years",
+      "Storing refresh tokens in localStorage without TLS",
+      "Refresh Token Rotation with reuse detection (invalidating the entire token family if an old rotated token is replayed)",
+      "Removing the client_id check on the token endpoint"
+    ],
+    "correctIndex": 2,
+    "explanation": "With refresh token rotation and reuse detection, each refresh issues a new token and invalidates the prior one; if a previously used token is replayed, the authorization server revokes the session.",
+    "difficulty": "Hard",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "Which practice prevents credential stuffing attacks most effectively across consumer web applications?",
+    "options": [
+      "Requiring users to change passwords every 30 days using predictable patterns",
+      "Enforcing MFA, checking passwords against breached-password lists, and applying anomalous IP/device rate limiting",
+      "Forbidding passwords longer than 12 characters",
+      "Disabling password reset emails"
+    ],
+    "correctIndex": 1,
+    "explanation": "Credential stuffing replays leaked username/password pairs from other breaches; breached-password screening, rate-limiting/bot detection, and MFA neutralize reused credentials.",
+    "difficulty": "Easy",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "In Relationship-Based Access Control (ReBAC), modeled after systems like Google Zanzibar, how are authorization decisions determined?",
+    "options": [
+      "By traversing a graph of relationships between subjects and objects (e.g., user -> member_of -> group -> editor_of -> document)",
+      "By comparing IP subnets against static CIDR tables",
+      "By hashing user emails with MD5",
+      "By checking only the HTTP User-Agent header"
+    ],
+    "correctIndex": 0,
+    "explanation": "ReBAC models permissions as relationships in an authorization graph, making hierarchical and shared-resource permissions (like folders and teams) clean and expressive.",
+    "difficulty": "Hard",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "What is the security purpose of an 'aud' (audience) claim validation when an API validates a JWT?",
+    "options": [
+      "It reveals the database primary key of the signing certificate",
+      "It compresses the JSON payload",
+      "It verifies the user's geolocation",
+      "It ensures the token was issued specifically for this API and prevents a token obtained for Service A from being replayed against Service B"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without checking the aud claim, a valid JWT issued by the same identity provider for a low-privilege service could be accepted by another service trusting the same issuer.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "Why is Separation of Duties (SoD) critical in sensitive enterprise IAM workflows such as financial payouts or production deployments?",
+    "options": [
+      "It speeds up database queries by splitting tables",
+      "It forces all engineers to use the same shared admin account",
+      "It ensures no single identity can both initiate and approve a critical action, reducing fraud and insider risk",
+      "It eliminates the need for audit logs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Separation of Duties distributes high-risk steps across independent roles or individuals so a single compromised account cannot unilaterally execute sensitive transactions.",
+    "difficulty": "Easy",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "How does 'MFA Fatigue' (push bombing) work, and how does 'Number Matching' counter it?",
+    "options": [
+      "Attackers jam Bluetooth signals; Number Matching switches to SMS",
+      "Attackers flood users with push approvals hoping they tap Approve by mistake; Number Matching requires entering a code displayed on the login screen into the authenticator app",
+      "Attackers guess 4-digit PINs; Number Matching locks the phone after 1 attempt",
+      "Attackers steal backup codes from email; Number Matching disables TOTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Number Matching proves the user is actively looking at the login session and prevents accidental one-tap approvals caused by repeated push notifications.",
+    "difficulty": "Easy",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "In OIDC, what is the role of the 'nonce' parameter in an authentication request?",
+    "options": [
+      "To bind the client's request to the returned ID token and prevent token replay attacks",
+      "To encrypt the client_secret in transit",
+      "To specify which database table holds user profiles",
+      "To bypass user consent prompts"
+    ],
+    "correctIndex": 0,
+    "explanation": "The identity provider embeds the client's nonce into the signed ID token; the client verifies it matches the value stored in its session to defeat replay.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "What risk arises from using long-lived static API keys for server-to-server cloud workloads instead of short-lived workload identity federation?",
+    "options": [
+      "Static keys cannot be transmitted over TLS",
+      "Static keys disable DNS resolution",
+      "Workload federation forces human MFA on every HTTP call",
+      "If leaked in git repositories or logs, static keys grant persistent access until manually rotated, whereas workload federation issues short-lived auto-rotated tokens"
+    ],
+    "correctIndex": 3,
+    "explanation": "Workload identity federation (e.g., OIDC tokens exchanged for temporary STS credentials) eliminates hardcoded long-lived secrets that remain dangerous if leaked.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "Why is 'Account Enumeration' on login, registration, and password-reset endpoints a security concern?",
+    "options": [
+      "It automatically locks out administrators",
+      "It slows down SQL queries on indexed email columns",
+      "Distinct responses ('Unknown email' vs 'Incorrect password') let attackers harvest valid accounts for targeted phishing and credential stuffing",
+      "It breaks browser password managers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Returning generic, uniform messages (e.g., 'Invalid credentials' or 'If an account exists, an email was sent') with consistent response times prevents account discovery.",
+    "difficulty": "Medium",
+    "topic": "Authentication & IAM"
+  },
+  {
+    "questionText": "In TLS 1.3, how many network round-trips are required for a standard full handshake before the client can send encrypted application data?",
+    "options": [
+      "3 round-trips (3-RTT)",
+      "1 round-trip (1-RTT)",
+      "2 round-trips (2-RTT)",
+      "4 round-trips (4-RTT)"
+    ],
+    "correctIndex": 1,
+    "explanation": "TLS 1.3 streamlined the handshake by sending key shares in the initial ClientHello, completing a full handshake in 1-RTT compared to 2-RTT in TLS 1.2.",
+    "difficulty": "Easy",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Which key exchange mechanism was removed in TLS 1.3 because it lacked Perfect Forward Secrecy?",
+    "options": [
+      "Static RSA key transport",
+      "Ephemeral Finite-Field Diffie-Hellman (DHE)",
+      "ECDHE over X25519",
+      "ECDHE over P-256"
+    ],
+    "correctIndex": 0,
+    "explanation": "TLS 1.3 removed static RSA key exchange so that every session must use ephemeral Diffie-Hellman (ECDHE/DHE) for Perfect Forward Secrecy.",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "What is the security trade-off of enabling TLS 1.3 0-RTT Early Data?",
+    "options": [
+      "It disables certificate verification",
+      "It falls back to RC4 encryption",
+      "It forces all traffic onto UDP port 80",
+      "Early data sent in the first flight lacks forward secrecy and is vulnerable to replay attacks"
+    ],
+    "correctIndex": 3,
+    "explanation": "TLS 1.3 0-RTT allows sending data with the first ClientHello using a PSK, but an attacker can replay that initial packet; therefore, 0-RTT must only be permitted for strictly idempotent operations.",
+    "difficulty": "Hard",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "In a Public Key Infrastructure (PKI), what is the primary purpose of an Intermediate Certificate Authority (CA)?",
+    "options": [
+      "To replace TLS encryption with symmetric keys",
+      "To act as a browser plugin for DNSSEC",
+      "To keep the Root CA private key offline while issuing end-entity leaf certificates, limiting the blast radius if an intermediate key is compromised",
+      "To convert X.509 certificates into JSON Web Tokens"
+    ],
+    "correctIndex": 2,
+    "explanation": "Intermediate CAs shield the Root CA offline; if an intermediate CA is compromised, it can be revoked without replacing root certificates embedded in every OS and browser trust store.",
+    "difficulty": "Easy",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "How does OCSP Stapling improve upon traditional Online Certificate Status Protocol (OCSP) checks?",
+    "options": [
+      "The client skips checking certificate revocation entirely",
+      "The web server fetches and caches a CA-signed OCSP response and attaches ('staples') it directly to the TLS handshake, improving privacy and latency",
+      "Revocation lists are embedded inside HTTP cookies",
+      "It requires browsers to query the CA synchronously over unencrypted HTTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "OCSP Stapling eliminates the client's direct query to the CA during TLS negotiation, preventing CA tracking of user browsing while avoiding third-party lookup delays.",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Which HTTP response header instructs browsers to communicate with a domain exclusively over HTTPS for a specified duration, mitigating SSL-stripping attacks?",
+    "options": [
+      "Strict-Transport-Security (HSTS)",
+      "Content-Security-Policy",
+      "Access-Control-Allow-Origin",
+      "X-Content-Type-Options"
+    ],
+    "correctIndex": 0,
+    "explanation": "HSTS enforces HTTPS for subsequent connections to the domain (and optionally subdomains via includeSubDomains) and blocks click-through certificate warnings.",
+    "difficulty": "Easy",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "What problem does Certificate Transparency (CT) solve in the global Web PKI?",
+    "options": [
+      "It speeds up RSA key generation on mobile devices",
+      "It compresses X.509 extensions to fit inside UDP packets",
+      "It encrypts TLS SNI hostnames automatically",
+      "It requires CAs to publish issued certificates to public, append-only logs so domain owners can detect misissued or rogue certificates"
+    ],
+    "correctIndex": 3,
+    "explanation": "Certificate Transparency provides public cryptographic auditability of all publicly trusted certificates via Signed Certificate Timestamps (SCTs) and append-only Merkle tree logs.",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "In mutual TLS (mTLS), how does authentication differ from standard one-way HTTPS?",
+    "options": [
+      "Both the client and server skip certificate validation",
+      "Only the client presents a certificate while the server stays anonymous",
+      "Both the server and the client present X.509 certificates and prove possession of their respective private keys during the handshake",
+      "Passwords are sent inside the TLS ClientHello"
+    ],
+    "correctIndex": 2,
+    "explanation": "Standard TLS authenticates only the server to the client, whereas mTLS requires the client to also present a valid certificate and CertificateVerify signature.",
+    "difficulty": "Easy",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Why is the Subject Alternative Name (SAN) extension required on modern TLS server certificates instead of relying solely on the Common Name (CN)?",
+    "options": [
+      "The Common Name field cannot hold domain names longer than 8 characters",
+      "Modern browsers and RFC 2818/6125 require hostnames and IP addresses to be matched against SAN entries and reject CN-only certificates",
+      "SAN entries store the server's private key",
+      "CN fields are only valid for email S/MIME certificates"
+    ],
+    "correctIndex": 1,
+    "explanation": "Contemporary TLS clients (Chrome, Firefox, Go, OpenSSL/OS stacks) validate domain identity via SAN extensions and ignore or reject legacy CN-only matches.",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "What is the purpose of a DNS CAA (Certification Authority Authorization) record?",
+    "options": [
+      "To specify which CAs are permitted to issue SSL/TLS certificates for that domain",
+      "To publish a domain's TLS session ticket keys",
+      "To redirect HTTP port 80 requests to port 443",
+      "To store intermediate CA certificates in DNS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Compliant Certificate Authorities must check a domain's CAA DNS records before issuing a certificate and refuse issuance if they are not listed.",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Why do security teams strongly discourage turning off TLS certificate verification (e.g., rejectUnauthorized: false or curl -k) even on internal API calls?",
+    "options": [
+      "It slows down AES encryption by 50%",
+      "It disables TLS compression",
+      "It converts HTTPS into plaintext FTP",
+      "Without verifying the certificate chain and hostname, an on-path attacker can intercept and decrypt traffic using any self-signed certificate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Encryption without authentication is vulnerable to trivial Adversary-in-the-Middle attacks; clients must verify both CA trust and hostname identity.",
+    "difficulty": "Easy",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Which field in an X.509 certificate constrains whether a certificate is permitted to sign other certificates (as a CA) versus acting only as a leaf certificate?",
+    "options": [
+      "Serial Number",
+      "Subject Key Identifier",
+      "Basic Constraints (CA:TRUE vs CA:FALSE)",
+      "Signature Algorithm"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Basic Constraints extension specifies cA=TRUE for CA certificates (with an optional pathLenConstraint) and cA=FALSE for end-entity certificates, preventing leaf certs from signing rogue certs.",
+    "difficulty": "Hard",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "What privacy gap exists with traditional TLS Server Name Indication (SNI), and how does Encrypted ClientHello (ECH) address it?",
+    "options": [
+      "SNI leaks the client's password; ECH hashes passwords",
+      "Traditional SNI sends the target hostname in plaintext during ClientHello; ECH encrypts the inner ClientHello (including SNI) using a public key published via DNS HTTPS records",
+      "SNI exposes the server's private key; ECH rotates RSA keys every packet",
+      "SNI prevents CDN caching; ECH disables TLS 1.3"
+    ],
+    "correctIndex": 1,
+    "explanation": "Passive network observers can see which domain a user connects to via plaintext SNI; ECH encrypts the sensitive handshake metadata under a DNS-distributed HPKE key.",
+    "difficulty": "Hard",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Why did browsers deprecate HTTP Public Key Pinning (HPKP) in favor of Certificate Transparency and CAA?",
+    "options": [
+      "Misconfigured or attacker-abused HPKP pins could permanently lock users out of a website ('suicide pinning') until the max-age expired",
+      "HPKP broke RSA signatures",
+      "HPKP only worked on localhost",
+      "HPKP encrypted HTML responses twice"
+    ],
+    "correctIndex": 0,
+    "explanation": "If a site rotated keys unexpectedly or an attacker injected a rogue HPKP header, visitors were locked out for months; CAA and Certificate Transparency offer safer CA oversight.",
+    "difficulty": "Hard",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "What happens during the TLS 1.2 or 1.3 'CertificateVerify' step?",
+    "options": [
+      "The client downloads the CA root certificate from the server",
+      "The server compresses the certificate chain with gzip",
+      "The browser checks the user's OS firewall rules",
+      "The server (or client in mTLS) signs a hash of the handshake transcript with its private key to prove it actually owns the certificate's public key"
+    ],
+    "correctIndex": 3,
+    "explanation": "Anyone can send a public X.509 certificate; the CertificateVerify signature proves real-time possession of the corresponding private key bound to that handshake.",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Which class of cipher suites is exclusively permitted in TLS 1.3?",
+    "options": [
+      "CBC-mode ciphers with HMAC-SHA1",
+      "RC4 stream ciphers",
+      "AEAD (Authenticated Encryption with Associated Data) ciphers such as AES-GCM and ChaCha20-Poly1305",
+      "DES and 3DES ciphers"
+    ],
+    "correctIndex": 2,
+    "explanation": "TLS 1.3 eliminated legacy CBC, RC4, 3DES, and export ciphers, mandating modern AEAD suites that combine confidentiality and integrity.",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "What is the role of a Certificate Signing Request (CSR) when obtaining a TLS certificate?",
+    "options": [
+      "It transfers the applicant's private key to the CA for safekeeping",
+      "It contains the applicant's public key, identity attributes (CN/SAN), and a self-signature proving private key possession without ever revealing the private key",
+      "It revokes an expired root certificate",
+      "It configures NGINX virtual hosts automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "A CSR lets a CA verify the requester's public key and requested SANs while keeping the private key strictly on the requester's server or HSM.",
+    "difficulty": "Easy",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Why is TLS 1.0 and TLS 1.1 deprecated across modern compliance standards (PCI DSS, browsers)?",
+    "options": [
+      "They rely on weak cryptographic primitives (SHA-1/MD5 transcript hashing, vulnerable CBC padding, lack of AEAD) and legacy attack surfaces like BEAST and POODLE",
+      "They cannot run over TCP port 443",
+      "They do not support domain names",
+      "They require 4096-bit RSA keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "TLS 1.0/1.1 lack AEAD ciphers and depend on weak hashes and CBC constructions susceptible to padding and protocol downgrade attacks.",
+    "difficulty": "Easy",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "When automating certificate issuance via ACME (e.g., Let's Encrypt), how does the HTTP-01 challenge prove domain control?",
+    "options": [
+      "The domain owner emails a signed PDF to the CA",
+      "The CA queries WHOIS privacy records",
+      "The client uploads its TLS private key to the CA",
+      "The CA verifies a token placed at http://<domain>/.well-known/acme-challenge/<token> combined with the client's ACME account key thumbprint"
+    ],
+    "correctIndex": 3,
+    "explanation": "ACME HTTP-01 verifies that the requester controls the web server answering for the domain by retrieving a unique challenge token signed/bound to the ACME account key.",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "How does a Hardware Security Module (HSM) strengthen PKI Root and Intermediate CA security?",
+    "options": [
+      "It removes the need for certificate expiration dates",
+      "It automatically publishes private keys to Certificate Transparency logs",
+      "It stores CA private keys in tamper-resistant hardware where signing operations occur internally and private keys cannot be exported in plaintext",
+      "It converts symmetric AES keys into X.509 certificates"
+    ],
+    "correctIndex": 2,
+    "explanation": "HSMs protect high-value CA private keys inside hardened cryptographic hardware, ensuring keys are non-exportable and operations are strictly audited.",
+    "difficulty": "Easy",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Why are Certificate Revocation Lists (CRLs) problematic at massive scale compared to short-lived certificates or OCSP?",
+    "options": [
+      "CRLs cannot list more than 10 certificates",
+      "CRLs must be downloaded in full by clients, growing huge when many certificates are revoked and introducing caching staleness",
+      "CRLs expose the CA's private key",
+      "CRLs only work over FTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "A CRL enumerates all revoked serial numbers for a CA; large CRL files consume bandwidth and latency, motivating OCSP stapling, CRLite, and shorter certificate lifetimes (e.g., 47-90 days).",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "What is the purpose of TLS ALPN (Application-Layer Protocol Negotiation)?",
+    "options": [
+      "To negotiate application protocols such as HTTP/2 (h2) or HTTP/1.1 inside the TLS handshake without extra round-trips",
+      "To compress DNS responses",
+      "To replace OAuth 2.0 scopes",
+      "To bypass corporate firewalls by spoofing MAC addresses"
+    ],
+    "correctIndex": 0,
+    "explanation": "ALPN lets the client and server agree on the upper-layer protocol (like h2, http/1.1, or mqtt) during the TLS handshake itself.",
+    "difficulty": "Medium",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "In TLS 1.2, why was TLS_FALLBACK_SCSV introduced alongside removing SSLv3?",
+    "options": [
+      "To allow faster resumption without cookies",
+      "To encrypt OCSP responses",
+      "To enable wildcard certificates across multiple TLDs",
+      "To detect and block active protocol downgrade attacks where an attacker forces a client to retry with an older, weaker TLS/SSL version"
+    ],
+    "correctIndex": 3,
+    "explanation": "TLS_FALLBACK_SCSV signals to the server that the client is intentionally downgrading; if the server supports a higher version, it rejects the handshake, stopping POODLE-style downgrade attacks.",
+    "difficulty": "Hard",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "Which X.509 Key Usage / Extended Key Usage (EKU) prevents a certificate issued for a web server from being abused to sign executable code?",
+    "options": [
+      "Subject Alternative Name",
+      "CRL Distribution Points",
+      "Extended Key Usage (e.g., id-kp-serverAuth vs id-kp-codeSigning)",
+      "Authority Information Access"
+    ],
+    "correctIndex": 2,
+    "explanation": "Extended Key Usage restricts the specific purposes for which a public key may be trusted, isolating TLS server authentication from client auth, email, or code signing.",
+    "difficulty": "Hard",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "What risk arises if two servers share TLS Session Ticket Encryption Keys (STEK) without frequent rotation?",
+    "options": [
+      "Clients cannot use TLS 1.3",
+      "Forward secrecy is undermined, because compromising the static STEK allows decrypting past captured sessions resumed with those tickets",
+      "Browsers reject the server's SAN list",
+      "Certificates expire prematurely"
+    ],
+    "correctIndex": 1,
+    "explanation": "TLS session tickets encrypt resumption state under the server's STEK; if a long-lived STEK is never rotated and later stolen, past recorded resumed sessions can be decrypted.",
+    "difficulty": "Hard",
+    "topic": "TLS & PKI"
+  },
+  {
+    "questionText": "How does Stored Cross-Site Scripting (XSS) differ from Reflected XSS?",
+    "options": [
+      "Stored XSS persists malicious input in the application's database and serves it to subsequent visitors, whereas Reflected XSS bounces payload from an immediate request (e.g., URL parameter)",
+      "Stored XSS runs only in Node.js backends, while Reflected XSS runs in browsers",
+      "Reflected XSS requires admin privileges, while Stored XSS does not",
+      "Stored XSS cannot steal cookies or tokens"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stored (persistent) XSS saves the untrusted payload on the server (e.g., comments or profiles) so every viewer executes it, whereas Reflected XSS requires tricking a victim into clicking a crafted link.",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Why is context-aware output encoding (HTML body vs attribute vs JavaScript string vs URL) essential for preventing XSS?",
+    "options": [
+      "Browsers strip all angle brackets inside <script> tags",
+      "HTML entity encoding automatically prevents SQL injection",
+      "JavaScript contexts only execute uppercase characters",
+      "Different HTML/JS contexts interpret different characters as executable control syntax"
+    ],
+    "correctIndex": 3,
+    "explanation": "HTML entity encoding (&lt; &gt;) stops tag injection in HTML body text, but inside an unquoted attribute or inline <script> block, quotes, spaces, or backticks still allow code execution.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Which Content-Security-Policy (CSP) directive is most effective at blocking inline script execution from injected XSS payloads?",
+    "options": [
+      "script-src 'unsafe-inline'",
+      "img-src *",
+      "script-src 'self' with cryptographic nonces (e.g., 'nonce-<random>') and strict-dynamic, omitting 'unsafe-inline'",
+      "default-src http:"
+    ],
+    "correctIndex": 2,
+    "explanation": "Omitting 'unsafe-inline' and authorizing legitimate scripts with per-response cryptographic nonces prevents injected inline <script> tags or event handlers from executing.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "What makes DOM-based XSS distinct from traditional server-rendered Reflected XSS?",
+    "options": [
+      "DOM-based XSS only occurs on HTTP/1.0 servers",
+      "The vulnerability occurs purely in client-side JavaScript reading untrusted sources (like location.hash) and writing to unsafe sinks (like innerHTML) without server reflection",
+      "DOM-based XSS bypasses TLS encryption",
+      "DOM-based XSS requires a SQL database"
+    ],
+    "correctIndex": 1,
+    "explanation": "In DOM-based XSS, the malicious payload may never even reach the server (e.g., via URL fragments); client-side scripts directly pass tainted data into dangerous DOM sinks.",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "How does a Cross-Site Request Forgery (CSRF) attack abuse browser behavior?",
+    "options": [
+      "By causing an authenticated victim's browser to automatically attach session cookies to a forged cross-site state-changing request",
+      "By reading cross-origin responses via XMLHttpRequest",
+      "By exploiting buffer overflows in the browser's CSS parser",
+      "By stealing passwords from /etc/shadow"
+    ],
+    "correctIndex": 0,
+    "explanation": "Browsers automatically include cookies on cross-origin form submissions or requests unless restricted, allowing a malicious site to trigger unwanted actions as the logged-in user.",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Which combination provides defense-in-depth against CSRF on state-changing endpoints?",
+    "options": [
+      "Using GET requests for state changes and disabling CORS",
+      "Increasing the session timeout to 30 days",
+      "Base64-encoding the cookie value",
+      "SameSite=Lax/Strict session cookies combined with unguessable per-session anti-CSRF tokens (or custom headers verified server-side)"
+    ],
+    "correctIndex": 3,
+    "explanation": "SameSite cookies block cross-site cookie transmission for most/all cross-origin requests, while anti-CSRF tokens ensure requests originate from the application's own pages.",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Why is configuring 'Access-Control-Allow-Origin: *' together with 'Access-Control-Allow-Credentials: true' rejected by browsers, and what common developer mistake reintroduces the same danger?",
+    "options": [
+      "It breaks CSS loading; developers disable Content-Type headers",
+      "Browsers allow it only on HTTP; developers mistakenly enable HTTPS",
+      "Browsers reject wildcard+credentials; developers mistakenly reflect any incoming Origin header dynamically into Access-Control-Allow-Origin without allowlist validation",
+      "It disables cookies; developers move tokens into query parameters"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dynamically echoing an untrusted Origin header alongside Allow-Credentials: true lets any malicious website make authenticated cross-origin requests and read sensitive responses.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Does CORS (Cross-Origin Resource Sharing) prevent a malicious site from sending a simple POST request to your backend API?",
+    "options": [
+      "Yes, CORS blocks all cross-origin requests before they leave the browser",
+      "No; CORS only controls whether the calling origin's JavaScript can read the response, whereas simple requests still reach the server unless CSRF/auth controls block them",
+      "Yes, CORS encrypts the POST body",
+      "No, because CORS only applies to WebSockets"
+    ],
+    "correctIndex": 1,
+    "explanation": "CORS relaxes the Same-Origin Policy for reading responses (and preflights non-simple requests), but it is NOT a replacement for CSRF protection on simple form-like POST requests.",
+    "difficulty": "Hard",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Which HTTP security header (or CSP directive) prevents Clickjacking by stopping malicious pages from embedding your site inside an invisible <iframe>?",
+    "options": [
+      "CSP frame-ancestors 'none' (or 'self') and X-Frame-Options: DENY/SAMEORIGIN",
+      "X-Content-Type-Options: nosniff",
+      "Referrer-Policy: no-referrer",
+      "Cache-Control: no-store"
+    ],
+    "correctIndex": 0,
+    "explanation": "CSP's frame-ancestors directive (the modern replacement for X-Frame-Options) controls which origins are allowed to frame the page, blocking UI redressing attacks.",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "What does the HTTP response header 'X-Content-Type-Options: nosniff' protect against?",
+    "options": [
+      "TLS downgrade attacks",
+      "Brute-force login attempts",
+      "SQL injection in URL query parameters",
+      "MIME-type sniffing attacks where a browser interprets an uploaded text/image file as executable JavaScript or HTML"
+    ],
+    "correctIndex": 3,
+    "explanation": "Setting nosniff forces browsers to strictly honor the declared Content-Type header instead of guessing content types and executing disguised payloads.",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Why is an Open Redirect vulnerability (e.g., /login?next=https://evil.example) dangerous even if it does not execute JavaScript directly?",
+    "options": [
+      "It automatically grants database root privileges",
+      "It disables HSTS on the browser",
+      "Attackers abuse trusted domain links in phishing campaigns or to leak OAuth authorization codes/tokens to attacker-controlled domains",
+      "It corrupts server-side session storage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Open redirects lend credibility to phishing URLs and can chain with OAuth redirect_uri validation weaknesses to exfiltrate tokens.",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "In JavaScript/Node.js applications, what is Prototype Pollution?",
+    "options": [
+      "A CSS rendering bug in older browsers",
+      "An injection flaw where untrusted recursive object merging modifies Object.prototype via keys like __proto__ or constructor.prototype, affecting all objects in the runtime",
+      "A memory leak caused by unclosed WebSockets",
+      "A TLS certificate chain error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unsafe deep-merge or property-assignment utilities allow attackers to inject properties onto Object.prototype, potentially altering authorization checks or reaching RCE gadgets.",
+    "difficulty": "Hard",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "What causes HTTP Request Smuggling (CL.TE or TE.CL) between a reverse proxy/CDN and a backend web server?",
+    "options": [
+      "Disagreement between front-end and back-end servers on how to parse Content-Length versus Transfer-Encoding headers for request boundaries",
+      "Using HTTP/3 over QUIC",
+      "Compressing HTTP responses with Brotli",
+      "Sending JSON payloads larger than 1 KB"
+    ],
+    "correctIndex": 0,
+    "explanation": "When a proxy and origin server interpret Content-Length and Transfer-Encoding differently, an attacker can smuggle a hidden request prefix into the backend's connection stream, poisoning other users' requests.",
+    "difficulty": "Hard",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "How does Web Cache Poisoning typically harm multiple users from a single attacker request?",
+    "options": [
+      "By encrypting static CSS files on disk",
+      "By filling up the client browser's localStorage",
+      "By deleting DNS records from the registrar",
+      "By exploiting unkeyed HTTP inputs (like X-Forwarded-Host) that alter the response body while the CDN/cache stores that poisoned response under a normal cache key"
+    ],
+    "correctIndex": 3,
+    "explanation": "If a response incorporates an unkeyed header (e.g., reflecting X-Forwarded-Host into script URLs) and gets cached for /home, subsequent legitimate users receive the malicious cached response.",
+    "difficulty": "Hard",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Why is Path Traversal (Directory Traversal, e.g., ../../etc/passwd) still possible if an application simply strips '../' once from a filename?",
+    "options": [
+      "Because HTTPS re-adds '../' automatically",
+      "Because Linux ignores forward slashes",
+      "Because '....//' collapses back into '../' after a single non-recursive replacement",
+      "Because file systems convert spaces into '../'"
+    ],
+    "correctIndex": 2,
+    "explanation": "Naive non-recursive string sanitization fails against nested sequences like '....//' or URL-encoded variations; instead, resolve the canonical path (realpath) and verify it begins with the intended base directory.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "When accepting user-uploaded files (such as profile avatars), which storage practice best prevents Stored XSS and server-side code execution?",
+    "options": [
+      "Saving uploads directly in the web root with their original filenames",
+      "Generating random filenames, stripping active content (or re-encoding images), serving from a separate sandboxed domain/bucket with Content-Disposition: attachment and nosniff",
+      "Validating only the client-supplied Content-Type header",
+      "Appending .php to every uploaded image"
+    ],
+    "correctIndex": 1,
+    "explanation": "Serving untrusted user uploads from an isolated origin (e.g., separate CDN domain) with randomized names, image re-encoding, and non-executable headers eliminates same-origin XSS and RCE risks.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Why can SVG image uploads cause Stored XSS if served inline from the main application origin?",
+    "options": [
+      "SVG files are XML documents that can contain embedded <script> tags and onload event handlers executed by browsers",
+      "SVG files automatically bypass TLS",
+      "SVG files execute Python inside the browser",
+      "SVG files overwrite HTTP-only cookies via DNS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike raster PNG/JPEG files, SVGs support active XML scripting; rendering an untrusted SVG directly on the primary origin executes embedded JavaScript in that origin.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "In React or modern frontend frameworks, why is using dangerouslySetInnerHTML (or v-html in Vue) with unsanitized user input risky?",
+    "options": [
+      "It disables browser caching",
+      "It forces synchronous XHR calls",
+      "It leaks database connection strings",
+      "It bypasses the framework's automatic text escaping and inserts raw HTML directly into the DOM, enabling XSS"
+    ],
+    "correctIndex": 3,
+    "explanation": "Modern frameworks auto-escape interpolated text by default; raw HTML injection APIs bypass this safeguard unless the HTML is first sanitized with a strict library like DOMPurify.",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "What is a 'Blind SQL Injection' vulnerability?",
+    "options": [
+      "SQL injection that only affects visually impaired accessibility tools",
+      "SQL injection that works without any database",
+      "SQL injection where the application does not display query results or database errors in the HTTP response, requiring boolean/time-based inference",
+      "SQL injection that occurs only inside CSS stylesheets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Even when errors and data rows are suppressed in the UI, attackers can infer information via conditional page differences (boolean-based) or deliberate query delays (time-based).",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "How does GraphQL Introspection pose an information disclosure risk if left enabled in production, and what other GraphQL-specific DoS risk exists?",
+    "options": [
+      "Introspection exposes TLS private keys; GraphQL cannot run over HTTPS",
+      "Introspection exposes the full API schema; deeply nested or circular queries can exhaust server CPU/memory without query depth and complexity limits",
+      "Introspection deletes database rows; GraphQL disables authentication",
+      "Introspection bypasses CORS; GraphQL disables JSON parsing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Production GraphQL APIs should disable introspection for untrusted clients and enforce query depth limits, cost analysis, and rate limiting to prevent nested-query DoS.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "What is 'ReDoS' (Regular Expression Denial of Service) in web applications?",
+    "options": [
+      "Crafted input strings triggering catastrophic backtracking in poorly written regular expressions, blocking the application thread/event loop",
+      "Deleting regular backups during a breach",
+      "Redirecting users infinitely between HTTP and HTTPS",
+      "Flooding a DNS server with TXT queries"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nested quantifiers (like (a+)+) in backtracking regex engines exhibit exponential time complexity on specific non-matching inputs, freezing single-threaded runtimes like Node.js.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Why is validating a URL solely with regex or string.includes('example.com') insufficient to prevent open redirects or SSRF?",
+    "options": [
+      "HTTPS URLs cannot contain subdomains",
+      "Regex engines cannot match dots in URLs",
+      "Browsers ignore everything before the query string",
+      "Attackers can craft URLs like https://example.com.attacker.test or https://attacker.test#@example.com that pass naive substring checks while resolving to an attacker host"
+    ],
+    "correctIndex": 3,
+    "explanation": "URL parsers handle userinfo (@), fragments (#), backslashes, and subdomains subtly differently than naive regexes; always use a strict URL parser and verify exact scheme and hostname equality.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Which security risk is introduced when a backend sets 'Cache-Control: public, max-age=3600' on authenticated API responses containing personal user data?",
+    "options": [
+      "DNS rebinding",
+      "Cross-Site Request Forgery",
+      "Web Cache Deception or shared proxy caching exposing one user's private data to subsequent visitors",
+      "Padding Oracle decryption"
+    ],
+    "correctIndex": 2,
+    "explanation": "Authenticated or sensitive responses should specify Cache-Control: no-store, private so shared CDNs and intermediate proxies never cache and serve one user's data to another.",
+    "difficulty": "Medium",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "What vulnerability occurs when an application uses untrusted input inside OS shell commands via exec() or system() without proper argument separation?",
+    "options": [
+      "Clickjacking",
+      "Command Injection",
+      "Cross-Origin Resource Sharing",
+      "Session Fixation"
+    ],
+    "correctIndex": 1,
+    "explanation": "OS Command Injection occurs when shell metacharacters (;, |, &&, $()) in user input are interpreted by a shell; prefer parameterized process APIs (execFile/spawn with shell:false) and strict validation.",
+    "difficulty": "Easy",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "Why does 'HTTP Parameter Pollution' (HPP) sometimes bypass Web Application Firewalls or validation logic?",
+    "options": [
+      "Different web stacks handle duplicate query parameters (e.g., ?id=1&id=2) inconsistently—some pick the first, some the last, and some concatenate them",
+      "Duplicate parameters automatically disable TLS",
+      "HPP converts POST bodies into WebSocket frames",
+      "Browsers refuse to send duplicate parameters"
+    ],
+    "correctIndex": 0,
+    "explanation": "If a WAF inspects only the first occurrence of a parameter while the backend framework reads the last (or vice versa), malicious payloads can slip past perimeter inspection.",
+    "difficulty": "Hard",
+    "topic": "Web Vulnerabilities"
+  },
+  {
+    "questionText": "According to NIST SP 800-61, what are the four primary phases of the Incident Response lifecycle in chronological order?",
+    "options": [
+      "Eradication, Recovery, Preparation, Detection",
+      "Detection, Containment, Forensics, Auditing",
+      "Prevention, Encryption, Patching, Reporting",
+      "Preparation; Detection and Analysis; Containment, Eradication, and Recovery; Post-Incident Activity"
+    ],
+    "correctIndex": 3,
+    "explanation": "NIST SP 800-61 organizes incident handling into Preparation, Detection & Analysis, Containment/Eradication/Recovery, and Post-Incident Activity (lessons learned).",
+    "difficulty": "Easy",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "During digital forensics, why should volatile memory (RAM) and active network connections be collected BEFORE powering off or imaging a compromised host's disk?",
+    "options": [
+      "Powering off automatically formats SSD drives",
+      "Disk imaging fails if RAM contains active processes",
+      "Volatile data such as running processes, decrypted keys, and network sockets is permanently lost upon reboot or shutdown",
+      "RAM is always smaller than 64 MB on modern servers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Following the Order of Volatility (RFC 3227), ephemeral state in CPU registers, RAM, and network tables disappears when power is cut, so it must be captured first.",
+    "difficulty": "Easy",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "What is the purpose of maintaining a strict 'Chain of Custody' when handling forensic disk images and log evidence?",
+    "options": [
+      "To compress forensic images for faster cloud uploads",
+      "To document every person, timestamp, and cryptographic hash from collection through analysis so evidence integrity is provable in legal or audit proceedings",
+      "To speed up antivirus signature updates",
+      "To automatically decrypt BitLocker volumes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chain of custody logs paired with SHA-256 hashes prove that collected evidence has not been altered, lost, or tampered with since acquisition.",
+    "difficulty": "Easy",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "How does an Indicator of Attack (IOA) differ from an Indicator of Compromise (IOC)?",
+    "options": [
+      "IOCs are forensic artifacts of past activity (e.g., file hashes, malicious IPs), whereas IOAs detect real-time adversary behaviors and intent regardless of specific tools",
+      "IOAs are cryptographic hashes, whereas IOCs are firewall rules",
+      "IOCs only apply to cloud workloads, whereas IOAs apply to physical laptops",
+      "There is no difference; both terms refer exclusively to DNS blocklists"
+    ],
+    "correctIndex": 0,
+    "explanation": "IOCs are static artifacts observed after execution (which attackers easily mutate), while IOAs focus on behavioral sequences—like credential dumping or unusual lateral execution—while an attack unfolds.",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "Why is simply deleting a detected malware binary without checking persistence mechanisms insufficient during the Eradication phase?",
+    "options": [
+      "Deleted files automatically restore themselves from DNS cache",
+      "Operating systems require a full BIOS replacement after any malware event",
+      "Antivirus software locks all files permanently after deletion",
+      "Malware frequently survives via scheduled tasks, startup scripts, rogue user accounts, or web shells that re-download payloads"
+    ],
+    "correctIndex": 3,
+    "explanation": "Incomplete eradication leaves adversary persistence or initial access vectors intact, allowing immediate re-compromise during Recovery.",
+    "difficulty": "Easy",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "In Business Continuity and Disaster Recovery planning, what does Recovery Point Objective (RPO) measure?",
+    "options": [
+      "The total cost of replacing hardware",
+      "The maximum tolerable time to restore a service after an outage",
+      "The maximum acceptable amount of data loss measured in time (e.g., 15 minutes since last backup)",
+      "The minimum number of incident responders required on call"
+    ],
+    "correctIndex": 2,
+    "explanation": "RPO defines how much recent data an organization can afford to lose (dictating backup/replication frequency), whereas RTO defines how quickly operations must be restored.",
+    "difficulty": "Easy",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "When containing an active ransomware outbreak across an enterprise network, why is isolating affected endpoints via EDR network containment preferred over immediately wiping them?",
+    "options": [
+      "EDR containment automatically decrypts locked files",
+      "Network isolation stops further spread and C2 communication immediately while preserving volatile memory and logs for root-cause investigation",
+      "Wiping endpoints requires physical access to every router",
+      "Wiping endpoints disables Active Directory backups"
+    ],
+    "correctIndex": 1,
+    "explanation": "Host isolation cuts off lateral movement and exfiltration without destroying critical forensic evidence needed to determine initial access and scope.",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "Why must organizations maintain offline or immutable ('air-gapped' / WORM) backups to recover reliably from modern ransomware?",
+    "options": [
+      "Adversaries with domain or admin privileges actively target and encrypt or delete network-accessible backups before deploying ransomware",
+      "Cloud storage providers delete online backups every Sunday",
+      "Online backups cannot store files larger than 4 GB",
+      "Immutable backups automatically patch zero-day vulnerabilities"
+    ],
+    "correctIndex": 0,
+    "explanation": "Modern ransomware operators hunt for reachable backup servers and snapshots first; immutable object-lock or offline backups ensure clean recovery points remain untouched.",
+    "difficulty": "Easy",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "What is the key distinction between a SIEM (Security Information and Event Management) and a SOAR (Security Orchestration, Automation, and Response) platform?",
+    "options": [
+      "SIEM replaces firewalls, while SOAR replaces TLS certificates",
+      "SIEM runs only on endpoints, while SOAR runs only in BIOS",
+      "SOAR only collects packet captures, while SIEM only manages user passwords",
+      "SIEM aggregates, correlates, and alerts on logs across systems, while SOAR automates triage workflows, enrichment, and response playbooks across tools"
+    ],
+    "correctIndex": 3,
+    "explanation": "SIEM centralizes telemetry and correlation rules to surface alerts, whereas SOAR executes automated playbooks (such as ticket creation, threat-intel lookup, and host isolation) to accelerate response.",
+    "difficulty": "Easy",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "Why is synchronizing all servers, firewalls, and endpoints via NTP (Network Time Protocol) essential for incident investigation?",
+    "options": [
+      "NTP encrypts syslog traffic automatically",
+      "NTP prevents brute-force SSH logins",
+      "Consistent UTC timestamps across disparate log sources are required to reconstruct an accurate attack timeline",
+      "NTP reduces log storage consumption by half"
+    ],
+    "correctIndex": 2,
+    "explanation": "Clock skew across endpoints, proxies, and identity providers makes correlating events during an incident error-prone or impossible.",
+    "difficulty": "Easy",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "During a suspected credential compromise on a cloud account, why should responders revoke active refresh tokens and sessions IN ADDITION to resetting the user's password?",
+    "options": [
+      "Password resets automatically grant admin access",
+      "Existing OAuth refresh tokens or session cookies may remain valid after a password change, allowing the attacker to maintain access",
+      "Cloud IAM rejects new logins for 72 hours after a password change",
+      "Resetting a password deletes all audit logs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Many identity providers do not automatically invalidate issued JWTs, session cookies, or OAuth tokens upon password reset unless explicit session revocation is triggered.",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "What is the primary goal of a 'Post-Incident Review' (blameless postmortem) after resolving a security incident?",
+    "options": [
+      "Identifying systemic gaps in detection, tooling, architecture, and playbooks to prevent recurrence and improve future response",
+      "Deleting all incident tickets to reduce legal liability",
+      "Assigning personal disciplinary penalties to the engineer on call",
+      "Disabling external threat-intelligence feeds"
+    ],
+    "correctIndex": 0,
+    "explanation": "Blameless postmortems encourage honest reporting and produce concrete engineering, monitoring, and process improvements.",
+    "difficulty": "Easy",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "Why should forensic analysis always be performed on a verified bit-for-bit copy (image) of seized storage media rather than the original drive?",
+    "options": [
+      "Original drives cannot be read by Linux systems",
+      "Original drives are always hardware-encrypted with unique CPU keys",
+      "Copy operations automatically recover overwritten sectors",
+      "Analyzing a live original drive alters file access timestamps (MACB times) and metadata, tainting evidence integrity"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mounting or scanning original media modifies metadata and unallocated space; investigators hash and image the original via a write-blocker and work strictly on copies.",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "What does a 'Tabletop Exercise' (TTX) accomplish in incident readiness?",
+    "options": [
+      "It automatically stress-tests production web servers with DDoS traffic",
+      "It replaces the need for Endpoint Detection and Response agents",
+      "It walks technical, legal, and executive stakeholders through simulated incident scenarios to uncover communication gaps and unclear escalation paths before a real crisis",
+      "It audits TLS cipher suites on load balancers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tabletop exercises validate playbooks, decision authority, legal/PR coordination, and technical assumptions in a low-risk discussion setting.",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "In incident triage, what is 'Alert Fatigue' and why is it dangerous?",
+    "options": [
+      "High CPU usage on a SIEM server during log ingestion",
+      "Overwhelming analysts with noisy low-fidelity false positives so genuine high-severity attack alerts get missed or dismissed",
+      "Requiring MFA too frequently for administrators",
+      "Encrypted DNS traffic slowing down browser rendering"
+    ],
+    "correctIndex": 1,
+    "explanation": "Poorly tuned detection rules drown SOC analysts in noise, increasing mean time to detect (MTTD) and causing real intrusions to go unnoticed.",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "When a compromised host exhibits 'Living off the Land' (LotL) techniques, what makes detection harder for traditional signature-based antivirus?",
+    "options": [
+      "The attacker abuses legitimate built-in administrative tools (e.g., PowerShell, WMI, curl, ssh) rather than dropping recognizable malware binaries",
+      "The attacker disables the computer's NIC driver",
+      "The attacker exclusively uses custom Linux kernel rootkits",
+      "The attacker only operates on Sundays"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because built-in OS binaries are signed and legitimately used by administrators, detecting LotL requires behavioral monitoring (process trees, command-line telemetry, anomalous parent-child spawns).",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "Why is verifying the integrity of backups (malware scanning and clean restore testing) crucial during the Recovery phase?",
+    "options": [
+      "Cloud backups cannot restore files created on weekdays",
+      "Backups are always stored in plaintext SQL scripts",
+      "Restoring backups disables host firewalls permanently",
+      "Backups might already contain the attacker's backdoor or dormant malware planted prior to detection, causing immediate reinfection upon restore"
+    ],
+    "correctIndex": 3,
+    "explanation": "If an attacker established dwell time before triggering an incident, earlier snapshots may harbor persistence; responders must determine the intrusion start date and validate restored systems.",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "What is 'Dwell Time' in incident response metrics?",
+    "options": [
+      "The time required for a firewall rule change to propagate",
+      "The CPU idle percentage of a SIEM cluster",
+      "The duration an adversary remains undetected inside an environment from initial compromise until discovery",
+      "The timeout configured on an SSH session"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shorter dwell times directly reduce breach impact by limiting the adversary's opportunity for privilege escalation, lateral movement, and data exfiltration.",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "During an incident involving unauthorized data exfiltration, why should responders inspect DNS query logs alongside firewall and proxy logs?",
+    "options": [
+      "DNS logs contain full decrypted HTTPS response bodies",
+      "Attackers may use DNS tunneling to covertly exfiltrate data or maintain C2 channels even when direct HTTP/TCP egress is restricted",
+      "DNS queries never appear in network captures",
+      "DNS logs automatically identify the attacker's physical home address"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unusually long high-entropy subdomains, high TXT/NULL query volumes, and anomalous NXDOMAIN rates in DNS logs can expose DNS-based C2 and exfiltration.",
+    "difficulty": "Hard",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "Why is out-of-band communication (e.g., dedicated emergency chat/bridge outside the corporate email/tenant) critical during a major Active Directory or cloud identity breach?",
+    "options": [
+      "If the adversary controls corporate email or SSO, discussing containment plans on compromised internal channels tips off the attacker",
+      "Out-of-band channels double network throughput",
+      "Corporate email uses unencrypted POP3",
+      "Regulatory laws prohibit using Slack for any business communication"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adversaries frequently monitor executive email and internal chat after compromising identity systems; out-of-band channels protect coordination confidentiality.",
+    "difficulty": "Hard",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "In Windows environments, why is enabling PowerShell Script Block Logging (Event ID 4104) valuable for forensic reconstruction?",
+    "options": [
+      "It automatically blocks all scripts signed by Microsoft",
+      "It forces PowerShell to run in Linux containers",
+      "It disables WMI across the domain",
+      "It captures the de-obfuscated full script text executed in memory even when commands were encoded or dynamically constructed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Script Block Logging records the complete code block passed to the PowerShell engine after decoding/unpacking layers, giving investigators visibility into fileless execution.",
+    "difficulty": "Hard",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "What should an incident responder verify before reconnecting a previously compromised host back to production networks?",
+    "options": [
+      "Only that the desktop wallpaper has been reset",
+      "That the host's MAC address has been incremented by one",
+      "That the system is rebuilt from known-good media (or thoroughly eradicated), patched against the entry vector, credentials rotated, and EDR/logging verified active",
+      "That all local firewall rules are temporarily set to Allow Any"
+    ],
+    "correctIndex": 2,
+    "explanation": "Safe recovery requires addressing the root cause vulnerability, rotating potentially exposed secrets, ensuring clean OS/application state, and confirming enhanced monitoring.",
+    "difficulty": "Medium",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "In threat intelligence and incident triage, what is the 'Diamond Model of Intrusion Analysis'?",
+    "options": [
+      "A physical server rack cooling layout",
+      "A four-vertex analytical model linking Adversary, Capability, Infrastructure, and Victim to pivot across related incident indicators",
+      "A cryptographic key-scheduling algorithm for AES",
+      "A four-step password complexity policy"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Diamond Model structures incident analysis around Adversary, Capability, Infrastructure, and Victim relationships so analysts can uncover broader campaign infrastructure from one clue.",
+    "difficulty": "Hard",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "Why is relying solely on 'network disconnection' insufficient if an attacker compromised a cloud IAM role or API key?",
+    "options": [
+      "Cloud control planes are internet-accessible; the attacker can continue using stolen cloud credentials from anywhere until those IAM keys/sessions are revoked",
+      "Cloud APIs only accept traffic from physical office LANs",
+      "Disconnecting an EC2 instance deletes its S3 buckets",
+      "IAM policies automatically refresh every 10 seconds"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cloud breaches require control-plane containment: revoking compromised IAM sessions, rotating access keys, applying explicit deny policies, and locking down security groups.",
+    "difficulty": "Hard",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "What distinguishes 'Threat Hunting' from reactive SIEM alerting?",
+    "options": [
+      "Threat hunting waits passively for external law enforcement notifications",
+      "Threat hunting only analyzes physical security camera footage",
+      "Threat hunting replaces all firewalls with honeypots",
+      "Threat hunting is a proactive, hypothesis-driven search across telemetry for hidden adversary activity that evaded automated detections"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rather than waiting for alerts to fire, threat hunters formulate hypotheses (e.g., based on new TTPs) and query endpoint/network telemetry to uncover stealthy threats.",
+    "difficulty": "Hard",
+    "topic": "Incident Response"
+  },
+  {
+    "questionText": "Under the Cloud Shared Responsibility Model for IaaS (e.g., EC2/VMs), which security controls remain primarily the customer's responsibility?",
+    "options": [
+      "Physical datacenter perimeter guards and hypervisor hardware maintenance",
+      "Manufacturing server CPUs and fiber optic cables",
+      "Guest OS patching, firewall/security-group rules, IAM configuration, and application/data encryption",
+      "Replacing failed datacenter power generators"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cloud providers secure 'of' the cloud (physical facilities, hardware, hypervisor), while customers remain responsible for security 'in' the cloud (OS, network rules, IAM, code, and data).",
+    "difficulty": "Easy",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "Why did cloud providers introduce IMDSv2 (Instance Metadata Service v2) requiring a session token via PUT request?",
+    "options": [
+      "To speed up instance boot times by caching DNS",
+      "To mitigate SSRF attacks and misconfigured reverse proxies from trivially reading temporary IAM role credentials via simple GET requests",
+      "To store SSH private keys inside S3 buckets",
+      "To allow containers to bypass VPC security groups"
+    ],
+    "correctIndex": 1,
+    "explanation": "IMDSv2 mandates a PUT request with a custom header (X-aws-ec2-metadata-token-ttl-seconds) and limits IP TTL hops, defeating common GET-only SSRF exploits.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "How do SAST (Static Application Security Testing) and DAST (Dynamic Application Security Testing) complement each other in an AppSec pipeline?",
+    "options": [
+      "SAST analyzes source code/binaries at rest without executing the app, whereas DAST probes a running application from the outside for runtime and configuration flaws",
+      "SAST only scans network ports, while DAST only scans Git commit messages",
+      "DAST replaces unit tests entirely",
+      "SAST requires production customer traffic to operate"
+    ],
+    "correctIndex": 0,
+    "explanation": "SAST catches code-level flaws early in the IDE/PR stage, while DAST discovers runtime, authentication, header, and deployment-specific vulnerabilities in a live environment.",
+    "difficulty": "Easy",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "What is a major risk of running a Docker or Kubernetes container with 'privileged: true' or mounted '/var/run/docker.sock'?",
+    "options": [
+      "The container cannot resolve external DNS",
+      "It disables HTTPS inside the container",
+      "It doubles container image size",
+      "The container gains near-root host capabilities or full daemon control, allowing trivial container escape to the underlying host node"
+    ],
+    "correctIndex": 3,
+    "explanation": "Privileged mode disables Linux capability isolation and namespaces protections, and mounting the Docker socket allows spawning privileged host-mounted containers.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "Why is using minimal 'distroless' or scratch-based container images considered an AppSec best practice?",
+    "options": [
+      "Distroless images automatically rotate database passwords",
+      "Distroless images run without a Linux kernel",
+      "Removing shells, package managers, and extraneous OS utilities shrinks the attack surface, reduces CVE count, and hinders post-exploitation tooling",
+      "Distroless images encrypt container memory with RSA"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without bash, curl, or package managers inside the container, both known package vulnerabilities and an attacker's ability to pivot post-exploit are sharply curtailed.",
+    "difficulty": "Easy",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "In CI/CD security, why is OIDC Workload Identity Federation (e.g., GitHub Actions OIDC to AWS/GCP/Azure) superior to storing long-lived cloud IAM access keys in repository secrets?",
+    "options": [
+      "OIDC disables branch protection rules",
+      "OIDC exchanges short-lived signed pipeline tokens scoped to specific repos/branches for temporary credentials, eliminating static secrets that can leak or stagnate",
+      "OIDC stores cloud keys directly in public README files",
+      "OIDC skips IAM permission checks entirely"
+    ],
+    "correctIndex": 1,
+    "explanation": "Short-lived OIDC federation removes static cloud credentials from CI secret stores and enforces cryptographic claims (repo, branch, environment) on role assumption.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "What does 'Shift Left' mean in DevSecOps?",
+    "options": [
+      "Integrating security testing, threat modeling, and automated guardrails early in design and development rather than only right before release",
+      "Moving all production servers to western cloud regions",
+      "Delegating all security decisions exclusively to external penetration testers after launch",
+      "Disabling production WAFs once SAST passes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Catching architectural and coding flaws during design, coding, and PR review is dramatically cheaper and faster to remediate than discovering them in production.",
+    "difficulty": "Easy",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "What is the purpose of a Software Bill of Materials (SBOM) in software supply-chain security?",
+    "options": [
+      "To document employee salaries for compliance audits",
+      "To generate TLS certificates for microservices",
+      "To compress source code before compilation",
+      "To provide a machine-readable inventory of all open-source, third-party, and transitive components inside an artifact for rapid vulnerability impact tracking"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standards like CycloneDX and SPDX enable organizations to instantly identify which deployed apps contain a newly disclosed library vulnerability (like Log4Shell).",
+    "difficulty": "Easy",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "Which Kubernetes mechanism restricts which system calls (syscalls) a containerized process is allowed to invoke on the Linux kernel?",
+    "options": [
+      "Ingress Controller",
+      "ConfigMap",
+      "seccomp (Secure Computing Mode) profiles",
+      "HorizontalPodAutoscaler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Seccomp filters kernel syscalls (for example, blocking dangerous calls like kexec_load or ptrace), reducing kernel exploit surface from compromised containers.",
+    "difficulty": "Hard",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "In cloud object storage (such as AWS S3), why does enabling 'Block Public Access' at the account level provide stronger safety than relying only on individual bucket policies?",
+    "options": [
+      "It automatically compresses objects with gzip",
+      "It acts as an account-wide guardrail overriding accidental public ACLs or permissive bucket policies created by developers",
+      "It disables TLS on all buckets",
+      "It encrypts filenames using MD5"
+    ],
+    "correctIndex": 1,
+    "explanation": "Account-level Block Public Access prevents human misconfiguration on any individual bucket from inadvertently exposing private data to the internet.",
+    "difficulty": "Easy",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "How does a 'Dependency Confusion' supply-chain attack exploit package managers like npm, pip, or Maven?",
+    "options": [
+      "An attacker registers a public package with the exact name of an organization's internal private package at a higher version number, tricking build systems into pulling the public malicious one",
+      "By corrupting local SSD sectors during installation",
+      "By deleting package-lock.json via XSS",
+      "By changing TLS ports on PyPI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Defenses include scoped private namespaces (@company/pkg), private registry proxying with strict precedence, and committed lockfiles with integrity hashes.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "What is Infrastructure as Code (IaC) security scanning (e.g., scanning Terraform, CloudFormation, or Helm charts before apply)?",
+    "options": [
+      "Running DDoS tests against cloud load balancers",
+      "Replacing VPCs with public subnets",
+      "Converting Python apps into Dockerfiles",
+      "Statically analyzing declarative infrastructure templates in CI to catch misconfigurations (like open 0.0.0.0/0 SSH ports or unencrypted storage) before provisioning"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pre-deployment IaC scanning enforces security baselines on cloud definitions before vulnerable resources ever exist in production.",
+    "difficulty": "Easy",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "Why is running Kubernetes Pods without NetworkPolicies dangerous in a multi-application cluster?",
+    "options": [
+      "Pods cannot access the internet without a NetworkPolicy",
+      "Pods automatically run as root unless a NetworkPolicy is applied",
+      "By default in Kubernetes, all pods can communicate freely with all other pods across namespaces, enabling unrestricted lateral movement",
+      "Kubernetes deletes pods after 24 hours without a NetworkPolicy"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kubernetes networking defaults to allow-all pod-to-pod traffic; explicit default-deny and least-privilege NetworkPolicies isolate namespaces and sensitive tiers like databases.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "How does IAST (Interactive Application Security Testing) differ from pure SAST and DAST?",
+    "options": [
+      "IAST only scans static PDF documentation",
+      "IAST instruments the running application runtime with sensors during automated/QA testing to observe actual data flows and sinks with high accuracy",
+      "IAST requires disabling all unit tests",
+      "IAST runs exclusively in the user's web browser"
+    ],
+    "correctIndex": 1,
+    "explanation": "By observing execution from inside the instrumented app while tests exercise endpoints, IAST combines source-level line context with runtime reachability, yielding fewer false positives.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "Why should secrets (API keys, DB passwords) never be baked into Docker image layers via ENV or COPY commands, even if deleted in a subsequent RUN step?",
+    "options": [
+      "Container images consist of immutable layered diffs; a file deleted in a later RUN layer remains retrievable from earlier image layers",
+      "Docker ignores all ENV variables in production",
+      "Docker automatically publishes ENV variables to DNS",
+      "Deleting files breaks container TLS certificates"
+    ],
+    "correctIndex": 0,
+    "explanation": "Anyone who can pull or inspect the container image can extract earlier filesystem layers or image history; use build secrets (--mount=type=secret) or runtime secret injection instead.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "What security guarantee does cryptographic image signing and admission control (e.g., Sigstore Cosign + Kyverno/OPA Gatekeeper) provide in Kubernetes?",
+    "options": [
+      "It optimizes container CPU scheduling",
+      "It prevents applications from using memory leaks",
+      "It encrypts pod logs in stdout",
+      "It ensures the cluster only schedules container images verified to have been built and signed by trusted CI pipelines without tampering"
+    ],
+    "correctIndex": 3,
+    "explanation": "Verifying image signatures and SLSA provenance at Kubernetes admission time blocks unauthorized or tampered images from ever starting in production.",
+    "difficulty": "Hard",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "What is the security advantage of using immutable infrastructure and ephemeral compute (autoscaling/redeploying fresh images) over SSH-ing into long-lived servers to apply manual patches?",
+    "options": [
+      "It eliminates the need for network firewalls",
+      "It makes servers immune to SQL injection",
+      "It prevents configuration drift, eliminates persistent SSH access paths, and ensures any transient host compromise is wiped on regular image rotation",
+      "It removes the need for IAM roles"
+    ],
+    "correctIndex": 2,
+    "explanation": "Treating servers as immutable artifacts built from audited pipelines eliminates snowflake drift and limits adversary persistence windows.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "In cloud IAM, what is a 'Permission Boundary' (or Service Control Policy at the organization level)?",
+    "options": [
+      "A physical fence around a cloud region",
+      "A guardrail defining the maximum permissions an IAM identity or account can ever exercise, even if an attached identity policy grants broader rights",
+      "A rate limit on S3 download bandwidth",
+      "An encryption key stored in KMS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Effective permissions are the intersection of identity policies and permission boundaries/SCPs, enabling safe delegation of IAM creation without privilege escalation.",
+    "difficulty": "Hard",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "Why is executing untrusted GitHub Actions pull_request_target workflows with checked-out PR code dangerous?",
+    "options": [
+      "pull_request_target runs in the context of the base repository with access to write tokens and repository secrets, allowing malicious PR code to exfiltrate secrets",
+      "pull_request_target disables Git history",
+      "pull_request_target automatically merges unreviewed PRs",
+      "pull_request_target forces HTTP instead of HTTPS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike pull_request (which restricts secrets for forked PRs), pull_request_target runs with base repo privileges; checking out and executing untrusted PR code inside it risks secret theft.",
+    "difficulty": "Hard",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "What is 'Threat Modeling' (using frameworks like STRIDE) during software design?",
+    "options": [
+      "Running a vulnerability scanner against production IP addresses",
+      "Replacing QA testers with firewall rules",
+      "Encrypting all source code files in Git",
+      "Systematically analyzing architecture diagrams and data flows to identify potential threats (Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation) and design mitigations upfront"
+    ],
+    "correctIndex": 3,
+    "explanation": "Threat modeling uncovers design-level flaws early when architectural mitigations are straightforward to implement.",
+    "difficulty": "Easy",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "Why should cloud KMS (Key Management Service) keys generally use fine-grained resource/key policies separate from broad IAM administrator permissions?",
+    "options": [
+      "Because IAM users cannot access KMS over HTTPS",
+      "Because KMS keys expire every 24 hours",
+      "To ensure that compromised compute admins cannot trivially decrypt sensitive encrypted backups or PII datasets unless explicitly authorized on the KMS key policy",
+      "To speed up AES hardware acceleration"
+    ],
+    "correctIndex": 2,
+    "explanation": "Separating encryption key governance from storage or compute administration enforces separation of duties and prevents lateral data access.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "What risk does 'Shadow IT' or 'Shadow APIs' (undocumented, unmaintained endpoints left deployed) pose in cloud AppSec?",
+    "options": [
+      "They automatically convert REST APIs into GraphQL",
+      "They bypass centralized WAF rules, API gateway authentication, and security inventories while still exposing backend data",
+      "They double cloud logging storage compression",
+      "They force TLS 1.3 upgrades"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zombie or undocumented APIs often lack modern auth controls, rate limiting, and patching, making them prime entry points for attackers.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "In Kubernetes, why should pods set 'allowPrivilegeEscalation: false', 'readOnlyRootFilesystem: true', and a non-root 'runAsUser' in their securityContext?",
+    "options": [
+      "To prevent processes from gaining extra Linux capabilities (like setuid), writing malicious binaries to the root filesystem, or running as UID 0",
+      "To reduce container image pull times",
+      "To enable Kubernetes ingress TLS termination",
+      "To allow pods to share host PIDs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hardening pod securityContext enforces least privilege inside the container, significantly raising the bar against post-exploitation persistence and escape.",
+    "difficulty": "Medium",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "What is the purpose of 'Secret Scanning' with push protection in modern Git platforms?",
+    "options": [
+      "To encrypt every Git commit message with RSA",
+      "To replace OAuth tokens with SSH keys",
+      "To delete old Git branches automatically",
+      "To detect accidentally committed API keys, tokens, or private keys before or immediately upon push so they are blocked or rapidly revoked"
+    ],
+    "correctIndex": 3,
+    "explanation": "Once a secret hits a repository history, bots can harvest it within seconds; push protection blocks commits containing detected secret patterns before they reach the remote repo.",
+    "difficulty": "Easy",
+    "topic": "Cloud & AppSec"
+  },
+  {
+    "questionText": "How does 'RASP' (Runtime Application Self-Protection) differ from a traditional perimeter WAF?",
+    "options": [
+      "RASP operates outside the datacenter in DNS servers",
+      "RASP only inspects TCP SYN packets",
+      "RASP runs embedded inside the application runtime with full context of executed queries/calls, enabling precise blocking of exploits like SQLi or deserialization gadgets",
+      "RASP disables application logging"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because RASP hooks into the language runtime/framework, it sees decoded payloads and execution context directly, avoiding many WAF encoding-bypass gaps.",
+    "difficulty": "Hard",
+    "topic": "Cloud & AppSec"
+  }
+]

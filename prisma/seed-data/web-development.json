@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "Which HTML element is most semantically appropriate for representing a self-contained composition, such as a blog post or news story, that could be syndicated independently?",
+    "options": [
+      "<main>",
+      "<article>",
+      "<section>",
+      "<aside>"
+    ],
+    "correctIndex": 1,
+    "explanation": "The <article> element represents a self-contained composition in a document or application that is intended to be independently distributable or reusable. <section> groups thematically related content, whereas <article> is specifically for standalone entries.",
+    "difficulty": "Easy",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "What is the primary purpose of the `alt` attribute on an `<img>` element when the image is purely decorative?",
+    "options": [
+      "Omit the alt attribute completely so screen readers skip it",
+      "Set an empty string alt=\"\" so screen readers ignore the image",
+      "Set alt=\"decorative\" so assistive technologies announce it",
+      "Set aria-label=\"none\" instead of using the alt attribute"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setting alt=\"\" marks an image as decorative, instructing screen readers to skip announcing it. Omitting the alt attribute altogether often causes screen readers to read the raw file name or URL instead.",
+    "difficulty": "Easy",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Which ARIA attribute should be used on a button that toggles the visibility of an accordion panel to communicate its current open or closed state?",
+    "options": [
+      "aria-checked",
+      "aria-selected",
+      "aria-expanded",
+      "aria-pressed"
+    ],
+    "correctIndex": 2,
+    "explanation": "aria-expanded indicates whether a collapsible region controlled by the element is currently expanded (true) or collapsed (false). aria-pressed is for toggle buttons, while aria-selected is for tabs, listboxes, or grids.",
+    "difficulty": "Easy",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "How many `<h1>` elements should represent the primary main heading of a standard accessible web page?",
+    "options": [
+      "At least three, one in the header, main, and footer",
+      "Zero, because <header> replaces <h1> in HTML5",
+      "Exactly one main <h1> describing the page topic",
+      "One <h1> for every <p> tag on the page"
+    ],
+    "correctIndex": 2,
+    "explanation": "Best practice for accessibility and document structure is to use a single primary <h1> that identifies the main subject of the page, followed by properly nested <h2> through <h6> headings.",
+    "difficulty": "Easy",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Which HTML attribute explicitly binds a `<label>` element to an `<input>` element without wrapping the input inside the label?",
+    "options": [
+      "name",
+      "target",
+      "for",
+      "aria-labelledby"
+    ],
+    "correctIndex": 2,
+    "explanation": "The `for` attribute on a <label> takes a value matching the `id` attribute of its associated form control, establishing an explicit programmatic association and expanding the clickable hit area.",
+    "difficulty": "Easy",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "What does setting `tabindex=\"0\"` on a non-interactive element like a `<div>` accomplish?",
+    "options": [
+      "Removes the element from the keyboard focus order",
+      "Automatically triggers a click event when Enter is pressed",
+      "Places the element before all other focusable elements on the page",
+      "Makes the element focusable in the natural DOM order"
+    ],
+    "correctIndex": 3,
+    "explanation": "tabindex=\"0\" inserts an element into the natural sequential keyboard navigation order determined by its position in the DOM. It does not automatically add keyboard event handlers like Enter or Space.",
+    "difficulty": "Easy",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Which HTML element should be used to mark up the main navigation links of a site?",
+    "options": [
+      "<header>",
+      "<menu>",
+      "<links>",
+      "<nav>"
+    ],
+    "correctIndex": 3,
+    "explanation": "The <nav> landmark element identifies a section of a page whose purpose is to provide major navigation links, enabling screen reader users to jump directly to or past navigation.",
+    "difficulty": "Easy",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "According to WCAG 2.1 Level AA guidelines, what is the minimum contrast ratio required between normal-sized body text and its background?",
+    "options": [
+      "3:1",
+      "7:1",
+      "2.5:1",
+      "4.5:1"
+    ],
+    "correctIndex": 3,
+    "explanation": "WCAG 2.1 Level AA requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text (18pt or 14pt bold). Level AAA raises the normal text threshold to 7:1.",
+    "difficulty": "Easy",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Which `<input>` type triggers a specialized virtual keyboard with an `@` symbol on most mobile devices and performs built-in format validation on form submission?",
+    "options": [
+      "type=\"text\"",
+      "type=\"contact\"",
+      "type=\"email\"",
+      "type=\"url\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Using type=\"email\" tells mobile operating systems to display an email-optimized keyboard layout and enables browser-native constraint validation for email syntax.",
+    "difficulty": "Easy",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "When building a toast notification that must announce a non-urgent status update to screen reader users without interrupting their current speech output, which ARIA live region setting is most appropriate?",
+    "options": [
+      "role=\"alertdialog\"",
+      "aria-live=\"off\"",
+      "aria-live=\"assertive\"",
+      "aria-live=\"polite\""
+    ],
+    "correctIndex": 3,
+    "explanation": "aria-live=\"polite\" waits until the user is idle or the screen reader finishes its current announcement before speaking the update, avoiding jarring interruptions reserved for urgent errors.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "What is the key difference between `aria-hidden=\"true\"` and the HTML `hidden` attribute on an element?",
+    "options": [
+      "aria-hidden=\"true\" hides the element visually and from screen readers, whereas hidden only hides it visually",
+      "hidden prevents CSS display changes, while aria-hidden=\"true\" sets display: none",
+      "Both attributes behave identically in all browsers and assistive technologies",
+      "aria-hidden=\"true\" removes the element from the accessibility tree while keeping it visually rendered, whereas hidden removes it both visually and from the accessibility tree"
+    ],
+    "correctIndex": 3,
+    "explanation": "The HTML hidden attribute typically applies display: none, hiding content from both sighted users and assistive technologies. aria-hidden=\"true\" only hides the subtree from the accessibility tree while leaving it visible on screen.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Why is using a `<div role=\"button\" tabindex=\"0\">Save</div>` generally discouraged compared to a native `<button type=\"button\">Save</button>`?",
+    "options": [
+      "A <div> lacks built-in keyboard activation for Enter and Space, disabled state semantics, and form integration unless manually reimplemented",
+      "CSS Flexbox does not apply correctly to elements with ARIA roles",
+      "Browsers reject role=\"button\" on block-level elements during HTML parsing",
+      "Screen readers cannot read text inside a <div> with role=\"button\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Native <button> elements automatically handle Space and Enter key activation, focus management, disabled attribute behavior, and form submission. Recreating a button with a <div> requires manually coding all of those behaviors.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Which HTML element provides native browser support for a modal or non-modal popup with a `::backdrop` pseudo-element and built-in Escape key dismissal when opened via `.showModal()`?",
+    "options": [
+      "<aside>",
+      "<dialog>",
+      "<modal>",
+      "<popup>"
+    ],
+    "correctIndex": 1,
+    "explanation": "The native <dialog> element, when opened with HTMLDialogElement.showModal(), renders on the top layer with a ::backdrop pseudo-element, traps focus within the dialog, and closes on Escape.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "In an accessible data table, what is the purpose of the `scope` attribute on a `<th>` element?",
+    "options": [
+      "It explicitly associates the header cell with either its row (scope=\"row\") or column (scope=\"col\") for screen readers",
+      "It enables native browser sorting when the user clicks the header",
+      "It prevents the header cell from wrapping onto multiple lines",
+      "It limits CSS border-collapse styles to specific columns"
+    ],
+    "correctIndex": 0,
+    "explanation": "The scope attribute helps assistive technologies accurately announce which header applies to each data cell when navigating a table, using values like col, row, colgroup, or rowgroup.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "When a user clicks a 'Skip to main content' link at the top of a page pointing to `#main-content`, what subtle issue can prevent keyboard focus from moving to `<main id=\"main-content\">` in some browsers?",
+    "options": [
+      "Using href=\"#main-content\" instead of data-target=\"#main-content\"",
+      "Skip links only work if placed inside a <footer> element",
+      "The <main> element is not focusable by default unless it has tabindex=\"-1\"",
+      "The <main> element must use role=\"button\" to receive fragment focus"
+    ],
+    "correctIndex": 2,
+    "explanation": "Non-interactive landmark elements like <main> cannot receive programmatic focus in all browsers unless given tabindex=\"-1\", which allows script or fragment navigation to move keyboard focus there without adding it to the tab order.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "What happens if an `<input>` inside a `<form>` has `disabled` versus `readonly` when the form is submitted?",
+    "options": [
+      "Neither attribute affects form submission; they only change the cursor style",
+      "Both disabled and readonly values are excluded from the form submission payload",
+      "A readonly input's value is excluded from submission, whereas a disabled input's value is included",
+      "A disabled input's value is excluded from submission and cannot be focused, whereas a readonly input's value is submitted and can receive focus"
+    ],
+    "correctIndex": 3,
+    "explanation": "Disabled controls are unfocusable and omitted from form submission data entirely. Readonly controls prevent user editing while remaining focusable and included in the submitted form payload.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Which combination of elements is the standard semantic way to group a set of related radio buttons with an accessible group label?",
+    "options": [
+      "<div class=\"group\"> and <h3>",
+      "<optgroup> and <option>",
+      "<section> and <label>",
+      "<fieldset> and <legend>"
+    ],
+    "correctIndex": 3,
+    "explanation": "Wrapping radio buttons in a <fieldset> with a <legend> causes screen readers to announce the group's question or context along with each individual radio option.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "When using `aria-labelledby` and `aria-label` on the same element, which one takes precedence in the accessible name calculation?",
+    "options": [
+      "They are concatenated with a space between them",
+      "aria-label always overrides aria-labelledby",
+      "The browser throws a DOM validation warning and uses the element's text content",
+      "aria-labelledby overrides aria-label"
+    ],
+    "correctIndex": 3,
+    "explanation": "According to the W3C Accessible Name and Description Computation specification, aria-labelledby has the highest priority and overrides aria-label as well as native <label> or inner text.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Which HTML attribute on a `<button>` inside a `<form>` prevents it from accidentally submitting the form when clicked?",
+    "options": [
+      "action=\"none\"",
+      "type=\"button\"",
+      "formnovalidate",
+      "type=\"reset\""
+    ],
+    "correctIndex": 1,
+    "explanation": "Inside a <form>, a <button> defaults to type=\"submit\" if the type attribute is omitted. Explicitly setting type=\"button\" ensures it acts strictly as a generic clickable button without submitting.",
+    "difficulty": "Medium",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "According to the First Rule of ARIA Use, when should you avoid adding an explicit ARIA `role` attribute to an HTML element?",
+    "options": [
+      "Whenever the element is styled with CSS Grid or Flexbox",
+      "Whenever the page uses JavaScript frameworks like React or Vue",
+      "Whenever the element contains nested SVG icons",
+      "Whenever a native HTML element already provides the exact semantics and behavior required"
+    ],
+    "correctIndex": 3,
+    "explanation": "The First Rule of ARIA states that if a native HTML element or attribute already has the semantics and behavior you need, use it instead of repurposing a generic element and layering ARIA on top.",
+    "difficulty": "Hard",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "You build a custom combobox with an `<input role=\"combobox\">` and a dropdown `<ul role=\"listbox\">`. When the user presses the Down Arrow key, how should focus and selection be communicated without losing typing focus in the input?",
+    "options": [
+      "Set aria-live=\"assertive\" on the entire <ul> container",
+      "Wrap each option in an <a href> tag so Tab cycles through them",
+      "Keep DOM focus on the <input> and update aria-activedescendant to the ID of the highlighted option",
+      "Move DOM focus directly onto each <li role=\"option\"> using .focus()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Using aria-activedescendant lets DOM focus remain on the text input so the user can keep typing, while screen readers announce whichever option ID is currently referenced as active.",
+    "difficulty": "Hard",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Why can applying `aria-hidden=\"true\"` to a container that still holds a focusable element (such as a `<button>` or `<a href>`) create a severe accessibility bug?",
+    "options": [
+      "The browser crashes when Tab reaches the hidden element",
+      "aria-hidden=\"true\" automatically disables all click event listeners inside the container",
+      "CSS :hover states stop working for the rest of the document",
+      "Keyboard users can still tab onto the focusable element, leaving screen reader users focused on an element whose name and role are hidden from them"
+    ],
+    "correctIndex": 3,
+    "explanation": "aria-hidden=\"true\" does not remove elements from the keyboard tab order. If a focusable element remains inside an aria-hidden container, keyboard focus lands in a 'ghost' control that assistive tech cannot announce; the `inert` attribute or disabling focusability prevents this.",
+    "difficulty": "Hard",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "Which HTML attribute can be applied to a background page wrapper while a custom modal is open to simultaneously prevent pointer clicks, keyboard focus, text selection, and screen reader access inside that background region?",
+    "options": [
+      "disabled",
+      "inert",
+      "aria-disabled=\"true\"",
+      "tabindex=\"-1\""
+    ],
+    "correctIndex": 1,
+    "explanation": "The global HTML `inert` attribute makes an entire subtree non-interactive: it removes elements from the tab order, ignores pointer events, and hides the subtree from assistive technologies.",
+    "difficulty": "Hard",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "In a single-page application (SPA), why do client-side route transitions often fail screen reader users, and what is the recommended fix?",
+    "options": [
+      "Because CSS transitions block the accessibility tree; the fix is removing all animations",
+      "Because React removes <nav> landmarks; the fix is wrapping the app in <header>",
+      "Because SPAs strip all ARIA attributes; the fix is disabling pushState",
+      "Because no full page load occurs, screen readers do not announce the new view; the fix is updating document.title and moving focus to the new page heading or main region (or announcing via a live region)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without a browser navigation event, screen readers stay silent on route changes. Updating document.title and programmatically moving focus to the new view's <h1> (with tabindex=\"-1\") or main container informs users where they are.",
+    "difficulty": "Hard",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "What is a common failure when developers use `placeholder` text instead of a visible `<label>` on form inputs?",
+    "options": [
+      "Placeholder text cannot be read by CSS selectors",
+      "Placeholder attributes prevent the browser's autocomplete from functioning",
+      "Placeholder text disappears as soon as the user starts typing, hurts cognitive accessibility, often has low contrast, and is not a reliable accessible name across assistive technologies",
+      "Browsers refuse to submit forms that contain placeholder attributes without labels"
+    ],
+    "correctIndex": 2,
+    "explanation": "Placeholders vanish upon input, making it hard for users to verify what a field expects after typing, often fail WCAG 4.5:1 contrast defaults, and are inconsistent substitutes for persistent <label> elements.",
+    "difficulty": "Hard",
+    "topic": "HTML & Accessibility"
+  },
+  {
+    "questionText": "In CSS, what does `box-sizing: border-box;` do to an element with `width: 200px; padding: 20px; border: 5px solid black;`?",
+    "options": [
+      "Total rendered width becomes 250px",
+      "Total rendered width remains 200px, with padding and border included inside that width",
+      "Total rendered width becomes 210px because borders are always outside",
+      "Padding is ignored and only the border is included in the 200px width"
+    ],
+    "correctIndex": 1,
+    "explanation": "With box-sizing: border-box, the specified width and height include content, padding, and border. Thus the element's outer box stays 200px wide, shrinking the content area to 150px.",
+    "difficulty": "Easy",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Which CSS Flexbox property aligns flex items along the cross axis (perpendicular to `flex-direction`)?",
+    "options": [
+      "align-items",
+      "justify-content",
+      "flex-wrap",
+      "flex-basis"
+    ],
+    "correctIndex": 0,
+    "explanation": "align-items controls alignment along the cross axis (vertical when flex-direction is row), whereas justify-content distributes space along the main axis.",
+    "difficulty": "Easy",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Which CSS selector has the highest specificity among the following?",
+    "options": [
+      "div.card > p",
+      "ul li a.active",
+      ".header .nav .nav-link:hover",
+      "#sidebar .nav-link"
+    ],
+    "correctIndex": 3,
+    "explanation": "Specificity is compared as (IDs, Classes/Attributes/Pseudo-classes, Elements/Pseudo-elements). #sidebar .nav-link has (1, 1, 0), beating any number of classes and element selectors without an ID.",
+    "difficulty": "Easy",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "What is the behavior of an element with `position: sticky; top: 0;`?",
+    "options": [
+      "It always sticks to the bottom of the <body> regardless of scroll position",
+      "It behaves identically to position: absolute relative to the viewport",
+      "It behaves like position: relative until its scroll threshold (top: 0) is reached inside its scrolling ancestor, then sticks in place until its containing block ends",
+      "It is removed from document flow immediately and pinned to the viewport at all times"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sticky positioning toggles between relative and fixed-like behavior within its nearest scrolling ancestor and parent container bounds once the specified offset threshold is crossed.",
+    "difficulty": "Easy",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "In CSS Grid, what does `grid-template-columns: repeat(3, 1fr);` define?",
+    "options": [
+      "One column repeated until the text reaches 3 lines",
+      "Three columns each fixed at 1px wide",
+      "Three equal-width columns that share the available free space equally",
+      "Three rows that automatically wrap based on viewport height"
+    ],
+    "correctIndex": 2,
+    "explanation": "The `fr` unit represents a fraction of the available space in the grid container. `repeat(3, 1fr)` creates three columns that each receive one equal share of the remaining space.",
+    "difficulty": "Easy",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Which CSS unit is relative to the font size of the root `<html>` element?",
+    "options": [
+      "vh",
+      "rem",
+      "ch",
+      "em"
+    ],
+    "correctIndex": 1,
+    "explanation": "rem stands for 'root em' and always scales relative to the root <html> element's font-size, avoiding the compounding inheritance issues of em units.",
+    "difficulty": "Easy",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Which pseudo-class matches an element only when the user navigates to it via keyboard (or when the browser determines focus visibility is needed), avoiding focus rings on routine mouse clicks?",
+    "options": [
+      ":target",
+      ":focus-visible",
+      ":active",
+      ":focus-within"
+    ],
+    "correctIndex": 1,
+    "explanation": ":focus-visible uses browser heuristics to apply focus styles primarily for keyboard navigation while suppressing unsightly outlines on mouse clicks on buttons.",
+    "difficulty": "Easy",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "How do you declare a CSS custom property named `--primary-color` on the root element and use it in a rule?",
+    "options": [
+      ":root { --primary-color: #2563eb; } .btn { color: var(--primary-color); }",
+      "html { @primary-color: #2563eb; } .btn { color: @primary-color; }",
+      ":root { $primary-color: #2563eb; } .btn { color: $primary-color; }",
+      ":root { primary-color: #2563eb; } .btn { color: calc(--primary-color); }"
+    ],
+    "correctIndex": 0,
+    "explanation": "Native CSS custom properties begin with `--` and are read using the `var(--property-name)` function, typically scoped to `:root` for global availability.",
+    "difficulty": "Easy",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Which CSS property controls whether overflowing content inside a fixed-height container shows scrollbars, gets clipped, or spills outside?",
+    "options": [
+      "clip-path",
+      "white-space",
+      "text-overflow",
+      "overflow"
+    ],
+    "correctIndex": 3,
+    "explanation": "The `overflow` property (with values like visible, hidden, scroll, or auto) determines how content exceeding an element's box dimensions is handled.",
+    "difficulty": "Easy",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Consider two stacked block elements in normal flow: the top element has `margin-bottom: 30px;` and the bottom element has `margin-top: 20px;`. What is the vertical space between them?",
+    "options": [
+      "50px",
+      "20px",
+      "10px",
+      "30px"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adjacent vertical margins in normal block flow collapse into a single margin equal to the larger of the two values, resulting in 30px rather than 50px.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Why does `z-index: 9999` sometimes fail to place an element above another element that has `z-index: 2`?",
+    "options": [
+      "The element with z-index: 9999 is trapped inside a parent stacking context whose own z-index is lower than the sibling stacking context",
+      "Browsers ignore z-index on elements that have a background-color",
+      "z-index only accepts values up to 1000",
+      "z-index only works on elements with display: block"
+    ],
+    "correctIndex": 0,
+    "explanation": "z-index values are only compared within the same stacking context. If a parent creates a stacking context (e.g., via position + z-index, opacity < 1, or transform) with a lower rank, none of its children can escape above a higher sibling stacking context.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "What does `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));` achieve in a responsive CSS Grid?",
+    "options": [
+      "Automatically creates as many columns at least 250px wide as fit in the container, expanding them equally to fill remaining space and wrapping without media queries",
+      "Forces horizontal scrolling whenever the viewport drops below 250px",
+      "Limits the grid to a maximum of 1 column on desktop screens",
+      "Fixes every column at exactly 250px regardless of container width"
+    ],
+    "correctIndex": 0,
+    "explanation": "auto-fit combined with minmax(250px, 1fr) packs as many 250px+ tracks as fit per row, collapses empty tracks, and stretches filled columns equally with 1fr.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "What is the key difference between `display: none` and `visibility: hidden`?",
+    "options": [
+      "display: none removes the element from layout flow completely, while visibility: hidden hides the element visually while preserving its layout space",
+      "visibility: hidden removes the element from the DOM",
+      "display: none keeps the element's layout space reserved, while visibility: hidden collapses it",
+      "display: none still allows child elements to be clicked if they have visibility: visible"
+    ],
+    "correctIndex": 0,
+    "explanation": "display: none takes the box out of layout calculation so surrounding elements reflow. visibility: hidden hides painting while keeping the element's occupied geometry intact.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "In Flexbox, a flex item contains a long unbreakable URL or `<pre>` block that stretches the flex item wider than its container instead of shrinking. What CSS property on the flex item usually fixes this?",
+    "options": [
+      "flex-grow: 1",
+      "flex-wrap: nowrap",
+      "align-self: stretch",
+      "min-width: 0"
+    ],
+    "correctIndex": 3,
+    "explanation": "Flex items default to `min-width: auto`, preventing them from shrinking smaller than their minimum content size. Setting `min-width: 0` (along with overflow handling) allows the item to shrink properly.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "What does the CSS `:where()` pseudo-class do to selector specificity compared to `:is()`?",
+    "options": [
+      ":where() always has zero (0) specificity, whereas :is() takes the specificity of its most specific argument",
+      ":where() doubles the specificity of its arguments",
+      "Both :where() and :is() always have ID-level specificity",
+      ":is() always has zero specificity, whereas :where() takes the sum of its arguments"
+    ],
+    "correctIndex": 0,
+    "explanation": ":where() strips all specificity from the selectors inside it (0,0,0), making it ideal for easily overridable library defaults, while :is() adopts the highest specificity among its selector list.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "How does CSS `clamp(1rem, 2.5vw, 2rem)` compute a font size?",
+    "options": [
+      "It scales smoothly using 2.5vw while never dropping below 1rem or exceeding 2rem",
+      "It switches abruptly at 2.5vw between 1rem and 2rem",
+      "It adds 1rem + 2.5vw and caps at 2rem",
+      "It picks the average of 1rem, 2.5vw, and 2rem"
+    ],
+    "correctIndex": 0,
+    "explanation": "clamp(min, preferred, max) clamps a fluid value (2.5vw) between a lower bound (1rem) and an upper bound (2rem), enabling fluid typography without media-query breakpoints.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Which CSS property prevents an image inside a fixed-aspect-ratio card (`width: 100%; height: 200px;`) from stretching or squishing while filling the entire box?",
+    "options": [
+      "object-fit: cover",
+      "background-size: cover",
+      "aspect-ratio: auto",
+      "image-rendering: crisp-edges"
+    ],
+    "correctIndex": 0,
+    "explanation": "object-fit: cover scales replaced elements like <img> and <video> to completely fill their content box while preserving their natural aspect ratio and cropping excess edges.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Why does `position: sticky` often stop working when placed on a child inside a wrapper that has `overflow: hidden`?",
+    "options": [
+      "Sticky elements require display: inline-block on every ancestor",
+      "overflow: hidden sets z-index to -1 automatically",
+      "overflow: hidden disables all CSS positioning properties",
+      "Setting overflow: hidden creates a new scroll container on that ancestor, causing the sticky element to stick relative to the non-scrolling wrapper instead of the viewport"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sticky positioning binds to its nearest ancestor with an overflow value other than visible. Using overflow: clip instead of overflow: hidden avoids creating a scroll container.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "What does the CSS `:has()` relational pseudo-class allow you to do that was previously impossible in pure CSS?",
+    "options": [
+      "Access JavaScript variables directly inside stylesheets",
+      "Override inline style attributes without !important",
+      "Style an element based on whether it matches a media query",
+      "Style a parent or earlier sibling element based on the presence or state of its descendants or following siblings"
+    ],
+    "correctIndex": 3,
+    "explanation": ":has() acts as a 'parent selector' (and general relational selector), allowing rules like `.card:has(img)` or `label:has(+ input:invalid)` without JavaScript.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "What is the purpose of CSS Container Queries (`@container`) compared to traditional `@media` queries?",
+    "options": [
+      "Container queries replace CSS Grid track sizing",
+      "Container queries only apply inside Shadow DOM components",
+      "Container queries allow a component to adapt its layout based on the size or style of its parent container rather than the entire browser viewport",
+      "Container queries check the user's operating system theme"
+    ],
+    "correctIndex": 2,
+    "explanation": "With `container-type: inline-size` on a wrapper, `@container` rules let reusable components respond to the actual width allocated to them in any sidebar, grid, or main column.",
+    "difficulty": "Medium",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "In CSS Cascade Layers (`@layer`), how does layer order interact with selector specificity?",
+    "options": [
+      "All @layer rules have specificity 0",
+      "Higher specificity in an earlier layer still beats lower specificity in a later layer",
+      "Only !important declarations respect @layer ordering",
+      "Rules in a later-declared layer always win over rules in an earlier layer for normal declarations, regardless of selector specificity; unlayered rules win over all layers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cascade layers sit above specificity in the cascade: normal styles in a later layer override earlier layers even if the earlier layer used an ID selector, and unlayered styles sit above all layers (for normal declarations).",
+    "difficulty": "Hard",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "Why is animating `transform: translateX(...)` dramatically smoother than animating `left: ...` on a positioned element?",
+    "options": [
+      "Animating `left` triggers Layout (Reflow) and Paint on every frame, whereas `transform` can be promoted to a GPU compositor layer and skip Layout and Paint",
+      "left cannot be interpolated by CSS transitions",
+      "transform disables subpixel antialiasing",
+      "transform runs on the main JavaScript thread at 120Hz"
+    ],
+    "correctIndex": 0,
+    "explanation": "Changing geometric properties like `left` or `width` forces the browser to recalculate layout and repaint pixels each frame, whereas `transform` and `opacity` are handled on the compositor thread.",
+    "difficulty": "Hard",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "When a modal or fixed-position drawer is anchored to `position: fixed` inside a parent card that has `transform: translateZ(0)`, why does the fixed element stop sticking to the viewport?",
+    "options": [
+      "translateZ(0) forces position: fixed to become position: static",
+      "The browser converts fixed elements to sticky inside transformed containers",
+      "position: fixed is invalid inside CSS Grid items",
+      "Any non-`none` value for transform, filter, perspective, or backdrop-filter on an ancestor establishes a new containing block for position: fixed descendants"
+    ],
+    "correctIndex": 3,
+    "explanation": "Per the CSS Transforms specification, an ancestor with `transform` (or `filter`/`perspective`/`will-change: transform`) becomes the containing block for fixed-position descendants instead of the viewport.",
+    "difficulty": "Hard",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "What is the key difference between `repeat(auto-fill, minmax(200px, 1fr))` and `repeat(auto-fit, minmax(200px, 1fr))` when a grid container is 1000px wide and only contains 2 items?",
+    "options": [
+      "auto-fit wraps the second item onto a second row",
+      "auto-fill preserves empty tracks so the 2 items remain 200px wide, whereas auto-fit collapses empty tracks to 0px so the 2 items expand to 500px each",
+      "Both produce identical column widths when there are fewer items than fit",
+      "auto-fill collapses the empty tracks so the 2 items stretch to 500px each, while auto-fit keeps empty 200px tracks"
+    ],
+    "correctIndex": 1,
+    "explanation": "When items don't fill a row, auto-fill keeps the empty implicit grid tracks reserved (leaving whitespace), whereas auto-fit collapses empty tracks to zero width, allowing existing items to stretch across the full row.",
+    "difficulty": "Hard",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "How does setting `contain: layout style paint;` (or `content-visibility: auto;`) improve rendering performance on long pages?",
+    "options": [
+      "It disables JavaScript event propagation inside the element",
+      "It converts all child CSS rules into inline styles at parse time",
+      "It deletes offscreen DOM nodes from memory permanently",
+      "It isolates the element's subtree so the browser can skip layout and paint work for offscreen sections until they approach the viewport"
+    ],
+    "correctIndex": 3,
+    "explanation": "CSS containment promises the browser that an element's internals won't affect outside layout, enabling `content-visibility: auto` to defer rendering work for offscreen subtrees until needed.",
+    "difficulty": "Hard",
+    "topic": "CSS & Layout"
+  },
+  {
+    "questionText": "What is the result of evaluating `typeof null` in JavaScript?",
+    "options": [
+      "\"object\"",
+      "\"undefined\"",
+      "\"boolean\"",
+      "\"null\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Due to a longstanding historical bug in JavaScript's original implementation that cannot be changed without breaking existing code, `typeof null` returns \"object\".",
+    "difficulty": "Easy",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "Which array method creates a new array populated with the results of calling a provided function on every element in the original array without mutating it?",
+    "options": [
+      "Array.prototype.map()",
+      "Array.prototype.forEach()",
+      "Array.prototype.splice()",
+      "Array.prototype.push()"
+    ],
+    "correctIndex": 0,
+    "explanation": "`.map()` transforms each element and returns a brand-new array of the same length, leaving the original array untouched. `.forEach()` returns undefined.",
+    "difficulty": "Easy",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What is the key difference between `const` and `let` when declaring a variable holding an object?",
+    "options": [
+      "const variables are hoisted with an initial value of undefined",
+      "let is function-scoped while const is globally scoped",
+      "const freezes the object so its properties cannot be modified",
+      "const prevents reassigning the variable binding to a new value, though properties inside the object can still be mutated"
+    ],
+    "correctIndex": 3,
+    "explanation": "`const` prevents rebinding the identifier itself, not mutating the referenced object's properties. To make an object shallowly immutable, `Object.freeze()` is needed.",
+    "difficulty": "Easy",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What does the nullish coalescing operator (`??`) evaluate to in `0 ?? \"fallback\"`?",
+    "options": [
+      "undefined",
+      "TypeError",
+      "0",
+      "\"fallback\""
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike `||`, which falls back on any falsy value (including `0`, `\"\"`, or `false`), `??` only falls back when the left-hand side is `null` or `undefined`. Therefore `0 ?? \"fallback\"` returns `0`.",
+    "difficulty": "Easy",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "Which statement accurately describes `===` (strict equality) versus `==` (loose equality) in JavaScript?",
+    "options": [
+      "=== checks both value and type without performing type coercion",
+      "== only compares object references while === compares deep object contents",
+      "=== converts operands to strings before comparing",
+      "NaN === NaN evaluates to true"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strict equality (`===`) returns false immediately if the two operands have different types, avoiding implicit type coercion rules like `\"5\" == 5` being true.",
+    "difficulty": "Easy",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What does `Promise.all([p1, p2, p3])` do if `p2` rejects while `p1` and `p3` resolve?",
+    "options": [
+      "It waits for p1 and p3 and returns an array with null for p2",
+      "It resolves with [p1Result, p3Result]",
+      "It retries p2 automatically once",
+      "It immediately rejects with p2's rejection reason"
+    ],
+    "correctIndex": 3,
+    "explanation": "`Promise.all` fails fast: as soon as any input promise rejects, the returned promise rejects with that error. Use `Promise.allSettled()` if you need all outcomes regardless of rejections.",
+    "difficulty": "Easy",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What does the spread syntax `{ ...objA, ...objB }` do when both `objA` and `objB` have a `role` property?",
+    "options": [
+      "Merges both values into an array [objA.role, objB.role]",
+      "Throws a DuplicateKeyError",
+      "Mutates objA in place and returns objA",
+      "Creates a new shallow-copied object where objB.role overwrites objA.role"
+    ],
+    "correctIndex": 3,
+    "explanation": "Object spread copies own enumerable properties sequentially into a new object, so later properties with matching keys overwrite earlier ones.",
+    "difficulty": "Easy",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What happens when you access `user?.profile?.email` if `user.profile` is `undefined`?",
+    "options": [
+      "Evaluates cleanly to undefined without throwing",
+      "Throws a TypeError: Cannot read properties of undefined",
+      "Returns an empty string \"\"",
+      "Evaluates to null"
+    ],
+    "correctIndex": 0,
+    "explanation": "Optional chaining (`?.`) short-circuits and returns `undefined` if the reference before `?.` is `null` or `undefined`.",
+    "difficulty": "Easy",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What is logged to the console by the following code?\n```js\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');\n```",
+    "options": [
+      "A, D, C, B",
+      "A, D, B, C",
+      "A, C, D, B",
+      "A, B, C, D"
+    ],
+    "correctIndex": 0,
+    "explanation": "Synchronous code runs first (`A`, `D`). Microtasks (`Promise.then`, logging `C`) drain completely before the next macrotask (`setTimeout`, logging `B`) runs.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What is a closure in JavaScript?",
+    "options": [
+      "A function that automatically closes database connections on exit",
+      "A function bundled together with references to its surrounding lexical environment, allowing it to access outer scope variables even after the outer function has returned",
+      "A private class method prefixed with #",
+      "An immediately invoked function expression (IIFE) that deletes global variables"
+    ],
+    "correctIndex": 1,
+    "explanation": "Closures retain live references to variables from their lexical parent scope, enabling patterns like private state, factories, memoization, and event callbacks.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What will this snippet print?\n```js\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 10);\n}\n```",
+    "options": [
+      "3, 3, 3",
+      "0, 0, 0",
+      "0, 1, 2",
+      "undefined, undefined, undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "`var` is function-scoped, so all three callbacks share the same `i` binding, which has reached `3` by the time the timers execute. Using `let` creates a fresh block-scoped binding per iteration.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "In an arrow function `const fn = () => this.value`, how is `this` determined?",
+    "options": [
+      "Dynamically based on the object before the dot at call time",
+      "Lexically inherited from the enclosing scope where the arrow function was defined",
+      "Rebound permanently when .call() or .bind() is invoked on it",
+      "Always bound to the global window object in strict mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arrow functions do not have their own `this` binding; they capture `this` lexically from their surrounding scope and ignore `.call()`, `.apply()`, or `.bind()` overrides.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What happens if you access a `let` or `const` variable before its declaration line inside its enclosing block?",
+    "options": [
+      "It evaluates to null",
+      "It evaluates to undefined due to hoisting",
+      "It throws a ReferenceError because the variable is in the Temporal Dead Zone (TDZ)",
+      "It reads the variable from the outer global scope instead"
+    ],
+    "correctIndex": 2,
+    "explanation": "While `let` and `const` declarations are hoisted to the top of their block, they remain uninitialized in the Temporal Dead Zone until execution reaches their declaration, throwing a ReferenceError if accessed earlier.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What is the output of `[10, 2, 1].sort()` in JavaScript when no comparator function is provided?",
+    "options": [
+      "[1, 10, 2]",
+      "[1, 2, 10]",
+      "[10, 2, 1]",
+      "Throws a TypeError"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without a compareFn, `Array.prototype.sort()` converts elements to strings and sorts lexicographically by UTF-16 code units, placing \"10\" before \"2\". Use `(a, b) => a - b` for numeric sorting.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "Which JavaScript method creates a deep clone of most nested built-in objects (including Dates, Maps, Sets, and circular references) natively without third-party libraries?",
+    "options": [
+      "structuredClone(obj)",
+      "Object.assign({}, obj)",
+      "Object.create(obj)",
+      "JSON.parse(JSON.stringify(obj))"
+    ],
+    "correctIndex": 0,
+    "explanation": "`structuredClone()` performs a true deep copy using the HTML structured clone algorithm, preserving Maps, Sets, Dates, RegExps, and circular references (unlike JSON serialization).",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What is event delegation in the DOM?",
+    "options": [
+      "Dispatching custom events across Web Workers",
+      "Attaching a single event listener to a common ancestor and inspecting event.target (or .closest()) to handle events from dynamic child elements via bubbling",
+      "Stopping event propagation on every child element with e.stopPropagation()",
+      "Cloning DOM nodes before attaching click handlers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Event delegation leverages event bubbling so one listener on a parent element handles interactions for many current and future child elements, saving memory and setup overhead.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "Why might you choose a `WeakMap` over a `Map` when caching metadata associated with DOM nodes or object instances?",
+    "options": [
+      "WeakMap automatically persists its entries to localStorage",
+      "WeakMap stores primitive string keys faster than Map",
+      "WeakMap supports iterating over all keys with .forEach()",
+      "WeakMap holds weak references to object keys, allowing garbage collection of those keys when no other references exist"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because WeakMap keys must be objects (or non-registered symbols) and are held weakly, they do not prevent garbage collection once the object is no longer referenced elsewhere, preventing memory leaks.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "Which Promise combinator settles as soon as the first input promise fulfills, ignoring rejections unless all input promises reject (in which case it rejects with an `AggregateError`)?",
+    "options": [
+      "Promise.all()",
+      "Promise.race()",
+      "Promise.any()",
+      "Promise.allSettled()"
+    ],
+    "correctIndex": 2,
+    "explanation": "`Promise.any()` resolves with the first fulfilled value, whereas `Promise.race()` settles on the very first settled promise whether it fulfilled or rejected.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What does `Array.prototype.toSorted()` provide in modern ECMAScript compared to `Array.prototype.sort()`?",
+    "options": [
+      "It returns a new sorted array without mutating the original array",
+      "It removes duplicate values while sorting",
+      "It sorts arrays asynchronously on a background thread",
+      "It sorts strings case-insensitively by default"
+    ],
+    "correctIndex": 0,
+    "explanation": "`toSorted()` is the non-mutating counterpart to `sort()` introduced in ES2023, making it safer for immutable state patterns in React and Redux.",
+    "difficulty": "Medium",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "In JavaScript's prototypal inheritance, what does `Object.getPrototypeOf(instance) === MyClass.prototype` evaluate to for `const instance = new MyClass()`?",
+    "options": [
+      "false, because MyClass.prototype is only used for static methods",
+      "false, unless MyClass extends Object explicitly",
+      "Throws a TypeError in strict mode",
+      "true, because the new operator links the created object's internal [[Prototype]] to MyClass.prototype"
+    ],
+    "correctIndex": 3,
+    "explanation": "Invoking a constructor or class with `new` creates an object whose internal `[[Prototype]]` points to `Constructor.prototype`, enabling shared method lookup along the prototype chain.",
+    "difficulty": "Hard",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "Consider an `async` function containing `await fetchData()` inside a `forEach` callback: `ids.forEach(async (id) => { await fetchData(id); }); console.log('Done');`. When does `'Done'` log?",
+    "options": [
+      "After all fetchData(id) calls complete in parallel",
+      "After every fetchData(id) call completes sequentially",
+      "Immediately before the awaited fetchData calls finish, because Array.prototype.forEach ignores returned Promises",
+      "Never, because async callbacks inside forEach throw a SyntaxError"
+    ],
+    "correctIndex": 2,
+    "explanation": "`forEach` invokes the callback synchronously for each item and discards the returned Promise. Use `for...of` for sequential awaits or `Promise.all(ids.map(...))` for concurrent awaits.",
+    "difficulty": "Hard",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What is the key difference between `e.target` and `e.currentTarget` inside a DOM event listener?",
+    "options": [
+      "e.currentTarget changes during capturing, while e.target changes during bubbling",
+      "e.target is the deepest element where the event originated, while e.currentTarget is the element to which the executing listener is attached",
+      "e.target is always the window object, while e.currentTarget is the clicked button",
+      "They are always identical in modern browsers"
+    ],
+    "correctIndex": 1,
+    "explanation": "If a listener is attached to a `<ul>`, clicking an `<span>` inside an `<li>` makes `e.target` the `<span>` and `e.currentTarget` the `<ul>`.",
+    "difficulty": "Hard",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "How does ES Module (`import`/`export`) circular dependency resolution differ from CommonJS (`require`)?",
+    "options": [
+      "ES Modules export live read-only bindings to module variables rather than static snapshot copies of values at require time",
+      "CommonJS resolves circular imports asynchronously using Promises",
+      "ES Modules duplicate module execution once per importer",
+      "ES Modules crash immediately on circular imports"
+    ],
+    "correctIndex": 0,
+    "explanation": "ESM imports are live bindings referencing the exporting module's variable slots, so updates made by the exporting module later become visible to consumers (whereas CommonJS copies primitive exports at the moment of `require`).",
+    "difficulty": "Hard",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What happens if an unhandled error is thrown inside a `Promise` executor or `.then()` handler when no `.catch()` is attached, and how does it differ from a synchronous `throw`?",
+    "options": [
+      "It turns into a rejected Promise that triggers an `unhandledrejection` event rather than being caught by an outer synchronous try/catch block",
+      "It triggers window.onerror synchronously on the same call stack",
+      "It halts the entire browser tab synchronously",
+      "It is automatically swallowed silently with zero console output"
+    ],
+    "correctIndex": 0,
+    "explanation": "Errors inside Promise callbacks are captured as asynchronous rejections on the Promise chain; synchronous `try/catch` outside the chain won't catch them unless `await` is used inside an `async` function.",
+    "difficulty": "Hard",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "What does `Proxy` allow you to intercept in JavaScript that `Object.defineProperty` cannot easily handle?",
+    "options": [
+      "Converting synchronous functions into Web Workers",
+      "Bypassing JavaScript's single-threaded event loop",
+      "Intercepting operations on arbitrary dynamically added or nonexistent properties, `in` checks, `delete`, and function invocations via traps like `get`, `set`, `has`, and `apply`",
+      "Intercepting access to an existing known property"
+    ],
+    "correctIndex": 2,
+    "explanation": "`Proxy` wraps an entire target object and intercepts fundamental language operations (like reading unknown keys, array index mutations, `in`, and `deleteProperty`) without pre-defining every key.",
+    "difficulty": "Hard",
+    "topic": "JavaScript Core"
+  },
+  {
+    "questionText": "In TypeScript, what is the primary difference between `any` and `unknown`?",
+    "options": [
+      "unknown is erased at compile time while any generates runtime checks",
+      "any can only represent objects, while unknown can only represent primitives",
+      "unknown disables all type checking just like any",
+      "unknown is type-safe: you must narrow or assert its type before performing operations on it, whereas any bypasses type checking completely"
+    ],
+    "correctIndex": 3,
+    "explanation": "`unknown` is the type-safe top type in TypeScript. Assigning to `unknown` works for any value, but using methods or properties requires type narrowing (`typeof`, `instanceof`, or type guards).",
+    "difficulty": "Easy",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "Which TypeScript utility type constructs a new type with all properties of `User` set to optional?",
+    "options": [
+      "Readonly<User>",
+      "Required<User>",
+      "Partial<User>",
+      "Pick<User>"
+    ],
+    "correctIndex": 2,
+    "explanation": "`Partial<T>` marks every property in `T` as optional (`?`), which is commonly used for patch/update payload types.",
+    "difficulty": "Easy",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "How do you define a TypeScript union type for a variable `status` that may only be `'loading'`, `'success'`, or `'error'`?",
+    "options": [
+      "type Status = ['loading', 'success', 'error'];",
+      "interface Status { 'loading' | 'success' | 'error' }",
+      "type Status = 'loading' & 'success' & 'error';",
+      "type Status = 'loading' | 'success' | 'error';"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pipe (`|`) syntax combines string literal types into a discriminated/literal union restricting values to those exact strings.",
+    "difficulty": "Easy",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What does the `Pick<User, 'id' | 'email'>` utility type produce?",
+    "options": [
+      "A type containing all properties of User except id and email",
+      "A tuple [User['id'], User['email']]",
+      "A union of the types of User['id'] and User['email']",
+      "A type containing only the id and email properties from User"
+    ],
+    "correctIndex": 3,
+    "explanation": "`Pick<T, K>` creates an object type by selecting only the specified property keys `K` from `T`. Its opposite is `Omit<T, K>`.",
+    "difficulty": "Easy",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What happens to TypeScript `interface` and `type` declarations when TypeScript compiles `.ts` files to `.js`?",
+    "options": [
+      "They are converted into JSDoc comments executed by Node.js",
+      "They are completely erased from the emitted JavaScript output",
+      "They are compiled into JavaScript classes with runtime validation",
+      "They are bundled into JSON schema files automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "TypeScript's type system is structural and checked at compile time; interfaces, type aliases, and type annotations are stripped away during JS emission with zero runtime overhead.",
+    "difficulty": "Easy",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "Which tsconfig compiler option enables strict null and undefined checking (`strictNullChecks`), catching potential `Cannot read properties of undefined` bugs at compile time?",
+    "options": [
+      "strictNullChecks (also enabled by strict: true)",
+      "skipLibCheck",
+      "noImplicitAny",
+      "allowJs"
+    ],
+    "correctIndex": 0,
+    "explanation": "With `strictNullChecks` enabled, `null` and `undefined` are not assignable to types like `string` or `User` unless explicitly included via a union (`string | null`).",
+    "difficulty": "Easy",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What does `Record<string, number>` represent in TypeScript?",
+    "options": [
+      "A function taking a string and returning a number",
+      "An array of tuples containing strings and numbers",
+      "An object type whose property keys are strings and whose property values are numbers",
+      "A readonly Map instance at runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "`Record<K, V>` builds an object type with keys of type `K` and values of type `V`, useful for dictionaries and lookup maps.",
+    "difficulty": "Easy",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What is the purpose of the `never` return type on a function in TypeScript?",
+    "options": [
+      "It marks the function as deprecated",
+      "It indicates the function returns undefined",
+      "It allows the function to return any value",
+      "It indicates the function never finishes normally (e.g., always throws an error or runs an infinite loop)"
+    ],
+    "correctIndex": 3,
+    "explanation": "A function returning `never` never reaches an endpoint (`throw new Error(...)` or `while (true)`). `never` is also used in exhaustiveness checks.",
+    "difficulty": "Easy",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "Why is the non-null assertion operator (`user!.name`) risky in production TypeScript code?",
+    "options": [
+      "It mutates `user` into a Proxy",
+      "It tells the TypeScript compiler to trust that `user` is non-null without emitting any runtime check, which can cause a runtime TypeError if `user` is actually null or undefined",
+      "It slows down runtime execution",
+      "It fails to compile when strict: true is enabled"
+    ],
+    "correctIndex": 1,
+    "explanation": "Postfix `!` is purely a compile-time escape hatch that suppresses nullability errors without adding runtime safety. Proper narrowing or optional chaining (`?.`) is safer.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What is a key capability that `interface` supports in TypeScript that `type` aliases do not?",
+    "options": [
+      "Extending another object shape",
+      "Describing function signatures",
+      "Using generic type parameters",
+      "Declaration merging, where two interface declarations with the same name in the same scope automatically merge"
+    ],
+    "correctIndex": 3,
+    "explanation": "Interfaces support declaration merging (commonly used for augmenting library types like `Window` or Express `Request`), whereas duplicate `type` aliases in the same scope cause an error.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What does the `satisfies` operator (introduced in TypeScript 4.9) do in `const palette = { red: [255, 0, 0], green: '#00ff00' } satisfies Record<string, string | number[]>;`?",
+    "options": [
+      "It widens palette.red to `string | number[]`, losing the knowledge that it is a number[]",
+      "It converts all properties into readonly constants",
+      "It performs a runtime schema validation check on startup",
+      "It validates that palette matches the Record type while preserving the narrow inferred types of each property (`number[]` for red, `string` for green)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unlike a standard type annotation (`: Record<...>`), `satisfies` checks compatibility against the target type without discarding the more specific literal/tuple inference of the object literal.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "How does a discriminated union enable safe narrowing in a `switch` statement?\n```ts\ntype Shape =\n  | { kind: 'circle'; radius: number }\n  | { kind: 'square'; side: number };\n```",
+    "options": [
+      "Checking the common literal discriminant property (`shape.kind`) narrows `shape` in each branch so `radius` or `side` is safely accessible",
+      "Discriminated unions only work with TypeScript enums, not string literals",
+      "It emits runtime switch metadata into the bundle",
+      "TypeScript requires casting with `as` inside each case branch"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because every member shares a literal-typed `kind` property, narrowing on `shape.kind === 'circle'` lets TypeScript deduce the exact union member and its specific properties.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What does the `as const` assertion do to `const roles = ['admin', 'editor'] as const;`?",
+    "options": [
+      "Infers roles as string[]",
+      "Infers roles as `readonly ['admin', 'editor']`, making it a readonly tuple of exact string literal types",
+      "Freezes the array deeply at runtime using Object.freeze",
+      "Converts the array into a TypeScript enum"
+    ],
+    "correctIndex": 1,
+    "explanation": "`as const` applies deep `readonly` modifiers and narrows literals to their exact literal/tuple types at compile time without changing runtime JavaScript.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What is a custom type guard function in TypeScript?",
+    "options": [
+      "A tsconfig plugin that validates JSON files",
+      "A function returning a type predicate like `arg is Fish`, allowing TypeScript to narrow the argument's type in the `if` branch when it returns true",
+      "Any function that throws an error if an argument is null",
+      "A decorator applied to class methods"
+    ],
+    "correctIndex": 1,
+    "explanation": "A type predicate (`function isFish(pet: Fish | Bird): pet is Fish`) informs the control-flow analyzer that whenever the function returns `true`, the checked value has type `Fish`.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What does `Awaited<ReturnType<typeof fetchUser>>` resolve to when `async function fetchUser(): Promise<User>` is defined?",
+    "options": [
+      "unknown",
+      "() => Promise<User>",
+      "User",
+      "Promise<User>"
+    ],
+    "correctIndex": 2,
+    "explanation": "`ReturnType<typeof fetchUser>` extracts `Promise<User>`, and `Awaited<T>` recursively unwraps Promises just like `await`, yielding `User`.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "In TypeScript, what does enabling `noUncheckedIndexedAccess: true` change when indexing an array `arr: string[]` with `const item = arr[0]`?",
+    "options": [
+      "arr[0] throws a compile error unless arr is a tuple",
+      "item is inferred as `string | undefined` because the index might be out of bounds",
+      "item is inferred as string",
+      "Indexing arrays with numbers is forbidden"
+    ],
+    "correctIndex": 1,
+    "explanation": "`noUncheckedIndexedAccess` adds `undefined` to index signature lookups (`T[]` or `Record<string, T>`), forcing callers to check for `undefined` before using the element.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What does the generic constraint `<T extends { id: string }>` enforce on a function `function getById<T extends { id: string }>(items: T[])`?",
+    "options": [
+      "T must be an exact instance of a class named Id",
+      "Any type argument T passed to getById must at least have an `id` property of type `string`",
+      "T cannot have any properties other than id",
+      "items must be a tuple of length 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Generic constraints (`extends`) require the type parameter to satisfy at least the specified structure while preserving any additional properties of `T` in the return type.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What is the difference between `Omit<T, K>` and `Exclude<T, U>` in TypeScript?",
+    "options": [
+      "Omit removes properties from an object type T, whereas Exclude removes members assignable to U from a union type T",
+      "They are identical aliases",
+      "Exclude removes object properties, whereas Omit removes union members",
+      "Omit only works on interfaces while Exclude only works on enums"
+    ],
+    "correctIndex": 0,
+    "explanation": "`Omit<User, 'password'>` operates on object keys (`Pick<T, Exclude<keyof T, K>>`), whereas `Exclude<'a' | 'b' | 'c', 'a'>` filters union members directly.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "Why is `import type { User } from './types'` recommended when importing only types in TypeScript projects using bundlers like Vite, esbuild, or SWC?",
+    "options": [
+      "It makes User globally available without importing in other files",
+      "It guarantees the import is erased during transpilation, avoiding broken runtime imports or accidental bundling of type-only modules under `isolatedModules`",
+      "It enables runtime type reflection in the browser",
+      "It automatically generates Zod validators for User"
+    ],
+    "correctIndex": 1,
+    "explanation": "Single-file transpilers (esbuild/SWC/Babel) lack cross-file type info. Explicit `import type` lets them strip the import safely without leaving dangling runtime imports or circular runtime dependencies.",
+    "difficulty": "Medium",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "In TypeScript, what does a distributive conditional type `type NonNull<T> = T extends null | undefined ? never : T` do when passed a union `string | number | null`?",
+    "options": [
+      "Returns `string | number | null` unchanged",
+      "Returns never because the whole union is not assignable to null",
+      "Distributes over each member of the union individually, producing `string | number`",
+      "Throws a circular constraint compiler error"
+    ],
+    "correctIndex": 2,
+    "explanation": "When a conditional type checks a naked type parameter `T`, it distributes across union members: `(string -> string) | (number -> number) | (null -> never)`, collapsing to `string | number`.",
+    "difficulty": "Hard",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What does the `infer` keyword accomplish inside `type UnwrapArray<T> = T extends (infer U)[] ? U : T;`?",
+    "options": [
+      "It forces TypeScript to ignore type errors in T",
+      "It converts tuple types into union types at runtime",
+      "It declares a fresh type variable `U` inferred from the element type of an array if `T` matches an array type",
+      "It infers runtime types using typeof"
+    ],
+    "correctIndex": 2,
+    "explanation": "`infer U` inside a conditional type's `extends` clause captures a constituent type from a matching pattern so it can be used in the true branch (e.g., `UnwrapArray<string[]>` -> `string`).",
+    "difficulty": "Hard",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "Consider a mapped type:\n```ts\ntype Getters<T> = {\n  [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K];\n};\n```\nWhat does `Getters<{ name: string; age: number }>` evaluate to?",
+    "options": [
+      "{ getName: () => string; getAge: () => number }",
+      "{ name: () => string; age: () => number }",
+      "{ getname: string; getage: number }",
+      "A syntax error because template literal types cannot be used with `as`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Key remapping (`as ...`) combined with template literal types and `Capitalize<...>` transforms each property key `name`/`age` into getter method names `getName`/`getAge` returning `T[K]`.",
+    "difficulty": "Hard",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "Why does TypeScript allow passing `{ id: 1, name: 'Ada', extra: true }` via a variable `const u = { id: 1, name: 'Ada', extra: true }; saveUser(u);` to `function saveUser(u: { id: number; name: string })`, yet report an error if you pass the object literal directly `saveUser({ id: 1, name: 'Ada', extra: true })`?",
+    "options": [
+      "Function parameters reject inline objects with more than two keys",
+      "Variables automatically strip extra properties at runtime",
+      "Object literals directly passed to typed positions undergo Excess Property Checking to catch typos, whereas variables use standard structural assignability",
+      "TypeScript disables structural typing when variables are used"
+    ],
+    "correctIndex": 2,
+    "explanation": "TypeScript is structurally typed, so any superset object is assignable via a variable. However, fresh object literals trigger Excess Property Checking to warn developers about misspelled or unexpected properties.",
+    "difficulty": "Hard",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "How do you write an exhaustive check in a `switch` over a discriminated union `action: Action` so that adding a new union member later causes a compile-time error if unhandled?",
+    "options": [
+      "Use `action as unknown` in the default case",
+      "In the `default` branch, assign `action` to a variable typed as `never` (e.g., `const _exhaustive: never = action;`)",
+      "Enable `noImplicitAny` in tsconfig.json",
+      "Add `default: return null;`"
+    ],
+    "correctIndex": 1,
+    "explanation": "If every union member is handled in `case` branches, `action` narrows to `never` in `default`. If a new variant is added later without a case, `action` won't be `never`, failing the assignment to `never` at compile time.",
+    "difficulty": "Hard",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "What is the purpose of function parameter contravariance under `strictFunctionTypes: true`?",
+    "options": [
+      "It prevents assigning a callback expecting a narrower subtype `(dog: Dog) => void` to a slot expecting `(animal: Animal) => void`, avoiding runtime failures when a Cat is passed",
+      "It makes return types contravariant instead of covariant",
+      "It enforces that all functions must take at most one parameter",
+      "It allows assigning `(dog: Dog) => void` to a callback expecting `(animal: Animal) => void` safely"
+    ],
+    "correctIndex": 0,
+    "explanation": "Under `strictFunctionTypes`, function parameters are checked contravariantly: a handler accepting a broader type (`Animal`) can safely handle anything an `Animal` caller passes, whereas a `Dog`-only handler could crash if given a `Cat`.",
+    "difficulty": "Hard",
+    "topic": "TypeScript"
+  },
+  {
+    "questionText": "Why should you pass a stable, unique `key` prop (like `item.id`) rather than an array index when rendering a dynamic list in React?",
+    "options": [
+      "React refuses to render arrays larger than 10 items without string keys",
+      "Keys must match database primary keys for CSS Grid to align rows",
+      "Array indices are invalid JavaScript values inside JSX",
+      "Using array indices causes React to misidentify elements when items are reordered, inserted, or deleted, corrupting component state and animations"
+    ],
+    "correctIndex": 3,
+    "explanation": "React uses `key` during reconciliation to match elements across renders. If items shift positions and keys are indices, state attached to old positions gets paired with the wrong items.",
+    "difficulty": "Easy",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What happens when you update React state directly by mutating an array (`items.push(newItem); setItems(items);`) instead of passing a new array reference?",
+    "options": [
+      "React automatically deep-clones the array and re-renders",
+      "React skips re-rendering because `Object.is(prevState, nextState)` sees the same array reference",
+      "The component renders twice and deletes the last item",
+      "React throws an ImmediateMutationError in production"
+    ],
+    "correctIndex": 1,
+    "explanation": "React uses `Object.is` reference equality to detect state changes. Passing the mutated original array reference makes React believe state did not change, so it bails out of re-rendering.",
+    "difficulty": "Easy",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "When calling `setCount(count + 1)` three times synchronously inside a single click handler, what happens unless you use an updater function `setCount(c => c + 1)`?",
+    "options": [
+      "React throws a BatchOverflowError",
+      "All three calls read the same `count` from the current render closure, so count only increments by 1",
+      "count increments by 3 immediately",
+      "The component crashes with an infinite render loop"
+    ],
+    "correctIndex": 1,
+    "explanation": "State variables are snapshots of a specific render. Calling `setCount(count + 1)` multiple times in one handler overwrites the queued value with the same computation, whereas `c => c + 1` chains updates cleanly.",
+    "difficulty": "Easy",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What does passing an empty dependency array `[]` to `useEffect(fn, [])` instruct React to do?",
+    "options": [
+      "Run the effect only on the server during SSR",
+      "Run the effect once after the initial mount (and run its cleanup on unmount)",
+      "Never run the effect at all",
+      "Run the effect after every single render"
+    ],
+    "correctIndex": 1,
+    "explanation": "An empty dependency array tells React the effect depends on no reactive props or state, so it runs only after the component mounts (and re-runs once in StrictMode development checks).",
+    "difficulty": "Easy",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "Which React hook returns a mutable ref object `{ current: ... }` whose `.current` property can be updated without triggering a component re-render?",
+    "options": [
+      "useState",
+      "useRef",
+      "useMemo",
+      "useReducer"
+    ],
+    "correctIndex": 1,
+    "explanation": "`useRef` persists a mutable container across renders without notifying React on mutation, making it ideal for DOM element references, timer IDs, or previous values.",
+    "difficulty": "Easy",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What is the primary rule of React Hooks regarding where hooks like `useState` and `useEffect` may be called?",
+    "options": [
+      "Only at the top level of React function components or custom hooks—never inside conditions, loops, or nested callbacks",
+      "Inside try/catch blocks so errors are caught automatically",
+      "Inside any async helper function or event handler",
+      "Only inside class component render() methods"
+    ],
+    "correctIndex": 0,
+    "explanation": "React relies on hooks being called in the exact same order on every render to associate hook state slots correctly. Conditional or looped hook calls break this call-order invariant.",
+    "difficulty": "Easy",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What is a 'controlled component' in a React form?",
+    "options": [
+      "A form element whose value is driven by React state (`value={text}`) and updated via an `onChange` handler",
+      "A component wrapped in React.memo()",
+      "An input managed solely via a DOM ref and defaultValue",
+      "An HTML form validated exclusively by browser attributes"
+    ],
+    "correctIndex": 0,
+    "explanation": "In a controlled input, React state is the single source of truth: the input renders whatever `value` React supplies and notifies React on every change.",
+    "difficulty": "Easy",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "Why is returning a cleanup function from `useEffect` important when setting up a `setInterval` or `window.addEventListener`?",
+    "options": [
+      "Cleanup automatically caches API responses in sessionStorage",
+      "Cleanup runs before the effect re-executes and when the component unmounts, preventing duplicate listeners and memory leaks",
+      "Without cleanup, React cannot serialize the component to JSON",
+      "React requires every useEffect to return a function or it throws a warning"
+    ],
+    "correctIndex": 1,
+    "explanation": "Returning a cleanup function ensures subscriptions, timers, or event listeners created in the effect are torn down before the next effect run or unmount.",
+    "difficulty": "Easy",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What is the purpose of React Context (`createContext` + `useContext`)?",
+    "options": [
+      "To execute heavy calculations on a Web Worker",
+      "To pass data deeply down a component tree without manually threading props through every intermediate component (prop drilling)",
+      "To replace browser localStorage for persistent cookies",
+      "To optimize every CSS transition automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Context provides a dependency-injection mechanism across the component tree for shared concerns like theme, locale, or authenticated user data.",
+    "difficulty": "Easy",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "In React 18+ development mode with `<React.StrictMode>`, why does React intentionally mount, unmount, and remount components (running `useEffect` setup and cleanup twice)?",
+    "options": [
+      "To surface bugs in effects that lack proper cleanup logic (such as missing AbortControllers or unclosed subscriptions)",
+      "Because React 18 compiles components twice in development",
+      "To double-check TypeScript prop types at runtime",
+      "To simulate slow 3G network conditions"
+    ],
+    "correctIndex": 0,
+    "explanation": "StrictMode double-invokes mount effects in development so developers immediately spot effects that leak listeners, duplicate requests, or fail to clean up when remounted (e.g., for Fast Refresh or Offscreen features).",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "When fetching data inside `useEffect` based on a changing `userId` prop, how do you prevent an older, slower network response from overwriting a newer response (race condition)?",
+    "options": [
+      "Wrap the fetch call in `useMemo` instead of `useEffect`",
+      "Pass an `AbortController` signal to `fetch` (or set a `let ignore = false` flag) and abort/ignore stale responses in the `useEffect` cleanup function",
+      "Store the fetch promise inside `useState`",
+      "Remove `userId` from the dependency array"
+    ],
+    "correctIndex": 1,
+    "explanation": "When `userId` changes, the cleanup function of the previous effect runs before the new effect. Aborting the previous request or setting `ignore = true` ensures stale responses are discarded.",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What is the actual difference between `useMemo` and `useCallback`?",
+    "options": [
+      "`useMemo` caches a computed return value between renders, while `useCallback(fn, deps)` caches the function instance itself (equivalent to `useMemo(() => fn, deps)`)",
+      "`useCallback` runs asynchronously after paint, while `useMemo` runs on unmount",
+      "`useMemo` works only for numbers and strings, while `useCallback` works for objects",
+      "`useCallback` prevents the component from ever re-rendering, while `useMemo` forces synchronous layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "`useMemo` invokes your factory function and memoizes its result; `useCallback` memoizes the function reference itself without calling it, preserving referential identity across renders.",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "When does wrapping a child component in `React.memo(Child)` fail to prevent `Child` from re-rendering when its parent re-renders?",
+    "options": [
+      "When `Child` returns a React Fragment",
+      "When `Child` uses `useState` internally",
+      "When the parent passes a new inline object literal (`style={{ color: 'red' }}`) or un-memoized inline callback (`onClick={() => ...}`) on every render",
+      "When `Child` has more than three props"
+    ],
+    "correctIndex": 2,
+    "explanation": "`React.memo` uses shallow `Object.is` comparison on props. Recreating objects, arrays, or functions on each parent render breaks referential equality and defeats `React.memo`.",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "When should you prefer `useLayoutEffect` over `useEffect`?",
+    "options": [
+      "Inside React Server Components to read database tables",
+      "For logging analytics events after the user sees the page",
+      "For all data fetching calls to external APIs",
+      "Whenever you need to measure DOM layout (like `getBoundingClientRect`) and synchronously apply DOM/state adjustments before the browser paints, preventing visual flicker"
+    ],
+    "correctIndex": 3,
+    "explanation": "`useLayoutEffect` fires synchronously after DOM mutations but before browser paint, making it ideal for tooltip positioning or scroll measurements that would otherwise flicker if done in `useEffect`.",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What problem does `useReducer` solve better than multiple `useState` calls in complex components?",
+    "options": [
+      "It centralizes related state transitions into a pure reducer function `(state, action) => nextState`, ensuring predictable updates and easier testing",
+      "It runs state updates on a background Web Worker",
+      "It persists state automatically into IndexedDB",
+      "It eliminates the need for React Context entirely"
+    ],
+    "correctIndex": 0,
+    "explanation": "`useReducer` consolidates interconnected state fields and transition logic into explicit actions and a single pure function, avoiding out-of-sync multi-`useState` updates.",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "Why is passing an initializer function `useState(() => computeExpensiveInitialValue())` better than `useState(computeExpensiveInitialValue())`?",
+    "options": [
+      "It memoizes every future state update automatically",
+      "It runs the computation asynchronously without blocking the main thread",
+      "It allows React to call the initializer function only once on the initial mount instead of re-evaluating the expression on every subsequent render",
+      "It enables the state to survive page reloads"
+    ],
+    "correctIndex": 2,
+    "explanation": "Passing a direct function call evaluates on every render even though React discards the result after mount. Lazy initialization (`() => ...`) executes only during the first render.",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What happens to a component's internal state if you want to reset a `<ProfileForm userId={selectedId} />` completely whenever `selectedId` changes without writing manual `useEffect` resets?",
+    "options": [
+      "Wrap `ProfileForm` in `<Suspense>`",
+      "Call `ReactDOM.flushSync()` inside the parent",
+      "Pass `key={selectedId}` to `<ProfileForm key={selectedId} userId={selectedId} />`",
+      "Set `shouldComponentUpdate` to false"
+    ],
+    "correctIndex": 2,
+    "explanation": "Changing a component's `key` instructs React to treat it as a brand-new component instance, unmounting the old one and mounting a fresh one with reset state.",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What is a common performance pitfall when storing rapidly changing values (like a mouse position or text input) alongside static settings in a single React Context provider?",
+    "options": [
+      "Whenever the Context `value` object changes, every component calling `useContext` on that context re-renders, even if it only reads the unchanged part",
+      "Context values must be serialized to strings on every update",
+      "Context providers can only hold up to 5 keys",
+      "React disables `useMemo` inside Context consumers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Any change to the Context `value` triggers a re-render in all consumers of that Context. Splitting contexts by update frequency (e.g., state vs. dispatch, or theme vs. live cursor) and memoizing the value prevents unnecessary renders.",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What does React's `useId()` hook generate, and why should it NOT be used for list `key` props?",
+    "options": [
+      "It returns the component's CSS class hash",
+      "It generates stable, unique IDs consistent between server and client hydration for accessibility attributes like `htmlFor` and `aria-describedby`, rather than identity keys derived from data items",
+      "It generates sequential integers starting at 0 on every re-render",
+      "It generates cryptographic UUIDs for database primary keys"
+    ],
+    "correctIndex": 1,
+    "explanation": "`useId()` guarantees hydration-safe matching IDs for linking `<label>`/`<input>` or ARIA attributes, whereas list `key`s must come from your underlying data so reordering items preserves identity.",
+    "difficulty": "Medium",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "In React 18, what problem does `useTransition` (`const [isPending, startTransition] = useTransition()`) solve when typing into a search box that filters a huge list?",
+    "options": [
+      "It animates CSS transitions between list items",
+      "It marks the heavy list-filtering state update as a low-priority interruptible transition so the urgent keystroke input remains responsive",
+      "It moves React's virtual DOM diffing into a Web Worker",
+      "It automatically debounces network requests by 300ms"
+    ],
+    "correctIndex": 1,
+    "explanation": "Concurrent transitions allow urgent updates (like typing into an input) to interrupt non-urgent UI updates (like re-rendering 10,000 filtered rows), keeping typing smooth without artificial debounce delays.",
+    "difficulty": "Hard",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "Why is an Error Boundary (`componentDidCatch` / `getDerivedStateFromError`) still required to be a class component (or a wrapper library like `react-error-boundary`) rather than a standard hook, and what kinds of errors does it NOT catch?",
+    "options": [
+      "Hooks cannot catch rendering errors yet, and Error Boundaries do not catch errors inside event handlers, asynchronous code (`setTimeout`/promises), or errors thrown in the Error Boundary itself",
+      "Error Boundaries catch every error in the browser tab including network 404s and event handler throws",
+      "Error Boundaries catch CSS syntax errors and TypeScript compiler errors",
+      "Error Boundaries only work in development mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Error Boundaries catch errors during rendering, lifecycle methods, and constructors of child trees, but they do not catch imperative errors in event handlers (`onClick`), async callbacks, or SSR.",
+    "difficulty": "Hard",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What bug occurs when a `useEffect` with `[]` dependencies reads a state variable `count` inside a `setInterval` callback, and how do you fix it cleanly?",
+    "options": [
+      "The interval runs at double speed; fix by calling `clearTimeout`",
+      "React clears the interval after the first tick automatically",
+      "The interval callback closes over the initial `count` (stale closure) and always sees `0`; fix by using a functional state updater (`setCount(c => c + 1)`), a ref, or `useEffectEvent`",
+      "React throws a StaleHookError at runtime; fix by using `var`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because the effect only ran on mount, its closure captured the initial render's `count`. Functional updates (`c => c + 1`) read the latest queued state without needing `count` in the dependency array.",
+    "difficulty": "Hard",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What is the purpose of `useSyncExternalStore` introduced in React 18?",
+    "options": [
+      "To replace `useEffect` for all REST API fetches",
+      "To synchronize localStorage across multiple browser tabs automatically",
+      "To cache GraphQL queries in IndexedDB",
+      "To safely subscribe React components to external mutable stores (like Redux, Zustand, or browser APIs) without 'tearing' during concurrent rendering"
+    ],
+    "correctIndex": 3,
+    "explanation": "During concurrent rendering, React can pause and resume rendering; reading an external mutable store normally could cause different components to read different versions ('tearing'). `useSyncExternalStore` guarantees consistent snapshots.",
+    "difficulty": "Hard",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "Why should you call `useImperativeHandle` together with `forwardRef` (or React 19 `ref` prop) sparingly?",
+    "options": [
+      "Exposing imperative methods (like `.focus()` or `.scrollToTop()`) breaks declarative data flow and should be reserved for actions that cannot be expressed cleanly via props",
+      "It forces a full page reload whenever the ref updates",
+      "It prevents TypeScript from inferring component props",
+      "It disables React.memo on the parent component"
+    ],
+    "correctIndex": 0,
+    "explanation": "React favors declarative props (`isOpen={true}`) over imperative handles (`modalRef.current.open()`). `useImperativeHandle` is appropriate mainly for DOM-adjacent imperative controls like focusing, scrolling, or text selection.",
+    "difficulty": "Hard",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "What does calling `ReactDOM.createPortal(children, domNode)` do while keeping `children` inside the React component tree?",
+    "options": [
+      "It serializes `children` as an HTML string before inserting",
+      "It detaches `children` from React Context and event bubbling completely",
+      "It moves `children` into an isolated `<iframe>` sandbox",
+      "It renders `children` into a different DOM node (such as `document.body`) visually, while preserving React Context inheritance and React synthetic event bubbling through the React tree"
+    ],
+    "correctIndex": 3,
+    "explanation": "Portals change only where the DOM nodes are mounted (great for modals/tooltips escaping `overflow: hidden`), while Context and React synthetic events still propagate along the virtual React component hierarchy.",
+    "difficulty": "Hard",
+    "topic": "React & Hooks"
+  },
+  {
+    "questionText": "In Next.js App Router (`app/`), what is the default rendering type for components inside `app/` unless `'use client'` is declared?",
+    "options": [
+      "React Server Components (RSC)",
+      "Static HTML-only templates with zero JavaScript support",
+      "Web Worker Components",
+      "Client Components rendered only in the browser"
+    ],
+    "correctIndex": 0,
+    "explanation": "In the Next.js App Router, every component in `app/` defaults to a React Server Component, running on the server without shipping its component code to the client JS bundle.",
+    "difficulty": "Easy",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "When must you add the `'use client'` directive at the top of a file in a Next.js App Router project?",
+    "options": [
+      "Whenever the component uses interactive browser features, React state/effects (`useState`, `useEffect`), or event handlers like `onClick`",
+      "Whenever the component uses Tailwind CSS classes",
+      "On every single `page.tsx` file in the `app/` directory",
+      "Whenever the component fetches data from PostgreSQL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Server Components cannot use React hooks like `useState`/`useEffect`, browser APIs (`window`), or DOM event listeners. Marking the interactive leaf component with `'use client'` opts it and its imports into client hydration.",
+    "difficulty": "Easy",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "In the Next.js App Router, which special file name defines the UI rendered for a URL segment?",
+    "options": [
+      "view.tsx",
+      "page.tsx",
+      "index.tsx",
+      "route.tsx"
+    ],
+    "correctIndex": 1,
+    "explanation": "`page.tsx` makes a folder publicly accessible as a route and renders the segment's page UI, whereas `route.ts` defines API Route Handlers and `layout.tsx` defines shared wrapping UI.",
+    "difficulty": "Easy",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What is the primary benefit of Next.js `<Link href=\"/dashboard\">` over a standard `<a href=\"/dashboard\">` for internal navigation?",
+    "options": [
+      "It bypasses Next.js middleware checks",
+      "It enables client-side navigation without a full browser reload and can prefetch linked route payloads in the background",
+      "It encrypts URL query parameters automatically",
+      "It automatically opens every internal route in a new browser tab"
+    ],
+    "correctIndex": 1,
+    "explanation": "`<Link>` performs soft client-side transitions preserving shared layout state and prefetches visible links in production for near-instant navigation.",
+    "difficulty": "Easy",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What is the key advantage of Server-Side Rendering (SSR) compared to pure Client-Side Rendering (CSR) for a public content site?",
+    "options": [
+      "SSR automatically caches all user passwords in cookies",
+      "SSR delivers pre-populated HTML on the initial response, improving First Contentful Paint and search engine indexing without waiting for JS bundles to execute first",
+      "SSR eliminates the need for any backend server",
+      "SSR prevents users from ever needing JavaScript for interactive buttons"
+    ],
+    "correctIndex": 1,
+    "explanation": "With SSR, the browser immediately receives meaningful HTML markup to paint and crawlers can index content right away, before hydration attaches client interactivity.",
+    "difficulty": "Easy",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "In Next.js, what does the `<Image>` component from `next/image` provide automatically compared to a raw `<img>` tag?",
+    "options": [
+      "Automatic generation of SVG vector paths from PNGs",
+      "Inlining every image as Base64 inside HTML",
+      "Responsive `srcset` sizing, modern format conversion (WebP/AVIF), lazy loading by default, and Cumulative Layout Shift (CLS) prevention",
+      "Automatic SQL injection protection"
+    ],
+    "correctIndex": 2,
+    "explanation": "`next/image` optimizes images on demand, serves appropriately sized WebP/AVIF assets, lazy-loads offscreen images, and reserves aspect-ratio dimensions to avoid layout shifts.",
+    "difficulty": "Easy",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "In Next.js App Router, how do you create a dynamic route segment that matches `/posts/42` or `/posts/hello-world`?",
+    "options": [
+      "app/posts/*slug/page.tsx",
+      "app/posts/[slug]/page.tsx",
+      "app/posts/{slug}/page.tsx",
+      "app/posts/:slug/page.tsx"
+    ],
+    "correctIndex": 1,
+    "explanation": "Square brackets `[slug]` define a dynamic route segment in Next.js, passing `slug` into the page's `params` prop.",
+    "difficulty": "Easy",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What happens to state inside a `layout.tsx` file when a user navigates between two sibling child pages (`/settings/profile` -> `/settings/billing`)?",
+    "options": [
+      "The layout unmounts and remounts from scratch on every navigation",
+      "The layout preserves its state and does not re-render/remount across sibling child route changes",
+      "Next.js redirects back to the root `/` layout",
+      "All CSS inside `layout.tsx` is unloaded"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike `template.tsx` (which creates a new instance per navigation), `layout.tsx` persists across child route transitions, retaining scroll or client state inside the shared wrapper.",
+    "difficulty": "Easy",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What is 'hydration' in SSR React/Next.js applications?",
+    "options": [
+      "Prefetching database rows into Redis",
+      "Compressing HTML responses with Brotli before sending them over HTTP",
+      "Converting Markdown files into JSX at build time",
+      "The client-side process where React attaches event listeners and reconciles its interactive component tree onto the server-rendered HTML already in the DOM"
+    ],
+    "correctIndex": 3,
+    "explanation": "Server HTML is initially static markup. Hydration runs React on the client to match the existing DOM nodes and wire up state, effects, and event handlers.",
+    "difficulty": "Easy",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What causes a React 'Hydration failed because the initial UI does not match what was rendered on the server' error in Next.js?",
+    "options": [
+      "Rendering non-deterministic output during initial render—such as `Date.now()`, `Math.random()`, or branching on `typeof window !== 'undefined'`—so the server HTML differs from the client's first render",
+      "Using `next/link` inside a `layout.tsx` file",
+      "Using Tailwind CSS classes inside a Server Component",
+      "Fetching data inside an async Server Component"
+    ],
+    "correctIndex": 0,
+    "explanation": "React expects the client's very first render pass to match the server-generated HTML identically. Browser-only checks or random/timestamp values belong inside `useEffect` (after mount) or dynamic imports with `ssr: false`.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "How does Incremental Static Regeneration (ISR) work when you configure time-based revalidation (e.g., `revalidate = 60` or `next: { revalidate: 60 }`)?",
+    "options": [
+      "Every single visitor waits for a fresh server render on every request",
+      "Only client-side `fetch` calls are cached for 60 seconds in localStorage",
+      "The cached static page is served immediately; once 60 seconds have elapsed, the next request still receives the stale cached page while Next.js regenerates an updated version in the background (stale-while-revalidate)",
+      "The entire Next.js server restarts every 60 seconds"
+    ],
+    "correctIndex": 2,
+    "explanation": "ISR combines static speed with fresh data by serving cached HTML instantly and regenerating stale pages asynchronously in the background after the revalidation window expires.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "How can a React Server Component safely wrap a Client Component without turning the Server Component's children into Client Components?",
+    "options": [
+      "Wrap the Server Component in `React.memo`",
+      "It cannot; any component inside a Client Component's JSX tree becomes a Client Component",
+      "Pass the Server Component to the Client Component via `children` or another JSX prop so the Server Component renders on the server and its output slot is passed into the Client Component",
+      "Use `eval()` inside the Client Component"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Client Component cannot directly `import` a Server Component, but it CAN accept `children: React.ReactNode`. When a Server parent renders `<ClientWrapper><ServerChild /></ClientWrapper>`, `ServerChild` stays purely on the server.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What is the role of `loading.tsx` in Next.js App Router?",
+    "options": [
+      "It intercepts 500 server errors and retries the database query",
+      "It displays a fullscreen spinner during `npm run build`",
+      "It automatically wraps the segment's `page.tsx` in a React `<Suspense>` boundary, streaming an instant loading fallback while async Server Components resolve",
+      "It blocks the entire page until all CSS animations finish"
+    ],
+    "correctIndex": 2,
+    "explanation": "`loading.tsx` leverages React Suspense and HTTP streaming so users immediately see navigation shells and skeletons instead of waiting on a blank screen for slow server data.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "Why is it important NOT to import a module containing sensitive server secrets (like `process.env.DATABASE_URL`) into a `'use client'` file, even accidentally via a shared `utils.ts` barrel export?",
+    "options": [
+      "Because anything imported into a Client Component module graph gets bundled and exposed to the browser; using the `server-only` package enforces a build-time error if a server module is imported by client code",
+      "Because Next.js converts all `process.env` variables to `undefined` on the server too",
+      "Because `utils.ts` executes twice in Edge Middleware",
+      "Because Client Components cannot import TypeScript files"
+    ],
+    "correctIndex": 0,
+    "explanation": "Next.js only strips non-`NEXT_PUBLIC_` env vars at runtime on the client, but imported server logic or hardcoded secrets would still leak into client bundles. Adding `import 'server-only'` guards server modules at build time.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What is the difference between `redirect()` and `permanentRedirect()` (or returning 307 vs 308) in Next.js Server Actions / Server Components?",
+    "options": [
+      "permanentRedirect() deletes the old route file from disk",
+      "redirect() runs only on the client while permanentRedirect() runs on the server",
+      "There is no difference; both return HTTP 200",
+      "redirect() defaults to a temporary 307 status (303 inside Server Actions), whereas permanentRedirect() uses 308 so browsers and search engines cache the new destination permanently"
+    ],
+    "correctIndex": 3,
+    "explanation": "Temporary redirects (307/303) tell clients not to permanently cache the redirect target (appropriate for auth redirects or form submissions), while 308 tells crawlers and browsers a URL has permanently moved.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "Why does Next.js `middleware.ts` run in the Edge Runtime by default (in Next.js versions prior to Node middleware opt-in) rather than full Node.js, and what limitation does that impose?",
+    "options": [
+      "Edge Runtime cannot read HTTP cookies or headers",
+      "Edge Runtime only executes on `POST` requests",
+      "Edge Runtime prioritizes ultra-low cold starts across CDN edges, meaning Node-only native APIs (like `fs`, raw TCP sockets, or heavy native C++ addons) are unavailable unless configured for Node runtime",
+      "Edge Runtime executes directly inside the user's browser Service Worker"
+    ],
+    "correctIndex": 2,
+    "explanation": "Edge Runtime uses a lightweight V8 isolate (Web Standard APIs like `Request`, `Response`, `crypto.subtle`) for fast request interception before routing/caching, omitting Node-specific filesystem/native modules.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "When calling `revalidatePath('/products')` or `revalidateTag('products')` inside a Next.js Server Action after mutating a database, what does it accomplish?",
+    "options": [
+      "It forces a full browser page refresh (`window.location.reload()`)",
+      "It clears the user's browser cookies",
+      "It recompiles the TypeScript project on the server",
+      "It purges the Next.js server-side Data Cache / Full Route Cache entries for that path or tag on demand so subsequent renders reflect the updated database state"
+    ],
+    "correctIndex": 3,
+    "explanation": "On-demand revalidation invalidates stale cached RSC payloads and `fetch` cache tags immediately after a mutation, keeping server-rendered views consistent without waiting for a timer.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "How does Next.js Request Memoization behave when two separate Server Components in the same render pass call `fetch('https://api.example.com/user')` with identical URL and options?",
+    "options": [
+      "It fires two identical network requests concurrently",
+      "It throws a DuplicateFetchError",
+      "React/Next.js automatically deduplicates identical GET `fetch` calls within the same server render pass so the request executes only once",
+      "The second component receives `undefined`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Request Memoization lets components co-locate their own `fetch` calls (instead of prop-drilling from the top page) without duplicating HTTP calls during a single React render tree pass.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What is the purpose of `generateStaticParams()` in a dynamic route like `app/blog/[slug]/page.tsx`?",
+    "options": [
+      "To validate URL query strings at runtime",
+      "To return the list of dynamic route parameters (`slug` values) that should be statically pre-rendered at build time",
+      "To encrypt dynamic URL slugs",
+      "To generate TypeScript interfaces for `searchParams`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`generateStaticParams` (the App Router replacement for `getStaticPaths`) tells Next.js which dynamic segments to pre-build into static HTML/RSC payloads at build time.",
+    "difficulty": "Medium",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "Why is relying solely on Next.js `middleware.ts` for authentication/authorization without verifying the session inside Server Components, Route Handlers, and Server Actions considered an anti-pattern?",
+    "options": [
+      "Defense-in-depth requires validating auth/permissions right at the data-access layer and Server Action endpoints (especially since Next.js Server Actions are public POST endpoints and middleware matchers can be misconfigured or bypassed)",
+      "Middleware cannot read HTTP cookies",
+      "Middleware only runs in development mode",
+      "Middleware runs after the database query has already executed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Treating middleware as the sole security perimeter is fragile: matchers can miss routes, internal subrequests behave differently, and Server Actions can be invoked directly via HTTP POST. Always authorize inside your data access layer and actions.",
+    "difficulty": "Hard",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "In Next.js App Router, why can reading `cookies()` or `headers()` inside a shared `layout.tsx` unexpectedly opt an entire route subtree out of static prerendering (Static Rendering -> Dynamic Rendering)?",
+    "options": [
+      "Because request-specific Dynamic APIs depend on incoming HTTP request values that cannot be known at build time, switching the route from static cache to per-request dynamic rendering",
+      "Because `cookies()` disables React Server Components",
+      "Because `cookies()` and `headers()` throw errors during `npm run build`",
+      "Because Next.js caches cookies globally across all users if static rendering is active"
+    ],
+    "correctIndex": 0,
+    "explanation": "Calling Dynamic APIs (`cookies()`, `headers()`, `searchParams`, or uncached fetches) signals that the output varies per user/request, preventing build-time static rendering unless isolated behind Suspense or Partial Prerendering.",
+    "difficulty": "Hard",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What happens during Streaming SSR with `<Suspense>` if a slow database query is awaited at the top of `page.tsx` BEFORE the JSX return statement instead of inside a nested async child component wrapped in `<Suspense>`?",
+    "options": [
+      "The top-level `await` blocks `page.tsx` from returning any JSX until it resolves, preventing nested `<Suspense>` boundaries from streaming fast sibling sections immediately",
+      "The nested `<Suspense>` fallback still streams immediately",
+      "The browser renders a 404 page until the query completes",
+      "Next.js automatically moves top-level `await` calls into a Web Worker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Awaiting inside a parent component delays rendering its entire subtree, including fast sibling components. Pushing slow `await` calls down into dedicated child Server Components wrapped in `<Suspense>` lets the shell and fast sections stream immediately.",
+    "difficulty": "Hard",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "What security risk exists if you pass a full Prisma/database `user` object directly from a Server Component as props into a `<UserCard user={user} />` Client Component?",
+    "options": [
+      "It triggers a CORS error on the client",
+      "Client Components cannot receive object props at all",
+      "All serializable fields on `user` (such as `passwordHash`, internal tokens, or private email fields) are serialized into the RSC flight payload sent to the browser, even if `UserCard` never displays them",
+      "Next.js strips every property except `id` automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Props crossing the Server-to-Client boundary are serialized into the HTML/RSC network response visible in DevTools. Always map database records to safe DTOs containing only the fields the client actually needs.",
+    "difficulty": "Hard",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "How does Partial Prerendering (PPR) in modern Next.js combine static and dynamic rendering on the same route?",
+    "options": [
+      "It serves a pre-built static HTML shell immediately from the edge while streaming dynamic `<Suspense>` holes on the same HTTP response",
+      "It alternates between SSR and CSR every 30 seconds",
+      "It compiles pages to WebAssembly modules",
+      "It renders half of the CSS statically and the rest via inline styles"
+    ],
+    "correctIndex": 0,
+    "explanation": "PPR pre-renders the static shell (header, layout, product details) at build time and leaves `<Suspense>` boundaries as dynamic slots filled via streaming on each request, achieving instant TTFB plus personalized dynamic content.",
+    "difficulty": "Hard",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "When using Next.js Server Actions (`'use server'`), why does `useActionState` (or `useFormState`) paired with progressive enhancement `<form action={serverAction}>` work even before client JavaScript finishes hydrating?",
+    "options": [
+      "Because `useActionState` stores form submissions in IndexedDB until hydration",
+      "Because Next.js compiles Server Actions into WebSockets",
+      "Because React renders a standard HTML `<form>` action pointing to the current URL so native browser form submission can POST the `FormData` directly to the server endpoint",
+      "Because browsers execute `'use server'` functions natively offline"
+    ],
+    "correctIndex": 2,
+    "explanation": "When passed directly to `<form action={...}>`, React sets up standard HTML form semantics so submissions still reach the Server Action endpoint even if JS hasn't loaded yet, then progressively enhances with client transitions once hydrated.",
+    "difficulty": "Hard",
+    "topic": "Next.js & SSR"
+  },
+  {
+    "questionText": "Which HTTP status code indicates that a new resource was successfully created as a result of a `POST` request?",
+    "options": [
+      "202 Accepted",
+      "200 OK",
+      "201 Created",
+      "204 No Content"
+    ],
+    "correctIndex": 2,
+    "explanation": "201 Created signals that the request succeeded and led to the creation of one or more new resources, typically accompanied by a `Location` header pointing to the new URI.",
+    "difficulty": "Easy",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "Which HTTP method is used to apply a partial modification to an existing resource rather than replacing the entire resource?",
+    "options": [
+      "PUT",
+      "HEAD",
+      "PATCH",
+      "POST"
+    ],
+    "correctIndex": 2,
+    "explanation": "`PATCH` transmits only the fields to be updated, whereas `PUT` semantics expect a complete replacement representation of the target resource.",
+    "difficulty": "Easy",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What does HTTP status code `401 Unauthorized` semantically mean compared to `403 Forbidden`?",
+    "options": [
+      "401 means the server crashed; 403 means the URL does not exist",
+      "401 means the client has not provided valid authentication credentials; 403 means the client is authenticated (known) but lacks permission for the resource",
+      "401 and 403 are identical synonyms in HTTP/1.1",
+      "401 means rate limit exceeded; 403 means invalid JSON body"
+    ],
+    "correctIndex": 1,
+    "explanation": "Despite its name, 401 means 'Unauthenticated' (missing or invalid credentials), whereas 403 means 'Forbidden' (credentials are understood, but authorization is denied).",
+    "difficulty": "Easy",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "Which HTTP method is defined as 'safe' (read-only) and returns only the response headers without a response body?",
+    "options": [
+      "DELETE",
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "correctIndex": 2,
+    "explanation": "`HEAD` asks for the identical headers that a `GET` request would return, without transmitting the message body—useful for checking `Content-Length`, `ETag`, or existence.",
+    "difficulty": "Easy",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What does `204 No Content` typically signify when returned by a `DELETE /api/items/12` request?",
+    "options": [
+      "The item could not be found",
+      "The server rate-limited the client",
+      "The request was unauthorized",
+      "The request succeeded and there is no response body to return"
+    ],
+    "correctIndex": 3,
+    "explanation": "204 No Content confirms success when no payload is needed in the response body, common for DELETE operations or silent updates.",
+    "difficulty": "Easy",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "Which HTTP request header tells the server the media type of the request body being sent (e.g., `application/json`)?",
+    "options": [
+      "Authorization",
+      "Content-Type",
+      "Origin",
+      "Accept"
+    ],
+    "correctIndex": 1,
+    "explanation": "`Content-Type` describes the format of the body being sent (or returned), whereas `Accept` informs the server which response formats the client can understand.",
+    "difficulty": "Easy",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What does HTTP status code `429 Too Many Requests` indicate?",
+    "options": [
+      "The request body exceeded the maximum JSON depth",
+      "The URL path has too many query parameters",
+      "The client has sent too many requests in a given time window (rate limiting)",
+      "The upstream database is offline"
+    ],
+    "correctIndex": 2,
+    "explanation": "429 Too Many Requests communicates rate-limit exhaustion and is often paired with a `Retry-After` header telling the client how long to wait.",
+    "difficulty": "Easy",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "In RESTful API design, which URL and method combination best follows standard resource-oriented conventions for fetching comments on article 42?",
+    "options": [
+      "GET /api/deleteOrFetchComments/42",
+      "PUT /api/comments/fetch/42",
+      "POST /api/getArticleComments?id=42",
+      "GET /api/articles/42/comments"
+    ],
+    "correctIndex": 3,
+    "explanation": "REST models nouns as hierarchical resource URIs (`/articles/42/comments`) and uses standard HTTP verbs (`GET`) to express the operation without putting action verbs in the URL.",
+    "difficulty": "Easy",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What is the key difference between `4xx` and `5xx` HTTP status code ranges?",
+    "options": [
+      "4xx is used only for HTTPS; 5xx is used only for plain HTTP",
+      "4xx errors are automatically retried by browsers; 5xx errors are cached forever",
+      "5xx indicates missing authentication; 4xx indicates network cable disconnection",
+      "4xx indicates client-side request errors; 5xx indicates server-side failures while processing an apparently valid request"
+    ],
+    "correctIndex": 3,
+    "explanation": "4xx codes mean the client must fix its request (bad input, auth, missing path), whereas 5xx codes mean the server failed to fulfill a valid request.",
+    "difficulty": "Easy",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What does it mean for an HTTP method like `PUT` or `DELETE` to be 'idempotent'?",
+    "options": [
+      "It never modifies any server state",
+      "It bypasses browser CORS checks",
+      "Making the exact same request multiple times produces the same final server state as making it once (aside from status/metadata differences)",
+      "It runs asynchronously in a background queue"
+    ],
+    "correctIndex": 2,
+    "explanation": "Idempotency means repeated identical requests leave the resource in the same state (unlike `POST`, where repeating a payment or creation request can create duplicate orders).",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "When a browser makes a cross-origin `PUT` request with `Content-Type: application/json` and an `Authorization` header, what happens before the actual `PUT` request is sent?",
+    "options": [
+      "The browser immediately sends the PUT request without checking CORS",
+      "The browser upgrades the connection to WebSockets",
+      "The browser sends an HTTP `OPTIONS` preflight request to verify that the server permits that origin, method, and custom headers",
+      "The browser strips the Authorization header automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Non-simple cross-origin requests (methods outside GET/HEAD/POST or custom headers like `Authorization`) trigger a CORS `OPTIONS` preflight request before the browser dispatches the actual request.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "How does HTTP conditional caching with `ETag` and `If-None-Match` reduce bandwidth usage?",
+    "options": [
+      "It caches POST responses in IndexedDB",
+      "It compresses JSON responses with Gzip automatically",
+      "It forces the browser to never contact the server again for 1 year",
+      "If the resource's ETag still matches the client's `If-None-Match` header, the server responds with `304 Not Modified` and an empty body so the client reuses its cached copy"
+    ],
+    "correctIndex": 3,
+    "explanation": "ETags provide a content fingerprint. When the client validates a stale cache entry via `If-None-Match`, a `304 Not Modified` avoids re-downloading unchanged payloads.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What does setting `HttpOnly`, `Secure`, and `SameSite=Lax` on an authentication session cookie protect against?",
+    "options": [
+      "HttpOnly encrypts the cookie payload with AES-256 on the client",
+      "Secure allows the cookie to be sent over localhost HTTP and plain HTTP in production",
+      "SameSite=Lax allows third-party ad trackers to read the cookie",
+      "HttpOnly prevents client-side JS (`document.cookie`) from reading the token (XSS mitigation); Secure requires HTTPS; SameSite=Lax mitigates most CSRF attacks on cross-site subrequests"
+    ],
+    "correctIndex": 3,
+    "explanation": "`HttpOnly` blocks XSS token exfiltration via `document.cookie`, `Secure` prevents plaintext network sniffing, and `SameSite=Lax` withholds cookies on cross-site state-changing POSTs/fetches.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "Why is cursor-based pagination (`?cursor=eyJpZCI6MTAwfQ&limit=20`) generally preferred over offset pagination (`?page=500&limit=20`) for large, frequently updated feeds?",
+    "options": [
+      "Cursor pagination avoids skipped or duplicated rows when new items are inserted/deleted mid-scroll and avoids slow database `OFFSET` scans at deep pages",
+      "Offset pagination cannot be used with SQL databases",
+      "Cursor pagination allows jumping directly to page 999 without knowing any prior cursor",
+      "Offset pagination is forbidden by REST HTTP/2 specifications"
+    ],
+    "correctIndex": 0,
+    "explanation": "In `OFFSET N`, inserts shift row positions between page fetches (causing duplicates) and databases must still scan and discard N rows. Keyset/cursor pagination seeks directly using an indexed marker.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "Which HTTP status code is most appropriate when an API receives syntactically valid JSON, but fails semantic validation (for example, `endDate` is earlier than `startDate`)?",
+    "options": [
+      "409 Conflict",
+      "500 Internal Server Error",
+      "400 Bad Request or 422 Unprocessable Content",
+      "404 Not Found"
+    ],
+    "correctIndex": 2,
+    "explanation": "422 Unprocessable Content (and commonly 400 Bad Request) specifically indicates that the syntax/format was understood, but the semantic contents failed validation rules.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What does `Cache-Control: public, max-age=31536000, immutable` tell browsers and CDNs?",
+    "options": [
+      "Delete the cached file immediately when the user closes the tab",
+      "The response may be cached by shared CDNs and browsers for 1 year and its contents at that URL will never change (ideal for content-hashed JS/CSS bundles)",
+      "Never store this file in any cache",
+      "Revalidate the file on every single page load"
+    ],
+    "correctIndex": 1,
+    "explanation": "For fingerprinted static assets (`app.8f3a1c.js`), `max-age=31536000, immutable` enables long-term caching and prevents browsers from sending conditional revalidation requests even on manual reloads.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What security failure happens if a backend configures CORS with BOTH `Access-Control-Allow-Origin: *` AND `Access-Control-Allow-Credentials: true`?",
+    "options": [
+      "The server automatically falls back to Basic Auth",
+      "The Fetch/CORS specification forbids wildcard `*` when credentials are allowed; browsers reject the response and block the cross-origin read",
+      "The browser allows every site on the internet to read authenticated responses",
+      "CORS headers are ignored and cookies are sent anyway"
+    ],
+    "correctIndex": 1,
+    "explanation": "To prevent any arbitrary origin from making credentialed cross-origin reads, browsers reject `Access-Control-Allow-Origin: *` combined with `Access-Control-Allow-Credentials: true`. The server must echo a validated specific origin and `Vary: Origin`.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What is the purpose of an `Idempotency-Key` header in a `POST /api/payments` endpoint?",
+    "options": [
+      "To bypass TLS certificate verification",
+      "To compress the JSON request body",
+      "To identify which frontend framework sent the request",
+      "To allow clients to safely retry timed-out payment requests with the same unique key so the server executes the charge at most once and returns the stored outcome"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because `POST` is not naturally idempotent, passing a client-generated `Idempotency-Key` lets the server deduplicate network retries and prevent double-charging users.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What does `502 Bad Gateway` vs `504 Gateway Timeout` mean when a reverse proxy (like Nginx or a CDN) sits in front of an upstream Node.js API?",
+    "options": [
+      "502 means DNS failed on the client; 504 means rate limiting triggered",
+      "502 means the client sent malformed JSON; 504 means the client's Wi-Fi disconnected",
+      "502 means the proxy received an invalid/broken response from the upstream server; 504 means the upstream server failed to respond before the proxy's timeout expired",
+      "Both mean the SSL certificate has expired"
+    ],
+    "correctIndex": 2,
+    "explanation": "Both originate from an intermediary proxy/gateway: 502 signals an invalid or crashed upstream response (e.g., process died mid-connection), whereas 504 means the upstream took too long to answer.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "When designing a REST endpoint that creates a resource asynchronously because processing takes 30 seconds (e.g., video transcoding), what is the canonical HTTP status and response pattern?",
+    "options": [
+      "Return `301 Moved Permanently`",
+      "Return `204 No Content` and email the client later",
+      "Hold the HTTP connection open for 30 seconds and return 200 OK",
+      "Return `202 Accepted` immediately with a job status URI (e.g., in `Location` or response JSON) that the client can poll or subscribe to"
+    ],
+    "correctIndex": 3,
+    "explanation": "202 Accepted explicitly communicates that the request has been queued/accepted for asynchronous processing without forcing HTTP timeouts.",
+    "difficulty": "Medium",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "Why is `Vary: Accept-Encoding, Origin` critical on a CDN-cached HTTP response that serves different compression formats or dynamic CORS origins?",
+    "options": [
+      "Without `Vary`, browsers refuse to parse JSON responses",
+      "`Vary` instructs the browser to encrypt localStorage",
+      "Without `Vary`, the CDN could serve a Brotli-compressed body to a client that only supports Gzip, or serve a cached response with Origin A's CORS header to Origin B",
+      "`Vary` forces HTTP/3 QUIC fallback to HTTP/1.1"
+    ],
+    "correctIndex": 2,
+    "explanation": "`Vary` tells intermediate caches which request header values must match for a cached entry to be reused, preventing cross-origin CORS cache poisoning and mismatched encoding errors.",
+    "difficulty": "Hard",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What problem does HTTP/2 multiplexing solve compared to HTTP/1.1, and what transport-layer bottleneck still remains in HTTP/2 that HTTP/3 (QUIC) addresses?",
+    "options": [
+      "HTTP/2 multiplexes multiple concurrent streams over one TCP connection (eliminating HTTP-level head-of-line blocking), but a single lost TCP packet still stalls all streams; HTTP/3 runs over UDP/QUIC with independent stream recovery",
+      "HTTP/2 compresses images automatically; HTTP/3 compresses JavaScript",
+      "HTTP/2 only supports GET requests; HTTP/3 adds POST and PUT",
+      "HTTP/2 eliminates TLS encryption; HTTP/3 adds it back"
+    ],
+    "correctIndex": 0,
+    "explanation": "HTTP/2 removes HTTP/1.1's 6-connection-per-origin limit via multiplexed streams, yet TCP itself delivers bytes strictly in order—causing TCP head-of-line blocking on packet loss, which QUIC solves per stream over UDP.",
+    "difficulty": "Hard",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "In optimistic concurrency control for a REST `PUT` or `PATCH` endpoint, how do `ETag` and `If-Match` prevent two concurrent editors from silently overwriting each other's changes ('lost update' problem)?",
+    "options": [
+      "The server automatically merges conflicting JSON fields alphabetically",
+      "The client retries with `Cache-Control: no-store`",
+      "The client sends the last seen `ETag` in `If-Match`; if another update already changed the resource's ETag, the server rejects the stale write with `412 Precondition Failed`",
+      "The server locks the database row for 10 minutes on every GET"
+    ],
+    "correctIndex": 2,
+    "explanation": "`If-Match` verifies that the resource on the server still matches the version the client edited. On mismatch, returning `412 Precondition Failed` lets the client fetch the latest state and resolve conflicts.",
+    "difficulty": "Hard",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "Why does returning `Cache-Control: no-cache` NOT mean 'do not store this response in the browser cache'?",
+    "options": [
+      "Because `no-cache` only applies to images, not HTML",
+      "Because modern browsers ignore `no-cache` unless paired with HTTP 400",
+      "Because `no-cache` caches responses for 24 hours by default",
+      "Because `no-cache` allows storing the response in the cache, but requires revalidating it with the origin server (e.g., via ETag/If-None-Match) before reusing it; `no-store` is what forbids caching altogether"
+    ],
+    "correctIndex": 3,
+    "explanation": "`no-cache` really means 'must revalidate every time before serving cached copy', whereas `no-store` prevents any disk/memory cache storage (essential for sensitive banking or private user data).",
+    "difficulty": "Hard",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "What happens when a single-page app uses `fetch()` with an expired access token and fires 5 parallel API calls simultaneously, each receiving `401 Unauthorized`?",
+    "options": [
+      "The browser automatically retries 401 responses with cookies cleared",
+      "All 5 requests should independently call `/auth/refresh` at the same time",
+      "HTTP/2 automatically merges 5 parallel 401 responses into one 200 OK",
+      "Coordinating a single shared refresh-token Promise (single-flight lock) ensures `/auth/refresh` is called only once while all 5 failed requests await that Promise and retry with the new token—critical when refresh token rotation invalidates reused tokens"
+    ],
+    "correctIndex": 3,
+    "explanation": "With rotating refresh tokens, concurrent `/auth/refresh` calls trigger token-reuse detection and revoke the entire session. A single shared in-flight refresh promise safely deduplicates refreshes across concurrent 401s.",
+    "difficulty": "Hard",
+    "topic": "HTTP & REST"
+  },
+  {
+    "questionText": "Which Core Web Vital measures loading performance by tracking when the largest image or text block in the initial viewport finishes rendering?",
+    "options": [
+      "Cumulative Layout Shift (CLS)",
+      "Largest Contentful Paint (LCP)",
+      "Interaction to Next Paint (INP)",
+      "Time to First Byte (TTFB)"
+    ],
+    "correctIndex": 1,
+    "explanation": "LCP measures perceived loading speed by recording the render time of the largest visible image, video poster, or text block within the viewport (good threshold: <= 2.5 seconds).",
+    "difficulty": "Easy",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "Which Core Web Vital replaced First Input Delay (FID) in 2024 to measure overall page responsiveness across ALL user interactions during a visit?",
+    "options": [
+      "Speed Index (SI)",
+      "Interaction to Next Paint (INP)",
+      "First Contentful Paint (FCP)",
+      "Total Blocking Time (TBT)"
+    ],
+    "correctIndex": 1,
+    "explanation": "INP observes the latency of all click, tap, and keyboard interactions throughout a page's lifecycle and reports near the worst latency (good threshold: <= 200ms), unlike FID which only measured the first interaction's input delay.",
+    "difficulty": "Easy",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What is the most effective way to prevent Cumulative Layout Shift (CLS) caused by images loading asynchronously on a page?",
+    "options": [
+      "Load every image inside an `<iframe>`",
+      "Always include explicit `width` and `height` attributes (or CSS `aspect-ratio`) on `<img>` elements so the browser reserves the exact space before the image downloads",
+      "Remove all `alt` attributes from images",
+      "Set `loading=\"eager\"` on every image at the bottom of the page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Providing `width` and `height` HTML attributes lets modern browsers compute the intrinsic aspect ratio ahead of download and reserve layout space, preventing content jumps.",
+    "difficulty": "Easy",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What does adding `loading=\"lazy\"` to an `<img>` tag do?",
+    "options": [
+      "Defers loading offscreen images until the user scrolls near them",
+      "Preloads the image before HTML parsing starts",
+      "Converts the image to grayscale until hovered",
+      "Compresses the image by 50% on the client"
+    ],
+    "correctIndex": 0,
+    "explanation": "Native lazy loading (`loading=\"lazy\"`) saves initial bandwidth and speeds up initial page load by deferring below-the-fold images—though it should NOT be used on the above-the-fold LCP hero image.",
+    "difficulty": "Easy",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What is the difference between `<script defer src=\"app.js\">` and `<script async src=\"app.js\">`?",
+    "options": [
+      "`defer` downloads scripts after `window.onload` finishes",
+      "`defer` blocks HTML parsing; `async` blocks CSS parsing",
+      "`async` only works for inline scripts",
+      "Both download in parallel without blocking HTML parsing, but `defer` executes in document order right before `DOMContentLoaded`, whereas `async` executes immediately as soon as it finishes downloading (in arbitrary order)"
+    ],
+    "correctIndex": 3,
+    "explanation": "`defer` preserves script execution order after HTML parsing completes, making it ideal for application scripts. `async` executes immediately upon download, best for independent scripts like analytics.",
+    "difficulty": "Easy",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What does 'tree-shaking' do during a production JavaScript build (in Vite, Rollup, or Webpack)?",
+    "options": [
+      "Eliminates dead/unused ES Module exports from the final production bundle through static analysis",
+      "Compresses PNG files into WebP format",
+      "Removes unused CSS classes from the browser DOM at runtime",
+      "Sorts React components alphabetically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because ES Module `import`/`export` syntax is statically analyzable, bundlers can trace which exported functions are never imported and drop them from the shipped JS bundle.",
+    "difficulty": "Easy",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What is 'code splitting' in a modern web application?",
+    "options": [
+      "Breaking a single large JavaScript bundle into smaller chunks loaded on demand (e.g., per route or via dynamic `import()`), reducing initial load and parse time",
+      "Splitting TypeScript types into `.d.ts` files",
+      "Running HTML and CSS on two separate domain names",
+      "Minifying variable names to single characters"
+    ],
+    "correctIndex": 0,
+    "explanation": "Code splitting ensures visitors only download and parse JavaScript needed for the current view (e.g., deferring heavy admin charts or modals until opened).",
+    "difficulty": "Easy",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "Which modern image format generally achieves significantly smaller file sizes than JPEG and PNG at comparable visual quality while supporting transparency and animation?",
+    "options": [
+      "GIF",
+      "AVIF (and WebP)",
+      "TIFF",
+      "BMP"
+    ],
+    "correctIndex": 1,
+    "explanation": "AVIF and WebP offer superior lossy and lossless compression compared to legacy JPEG/PNG/GIF formats, dramatically reducing image byte payloads.",
+    "difficulty": "Easy",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What does Gzip or Brotli HTTP compression reduce?",
+    "options": [
+      "The pixel resolution of JPEG images",
+      "The number of bytes transferred over the network for text-based assets like HTML, CSS, JS, JSON, and SVG",
+      "The CPU cost of JavaScript garbage collection",
+      "DNS lookup latency"
+    ],
+    "correctIndex": 1,
+    "explanation": "Text assets compress dramatically (often 60–80% smaller) with Brotli or Gzip (`Content-Encoding: br` / `gzip`), speeding up network transfer without losing any content.",
+    "difficulty": "Easy",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "Why is applying `loading=\"lazy\"` to your hero banner image (the page's Largest Contentful Paint element) a performance anti-pattern?",
+    "options": [
+      "The browser delays discovering/fetching the LCP image until layout finishes and determines intersection, hurting LCP; instead, the LCP image should load eagerly with `fetchpriority=\"high\"`",
+      "Lazy-loaded images cause 404 errors on mobile Safari",
+      "Lazy-loaded images cannot use JPEG or WebP formats",
+      "`loading=\"lazy\"` disables browser HTTP caching"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deferring the above-the-fold LCP image pushes back its download start. Using eager loading plus `fetchpriority=\"high\"` (and `<link rel=\"preload\">` if background/JS-injected) speeds up LCP.",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "How does `<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>` improve performance?",
+    "options": [
+      "It downloads every file on that domain immediately",
+      "It converts WOFF2 fonts into system fonts",
+      "It establishes the DNS lookup, TCP handshake, and TLS negotiation early in parallel before the browser discovers the actual font URLs in CSS",
+      "It caches fonts permanently in `localStorage`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Opening the TCP/TLS connection to a known critical third-party origin early eliminates round-trip connection delays once the stylesheet requests the font files.",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What does `font-display: swap;` in an `@font-face` rule accomplish?",
+    "options": [
+      "Swaps bold and regular font weights",
+      "Renders text immediately using a fallback system font and swaps in the custom font once downloaded (preventing invisible text during slow loads)",
+      "Disables custom web fonts on mobile devices",
+      "Hides all text for up to 3 seconds until the custom web font downloads (FOIT)"
+    ],
+    "correctIndex": 1,
+    "explanation": "`font-display: swap` eliminates the Flash of Invisible Text (FOIT) by showing readable fallback text immediately, though pairing fallback font metrics (`size-adjust`) helps minimize layout shift on swap.",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "Why does executing a long synchronous JavaScript task (e.g., 350ms parsing/sorting on the main thread) degrade Interaction to Next Paint (INP)?",
+    "options": [
+      "Because the browser main thread handles both JS execution and UI input/rendering; a >50ms Long Task blocks event callbacks and the next paint frame until it finishes",
+      "Because Chrome limits pages to 10 event listeners per second",
+      "Because JavaScript long tasks consume server RAM",
+      "Because long tasks disable CSS GPU compositing permanently"
+    ],
+    "correctIndex": 0,
+    "explanation": "Any user click arriving mid-Long-Task sits queued in Input Delay until the main thread yields. Breaking up heavy work (yielding via `scheduler.yield()` / chunking) or offloading to a Web Worker keeps INP low.",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What is 'layout thrashing' (forced synchronous layout) in DOM manipulation?",
+    "options": [
+      "Using too many CSS Grid templates in one stylesheet",
+      "Animating `opacity` from 0 to 1",
+      "Repeatedly interleaving DOM style writes (`el.style.width = ...`) and synchronous layout reads (`el.offsetHeight`) inside a loop, forcing the browser to recalculate layout synchronously on every iteration",
+      "Rendering more than 50 `<div>` elements inside `<main>`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reading geometric properties (`offsetWidth`, `getBoundingClientRect()`) after dirtying styles forces the browser to flush layout immediately instead of batching once per frame. Batch reads first, then batch writes.",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What is the primary benefit of list virtualization (windowing, e.g., `@tanstack/react-virtual`) when rendering a table with 20,000 rows?",
+    "options": [
+      "It compresses JSON API payloads on the server",
+      "It automatically caches all 20,000 rows in cookies",
+      "It renders only the ~20–30 rows currently visible in the scroll viewport (plus a small overscan buffer), keeping DOM node count, memory, and layout cost near constant",
+      "It moves React components into CSS `::before` pseudo-elements"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rendering 20,000 DOM nodes stalls initial mount, layout, and scrolling. Windowing recycles or mounts only visible rows inside a sized scroll container.",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What is the key difference between Lab Data (Lighthouse / PageSpeed synthetic runs) and Field Data (CrUX / Real User Monitoring)?",
+    "options": [
+      "Field data cannot measure CLS or LCP",
+      "Lab data is collected in a controlled, simulated environment for reproducible debugging, whereas Field data (RUM/CrUX) reflects actual performance experienced by real users across diverse devices, caches, and networks",
+      "Lab data measures real users over 28 days; Field data runs only on localhost",
+      "Lighthouse measures INP accurately without any user interaction"
+    ],
+    "correctIndex": 1,
+    "explanation": "Synthetic Lighthouse runs are great for catching regressions in CI, while Field data (CrUX / RUM) captures real-world device CPU throttling, cold vs. warm caches, and real INP interactions.",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "Why is debouncing an autocomplete search input (`300ms`) helpful for performance, and how does it differ from throttling?",
+    "options": [
+      "Both discard every event permanently",
+      "Debouncing runs at fixed intervals while typing; throttling runs only once after typing stops",
+      "Throttling only works with Promises",
+      "Debouncing waits until `300ms` of inactivity after the last keystroke before firing once, whereas throttling guarantees execution at most once per fixed time interval during continuous events (like scroll)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Debouncing collapses a burst of rapid events into one trailing call (ideal for search inputs), while throttling bounds execution frequency during continuous streams (ideal for scroll/resize listeners).",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "When should you move heavy work (like CSV parsing, image resizing, or fuzzy indexing over 50,000 items) into a Web Worker?",
+    "options": [
+      "Whenever you want to reduce the CSS file size",
+      "Whenever you need to make a simple `GET /api/me` fetch",
+      "Whenever CPU-intensive pure computation would block the browser main thread for tens or hundreds of milliseconds, causing janky scrolling and poor INP",
+      "Whenever you need direct synchronous access to `document.getElementById`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Web Workers run JavaScript on a separate OS thread without blocking UI rendering or input handling, communicating with the main thread via `postMessage` (or transferable ArrayBuffers).",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "Why does importing an entire utility library via `import _ from 'lodash'` hurt bundle size compared to `import debounce from 'lodash-es/debounce'`?",
+    "options": [
+      "Lodash automatically polyfills Internet Explorer 6 on default import",
+      "`lodash-es` executes on the server only",
+      "Default imports from CommonJS `lodash` prevent bundlers from tree-shaking unused functions, pulling the whole library into the client bundle",
+      "ES Modules cannot be minified by Vite or Webpack"
+    ],
+    "correctIndex": 2,
+    "explanation": "CommonJS `lodash` exports a single mutable object that cannot be statically tree-shaken cleanly, whereas subpath or ESM (`lodash-es`) imports let the bundler include only the needed helper.",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "How does using `srcset` and `sizes` on an `<img>` element improve mobile web performance?",
+    "options": [
+      "It converts PNG images into inline SVG paths",
+      "It lets the browser choose and download only the appropriately sized image file matching the viewport width and device pixel ratio rather than downloading a huge 4K desktop asset on a 375px phone",
+      "It forces the browser to load all listed image URLs simultaneously",
+      "It disables image decoding on the main thread"
+    ],
+    "correctIndex": 1,
+    "explanation": "By providing multiple width candidates (`srcset`) and layout width hints (`sizes`), the browser preload scanner picks the smallest crisp image variant for the user's screen.",
+    "difficulty": "Medium",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What breaks the browser's Back/Forward Cache (bfcache), preventing instant history back-button restorations?",
+    "options": [
+      "Using CSS Grid on the page",
+      "Registering an `unload` event listener, leaving open WebSockets/IndexedDB transactions during `pagehide`, or serving the main document with `Cache-Control: no-store`",
+      "Having more than 10 `<link>` tags in `<head>`",
+      "Using `<script defer>` tags"
+    ],
+    "correctIndex": 1,
+    "explanation": "bfcache snapshots the entire JS heap and DOM in memory for instant Back/Forward navigation. Legacy `unload` handlers, `Cache-Control: no-store`, or unclosed locks/connections disqualify the page from bfcache.",
+    "difficulty": "Hard",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "Why does an inline `<script>` placed right after a `<link rel=\"stylesheet\" href=\"styles.css\">` still block HTML parsing even if the script is tiny?",
+    "options": [
+      "Because HTML5 forbids `<link>` tags before `<script>` tags",
+      "Because inline scripts disable the browser preload scanner",
+      "Because CSS files are always executed inside the JavaScript V8 heap",
+      "Because CSS is render-blocking AND script-blocking: the browser must finish downloading and parsing `styles.css` before executing the following synchronous `<script>` in case the script queries computed styles (`getComputedStyle`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because synchronous JS might inspect layout or CSSOM properties, browsers pause script execution until all preceding stylesheets in `<head>` are downloaded and parsed into the CSSOM.",
+    "difficulty": "Hard",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "How do Speculation Rules (`<script type=\"speculationrules\">`) improve perceived navigation speed beyond standard `<link rel=\"prefetch\">`?",
+    "options": [
+      "They bypass TLS handshakes on external domains",
+      "They turn multi-page apps into React Native mobile apps",
+      "They allow browsers to not only prefetch HTML but even `prerender` likely next pages in a hidden background tab so clicking the link produces a near-zero-ms LCP transition",
+      "They compress HTML files 10x smaller"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Speculation Rules API lets sites declare URL patterns/eagerness hints for prefetching or full background prerendering (executing JS, layout, and subresources) before the user clicks.",
+    "difficulty": "Hard",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "When profiling a slow React app in Chrome DevTools Performance tab, you notice high 'Recalculate Style' and 'Layout' costs after adding a single class on `<body>` while 5,000 nodes are mounted. What helps reduce this?",
+    "options": [
+      "Replacing all CSS custom properties with inline `style` attributes on every `<span>`",
+      "Simplifying deep descendant CSS selectors, isolating offscreen subtrees with `content-visibility: auto` / CSS containment, and avoiding invalidating styles at the `<body>` root when only a small component changed",
+      "Calling `requestAnimationFrame` recursively on every frame",
+      "Switching from `rem` units to `pt` units"
+    ],
+    "correctIndex": 1,
+    "explanation": "Toggling classes or CSS variables high up at `<body>` can trigger style recalculation across thousands of descendants. Scoping updates locally and applying CSS containment (`contain`/`content-visibility`) caps recalculation scope.",
+    "difficulty": "Hard",
+    "topic": "Web Performance"
+  },
+  {
+    "questionText": "What subtle INP bug occurs when a button's `onClick` handler synchronously calls `alert()` or performs heavy state updates before yielding, vs. updating visual feedback immediately and deferring heavy non-visual work?",
+    "options": [
+      "INP only measures network latency of `fetch()` calls",
+      "Browsers report 0ms INP whenever synchronous JS runs",
+      "INP measures from the user's input timestamp until the *next painted frame* after event handlers complete; blocking the thread before the browser can paint delays visual feedback and inflates INP—so yielding (`requestAnimationFrame` + macrotask) after painting a lightweight state update keeps INP snappy",
+      "Calling `setTimeout(..., 0)` makes synchronous loops run on the GPU"
+    ],
+    "correctIndex": 2,
+    "explanation": "INP equals Input Delay + Processing Duration + Presentation Delay before the next frame paints. Painting an immediate lightweight UI response first and yielding before non-urgent work dramatically improves INP.",
+    "difficulty": "Hard",
+    "topic": "Web Performance"
+  }
+]

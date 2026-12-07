@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "What is the average-case time complexity of checking membership `x in container` when `container` is a Python `set` versus a `list` of length N?",
+    "options": [
+      "O(log N) for set and O(1) for list",
+      "O(N) for both set and list",
+      "O(1) for both set and list",
+      "O(1) for set and O(N) for list"
+    ],
+    "correctIndex": 3,
+    "explanation": "A Python `set` is backed by a hash table, giving O(1) average-case lookup, whereas a `list` performs a linear scan taking O(N) time in the worst and average cases.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What happens when you run `a = [[]] * 3; a[0].append(42)` in Python?",
+    "options": [
+      "`a` becomes `[[42], [], []]`",
+      "Python raises a `TypeError` because nested lists cannot be multiplied",
+      "`a` becomes `[[42], [42], [42]]` because all three elements reference the same inner list",
+      "`a` becomes `[[42], 42, 42]`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiplying a list containing a mutable object repeats references to that exact same list object rather than copying it. Use a comprehension like `[[] for _ in range(3)]` to create distinct inner lists.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "Which Python built-in container guarantees insertion order preservation for keys starting officially in Python 3.7+?",
+    "options": [
+      "`dict`",
+      "`set`",
+      "`frozenset`",
+      "`heapq`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Since Python 3.7 (and as an implementation detail in CPython 3.6), `dict` guarantees preserving key insertion order. Sets and frozensets remain unordered hash tables.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "Why does `d = {[1, 2]: 'val'}` raise `TypeError: unhashable type: 'list'`?",
+    "options": [
+      "Lists cannot contain integers when used as keys",
+      "Dictionaries only accept string keys",
+      "Dictionary keys must be hashable (immutable hash value over their lifetime), and `list` is mutable so `__hash__` is set to `None`",
+      "Lists exceed the maximum key size of 1 byte"
+    ],
+    "correctIndex": 2,
+    "explanation": "If a mutable key changed after insertion, its hash and bucket location would break hash-table invariants. Built-in mutable containers like `list`, `dict`, and `set` intentionally disable hashing.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What is the output of `nums = [1, 2, 3, 4]; print(nums[1:3], nums[::-1])`?",
+    "options": [
+      "`[1, 2, 3] [4, 3, 2, 1]`",
+      "`[2, 3] [4, 3, 2, 1]`",
+      "`[2, 3, 4] [1, 2, 3, 4]`",
+      "`[2, 3] [3, 2, 1]`"
+    ],
+    "correctIndex": 1,
+    "explanation": "List slicing `[start:stop]` is inclusive of `start` and exclusive of `stop`, so `nums[1:3]` returns `[2, 3]`. A step of `-1` reverses the entire sequence.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "When implementing a FIFO queue in Python, why is `collections.deque.popleft()` strongly preferred over `list.pop(0)`?",
+    "options": [
+      "`deque.popleft()` runs in O(1) time, whereas `list.pop(0)` takes O(N) time because all remaining elements must shift left",
+      "`list.pop(0)` raises `IndexError` on lists longer than 100 items",
+      "`deque` automatically sorts elements on insertion",
+      "`list.pop(0)` modifies the list in-place while `deque.popleft()` returns a copy"
+    ],
+    "correctIndex": 0,
+    "explanation": "CPython lists are contiguous arrays of object pointers, so removing index 0 shifts N-1 pointers. `deque` uses a doubly linked list of fixed-size blocks, supporting O(1) appends and pops at both ends.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What is the result of evaluating `t = (1, [2, 3]); t[1].append(4)`?",
+    "options": [
+      "Raises `TypeError` because tuples are deeply immutable",
+      "Creates a new tuple `(1, [2, 3, 4])` and leaves `t` unchanged",
+      "Deletes index 1 from `t`",
+      "Succeeds, mutating the inner list so `t` becomes `(1, [2, 3, 4])`"
+    ],
+    "correctIndex": 3,
+    "explanation": "A tuple's immutability means its slot references cannot be rebound (`t[1] = ...` fails), but any mutable object referenced inside a slot—like a list—can still be mutated in place. Note that such a tuple is also unhashable.",
+    "difficulty": "Medium",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What does `list.sort()` return compared to `sorted(iterable)`?",
+    "options": [
+      "`list.sort()` sorts in place and returns `None`; `sorted()` accepts any iterable and returns a new sorted `list`",
+      "`list.sort()` returns a new sorted list; `sorted()` modifies in place and returns `None`",
+      "Both return a generator yielding sorted items",
+      "Both modify the original object in place"
+    ],
+    "correctIndex": 0,
+    "explanation": "Following Python's convention for mutating methods, `list.sort()` returns `None` to signal in-place mutation, while `sorted()` leaves the input untouched and returns a new list.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "In Python 3.9+, what does `d1 | d2` compute when `d1 = {'a': 1, 'b': 2}` and `d2 = {'b': 9, 'c': 3}`?",
+    "options": [
+      "`{'a': 1, 'b': 2, 'c': 3}`",
+      "`{'a': 1, 'b': 9, 'c': 3}`",
+      "Raises `TypeError` because dicts do not support `|`",
+      "`{'b': 9}`"
+    ],
+    "correctIndex": 1,
+    "explanation": "PEP 584 introduced the dictionary union operator `|`, returning a new dictionary where keys from the right-hand operand (`d2`) overwrite overlapping keys from the left-hand operand (`d1`).",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What does `a, *mid, b = [10, 20, 30, 40, 50]` bind to `mid`?",
+    "options": [
+      "`(20, 30, 40)`",
+      "`20`",
+      "`[20, 30, 40]`",
+      "Raises `ValueError: too many values to unpack`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Extended iterable unpacking (`*target`) always captures zero or more remaining items into a `list`, even if the source iterable is a tuple or generator.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "If you need a hashable, immutable set (for instance, as a dictionary key or an element inside another set), which built-in type should you use?",
+    "options": [
+      "`tuple_set`",
+      "`constset`",
+      "`MappingProxyType`",
+      "`frozenset`"
+    ],
+    "correctIndex": 3,
+    "explanation": "`frozenset` provides all read-only set operations (union, intersection, membership in O(1)) while being immutable and hashable.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "Why can mutating a dictionary's keys (adding or deleting keys) while iterating directly over `for k in d:` raise `RuntimeError: dictionary changed size during iteration`?",
+    "options": [
+      "Modifying size may trigger hash table resizing or invalidate internal iterator offsets",
+      "Python locks dictionaries globally during `for` loops",
+      "Updating an existing key's value always changes dict size",
+      "Iteration converts the dictionary into a tuple automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adding or deleting keys can rehash/resize the underlying compact table, making live iteration unsafe. Iterating over `list(d.keys())` or building a new dict avoids this error.",
+    "difficulty": "Medium",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What is the key behavioral difference between `d.get('k', [])` and `d.setdefault('k', [])` when `'k'` is absent from dictionary `d`?",
+    "options": [
+      "`d.get()` inserts `'k': []` into `d`, while `d.setdefault()` does not",
+      "`d.setdefault()` inserts `'k': []` into `d` and returns that list, whereas `d.get()` returns `[]` without modifying `d`",
+      "`d.setdefault()` raises `KeyError` if `'k'` already exists",
+      "There is no difference; both mutate `d`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`setdefault` both inserts the default value into the dict when the key is missing and returns the stored reference, whereas `get` leaves the dictionary untouched.",
+    "difficulty": "Medium",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What subtle detail makes `copy.copy(nested_list)` insufficient when `nested_list = [[1, 2], [3, 4]]`?",
+    "options": [
+      "`copy.copy` reverses the order of inner elements",
+      "`copy.copy` converts lists into tuples",
+      "`copy.copy` produces a shallow copy, so the inner lists `[1, 2]` and `[3, 4]` are still shared with the original",
+      "`copy.copy` raises `RecursionError` on nested lists"
+    ],
+    "correctIndex": 2,
+    "explanation": "A shallow copy duplicates only the outer container's references. Mutating `copied[0].append(99)` will still mutate `nested_list[0]` unless `copy.deepcopy()` is used.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "Given `s1 = {1, 2, 3}` and `s2 = {3, 4, 5}`, what does the symmetric difference operator `s1 ^ s2` produce?",
+    "options": [
+      "`{3}`",
+      "`{1, 2}`",
+      "`{1, 2, 3, 4, 5}`",
+      "`{1, 2, 4, 5}`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Symmetric difference (`^` or `.symmetric_difference()`) returns elements present in either `s1` or `s2`, excluding elements present in both.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "Why can `s = (x for x in range(5))` vs `s = (5)` surprise beginners with parentheses?",
+    "options": [
+      "`(5)` is an integer, not a 1-element tuple—a trailing comma `(5,)` is required for a 1-tuple",
+      "`(x for x in range(5))` creates a tuple instead of a generator",
+      "Parentheses are invalid around single integers in Python",
+      "`(5,)` creates a list of length 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "In Python syntax, commas—not parentheses—create tuples (except for the empty tuple `()`). `(5)` is simply parenthesized `5`, whereas `(5,)` is a one-element tuple.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "In CPython, how do `list.append(x)` and `list.extend(x)` behave differently if `x = [4, 5]`?",
+    "options": [
+      "`extend` adds `x` as a single nested element; `append` unpacks `x`",
+      "`append` adds `x` as a single nested list element; `extend` iterates over `x` and adds `4` and `5` individually",
+      "Both unpack `x` into individual integers",
+      "`extend` returns a new list while `append` mutates in place"
+    ],
+    "correctIndex": 1,
+    "explanation": "`lst.append([4, 5])` increases `len(lst)` by 1, adding `[4, 5]` as one item, whereas `lst.extend([4, 5])` increases `len(lst)` by 2 by appending each item from the iterable.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What does Python's `Timsort` algorithm (used by `list.sort()` and `sorted()`) guarantee regarding equal keys?",
+    "options": [
+      "It is unstable and may reorder equal-key elements randomly",
+      "It runs in O(N) worst-case time on arbitrary unsorted lists",
+      "It is a stable adaptive merge/insertion sort, preserving original relative order among elements with equal sort keys",
+      "It always sorts in descending order unless `reverse=False` is passed"
+    ],
+    "correctIndex": 2,
+    "explanation": "Timsort is stable and exploits already-ordered runs in real-world data, giving O(N) best-case time on nearly sorted inputs and O(N log N) worst-case time.",
+    "difficulty": "Medium",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "If two objects `a` and `b` are inserted into a Python `dict` or `set`, what relationship between `__eq__` and `__hash__` MUST hold for custom classes?",
+    "options": [
+      "If `hash(a) == hash(b)`, then `a == b` must always be true",
+      "`a is b` must equal `a == b`",
+      "`__hash__` must return a string",
+      "If `a == b`, then `hash(a) == hash(b)` must also be true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hash tables first locate the bucket via `hash(key)` and then resolve collisions via `==`. Equal objects with unequal hashes would land in different buckets, breaking dict/set lookup. Unequal objects may collide in hash.",
+    "difficulty": "Medium",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What happens in Python when you define a custom `__eq__` method on a class without defining `__hash__`?",
+    "options": [
+      "Python sets `__hash__ = None` on the class, making instances unhashable",
+      "Python automatically hashes all instance attributes",
+      "Python keeps inheriting `object.__hash__` unchanged",
+      "Python raises `SyntaxError` at class definition time"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because `object.__hash__` is based on object identity (`id()`), overriding `__eq__` for value equality would break the `a == b => hash(a) == hash(b)` invariant. Python therefore disables hashing automatically unless `__hash__` is explicitly implemented.",
+    "difficulty": "Hard",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What is the memory and speed benefit of using `array.array('d', ...)` or NumPy arrays instead of a Python `list` of floats for 10 million numbers?",
+    "options": [
+      "`array.array` stores floats as compressed UTF-8 strings",
+      "Python `list` stores an array of pointers to heap-allocated `PyFloatObject` structs (~28+ bytes per float plus pointer), whereas `array('d')` packs raw 8-byte C doubles contiguously",
+      "Python `list` allocates each element on disk automatically",
+      "`array.array` uses 64 bytes per float for thread safety"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each element in a Python `list` is a pointer (8 bytes on 64-bit) to a full `PyObject` on the heap. Packed C-typed arrays eliminate per-element object headers and pointer chasing.",
+    "difficulty": "Medium",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What does `d = {True: 'yes', 1: 'one', 1.0: 'float_one'}` evaluate to in Python?",
+    "options": [
+      "`{True: 'yes', 1: 'one', 1.0: 'float_one'}` with length 3",
+      "Raises `TypeError` for mixed key types",
+      "`{True: 'float_one'}` with length 1",
+      "`{1: 'float_one'}` with length 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "In Python, `True == 1 == 1.0` and `hash(True) == hash(1) == hash(1.0) == 1`. Inserting `1` and `1.0` finds the existing `True` key entry, keeping the original key `True` while overwriting its value.",
+    "difficulty": "Hard",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "What does `d = collections.ChainMap(d1, d2)` do when looking up a key `k`?",
+    "options": [
+      "Copies `d1` and `d2` eagerly into a merged dict",
+      "Combines duplicate key values into lists",
+      "Searches `d2` first and raises `KeyError` if also in `d1`",
+      "Searches `d1` first and falls back to `d2` dynamically without copying data; writes/updates affect only the first mapping `d1`"
+    ],
+    "correctIndex": 3,
+    "explanation": "`ChainMap` wraps multiple mappings as a layered view (ideal for scoped configs or CLI > env > defaults), reading sequentially through the chain and directing mutations to the frontmost mapping.",
+    "difficulty": "Medium",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "Why can `str` concatenation inside a tight loop (`s += chunk` 100,000 times) be suboptimal compared to `''.join(chunks)`?",
+    "options": [
+      "`str` is immutable, so repeated concatenation risks allocating new strings and copying growing prefixes unless CPython's refcount-1 in-place optimization applies",
+      "`str.join` runs in O(1) without reading characters",
+      "`+=` fails on Unicode characters outside ASCII",
+      "`''.join()` mutates the first string in place without allocating memory"
+    ],
+    "correctIndex": 0,
+    "explanation": "Although modern CPython optimizes simple refcount-1 `s += chunk` cases, that optimization is fragile (broken if another reference to `s` exists) and non-portable. `''.join(chunks)` reliably allocates the exact final buffer once in O(total length) time.",
+    "difficulty": "Medium",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "Which operation on a Python `list` of length N runs in O(1) amortized time?",
+    "options": [
+      "`lst.insert(0, item)`",
+      "`lst.append(item)`",
+      "`item in lst`",
+      "`lst.remove(item)`"
+    ],
+    "correctIndex": 1,
+    "explanation": "CPython lists over-allocate spare capacity at the tail so `append()` (and `pop()` from the end) runs in O(1) amortized time, while `insert(0, ...)`, `in`, and `remove()` require O(N) shifting or scanning.",
+    "difficulty": "Easy",
+    "topic": "Data Structures"
+  },
+  {
+    "questionText": "In Python, what is the difference between `__str__` and `__repr__`?",
+    "options": [
+      "`__repr__` is only called on numbers, while `__str__` is only for classes",
+      "`__str__` is the fallback when `__repr__` is missing",
+      "`__str__` produces a human-readable string (used by `print()`/`str()`), while `__repr__` produces an unambiguous developer-oriented representation (ideally valid Python syntax, used in REPL/debugging)",
+      "Both must return `None` in Python 3"
+    ],
+    "correctIndex": 2,
+    "explanation": "`repr(obj)` calls `__repr__` (goal: unambiguous debugging info), and if `__str__` is not defined, `str(obj)` falls back to `__repr__`, not vice versa.",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What is the role of `self` in an instance method `def move(self, dx):`?",
+    "options": [
+      "It is a reserved Python keyword required by the lexer",
+      "It refers to the parent superclass",
+      "It makes the method private to the module",
+      "It explicitly receives the instance object on which the method was called, passed automatically via the descriptor protocol"
+    ],
+    "correctIndex": 3,
+    "explanation": "`self` is a naming convention (not a keyword) for the first parameter of an instance method; accessing `obj.move` invokes `Function.__get__(obj, cls)` to bind `obj` as `self`.",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "How does `@classmethod` differ from `@staticmethod` inside a Python class?",
+    "options": [
+      "`@classmethod` receives the class (`cls`) as its first argument (enabling subclass-aware alternative constructors), whereas `@staticmethod` receives neither `self` nor `cls`",
+      "`@staticmethod` receives `cls` while `@classmethod` receives `self`",
+      "`@classmethod` cannot be called on an instance",
+      "`@staticmethod` cannot access module-level functions"
+    ],
+    "correctIndex": 0,
+    "explanation": "`@classmethod` binds the actual class it was called on (so `SubClass.from_json(...)` constructs a `SubClass` instance), whereas `@staticmethod` behaves like a plain function namespaced inside the class.",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What is the purpose of `__new__(cls, ...)` compared to `__init__(self, ...)`?",
+    "options": [
+      "`__init__` runs before `__new__` to set class attributes",
+      "`__new__` is a static constructor method that allocates and returns the new instance; `__init__` then initializes that instance without returning anything",
+      "`__new__` deletes instances during garbage collection",
+      "`__init__` is required whenever subclassing `int` or `str`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`__new__` actually creates the object (essential when subclassing immutable built-ins like `str`, `int`, or `tuple`, or implementing singletons), while `__init__` configures the already-created `self` and must return `None`.",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What pitfall occurs in `class Bag: items = []` if an instance mutates `self.items.append(1)`?",
+    "options": [
+      "Python raises `AttributeError` because class attributes are read-only",
+      "Python automatically copies `items` per instance on append",
+      "`items` is a shared class attribute, so appending mutates the single list seen by all `Bag` instances",
+      "`self.items` becomes a tuple"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mutable attributes defined at class body level are shared across all instances unless shadowed on `self` inside `__init__` (`self.items = []`).",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What does Python's Method Resolution Order (MRO), inspected via `ClassName.mro()`, use to order multiple inheritance hierarchies?",
+    "options": [
+      "Depth-first left-to-right search only",
+      "Alphabetical ordering of base class names",
+      "Breadth-first right-to-left search",
+      "C3 linearization, preserving local precedence order and monotonicity across subclasses"
+    ],
+    "correctIndex": 3,
+    "explanation": "C3 linearization solves diamond inheritance cleanly by ensuring every class precedes its parents and base class order in each class definition is respected; if no consistent order exists, Python raises `TypeError`.",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "Why is calling `super().method()` superior to hardcoding `BaseClass.method(self)` in multiple inheritance?",
+    "options": [
+      "`super()` delegates to the next class in the runtime MRO of `type(self)`, ensuring cooperative diamond classes are each called exactly once",
+      "`super()` runs parent methods in a background thread",
+      "`super()` skips intermediate parent classes automatically",
+      "`super()` works without `self`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hardcoding `BaseClass.method(self)` bypasses sibling classes in the MRO (causing skipped or duplicated calls in diamond hierarchies). `super()` dispatches cooperatively along `type(self).__mro__`.",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What happens when you define `__slots__ = ('x', 'y')` on a Python class?",
+    "options": [
+      "The class becomes immutable like a frozen dataclass",
+      "Instances store `x` and `y` in compact fixed descriptors instead of creating a per-instance `__dict__`, saving memory and disallowing arbitrary new attributes (unless `'__dict__'` is included)",
+      "All methods become static methods",
+      "Subclasses automatically inherit `__slots__` without getting a `__dict__`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`__slots__` eliminates the per-instance hash table `__dict__`, cutting memory dramatically when creating millions of small objects. Note that subclasses without their own `__slots__` will still get a `__dict__`.",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "Which two dunder methods must a class implement to function as a context manager in a `with` statement?",
+    "options": [
+      "`__open__` and `__close__`",
+      "`__start__` and `__stop__`",
+      "`__enter__` and `__exit__`",
+      "`__iter__` and `__next__`"
+    ],
+    "correctIndex": 2,
+    "explanation": "`__enter__` runs upon entering the `with` block (its return value is bound to `as var`), and `__exit__(exc_type, exc_val, exc_tb)` always runs on exit—even if an exception occurs.",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "In a context manager's `__exit__(self, exc_type, exc_val, exc_tb)` method, what happens if `__exit__` returns `True` when an exception occurred inside the `with` block?",
+    "options": [
+      "The exception is re-raised with a double traceback",
+      "Python converts the exception into a warning",
+      "Python restarts the `with` block from the beginning",
+      "The exception is suppressed and execution continues cleanly after the `with` block"
+    ],
+    "correctIndex": 3,
+    "explanation": "Returning a truthy value from `__exit__` tells Python the context manager handled the exception and it should be swallowed; returning `None` or `False` lets the exception propagate normally.",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "How does name mangling transform an attribute named `__secret` inside `class Vault`?",
+    "options": [
+      "Python rewrites `__secret` at compile time to `_Vault__secret` to avoid accidental subclass attribute collisions",
+      "It becomes completely inaccessible outside the class, raising `PermissionError`",
+      "Python encrypts the attribute value in memory",
+      "It strips the leading underscores to `secret`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Double-underscore identifiers (not ending in `__`) are mangled to `_ClassName__attr` to protect against accidental name clashes in subclasses, rather than enforcing true security privacy.",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What makes a Python object a 'data descriptor' versus a 'non-data descriptor'?",
+    "options": [
+      "A data descriptor is defined inside `__init__`",
+      "A data descriptor defines both `__get__` and either `__set__` or `__delete__` (taking precedence over instance `__dict__`); a non-data descriptor defines only `__get__`",
+      "A non-data descriptor defines `__call__`",
+      "Data descriptors can only wrap integers"
+    ],
+    "correctIndex": 1,
+    "explanation": "In Python's attribute lookup chain (`obj.attr`), data descriptors on `type(obj)` take highest priority before checking `obj.__dict__`, while `obj.__dict__` shadows non-data descriptors (which is how methods on functions can be shadowed by instance attributes, whereas `@property` cannot).",
+    "difficulty": "Hard",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "Which dunder method makes an instance callable like a function (`obj(arg)`)?",
+    "options": [
+      "`__exec__`",
+      "`__invoke__`",
+      "`__call__`",
+      "`__apply__`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Implementing `__call__(self, ...)` lets instances be invoked with function-call syntax, commonly used for stateful callbacks, PyTorch `nn.Module` forward hooks, and class-based decorators.",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What is the difference between `__getattr__` and `__getattribute__` on a class?",
+    "options": [
+      "`__getattribute__` is only called for missing attributes",
+      "`__getattr__` runs only for class attributes, not instance attributes",
+      "They are identical aliases",
+      "`__getattr__` is called only as a fallback when normal attribute lookup fails (`AttributeError`); `__getattribute__` intercepts EVERY attribute access unconditionally"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because `__getattribute__` intercepts every lookup (even `self.__dict__`), implementing it carelessly causes infinite recursion unless delegating via `super().__getattribute__(name)`. `__getattr__` is safer for dynamic fallback attributes.",
+    "difficulty": "Hard",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "If you write `5 * my_obj` and `my_obj` is an instance of `Vector`, which dunder method does Python invoke if `int.__mul__(5, my_obj)` returns `NotImplemented`?",
+    "options": [
+      "`Vector.__rmul__(my_obj, 5)`",
+      "`Vector.__mul__(my_obj, 5)`",
+      "`Vector.__imul__(my_obj, 5)`",
+      "`int.__rmul__(5, my_obj)`"
+    ],
+    "correctIndex": 0,
+    "explanation": "When the left operand's `__mul__` returns `NotImplemented` (indicating it doesn't know how to multiply with `Vector`), Python falls back to the reflected method `__rmul__` on the right operand.",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "Why should binary operator dunder methods like `__add__` return `NotImplemented` (rather than raising `TypeError`) for unsupported operand types?",
+    "options": [
+      "Raising `TypeError` inside `__add__` crashes the Python interpreter",
+      "Returning `NotImplemented` signals Python to try the right operand's reflected `__radd__` method before raising `TypeError`",
+      "`NotImplemented` is automatically converted to `0`",
+      "Because `NotImplemented` is an exception class caught by `with`"
+    ],
+    "correctIndex": 1,
+    "explanation": "If `a.__add__(b)` raises `TypeError` immediately, `b.__radd__(a)` never gets a chance to run. Returning the sentinel `NotImplemented` enables cooperative binary dispatch.",
+    "difficulty": "Hard",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What does `@property` let you add to a class cleanly without breaking caller syntax?",
+    "options": [
+      "Automatic JSON serialization",
+      "Thread-safe locking on every attribute",
+      "Computed/validated getter, setter, and deleter logic accessed via normal attribute syntax (`obj.temp` instead of `obj.get_temp()`)",
+      "Static type enforcement at runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "`property` is a built-in data descriptor wrapping `fget`, `fset`, and `fdel`, letting you start with public attributes and add validation or lazy computation later without changing external callers.",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "In `@dataclasses.dataclass`, what problem does `field(default_factory=list)` solve compared to `items: list = []`?",
+    "options": [
+      "It makes the field read-only",
+      "It converts lists into tuples automatically",
+      "It generates `__hash__` automatically for mutable lists",
+      "It prevents `ValueError: mutable default <class 'list'> for field items is not allowed` and gives each instance its own fresh list"
+    ],
+    "correctIndex": 3,
+    "explanation": "`@dataclass` explicitly forbids mutable defaults like `[]` or `{}` to prevent accidental sharing across instances; `default_factory` calls the zero-arg callable per instance.",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What happens when an Abstract Base Class (inheriting from `abc.ABC`) defines a method decorated with `@abstractmethod` and a subclass forgets to implement it?",
+    "options": [
+      "Instantiating the subclass raises `TypeError: Can't instantiate abstract class ... without an implementation for abstract method ...`",
+      "Nothing happens until that specific method is called",
+      "Python raises `SyntaxError` at import time",
+      "The abstract method executes `pass` silently"
+    ],
+    "correctIndex": 0,
+    "explanation": "`ABCMeta` checks `__abstractmethods__` during instantiation; any concrete subclass that still has unimplemented abstract methods cannot be instantiated.",
+    "difficulty": "Easy",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What is a `typing.Protocol` in Python 3.8+ used for?",
+    "options": [
+      "Enforcing network packet headers at runtime",
+      "Structural subtyping (static duck typing): a class satisfies a Protocol simply by implementing matching methods/attributes, without explicitly inheriting from it",
+      "Replacing `abc.ABC` with mandatory inheritance",
+      "Creating C-extension classes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike nominal inheritance (`class Foo(Base)`), `Protocol` allows static type checkers like mypy/pyright to accept any class providing the required interface shape without coupling via inheritance.",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What does `__bool__(self)` control, and what dunder method does Python fall back to if `__bool__` is not defined?",
+    "options": [
+      "Controls equality; falls back to `__eq__()`",
+      "Controls iteration; falls back to `__iter__()`",
+      "Controls truthiness (`bool(obj)`, `if obj:`); falls back to `__len__()` (truthy if non-zero), otherwise `True`",
+      "Controls hashing; falls back to `__hash__()`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Python determines truthiness by checking `__bool__` first and `__len__` second (an empty container with length 0 is falsy); objects defining neither are always truthy.",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What is a metaclass in Python (e.g., `type`), and when is its `__new__` method executed?",
+    "options": [
+      "A decorator applied only to `__init__`",
+      "A superclass automatically added to every module",
+      "A runtime profiler for instance creation",
+      "A class whose instances are classes themselves; its `__new__` runs at class creation time (`class Foo:` body evaluation) to inspect or customize the class object"
+    ],
+    "correctIndex": 3,
+    "explanation": "Just as a class creates instance objects, a metaclass (by default `type`) creates class objects when a `class` statement executes. Simpler class customization can often use `__init_subclass__` instead.",
+    "difficulty": "Hard",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "Why is `__init_subclass__(cls, **kwargs)` (Python 3.6+) often preferred over writing a custom metaclass for registering or validating subclasses?",
+    "options": [
+      "It is simpler, composes cleanly without metaclass conflicts across multiple inheritance, and runs automatically whenever a class subclasses the base",
+      "It runs at runtime on every instance attribute access",
+      "It compiles subclasses into C bytecode",
+      "It bypasses the GIL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Custom metaclasses frequently cause `TypeError: metaclass conflict` when mixing libraries. `__init_subclass__` handles plugin registration, attribute validation, and class arguments cleanly with zero metaclass boilerplate.",
+    "difficulty": "Hard",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "In Python, what does `x += y` call first if `x` is a mutable list versus an immutable tuple?",
+    "options": [
+      "Calls `__add__` in both cases",
+      "Calls `__iadd__` in both cases; for lists `__iadd__` mutates `x` in place and returns `self`, whereas tuples lack `__iadd__` so Python falls back to `__add__` and rebinds `x`",
+      "Calls `__radd__` for lists and `__iadd__` for tuples",
+      "Raises `TypeError` for tuples"
+    ],
+    "correctIndex": 1,
+    "explanation": "Augmented assignment tries `__iadd__` first for in-place mutation (`lst += [4]` mutates `lst` in place). If absent (as on immutable `tuple` or `int`), it falls back to `x = x + y`.",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What does `functools.total_ordering` generate when applied to a class?",
+    "options": [
+      "It sorts all instances of the class in memory",
+      "It generates `__hash__` and `__repr__`",
+      "Given `__eq__` and at least one rich comparison (`__lt__`, `__le__`, `__gt__`, or `__ge__`), it automatically supplies the remaining ordering methods",
+      "It enforces MRO ordering on subclasses"
+    ],
+    "correctIndex": 2,
+    "explanation": "`@total_ordering` reduces boilerplate for sortable custom objects by synthesizing the missing comparison dunder methods from `__eq__` and one inequality method (at a slight runtime indirection cost).",
+    "difficulty": "Medium",
+    "topic": "OOP & Dunder Methods"
+  },
+  {
+    "questionText": "What is the key distinction between an Iterable and an Iterator in Python's iterator protocol?",
+    "options": [
+      "An iterator can be iterated multiple times from the start, while an iterable is single-pass",
+      "Iterables must implement `__len__()`, while iterators cannot",
+      "There is no difference; `list` is an iterator",
+      "An iterable implements `__iter__()` (returning an iterator), while an iterator implements both `__iter__()` (returning `self`) and `__next__()` (returning items or raising `StopIteration`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "A `list` is an iterable (calling `iter(lst)` returns a fresh `list_iterator`), so you can loop over a list repeatedly. An iterator tracks traversal state and exhausts after one pass.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What happens when you call a generator function `def gen(): yield 1; yield 2` via `g = gen()`?",
+    "options": [
+      "None of the function body runs yet; it immediately returns a generator iterator object paused before the first statement",
+      "The body executes immediately until `yield 1` and returns `1`",
+      "It returns `[1, 2]` as a tuple",
+      "It spawns a background thread to run `gen`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Any function containing `yield` is compiled as a generator function. Calling it constructs and returns a generator object; execution only begins on the first `next(g)` call.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What is the main memory advantage of `(x * x for x in range(10_000_000))` over `[x * x for x in range(10_000_000)]`?",
+    "options": [
+      "The generator expression caches results on disk automatically",
+      "The generator expression computes values lazily one at a time in O(1) memory rather than allocating a 10-million-element list upfront",
+      "The generator expression skips odd numbers",
+      "The list comprehension is actually smaller in memory"
+    ],
+    "correctIndex": 1,
+    "explanation": "Generator expressions yield items on demand and hold only the current frame state, avoiding large peak RAM allocations when streaming into functions like `sum()` or `any()`.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What does `next(it, default)` do when iterator `it` is already exhausted?",
+    "options": [
+      "Raises `StopIteration` unconditionally",
+      "Resets `it` back to its first item",
+      "Returns `default` cleanly instead of raising `StopIteration`",
+      "Returns `None` even if `default='end'` was passed"
+    ],
+    "correctIndex": 2,
+    "explanation": "Supplying the optional second argument to built-in `next(iterator, default)` suppresses `StopIteration` on exhaustion and returns `default`.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What happens if you iterate twice over the same generator object `g = (x for x in [1, 2, 3])` using `list(g)` followed by `list(g)`?",
+    "options": [
+      "Both calls return `[1, 2, 3]`",
+      "The second call raises `RuntimeError`",
+      "The second call returns `[3, 2, 1]`",
+      "The first returns `[1, 2, 3]` and the second returns `[]` because generators are single-use iterators"
+    ],
+    "correctIndex": 3,
+    "explanation": "Once a generator finishes yielding and raises `StopIteration`, it stays permanently exhausted; subsequent iterations immediately terminate and yield nothing.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What does `yield from subgen` do inside a delegating generator function?",
+    "options": [
+      "Delegates iteration directly to `subgen` (forwarding `next()`, `send()`, `throw()`, and capturing `subgen`'s `return` value)",
+      "Yields `subgen` itself as a single object",
+      "Converts `subgen` into a sorted list before yielding",
+      "Runs `subgen` in reverse order"
+    ],
+    "correctIndex": 0,
+    "explanation": "Introduced in PEP 380, `yield from` establishes a transparent bidirectional channel between the outer caller and inner subgenerator—unlike `for x in subgen: yield x`, it also forwards `.send()`/`.throw()` and evaluates to the subgenerator's `return` value.",
+    "difficulty": "Medium",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "Inside a generator function `def f(): yield 1; return 'done'`, what happens to `'done'` when `f()` is exhausted?",
+    "options": [
+      "`next()` yields `'done'` as the second item",
+      "The generator raises `StopIteration('done')`, storing `'done'` in the exception's `.value` attribute",
+      "`return` inside a generator is a `SyntaxError` in Python 3",
+      "The generator restarts from `yield 1`"
+    ],
+    "correctIndex": 1,
+    "explanation": "In Python 3.3+, `return val` inside a generator terminates it and attaches `val` as `StopIteration.value`, which `yield from` automatically extracts as its expression result.",
+    "difficulty": "Medium",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "When sending a value into a freshly created generator `g` using `g.send(10)`, why must you first prime it with `next(g)` or `g.send(None)`?",
+    "options": [
+      "`g.send(10)` can only send integers after 10 items have been yielded",
+      "`next(g)` allocates a larger stack frame for `.send()`",
+      "A newly created generator is paused at the start of the function, not yet at a `yield` expression capable of receiving a non-`None` value",
+      "Calling `g.send(None)` closes the generator"
+    ],
+    "correctIndex": 2,
+    "explanation": "Calling `g.send(value)` on a just-started generator raises `TypeError: can't send non-None value to a just-started generator`. Advancing to the first `yield` with `next(g)` or `g.send(None)` primes it.",
+    "difficulty": "Medium",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What is the behavior of `enumerate(['a', 'b'], start=1)`?",
+    "options": [
+      "Skips `'a'` and yields `(0, 'b')`",
+      "Returns a dictionary `{1: 'a', 2: 'b'}`",
+      "Modifies the list indices to start at 1",
+      "Yields `(1, 'a'), (2, 'b')` lazily"
+    ],
+    "correctIndex": 3,
+    "explanation": "`enumerate(iterable, start=1)` returns an iterator of `(count, item)` tuples starting its counter at `start` without slicing or skipping elements of `iterable`.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "How does `zip([1, 2, 3], ['a', 'b'])` handle iterables of unequal length by default?",
+    "options": [
+      "Stops as soon as the shortest iterable is exhausted, yielding `(1, 'a'), (2, 'b')`",
+      "Pads missing values with `None`",
+      "Raises `ValueError` unless `strict=True` is NOT passed",
+      "Loops the shorter iterable cyclically"
+    ],
+    "correctIndex": 0,
+    "explanation": "By default, `zip` truncates to the shortest input. Since Python 3.10, `zip(..., strict=True)` raises `ValueError` if lengths differ, and `itertools.zip_longest` pads shorter inputs.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "Why was PEP 479 changed in Python 3.7 so that raising `StopIteration` explicitly inside a generator body raises `RuntimeError`?",
+    "options": [
+      "Because `StopIteration` was removed from Python 3.7",
+      "To let accidental `StopIteration` exceptions from internal helper calls (like `next()`) surface as bugs instead of silently truncating the generator",
+      "To improve `for` loop speed by 10x",
+      "Because generators now return `None` instead of raising `StopIteration`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Previously, an unhandled `next(empty_iter)` inside a generator caused `StopIteration` to bubble out and quietly terminate the outer generator early, hiding bugs. PEP 479 turns internal `StopIteration` into `RuntimeError`; generators should use `return` to stop cleanly.",
+    "difficulty": "Hard",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What does `itertools.islice(gen, 5, 10)` do that normal slicing `gen[5:10]` cannot?",
+    "options": [
+      "Jumps straight to index 5 in O(1) time",
+      "Supports negative step values like `-1` on infinite generators",
+      "Iterates lazily through `gen` and yields items at indices 5 through 9 without loading `gen` into a list; generators do not support `[]` slicing",
+      "Mutates `gen` in place"
+    ],
+    "correctIndex": 2,
+    "explanation": "Iterators and generators lack `__getitem__` and random access, so `gen[5:10]` raises `TypeError`. `itertools.islice` advances lazily and yields the requested slice (requiring non-negative start/stop/step).",
+    "difficulty": "Medium",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What does `itertools.groupby(data, key=...)` require in order to group all matching keys into single groups?",
+    "options": [
+      "`data` must be a dictionary",
+      "`groupby` buffers the entire iterable and sorts it automatically",
+      "Each group can contain at most 2 elements",
+      "The input `data` must already be sorted by the same `key` function, because `groupby` only merges consecutive equal keys"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unlike SQL `GROUP BY`, `itertools.groupby` streams in O(1) memory and emits a new group whenever the key value changes—so non-adjacent matching keys produce separate groups unless sorted first.",
+    "difficulty": "Medium",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What happens if you pass a generator expression to `any()` and the 2nd item out of 1,000,000 is truthy?",
+    "options": [
+      "`any()` short-circuits immediately on the 2nd item and stops pulling from the generator",
+      "`any()` evaluates all 1,000,000 items first",
+      "`any()` raises `TypeError` on generators",
+      "`any()` returns the 2nd item itself rather than `True`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Both `any()` and `all()` short-circuit as soon as the outcome is determined (`True` for `any`, `False` for `all`), making them highly efficient with lazy generators.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What does `itertools.tee(iterable, n=2)` do, and what memory hazard does it carry?",
+    "options": [
+      "Copies the underlying list `n` times immediately",
+      "Splits one iterator into `n` independent iterators; if one iterator advances far ahead of another, `tee` must buffer all intermediate items in memory",
+      "Runs `n` threads consuming the iterator concurrently",
+      "Deletes items from the first iterator as the second reads them"
+    ],
+    "correctIndex": 1,
+    "explanation": "`tee` caches values needed by lagging sibling iterators in internal queues. If you consume one branch completely before starting the other, peak memory equals storing the entire stream.",
+    "difficulty": "Hard",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "In `iter(callable, sentinel)` (the two-argument form of built-in `iter()`), how does the returned iterator behave?",
+    "options": [
+      "Iterates over `callable` skipping `sentinel`",
+      "Calls `callable(sentinel)` once",
+      "Calls `callable()` repeatedly with no arguments on each `next()`, stopping when the return value equals `sentinel`",
+      "Raises `TypeError` because `iter()` takes only 1 argument"
+    ],
+    "correctIndex": 2,
+    "explanation": "The two-argument `iter(func, sentinel)` is a clean Pythonic idiom for streaming chunked reads, e.g., `iter(lambda: f.read(4096), b'')`.",
+    "difficulty": "Medium",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What does calling `g.close()` on a paused generator do?",
+    "options": [
+      "Kills the entire Python process",
+      "Resets `g` to its initial state",
+      "Suppresses any `finally` blocks inside `g`",
+      "Raises `GeneratorExit` at the paused `yield` point so `finally` blocks / context managers inside the generator run cleanup, then marks `g` exhausted"
+    ],
+    "correctIndex": 3,
+    "explanation": "Closing a generator injects `GeneratorExit` (which inherits from `BaseException`, not `Exception`) at the suspended `yield`, ensuring resource cleanup in `finally` or `with` blocks executes properly.",
+    "difficulty": "Hard",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What happens if a generator catches `GeneratorExit` inside `try ... except GeneratorExit:` and tries to `yield` another value instead of returning?",
+    "options": [
+      "Python raises `RuntimeError: generator ignored GeneratorExit`",
+      "The yielded value is returned from `g.close()`",
+      "The generator resumes normally",
+      "Python silently ignores the yield"
+    ],
+    "correctIndex": 0,
+    "explanation": "Upon receiving `GeneratorExit`, a generator must clean up and exit (or re-raise), never yield more values. Violating this protocol triggers `RuntimeError`.",
+    "difficulty": "Hard",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "How does `itertools.chain.from_iterable(list_of_lists)` differ from `itertools.chain(*list_of_lists)`?",
+    "options": [
+      "`chain(*...)` removes duplicates automatically",
+      "`chain.from_iterable` evaluates the outer iterable lazily without unpacking all sub-iterables as positional arguments upfront",
+      "`chain.from_iterable` flattens arbitrarily deep nested lists recursively",
+      "They are completely identical even for infinite outer generators"
+    ],
+    "correctIndex": 1,
+    "explanation": "`chain(*outer)` forces Python to unpack `outer` into a tuple of arguments before starting, which fails or exhausts RAM if `outer` is huge or infinite. `chain.from_iterable(outer)` pulls sub-iterables lazily.",
+    "difficulty": "Medium",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What is the key danger when implementing a custom class with `__iter__` returning `self` (making the container also its own iterator)?",
+    "options": [
+      "Python forbids `__iter__` from returning `self`",
+      "`for` loops become infinitely recursive",
+      "Nested loops like `for x in obj: for y in obj:` share the same cursor state and exhaust or corrupt each other",
+      "`isinstance(obj, Iterable)` becomes `False`"
+    ],
+    "correctIndex": 2,
+    "explanation": "A reusable iterable container should return a fresh separate iterator object from `__iter__()` on every call rather than returning `self`, keeping multiple concurrent traversals independent.",
+    "difficulty": "Medium",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What does `[x for row in matrix for x in row]` produce compared to `[[x for x in row] for row in matrix]`?",
+    "options": [
+      "The first produces a 2D list; the second flattens it",
+      "Both produce identical 1D lists",
+      "The first raises `SyntaxError`",
+      "The first flattens `matrix` into a single 1D list; the second produces a nested 2D list copy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multi-clause list comprehensions read left-to-right in the same nesting order as nested `for` loops (`for row in matrix:` outer, `for x in row:` inner), flattening into one list.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "In Python, which magic method allows `reversed(seq)` to work efficiently without needing `__reversed__`?",
+    "options": [
+      "Implementing both `__len__` and `__getitem__` (the sequence protocol)",
+      "Implementing only `__iter__`",
+      "Implementing `__next__`",
+      "Implementing `__contains__`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`reversed()` checks for `__reversed__()` first, and otherwise falls back to the sequence protocol (`__len__` + integer-indexed `__getitem__`) to iterate backward from `len - 1` down to `0`.",
+    "difficulty": "Hard",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "Why does `range(1_000_000_000)` take negligible memory and allow `999_999_999 in range(1_000_000_000)` in O(1) time in Python 3?",
+    "options": [
+      "`range` compresses integers using zlib",
+      "`range` is a lazy immutable sequence storing only `start`, `stop`, and `step`, and its `__contains__` computes integer divisibility algebraically",
+      "`range` is a generator that caches hits",
+      "Python pre-allocates all integers up to 1 billion at startup"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike Python 2's `range` (which built a list), Python 3's `range` is an immutable sequence object with O(1) memory, indexing, slicing, length, and integer membership checks.",
+    "difficulty": "Medium",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What does `itertools.batched(iterable, n)` (added in Python 3.12) yield?",
+    "options": [
+      "Lists padded with `None` to exact length `n`",
+      "Cartesian products of length `n`",
+      "Tuples of up to `n` items lazily sliced from `iterable` (with the final batch possibly shorter than `n`)",
+      "Randomly sampled subsets of size `n`"
+    ],
+    "correctIndex": 2,
+    "explanation": "`itertools.batched(data, n)` yields non-overlapping `tuple` chunks of size `n` (and a shorter final tuple if `len` isn't divisible by `n`), replacing a common manual recipe.",
+    "difficulty": "Easy",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What does `g.throw(ValueError('bad'))` do on a suspended generator?",
+    "options": [
+      "Prints the exception without affecting generator state",
+      "Always crashes the caller regardless of `try/except` inside the generator",
+      "Appends `'bad'` to the generator's output",
+      "Injects `ValueError('bad')` at the paused `yield` expression inside the generator; if caught and another `yield` runs, `.throw()` returns that next yielded value"
+    ],
+    "correctIndex": 3,
+    "explanation": "Like `.send()`, `.throw()` resumes the generator by raising the specified exception inside the generator at the `yield` suspension point, enabling structured error propagation in coroutines and contextlib generators.",
+    "difficulty": "Hard",
+    "topic": "Generators & Iterators"
+  },
+  {
+    "questionText": "What is a closure in Python?",
+    "options": [
+      "A function object that remembers and accesses variables from its enclosing lexical scope even after the outer function has finished executing",
+      "A class with a `__del__` destructor",
+      "A `with` block that closes a file handle",
+      "A module that cannot be imported twice"
+    ],
+    "correctIndex": 0,
+    "explanation": "When an inner function references free variables from an outer function, Python bundles those variables in `cell` objects stored on the inner function's `__closure__` attribute.",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What does the `@my_decorator` syntax above `def foo(): ...` actually translate to at function definition time?",
+    "options": [
+      "`my_decorator` runs every time `foo()` is called",
+      "`foo = my_decorator(foo)` executed immediately when the `def` block is evaluated",
+      "`foo` is copied into `my_decorator`'s namespace without modifying `foo`",
+      "`my_decorator(foo)` runs lazily on the first call to `foo()`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Decorator syntax is pure syntactic sugar: Python defines `foo`, immediately passes it to `my_decorator`, and rebinds the name `foo` to whatever `my_decorator(foo)` returns.",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "Why is `@functools.wraps(func)` used inside almost every well-written Python decorator's inner wrapper function?",
+    "options": [
+      "To cache return values of `func` automatically",
+      "To make `func` thread-safe",
+      "To copy metadata (`__name__`, `__doc__`, `__qualname__`, `__annotations__`, and `__wrapped__`) from `func` onto the wrapper",
+      "To allow `func` to accept `*args, **kwargs`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without `@functools.wraps(func)`, `help(decorated_fn)`, `decorated_fn.__name__`, Sphinx docs, and frameworks inspecting signatures/metadata would see `'wrapper'` instead of the original function.",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "In Python's LEGB scope resolution rule, what do the four letters stand for in search order?",
+    "options": [
+      "Lexical, Execution, Global, Block",
+      "Loop, Exception, Generator, Base",
+      "Local, External, Generic, Bound",
+      "Local, Enclosing, Global, Built-in"
+    ],
+    "correctIndex": 3,
+    "explanation": "Python resolves bare variable names from innermost to outermost: Local function scope -> Enclosing outer function scopes -> module Global scope -> Built-in scope.",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What does this snippet print?\n```python\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])\n```",
+    "options": [
+      "`[2, 2, 2]` because closures capture variables by late-binding reference, not value at creation time",
+      "`[0, 1, 2]`",
+      "`[0, 0, 0]`",
+      "Raises `NameError: name 'i' is not defined`"
+    ],
+    "correctIndex": 0,
+    "explanation": "All three lambdas look up the same loop variable `i` when called after the loop finishes, at which point `i == 2`. Using `lambda i=i: i` binds the current value as a default argument.",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "Why does modifying `count += 1` inside an inner closure without `nonlocal count` raise `UnboundLocalError`?",
+    "options": [
+      "Integers cannot be incremented inside nested functions",
+      "Assigning to `count` anywhere in the inner function body marks `count` as a local variable for the whole body, so reading `count` before assignment fails",
+      "Closures are strictly read-only in Python 3",
+      "`nonlocal` is only needed for global variables"
+    ],
+    "correctIndex": 1,
+    "explanation": "Python determines variable scope at compile time: any assignment (`=`, `+=`) makes `count` local unless declared `nonlocal count` (for enclosing scopes) or `global count` (for module scope).",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "In what order are stacked decorators applied and executed?\n```python\n@dec_a\n@dec_b\ndef f(): pass\n```",
+    "options": [
+      "Applied top-down (`f = dec_b(dec_a(f))`)",
+      "`dec_a` replaces `dec_b` completely",
+      "Applied bottom-up (`f = dec_a(dec_b(f))`), so `dec_a`'s wrapper executes first when `f()` is called",
+      "Both run concurrently in no guaranteed order"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nearest to `def f` wraps first: `dec_b` wraps `f`, and `dec_a` wraps the result of `dec_b(f)`. Consequently, at call time `dec_a`'s wrapper is the outermost layer entered first.",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "How many nested functions (levels) are typically needed to write a decorator that accepts configuration arguments, such as `@retry(times=3)`?",
+    "options": [
+      "1 function",
+      "2 nested functions",
+      "Decorators cannot accept arguments in Python",
+      "3 nested functions: outer factory accepting `times`, middle decorator accepting `func`, inner wrapper accepting `*args, **kwargs`"
+    ],
+    "correctIndex": 3,
+    "explanation": "`@retry(times=3)` first calls `retry(times=3)`, which must return the actual decorator function taking `func`, which in turn returns the `wrapper` function replacing `func`.",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What happens if you decorate a function taking unhashable arguments (like a `list`) with `@functools.lru_cache(maxsize=128)` and call `fn([1, 2])`?",
+    "options": [
+      "Raises `TypeError: unhashable type: 'list'` because `lru_cache` hashes arguments as dictionary cache keys",
+      "`lru_cache` automatically converts lists into tuples",
+      "`lru_cache` skips caching silently and computes the result",
+      "`lru_cache` serializes arguments using `pickle`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`functools.lru_cache` (and `@functools.cache`) stores results in an internal dict keyed by `(args, tuple(sorted_kwargs))`, requiring all passed arguments to be hashable.",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "When decorating a method inside a class with `@functools.lru_cache`, what common memory leak occurs?",
+    "options": [
+      "`lru_cache` clears `self.__dict__` after every call",
+      "The cache keys include `self`, keeping strong references to every instance on the class-level cache forever so instances cannot be garbage collected",
+      "`lru_cache` cannot decorate class methods",
+      "`lru_cache` leaks threads"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because `lru_cache` lives on the class's function object and stores `(self, args...)` as keys, every instance passed as `self` stays referenced in the cache until evicted or program exit.",
+    "difficulty": "Hard",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What is the key difference between `functools.partial(fn, 10)` and a closure wrapper?",
+    "options": [
+      "`partial` modifies `fn` globally in place",
+      "`partial` only freezes keyword arguments",
+      "`partial` creates a callable `functools.partial` object pre-filling positional/keyword arguments while preserving inspection attributes (`.func`, `.args`, `.keywords`), whereas a closure wraps via a plain function",
+      "`partial` cannot be pickled while closures always can"
+    ],
+    "correctIndex": 2,
+    "explanation": "`functools.partial` binds specified leading positional and keyword arguments into a lightweight C-accelerated callable object that is even pickleable when `fn` is top-level.",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What is a notorious pitfall with mutable default arguments like `def add_item(x, items=[]): items.append(x); return items`?",
+    "options": [
+      "Python raises `SyntaxError` for `items=[]`",
+      "`items` is reset to `None` on every second call",
+      "Mutable defaults slow down execution by 100x",
+      "Default argument values are evaluated once at function definition (`def`) time, not per call—so every call without `items` shares and mutates the same list"
+    ],
+    "correctIndex": 3,
+    "explanation": "Defaults live on `func.__defaults__` created once when `def` runs. Always use `items=None` and initialize `if items is None: items = []` inside the body (unless intentional caching is desired).",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "How does a class-based decorator work when wrapping a standalone function?",
+    "options": [
+      "The class accepts `func` in `__init__` and implements `__call__(self, *args, **kwargs)` to intercept calls",
+      "The class subclasses `function` directly",
+      "The class overrides `__new__` to return a string",
+      "Class-based decorators only work on other classes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Any callable accepting a function and returning a callable can be a decorator. Note that if a class-based decorator wraps an instance method on another class without implementing `__get__`, `self` binding breaks!",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "Why does a class-based decorator (implementing `__call__`, without `__get__`) fail when applied to a method inside another class?",
+    "options": [
+      "Because classes cannot contain callable instances",
+      "Because the decorator instance lacks `__get__`, it is NOT a descriptor, so accessing `obj.method` does not bind `obj` as `self`",
+      "Because `__call__` cannot accept `self`",
+      "Because Python forbids decorating methods inside classes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Plain Python functions implement the descriptor `__get__` method to produce bound methods. A custom class instance with only `__call__` isn't a descriptor unless it also implements `__get__` using `types.MethodType`.",
+    "difficulty": "Hard",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What does `@functools.singledispatch` enable on a Python function?",
+    "options": [
+      "Dispatching async tasks onto a single thread",
+      "Preventing a function from being called more than once",
+      "Type-based function overloading based on the runtime type of the first positional argument",
+      "Dispatching based on all keyword argument types simultaneously"
+    ],
+    "correctIndex": 2,
+    "explanation": "`@singledispatch` turns a function into a generic function where specialized implementations can be registered with `@fn.register(int)` or type annotations, dispatching cleanly on `type(args[0])`.",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "Where are free variables captured by a closure stored on a Python function object `fn`?",
+    "options": [
+      "In `fn.__defaults__`",
+      "In `sys.modules`",
+      "In `fn.__annotations__`",
+      "In `fn.__closure__` as a tuple of `cell` objects (corresponding to `fn.__code__.co_freevars`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each captured variable resides in a mutable `cell` object in `fn.__closure__`, which is why mutating a `nonlocal` variable updates the shared cell visible to both outer and inner functions.",
+    "difficulty": "Hard",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What does `@contextlib.contextmanager` let you write instead of a class with `__enter__` and `__exit__`?",
+    "options": [
+      "A single generator function with setup before `yield` and teardown (typically in `try ... finally:`) after `yield`",
+      "A decorator taking two lambdas",
+      "An async coroutine with `await`",
+      "A dataclass with `frozen=True`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`@contextlib.contextmanager` wraps a single-yield generator in a context manager class: code up to `yield` runs in `__enter__`, the yielded value becomes the `as` target, and code after `yield` runs in `__exit__`.",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "In a `@contextlib.contextmanager` generator, what happens if you forget `try ... finally:` around `yield` and an exception is raised inside the caller's `with` block?",
+    "options": [
+      "`@contextmanager` automatically catches all exceptions and continues after `yield`",
+      "The cleanup code after `yield` is skipped because the caller's exception is thrown at `yield` and aborts the generator",
+      "The `with` block retries once",
+      "The exception is silently ignored"
+    ],
+    "correctIndex": 1,
+    "explanation": "`__exit__` calls `gen.throw(...)` at the `yield` point. Without `try ... finally:` around `yield`, cleanup statements after `yield` will never execute on exception.",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What happens if a decorator forgets to `return func(*args, **kwargs)` inside its `wrapper` function?",
+    "options": [
+      "Python automatically returns the last evaluated expression",
+      "Python raises `TypeError` at decoration time",
+      "The decorated function always returns `None` instead of the wrapped function's return value",
+      "The wrapped function returns its arguments unchanged"
+    ],
+    "correctIndex": 2,
+    "explanation": "In Python, falling off the end of `wrapper` without an explicit `return` returns `None`, silently discarding whatever the inner `func` returned.",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "How can you make a decorator support BOTH `@trace` (without parentheses) and `@trace(prefix='LOG')` (with arguments)?",
+    "options": [
+      "Python automatically detects whether parentheses were used",
+      "Write two functions with the same name in the module",
+      "Use `@staticmethod` on the decorator",
+      "Define `def trace(func=None, *, prefix='TRACE'):` and if `func is None` return a partial/inner decorator, else wrap `func` directly"
+    ],
+    "correctIndex": 3,
+    "explanation": "Checking `if func is None:` distinguishes `@trace(prefix=...)` (called without `func` positional arg) from `@trace` (called with `func` passed directly as first positional arg).",
+    "difficulty": "Hard",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What does `inspect.signature(decorated_fn)` return if `decorated_fn` used `@functools.wraps(orig_fn)`?",
+    "options": [
+      "The original signature of `orig_fn`, because `@wraps` sets `wrapper.__wrapped__ = orig_fn` which `inspect.signature` follows",
+      "The signature `(*args, **kwargs)` of the wrapper",
+      "`None`",
+      "Only the return type annotation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Since Python 3.4, `functools.update_wrapper` sets `__wrapped__`, and `inspect.signature(follow_wrapped=True)` unwraps the chain to display the original parameters.",
+    "difficulty": "Hard",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What does decorating a class itself (`@my_class_decorator class MyClass:`) do?",
+    "options": [
+      "Applies `my_class_decorator` automatically to every method inside `MyClass`",
+      "Calls `my_class_decorator(MyClass)` after the class object is built, allowing modification, wrapping, or replacement of the class",
+      "Turns `MyClass` into an abstract base class",
+      "Runs `my_class_decorator` every time `MyClass()` is instantiated"
+    ],
+    "correctIndex": 1,
+    "explanation": "Class decorators work identically to function decorators: they receive the newly constructed class object once at definition time and return a class (often the mutated original, as `@dataclass` does).",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What is the scope of a loop variable `x` inside a list comprehension `[x * 2 for x in range(5)]` in Python 3?",
+    "options": [
+      "Leaks into the surrounding function/module scope just like a `for` loop",
+      "Accessible globally via `globals()['x']`",
+      "Isolated inside the comprehension's own implicit scope, so `x` does not overwrite or leak into the enclosing scope",
+      "Stored in `locals()` of the enclosing function permanently"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike Python 2 (where list comprehensions leaked loop variables), Python 3 gives comprehensions their own scope (inlined cleanly in 3.12 with PEP 709 while still isolating the target variable).",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What does `nonlocal` allow that `global` does not?",
+    "options": [
+      "Creating a brand-new variable in an outer scope that did not already exist",
+      "Accessing built-in functions faster",
+      "Sharing variables across separate OS processes",
+      "Rebinding a variable in an enclosing non-global function scope rather than at module top level"
+    ],
+    "correctIndex": 3,
+    "explanation": "`nonlocal` searches enclosing function scopes (excluding module globals) and requires the variable to already exist in an enclosing scope, whereas `global` jumps straight to the module namespace.",
+    "difficulty": "Easy",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "If `fn` is decorated with `@cache` (Python 3.9+), what is the difference between `@functools.cache` and `@functools.lru_cache(maxsize=None)`?",
+    "options": [
+      "`@functools.cache` is simply a thin, slightly faster unbounded wrapper equivalent to `lru_cache(maxsize=None)`",
+      "`@functools.cache` evicts entries every 60 seconds",
+      "`@functools.cache` works on unhashable lists",
+      "`lru_cache(maxsize=None)` caches only 1 item"
+    ],
+    "correctIndex": 0,
+    "explanation": "Added in Python 3.9, `functools.cache` creates an unbounded memoization cache (identical behavior to `lru_cache(maxsize=None)` without LRU eviction bookkeeping).",
+    "difficulty": "Medium",
+    "topic": "Decorators & Closures"
+  },
+  {
+    "questionText": "What happens if you call an `async def fetch(): ...` coroutine function directly without `await` or scheduling it on an event loop?",
+    "options": [
+      "It runs synchronously and returns the final result",
+      "It returns an unawaited coroutine object without executing its body, and Python emits a `RuntimeWarning: coroutine 'fetch' was never awaited` when garbage collected",
+      "It spawns an OS thread automatically",
+      "It blocks the main thread until network I/O completes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Just like calling a generator function creates a generator object, calling an `async def` function returns a coroutine object that only executes when driven by an event loop via `await`, `asyncio.run()`, or `create_task()`.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "Why is calling `time.sleep(5)` inside an `async def` coroutine an anti-pattern in `asyncio`?",
+    "options": [
+      "`time.sleep` raises `RuntimeError` inside `async def`",
+      "`time.sleep` spawns 5 extra threads",
+      "`time.sleep` blocks the entire single-threaded event loop, freezing all other concurrent tasks for 5 seconds instead of yielding control via `await asyncio.sleep(5)`",
+      "`asyncio.sleep` runs faster than real wall-clock time"
+    ],
+    "correctIndex": 2,
+    "explanation": "`asyncio` uses cooperative multitasking on one thread. Blocking synchronous calls like `time.sleep()` or synchronous `requests.get()` prevent the event loop from switching to other ready coroutines.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "In Python concurrency, when should you prefer `multiprocessing` (or `ProcessPoolExecutor`) over `threading` or `asyncio`?",
+    "options": [
+      "For handling 10,000 idle WebSocket connections",
+      "Whenever tasks share gigabytes of mutable Python dicts that must update at nanosecond speed",
+      "For simple sequential file reading",
+      "For CPU-bound pure-Python computation (e.g., heavy math loops, image encoding in Python) to bypass the GIL across multiple CPU cores"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because the Global Interpreter Lock (GIL) allows only one thread to execute Python bytecode at a time per process, true parallel CPU-bound Python execution requires multiple OS processes.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "Why does Python's `threading` module still dramatically speed up I/O-bound workloads (like downloading 50 URLs with `urllib` or `requests`) despite the GIL?",
+    "options": [
+      "CPython releases the GIL while waiting on blocking OS I/O syscalls (sockets, disk, `time.sleep`), allowing other threads to run",
+      "Threads in Python ignore the GIL completely",
+      "Network cards bypass the CPU",
+      "`threading` automatically forks child processes under the hood"
+    ],
+    "correctIndex": 0,
+    "explanation": "Threads waiting on network or disk I/O drop the GIL while the OS handles the wait, so overlapping I/O waits across threads achieves high concurrency.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What is the difference between awaiting two coroutines sequentially (`await a(); await b()`) versus using `await asyncio.gather(a(), b())`?",
+    "options": [
+      "`asyncio.gather` runs them on two separate CPU cores",
+      "`await a(); await b()` runs `b` only after `a` completes, whereas `asyncio.gather` schedules both concurrently on the event loop",
+      "`asyncio.gather` discards return values",
+      "`await a(); await b()` runs them in parallel"
+    ],
+    "correctIndex": 1,
+    "explanation": "`await` suspends the current coroutine until the single awaited awaitable finishes. Wrapping coroutines in `asyncio.gather()` or `TaskGroup` schedules them as concurrent tasks on the event loop.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What advantage does `asyncio.TaskGroup` (Python 3.11+) offer over `asyncio.gather` for structured concurrency?",
+    "options": [
+      "TaskGroup executes tasks across multiple processes",
+      "TaskGroup disables task cancellation",
+      "If any task in the `async with asyncio.TaskGroup()` block fails with an exception, remaining sibling tasks are automatically cancelled and errors are surfaced cleanly via an `ExceptionGroup`",
+      "TaskGroup ignores exceptions inside tasks silently"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike `asyncio.gather()` (which can leave sibling background tasks dangling or lose track of multiple failures), `TaskGroup` guarantees all spawned tasks finish or cancel before exiting the `async with` block.",
+    "difficulty": "Medium",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "Why does `x += 1` across multiple threads on a shared global integer still exhibit race conditions in Python even with the GIL?",
+    "options": [
+      "Because integers are mutable",
+      "Because the GIL is disabled during arithmetic",
+      "Because threads do not share global variables",
+      "Because `x += 1` compiles to multiple bytecode instructions (`LOAD_GLOBAL`, `BINARY_OP`, `STORE_GLOBAL`), and the GIL can switch threads between instructions"
+    ],
+    "correctIndex": 3,
+    "explanation": "The GIL protects CPython's internal memory structures, NOT compound Python operations spanning multiple bytecodes. Thread-safe updates require explicit synchronization like `threading.Lock`.",
+    "difficulty": "Medium",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What happens if you create a `asyncio.create_task(coro())` without keeping a reference to the returned `Task` object while it runs?",
+    "options": [
+      "The event loop only holds a weak reference to tasks, so the garbage collector may destroy the running task mid-execution!",
+      "Python keeps it alive permanently in a global registry",
+      "`create_task` blocks until completion",
+      "The task automatically promotes to a daemon thread"
+    ],
+    "correctIndex": 0,
+    "explanation": "The asyncio documentation explicitly warns to store strong references (e.g., in a `set` with `task.add_done_callback(tasks.discard)`) because the event loop holds only weak references to tasks.",
+    "difficulty": "Hard",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "How do you safely offload a blocking synchronous function `blocking_db_call(arg)` from inside an `async def` coroutine without stalling the event loop?",
+    "options": [
+      "Call `await blocking_db_call(arg)` directly",
+      "Call `await asyncio.to_thread(blocking_db_call, arg)` (Python 3.9+) or `loop.run_in_executor(...)`",
+      "Wrap it in `asyncio.sleep(0)`",
+      "Use `yield from blocking_db_call(arg)`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`asyncio.to_thread()` runs the synchronous callable in the default `ThreadPoolExecutor` and returns an awaitable, freeing the event loop to process other coroutines while the thread blocks.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What happens in `asyncio` if a coroutine catches `asyncio.CancelledError` (or bare `BaseException`) and swallows it without re-raising?",
+    "options": [
+      "The task is killed immediately by the OS",
+      "The event loop restarts the task",
+      "Task cancellation fails to propagate cleanly, potentially hanging `TaskGroup`, `asyncio.wait_for()`, or shutdown logic",
+      "`CancelledError` cannot be caught in Python 3.8+"
+    ],
+    "correctIndex": 2,
+    "explanation": "In Python 3.8+, `asyncio.CancelledError` inherits from `BaseException` (so `except Exception:` won't catch it). If you explicitly catch it for cleanup, you should almost always re-raise it.",
+    "difficulty": "Hard",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "Why can `multiprocessing` on Windows and macOS raise `RuntimeError: An attempt has been made to start a new process before the current process has finished its bootstrapping phase` if `Process` is launched at module top-level without `if __name__ == '__main__':`?",
+    "options": [
+      "Because Windows does not support more than one Python process",
+      "Because `if __name__ == '__main__':` enables the GIL",
+      "Because `multiprocessing` requires `async def main()`",
+      "Because `spawn` start method re-imports the main script in every child process, causing infinite recursive process spawning if top-level code isn't guarded"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unlike Linux's default `fork` (which clones memory), `spawn` (default on Windows and macOS) starts a fresh Python interpreter and imports the module. Guarding entrypoint creation with `if __name__ == '__main__':` prevents child processes from re-spawning.",
+    "difficulty": "Medium",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What is the key difference between `threading.Lock` and `threading.RLock` (reentrant lock)?",
+    "options": [
+      "A `Lock` deadlocks if the same thread tries to acquire it twice before releasing; an `RLock` tracks acquisition depth and allows re-entry by the owning thread",
+      "`RLock` can be released by any thread, while `Lock` cannot",
+      "`RLock` is lock-free and never blocks",
+      "`Lock` works across processes while `RLock` only works in one thread"
+    ],
+    "correctIndex": 0,
+    "explanation": "An `RLock` is helpful for recursive functions or methods calling other locked methods on the same object within one thread, requiring a matching number of `.release()` calls.",
+    "difficulty": "Medium",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What does `asyncio.Semaphore(10)` accomplish inside an async web scraper?",
+    "options": [
+      "Spawns 10 OS processes",
+      "Bounds concurrency so at most 10 coroutines execute the protected section (e.g., HTTP requests) simultaneously",
+      "Limits total program runtime to 10 seconds",
+      "Retries failed requests up to 10 times"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without bounding concurrency, gathering 50,000 URLs at once exhausts file descriptors or overwhelms target servers. An `asyncio.Semaphore` cleanly throttles active concurrent operations.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "Why is `queue.Queue` safe for producer-consumer communication across multiple Python threads without manually writing `Lock` logic?",
+    "options": [
+      "`queue.Queue` stores items in Redis",
+      "`queue.Queue` disables thread context switching",
+      "`queue.Queue` internally uses locks and condition variables (`not_empty`, `not_full`) around `put()` and `get()` operations",
+      "`queue.Queue` uses separate processes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Standard library `queue.Queue` (for threads) and `asyncio.Queue` (for coroutines) provide thread-safe / task-safe coordination, blocking or awaiting cleanly when empty or full.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What does `asyncio.run(main())` do under the hood?",
+    "options": [
+      "Attaches to an already-running event loop in Jupyter notebooks",
+      "Converts `main()` into a synchronous generator",
+      "Runs `main()` on a background daemon thread",
+      "Creates a fresh event loop, runs `main()` until complete, cancels remaining tasks, shuts down async generators/default executor, and closes the loop"
+    ],
+    "correctIndex": 3,
+    "explanation": "`asyncio.run()` is the standard top-level entrypoint that manages full event-loop lifecycle and teardown, and raises `RuntimeError` if called while an event loop is already running on the current thread.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "In `concurrent.futures`, how do `executor.map(fn, items)` and `concurrent.futures.as_completed(futures)` differ in result ordering?",
+    "options": [
+      "`executor.map` yields results strictly in input order (blocking if an early item is slow), while `as_completed` yields `Future` objects immediately as each finishes",
+      "`as_completed` sorts results alphabetically",
+      "`executor.map` drops failed exceptions silently",
+      "`as_completed` executes tasks sequentially"
+    ],
+    "correctIndex": 0,
+    "explanation": "If task 0 takes 10s and task 1 takes 0.1s, `map` stalls before yielding task 1's result, whereas `as_completed` lets you process task 1 as soon as it finishes.",
+    "difficulty": "Medium",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What does `contextvars.ContextVar` solve in `asyncio` applications compared to `threading.local()`?",
+    "options": [
+      "`ContextVar` shares mutable variables across processes",
+      "`threading.local()` shares state across all coroutines running on the single event-loop thread, whereas `ContextVar` isolates logical per-task context (like request IDs) automatically across `await` boundaries",
+      "`ContextVar` encrypts environment variables",
+      "`threading.local()` does not work inside functions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because thousands of `asyncio` tasks multiplex onto one OS thread, `threading.local()` bleeds data across concurrent requests. `asyncio` copies/switches `contextvars.Context` per Task automatically.",
+    "difficulty": "Hard",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What is the purpose of `async with` (`__aenter__` / `__aexit__`) and `async for` (`__aiter__` / `__anext__`)?",
+    "options": [
+      "They force normal `with` blocks to run in separate threads",
+      "They double the speed of synchronous file loops",
+      "They allow resource setup/teardown and iteration steps themselves to `await` asynchronous I/O without blocking the event loop",
+      "They suppress all exceptions inside coroutines"
+    ],
+    "correctIndex": 2,
+    "explanation": "Closing a database pool connection or fetching the next page of an async cursor often requires network awaits; asynchronous context managers and iterators let those lifecycle methods be `async def`.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What happens if two threads acquire `lock_a` and `lock_b` in opposite orders (Thread 1: `lock_a` then `lock_b`; Thread 2: `lock_b` then `lock_a`)?",
+    "options": [
+      "The GIL automatically breaks the cycle after 5 milliseconds",
+      "Python raises `DeadlockError`",
+      "Thread 2 steals `lock_a` from Thread 1",
+      "Deadlock: both threads can block forever waiting for the lock held by the other"
+    ],
+    "correctIndex": 3,
+    "explanation": "The GIL does not prevent user-level lock deadlocks. Enforcing a strict global lock acquisition ordering prevents circular wait deadlocks.",
+    "difficulty": "Easy",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "Why can sending huge NumPy arrays or large dicts into `multiprocessing.Pool.map()` be unexpectedly slow?",
+    "options": [
+      "Arguments and return values sent across process boundaries must be serialized and deserialized with `pickle` over pipes/queues",
+      "`multiprocessing` compresses all data using bzip2",
+      "Processes cannot access RAM above 4GB",
+      "`Pool.map()` converts arrays into JSON text"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inter-process communication has serialization overhead. For large numerical arrays, using `multiprocessing.shared_memory.SharedMemory` or initializing read-only data before `fork` avoids copying.",
+    "difficulty": "Medium",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What happens when `asyncio.gather(t1, t2)` (with default `return_exceptions=False`) runs and `t1` raises `ValueError` while `t2` is still running?",
+    "options": [
+      "`gather` cancels `t2` automatically and suppresses `ValueError`",
+      "`gather` immediately raises `ValueError` to the caller, while `t2` is NOT automatically cancelled and keeps running in the background",
+      "`gather` waits for `t2` before raising `ValueError`",
+      "`gather` restarts `t1`"
+    ],
+    "correctIndex": 1,
+    "explanation": "This classic `asyncio.gather` footgun—not cancelling sibling tasks on failure—is a primary reason `asyncio.TaskGroup` was introduced in Python 3.11.",
+    "difficulty": "Hard",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What does a daemon thread (`threading.Thread(..., daemon=True)`) do when the main Python program exits?",
+    "options": [
+      "The main process blocks until all daemon threads finish",
+      "Daemon threads detach and survive as independent OS processes after Python exits",
+      "The Python process exits immediately once all non-daemon threads finish, abruptly terminating daemon threads without running their `finally` blocks",
+      "Daemon threads have higher CPU priority"
+    ],
+    "correctIndex": 2,
+    "explanation": "Non-daemon threads keep the interpreter alive until they return; daemon threads are killed abruptly at interpreter shutdown, making them unsuitable for tasks needing clean file/DB flushes.",
+    "difficulty": "Medium",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What is `asyncio.shield(coro)` used for?",
+    "options": [
+      "Encrypting network sockets inside asyncio",
+      "Preventing exceptions inside `coro` from propagating",
+      "Running `coro` on a protected OS thread",
+      "Protecting an inner task/awaitable from being cancelled when an outer task (e.g., `asyncio.wait_for` timeout) cancels the shield wrapper"
+    ],
+    "correctIndex": 3,
+    "explanation": "Note a subtle detail: if the outer caller is cancelled, `shield` raises `CancelledError` in the caller while letting the inner task keep running (remember to keep a reference or handle inner exceptions).",
+    "difficulty": "Hard",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "How does `multiprocessing.shared_memory.SharedMemory` (Python 3.8+) allow multiple processes to work on the same data without pickling?",
+    "options": [
+      "It allocates a named OS shared memory block accessible simultaneously by multiple processes (e.g., via NumPy array views backed by its `.buf`)",
+      "It shares the Python heap directly across processes",
+      "It disables the GIL in the parent process",
+      "It stores objects in SQLite in-memory tables"
+    ],
+    "correctIndex": 0,
+    "explanation": "`SharedMemory` maps the same OS virtual memory pages into multiple processes, enabling zero-copy sharing of raw byte buffers (requiring explicit locking if mutated concurrently).",
+    "difficulty": "Hard",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "In `asyncio`, why might an infinite tight loop of pure CPU calculation (`while True: x += 1`) without `await` starve the entire server?",
+    "options": [
+      "Because `while True` is disallowed inside `async def`",
+      "Because `asyncio` is cooperative, not preemptive—control only returns to the event loop when a coroutine executes an `await` (or `async for`/`async with`)",
+      "Because `asyncio` crashes after 1,000 loop iterations",
+      "Because the GIL stops `async def` functions after 5ms"
+    ],
+    "correctIndex": 1,
+    "explanation": "An event loop cannot preempt a CPU-bound coroutine mid-computation. Yielding periodically with `await asyncio.sleep(0)` or offloading heavy CPU work to an executor keeps the loop responsive.",
+    "difficulty": "Medium",
+    "topic": "Asyncio & Concurrency"
+  },
+  {
+    "questionText": "What is CPython's primary mechanism for reclaiming memory immediately when an object is no longer needed?",
+    "options": [
+      "Periodic mark-and-sweep garbage collection only",
+      "Copy-and-compact generational heap every 100ms",
+      "Reference counting: when an object's `ob_refcnt` drops to 0, its memory is immediately deallocated",
+      "Manual `free()` calls by the developer"
+    ],
+    "correctIndex": 2,
+    "explanation": "CPython tracks a reference count on every `PyObject`. Dropping to zero triggers immediate destruction (`__del__` and deallocation), supplemented by a cyclic GC to break reference cycles.",
+    "difficulty": "Easy",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "Why does CPython need a generational cyclic garbage collector (`gc` module) in addition to reference counting?",
+    "options": [
+      "Reference counting cannot track integers or strings",
+      "Reference counting leaks memory on function returns",
+      "The cyclic GC speeds up dictionary lookups",
+      "Reference counting cannot reclaim reference cycles (e.g., `a.ref = b; b.ref = a`) because their refcounts remain >= 1 even when unreachable from the program"
+    ],
+    "correctIndex": 3,
+    "explanation": "Objects pointing to each other (or to themselves, like `lst.append(lst)`) keep non-zero reference counts even after all external variables are deleted. The cyclic GC periodically scans container objects in generations 0, 1, and 2 to break unreachable cycles.",
+    "difficulty": "Easy",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What is the Global Interpreter Lock (GIL) in CPython?",
+    "options": [
+      "A process-wide mutex ensuring only one thread executes Python bytecode at a time within a single CPython process",
+      "A lock preventing multiple Python scripts from running simultaneously on one computer",
+      "A memory limit capping Python heaps at 2GB",
+      "A security lock preventing `eval()` in threads"
+    ],
+    "correctIndex": 0,
+    "explanation": "The GIL protects CPython's non-thread-safe reference counting and internal object structures, simplifying C extensions at the cost of preventing multi-core parallel Python bytecode execution in threads (note: PEP 703 introduced optional experimental free-threaded builds in Python 3.13).",
+    "difficulty": "Easy",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "Why can libraries like NumPy and PyTorch still utilize all CPU cores inside a single Python process even with the GIL?",
+    "options": [
+      "They rewrite the Python bytecode compiler at runtime",
+      "Their C/C++/Fortran kernels explicitly release the GIL (`Py_BEGIN_ALLOW_THREADS`) while crunching contiguous raw buffers",
+      "They only run on GPUs, never CPUs",
+      "They convert arrays into Python tuples"
+    ],
+    "correctIndex": 1,
+    "explanation": "C extensions operating purely on raw C memory (without touching `PyObject*` structures) safely release the GIL during heavy matrix operations or OpenMP/BLAS multi-threading.",
+    "difficulty": "Medium",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "In CPython, why does `a = 256; b = 256; a is b` evaluate to `True`, while `x = 1000; y = 1000; x is y` (in separate statements/REPL) can evaluate to `False`?",
+    "options": [
+      "`is` behaves like `==` only below 256",
+      "Integers above 256 are stored as floats",
+      "CPython pre-allocates (interns) small integers in `[-5, 256]` at startup, whereas larger integers may create distinct objects unless folded in the same code block",
+      "`1000` overflows 8-bit registers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Never use `is` for value equality on numbers or strings; `is` checks object identity (`id(a) == id(b)`). Small integer caching and compiler constant folding are implementation details, not language guarantees.",
+    "difficulty": "Medium",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What does `sys.getrefcount(obj)` typically return for a newly created list `a = [1, 2, 3]` when called directly as `sys.getrefcount(a)`?",
+    "options": [
+      "`1`",
+      "`0`",
+      "`3` (one per list element)",
+      "`2` (1 for `a`, plus 1 temporary reference from passing `a` as an argument to `getrefcount`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Passing `a` into `sys.getrefcount(a)` creates a temporary argument reference on the call stack, making the reported count 1 higher than before the call.",
+    "difficulty": "Medium",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What does the `weakref` module allow you to do without causing memory leaks in caches or observer registries?",
+    "options": [
+      "Hold a reference to an object that does NOT increment its reference count, allowing the object to be garbage-collected once all strong references vanish",
+      "Automatically compress objects on disk when RAM hits 80%",
+      "Share objects across processes without pickling",
+      "Prevent `__del__` from running on shutdown"
+    ],
+    "correctIndex": 0,
+    "explanation": "`weakref.WeakKeyDictionary` and `weakref.WeakValueDictionary` automatically purge entries when referenced objects are collected (note: built-ins like `list`, `dict`, `int`, `str` do not support weakrefs directly unless subclassed).",
+    "difficulty": "Medium",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What does `del x` actually do in Python?",
+    "options": [
+      "Immediately frees the object's memory regardless of other references",
+      "Unbinds the name `x` from the current namespace and decrements the object's reference count by 1; memory is freed only if refcount hits 0",
+      "Sets `x = None`",
+      "Invokes `gc.collect()` automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "`del` removes a name binding (or dict key / list slice), not the object itself. If another variable `y` still points to the same object, the object stays alive.",
+    "difficulty": "Easy",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "How does `sys.getsizeof(lst)` behave on a list of 1,000 long strings?",
+    "options": [
+      "It recursively sums the deep memory footprint of all contained strings",
+      "It includes the size of the Python interpreter",
+      "It returns only the shallow memory size of the list object and its pointer array, NOT the memory of the 1,000 string objects themselves",
+      "It returns the disk size if pickled"
+    ],
+    "correctIndex": 2,
+    "explanation": "`sys.getsizeof()` is strictly shallow (single object + its immediate buffer). Measuring total retained memory requires recursive traversal (avoiding double-counting shared objects) or `tracemalloc`.",
+    "difficulty": "Medium",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What is the purpose of Python's built-in `tracemalloc` module?",
+    "options": [
+      "Compressing large NumPy arrays in RAM",
+      "Disabling the cyclic garbage collector",
+      "Monitoring CPU clock frequency",
+      "Tracing Python memory allocations back to exact source files and line numbers, and diffing snapshots to diagnose memory leaks"
+    ],
+    "correctIndex": 3,
+    "explanation": "`tracemalloc.start()` hooks Python's memory allocators so `take_snapshot()` and `.compare_to()` pinpoint exactly which lines of code are accumulating unfreed memory over time.",
+    "difficulty": "Medium",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "Why does freeing a million objects in Python sometimes NOT reduce the RSS (Resident Set Size) memory reported by the OS (`top` / Task Manager)?",
+    "options": [
+      "CPython's `pymalloc` small-object allocator keeps freed 256KB arenas in internal pools for fast reuse rather than always returning them immediately to the OS",
+      "Python never frees any memory until process termination",
+      "Reference counts are stored in OS swap files",
+      "OS kernels ignore `free()` calls from Python"
+    ],
+    "correctIndex": 0,
+    "explanation": "Objects <= 512 bytes are managed by `pymalloc` in pools within 256KB arenas. Even when objects are freed, partially occupied arenas cannot be returned to the OS (`munmap`), though the memory is reused for future Python allocations.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "In CPython 3.12+, how was the GIL scheduling / multi-interpreter story improved by PEP 684?",
+    "options": [
+      "PEP 684 removed the GIL completely from all Python builds",
+      "Subinterpreters created via the C-API (`interpreters` module in 3.14 / PEP 734) can now each have their own independent GIL for true multi-core isolation in one process",
+      "PEP 684 replaced reference counting with tracing GC only",
+      "PEP 684 moved the GIL into the OS kernel"
+    ],
+    "correctIndex": 1,
+    "explanation": "PEP 684 introduced per-interpreter GILs in Python 3.12, laying groundwork for isolated subinterpreters running concurrently across cores, alongside PEP 703's experimental free-threaded (`--disable-gil`) build in 3.13.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "How does `memoryview(bytes_or_bytearray)` save memory when slicing large binary buffers?",
+    "options": [
+      "`memoryview` compresses bytes with LZ4",
+      "`memoryview` moves buffers onto GPU VRAM",
+      "Slicing a `memoryview` creates a zero-copy view referencing slices of the original buffer rather than copying bytes into a new object",
+      "`memoryview` converts binary data into integers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Whereas `data[1000:10_000_000]` on `bytes` copies ~10MB into a new `bytes` object, `memoryview(data)[1000:10_000_000]` shares the exact underlying memory via the buffer protocol.",
+    "difficulty": "Medium",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What happens in Python if a `__del__` finalizer resurrects its own object (e.g., `global saved; saved = self`) during garbage collection?",
+    "options": [
+      "Python immediately segfaults",
+      "Any cycle with `__del__` is permanently uncollectable in Python 3.12",
+      "Python ignores assignments inside `__del__`",
+      "In modern Python (PEP 442, Python 3.4+), `__del__` runs once, resurrection keeps the object alive, and cycles with `__del__` are now safely collected instead of leaking into `gc.garbage`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Before Python 3.4, reference cycles containing objects with `__del__` couldn't be collected safely and sat in `gc.garbage`. PEP 442 fixed cycle finalization so `__del__` executes safely in a defined order.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What is string interning (`sys.intern(s)`) used for in memory-heavy text processing?",
+    "options": [
+      "Storing only a single canonical copy of repeated identical strings (like column names or identifiers), saving memory and enabling O(1) pointer identity checks",
+      "Encoding strings into UTF-16",
+      "Making strings mutable in place",
+      "Encrypting sensitive strings in RAM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Python automatically interns identifier-like strings; calling `sys.intern()` manually deduplicates arbitrary repeated strings (e.g., millions of repeated tags parsed from logs) so identical strings share one object.",
+    "difficulty": "Medium",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "In CPython, how does the interpreter decide when to switch between active Python threads holding the GIL?",
+    "options": [
+      "Threads switch only when they exit",
+      "Since Python 3.2, threads check an atomic switch request after a fixed wall-clock interval (`sys.getswitchinterval()`, default 5 milliseconds) rather than a bytecode tick count",
+      "Threads switch after every single bytecode instruction",
+      "Threads switch strictly at `print()` calls"
+    ],
+    "correctIndex": 1,
+    "explanation": "The old Python 2 tick-based GIL (100 ticks) caused terrible GIL convoying on multi-core CPUs. Python 3.2's time-based GIL drops the lock after the switch interval if another thread is waiting.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "Why is holding an exception traceback object in a persistent variable (`saved_tb = exc.__traceback__`) inside a function a classic source of memory leaks?",
+    "options": [
+      "Traceback objects disable reference counting globally",
+      "Tracebacks duplicate the entire source code in RAM",
+      "Traceback objects retain references to every stack frame (`f_locals`) along the call path, keeping all local variables (including huge buffers) alive",
+      "Tracebacks leak C-stack pointers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Python clears `except Exception as e:`'s local binding `e` at the end of the `except` block specifically to break frame reference cycles and release local variables promptly.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What does `gc.freeze()` do, commonly used in pre-fork web servers like Gunicorn/Instagram?",
+    "options": [
+      "Prevents any new objects from being allocated",
+      "Kills all running threads",
+      "Serializes the heap to disk",
+      "Moves all currently tracked objects into a permanent generation excluded from future cyclic GC scans, avoiding copy-on-write page dirties after `fork()`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Scanning shared objects increments/updates GC header bits (`gc_refs`), forcing the OS to copy shared copy-on-write memory pages across forked worker processes. `gc.freeze()` before forking keeps shared pages clean.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "Which Python statement correctly distinguishes an `int` taking 28 bytes vs `sys.getsizeof(10**100)` taking ~72 bytes?",
+    "options": [
+      "Python `int` has arbitrary precision (bignum), dynamically allocating extra 30-bit C digits as magnitude grows",
+      "Python `int` switches from stack to disk at 2^64",
+      "10**100 is stored as a string internally",
+      "All Python integers take exactly 8 bytes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike fixed 64-bit integers in C/Java, Python's `int` grows dynamically in memory by adding base-2^30 digit limbs so integer overflow never happens.",
+    "difficulty": "Easy",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What is the purpose of `gc.collect()` and when should you typically avoid calling it inside tight request loops?",
+    "options": [
+      "`gc.collect()` deletes open file handles",
+      "Triggers a full stop-the-world cyclic GC sweep; calling it every request adds unnecessary CPU latency pauses when normal threshold-based collection suffices",
+      "`gc.collect()` resets global variables to `None`",
+      "`gc.collect()` disables reference counting"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cyclic GC pauses execution while scanning generation 2 containers. Let automatic thresholds handle collection unless cleaning up right after a known large cyclic batch job.",
+    "difficulty": "Medium",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "Why does Python 3.3+ (PEP 393: Flexible String Representation) store an ASCII-only `str` using 1 byte per character rather than 4 bytes per character?",
+    "options": [
+      "Strings are stored in UTF-8 with O(N) indexing",
+      "Python drops non-ASCII characters silently",
+      "Strings dynamically pick the narrowest fixed-width encoding (1-byte Latin-1, 2-byte UCS-2, or 4-byte UTF-32) matching their highest Unicode code point",
+      "ASCII strings are stored as `bytes` objects"
+    ],
+    "correctIndex": 2,
+    "explanation": "PEP 393 gives both compact RAM usage (1 byte/char for ASCII/Latin-1) and O(1) character indexing `s[i]`, switching to 2 or 4 bytes per character only when higher Unicode code points appear.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What happens in Python if you build a large list of 1 million items, `clear()` it with `lst.clear()`, and keep `lst`?",
+    "options": [
+      "`lst` keeps the entire 8MB backing pointer array allocated forever",
+      "`lst` becomes immutable",
+      "`lst.clear()` only sets elements to `None`",
+      "All item refcounts drop and `lst` shrinks its backing pointer buffer (`allocated` resets to 0), freeing the pointer array memory"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unlike some languages where `clear()` preserves capacity, CPython's `list.clear()` deallocates the underlying `ob_item` pointer array and resets `allocated = 0`.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What does `PEP 703` (introduced experimentally via `--disable-gil` in Python 3.13) use to replace the GIL safely?",
+    "options": [
+      "Biased reference counting, deferred reference counting for immortal/shared objects, per-object locks, and a stop-the-world GC phase",
+      "Automatic translation to Rust at import time",
+      "Removing threads from Python altogether",
+      "Converting all variables into JSON strings"
+    ],
+    "correctIndex": 0,
+    "explanation": "Free-threaded CPython preserves single-threaded refcount efficiency via biased reference counting (fast atomic-free updates by the owning thread) and fine-grained locks on mutable containers like lists and dicts.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "Why are `True`, `False`, `None`, and small integers marked as 'immortal objects' in CPython 3.12+ (PEP 683)?",
+    "options": [
+      "They cannot be passed into functions",
+      "Skipping reference count mutations on immortal objects avoids CPU cache-line bouncing across threads and protects shared pre-fork copy-on-write memory pages",
+      "They are stored in read-only CPU registers",
+      "They never participate in `==` comparisons"
+    ],
+    "correctIndex": 1,
+    "explanation": "Previously, every `return None` or `if x is True` wrote to `None.ob_refcnt`, dirtying shared cache lines and CoW pages. Marking them immortal keeps their refcount constant forever.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "What does `weakref.finalize(obj, callback, *args)` offer over implementing `__del__` directly on `obj`?",
+    "options": [
+      "It runs cleanup on a separate GPU thread",
+      "It prevents `obj` from ever being garbage collected",
+      "It attaches cleanup externally without creating reference cycles inside `obj`, and optionally runs at interpreter exit (`atexit=True`)",
+      "It works on integers and strings"
+    ],
+    "correctIndex": 2,
+    "explanation": "`weakref.finalize` separates resource cleanup from the class definition, avoids `__del__` cycle complications, and guarantees at-most-once execution even if manually triggered early.",
+    "difficulty": "Hard",
+    "topic": "Memory & GIL"
+  },
+  {
+    "questionText": "In a `try / except / else / finally` block, when does the `else` clause execute?",
+    "options": [
+      "Only when an exception WAS caught by `except`",
+      "Always, regardless of whether an exception occurred",
+      "Only if `finally` is omitted",
+      "Only when the `try` block completes with NO exception raised (and before `finally`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Putting non-error follow-up code in `else` keeps the `try` block narrowly focused so unintended exceptions from follow-up logic aren't accidentally caught by `except`.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "Why is catching bare `except:` (or `except BaseException:`) almost always discouraged in Python application code?",
+    "options": [
+      "It catches system-exiting signals like `KeyboardInterrupt` (Ctrl+C), `SystemExit`, and `asyncio.CancelledError`, masking termination and hiding bugs",
+      "Bare `except:` is a syntax error in Python 3",
+      "Bare `except:` slows down the `try` block by 10x",
+      "Bare `except:` cannot catch `ValueError`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Application exceptions inherit from `Exception`, whereas `KeyboardInterrupt`, `SystemExit`, and `GeneratorExit` inherit directly from `BaseException`. Catching `Exception` (or specific subclasses) lets shutdown signals pass through cleanly.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What is the difference between `raise` (with no arguments) and `raise e` inside an `except SomeError as e:` block?",
+    "options": [
+      "`raise` clears the traceback completely",
+      "Bare `raise` re-raises the active exception preserving its exact original traceback; `raise e` appends the re-raise line itself to the traceback frame",
+      "`raise e` converts the exception into a `RuntimeError`",
+      "Bare `raise` is invalid syntax inside `except`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Always use bare `raise` when re-raising after logging or cleanup so the stack trace points cleanly to the original failure site without extra wrapper noise.",
+    "difficulty": "Medium",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What does `raise CustomError('failed') from err` do inside an `except ValueError as err:` handler?",
+    "options": [
+      "Suppresses `err` from the traceback completely",
+      "Converts `CustomError` back into a `ValueError`",
+      "Explicitly chains `err` as `__cause__` on `CustomError` (displaying 'The above exception was the direct cause of the following exception')",
+      "Retries the `try` block using `err`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Explicit exception chaining (`raise X from Y`) clarifies abstraction boundaries (e.g., wrapping low-level `KeyError` into domain `ConfigError`) while retaining full root-cause diagnostics.",
+    "difficulty": "Medium",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "How do you intentionally suppress the original exception context when raising a cleaner replacement error?",
+    "options": [
+      "`raise NewError('msg') without context`",
+      "`del err; raise NewError('msg')`",
+      "`raise NewError('msg') from False`",
+      "`raise NewError('msg') from None`"
+    ],
+    "correctIndex": 3,
+    "explanation": "`raise ... from None` sets `__suppress_context__ = True` so tracebacks show only the clean high-level exception instead of noisy internal details.",
+    "difficulty": "Medium",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What subtle danger happens if a `finally` block executes a `return` statement?\n```python\ndef f():\n    try:\n        1 / 0\n    finally:\n        return 'ok'\n```",
+    "options": [
+      "The `return` inside `finally` silently swallows the `ZeroDivisionError` and returns `'ok'`!",
+      "Raises `ZeroDivisionError` after returning `'ok'`",
+      "Raises `SyntaxError` because `return` is forbidden in `finally`",
+      "Returns `None`"
+    ],
+    "correctIndex": 0,
+    "explanation": "A `return`, `break`, or `continue` inside `finally` overrides any pending exception propagating out of `try`, silently discarding crashes. Avoid control-flow jumps out of `finally`.",
+    "difficulty": "Hard",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "If you write `except (IOError, ValueError):` vs `except IOError, ValueError:` in Python 3, what happens with the second form?",
+    "options": [
+      "Both work identically in Python 3",
+      "The second form raises `SyntaxError` in Python 3 because multiple exception types must be enclosed in a tuple",
+      "The second binds `IOError` to a variable named `ValueError`",
+      "The first catches only `ValueError`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Python 2 allowed `except Exc, e:` for binding variables, which caused notorious bugs when folks wrote `except A, B:`. Python 3 requires parentheses around exception tuples and `as` for binding.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What does Python's EAFP ('Easier to Ask for Forgiveness than Permission') idiom mean in practice?",
+    "options": [
+      "Never validate any user input",
+      "Always wrap the entire `main()` function in `try/except Exception`",
+      "Attempt the operation directly inside `try` and catch the expected exception (e.g., `KeyError` or `FileNotFoundError`) rather than checking preconditions beforehand with `if`",
+      "Check `os.path.exists()` before every `open()` call"
+    ],
+    "correctIndex": 2,
+    "explanation": "In Python, `try` blocks have near-zero cost when no exception is raised (especially zero-cost in Python 3.11+), and EAFP avoids TOCTOU (Time-of-Check to Time-of-Use) race conditions like checking `os.path.exists()` before `open()`.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What new feature did Python 3.11 introduce via `ExceptionGroup` and `except*`?",
+    "options": [
+      "Automatically retrying any `except*` block 3 times",
+      "Wildcard regex matching on exception messages",
+      "Converting warnings into exceptions",
+      "Raising and selectively handling multiple unrelated exceptions simultaneously (common in concurrent `asyncio.TaskGroup` tasks)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each `except* ExcType:` clause matches and handles all sub-exceptions of that type within an `ExceptionGroup`, allowing remaining unhandled sub-exceptions to keep propagating cleanly.",
+    "difficulty": "Medium",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "Why should `assert` statements NEVER be used for validating runtime user input or security permissions in production?",
+    "options": [
+      "Running Python with the `-O` (optimize) flag strips out all `assert` statements completely",
+      "`assert` checks run 100x slower than `if` statements",
+      "`assert` raises `SystemExit` and crashes the server",
+      "`assert` cannot evaluate boolean expressions"
+    ],
+    "correctIndex": 0,
+    "explanation": "`assert` is strictly a debugging/internal-invariant check (`if __debug__:`). Always raise explicit exceptions like `ValueError` or `PermissionError` for runtime validation.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "In Python, what should custom application exception classes inherit from?",
+    "options": [
+      "`BaseException`",
+      "`Exception` (or a more specific standard subclass like `ValueError`)",
+      "`object`",
+      "`Warning`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Inheriting from `Exception` ensures standard `except Exception:` handlers catch your custom error while keeping it separate from interpreter control signals like `KeyboardInterrupt`. Inheriting directly from `object` raises `TypeError` on `raise`.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "When writing ordered `except` handlers for `OSError` and `FileNotFoundError`, which order must they appear in?",
+    "options": [
+      "`except OSError:` first, then `except FileNotFoundError:`",
+      "Order does not matter; Python always picks the most specific handler",
+      "`except FileNotFoundError:` first, then `except OSError:`, because `FileNotFoundError` is a subclass of `OSError`",
+      "They cannot appear on the same `try` block"
+    ],
+    "correctIndex": 2,
+    "explanation": "Python tests `except` clauses top-to-bottom using `issubclass`. Placing `OSError` first makes the `FileNotFoundError` branch unreachable dead code.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What happens to the variable `err` after `except ValueError as err:` finishes executing?",
+    "options": [
+      "`err` remains bound in the enclosing function scope indefinitely",
+      "`err` becomes `None`",
+      "`err` is moved into `sys.last_value`",
+      "Python automatically deletes `err` (`del err`) at the end of the `except` block to break reference cycles with the traceback"
+    ],
+    "correctIndex": 3,
+    "explanation": "Since Python 3, `except E as n:` wraps the suite in an implicit `try/finally: n = None; del n` so accessing `n` after the block raises `UnboundLocalError`—even if `n` existed before the `try`!",
+    "difficulty": "Hard",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What does `contextlib.suppress(FileNotFoundError)` replace cleanly?",
+    "options": [
+      "`try: os.remove(path) except FileNotFoundError: pass`",
+      "`try: os.remove(path) finally: pass`",
+      "Logging all `FileNotFoundError` tracebacks to stderr",
+      "Retrying `os.remove(path)` until the file appears"
+    ],
+    "correctIndex": 0,
+    "explanation": "`with suppress(FileNotFoundError):` explicitly communicates intent to ignore that exact exception inside the `with` block cleanly and concisely.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "In Python's `logging` module, what does `logger.exception('Failed to parse')` do inside an `except` block?",
+    "options": [
+      "Raises a new `LoggingError`",
+      "Logs at `ERROR` level and automatically attaches the full active exception traceback (`exc_info=True`)",
+      "Swallows and clears the active exception",
+      "Logs only at `DEBUG` level without stack trace"
+    ],
+    "correctIndex": 1,
+    "explanation": "`logger.exception(...)` is a convenient shorthand for `logger.error(..., exc_info=True)`, capturing full traceback diagnostics into structured logs.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What happens if an `except` handler raises a brand new exception `B` while handling exception `A` (without `from`)?",
+    "options": [
+      "`A` is completely lost",
+      "Python suppresses `B` and keeps `A`",
+      "Python records `A` in `B.__context__` automatically so both tracebacks appear ('During handling of the above exception, another exception occurred')",
+      "Python raises `ExceptionGroup([A, B])`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Implicit exception chaining (`__context__`) ensures accidental bugs inside `except` or `finally` blocks never erase the original error context.",
+    "difficulty": "Medium",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "How does `contextlib.ExitStack` help when you need to open a dynamic, variable-length list of files in a single `with` statement?",
+    "options": [
+      "Opens all files asynchronously in background threads",
+      "Concatenates all files into one temporary file",
+      "Suppresses `FileNotFoundError` for all files",
+      "Allows calling `stack.enter_context(open(p))` in a loop and guarantees every opened file's `__exit__` runs in LIFO order even if opening the 5th file fails"
+    ],
+    "correctIndex": 3,
+    "explanation": "`ExitStack` dynamically manages an arbitrary number of context managers, ensuring already-acquired resources are cleanly unwound in reverse order if a later acquisition raises.",
+    "difficulty": "Medium",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What is the key difference between raising a `RuntimeWarning` via `warnings.warn()` versus raising an `Exception`?",
+    "options": [
+      "`warnings.warn()` prints a message (configurable via `warnings.simplefilter` to ignore, log once, or turn into an error) without halting normal execution flow",
+      "`warnings.warn()` always terminates the current function",
+      "Warnings cannot be caught or filtered",
+      "`warnings.warn()` writes only to `sys.stdout`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Warnings signal deprecations or non-fatal issues to callers/tests without crashing programs, and test suites can use `pytest.warns` or `-W error` to enforce warning-free code.",
+    "difficulty": "Medium",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What does `sys.excepthook` allow you to customize?",
+    "options": [
+      "A hook that intercepts exceptions inside every `try` block",
+      "A global handler invoked whenever an uncaught exception reaches the top level of the main thread right before Python exits",
+      "A hook triggered on every `assert` success",
+      "A hook exclusively for `SyntaxError` in `eval()`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setting `sys.excepthook` (and `threading.excepthook` for threads) lets CLI/GUI apps and crash reporters format or transmit unhandled top-level exceptions before termination.",
+    "difficulty": "Hard",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What does `Zero-cost exception handling` introduced in CPython 3.11 mean?",
+    "options": [
+      "Raising exceptions takes 0 nanoseconds",
+      "`try/except` blocks no longer check exception types",
+      "Entering a `try` block executes zero extra bytecode instructions when no exception is raised, using static exception tables for unwinding only when an error actually occurs",
+      "Exceptions no longer generate tracebacks"
+    ],
+    "correctIndex": 2,
+    "explanation": "Before 3.11, `SETUP_FINALLY` pushed block frames on every entry to `try`. Using PC-offset tables (`co_exceptiontable`) makes the happy path of `try` blocks completely free.",
+    "difficulty": "Hard",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What happens if an exception is raised inside a normal `threading.Thread` target and never caught inside that thread?",
+    "options": [
+      "The main thread immediately raises the same exception",
+      "The entire Python process aborts with exit code 1",
+      "The thread automatically restarts",
+      "The thread terminates and prints the traceback (via `threading.excepthook`), while the main thread continues running unaffected without receiving the exception"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unlike `concurrent.futures.ThreadPoolExecutor` (which captures exceptions onto the `Future` and re-raises on `.result()`), raw `threading.Thread` does not propagate uncaught exceptions back to `.join()`.",
+    "difficulty": "Medium",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "In Python 3.11+, what does `exc.add_note('request_id=42')` do on an exception instance?",
+    "options": [
+      "Attaches extra contextual strings to `exc.__notes__` that print cleanly below the traceback when the exception is displayed",
+      "Replaces `exc.args` with `'request_id=42'`",
+      "Logs the note immediately to syslog",
+      "Suppresses the exception if a note is present"
+    ],
+    "correctIndex": 0,
+    "explanation": "PEP 678 added `BaseException.add_note()` so retry loops, test runners, and middleware can enrich exceptions with metadata in-place without wrapping or altering the exception type.",
+    "difficulty": "Medium",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What is the subtle trap with `except ValueError, TypeError as e:` vs `except (ValueError, TypeError) as e:`?",
+    "options": [
+      "Without parentheses, `as e` binds only to `TypeError`",
+      "`except ValueError, TypeError as e:` is a `SyntaxError`; parentheses are mandatory around multiple exception types",
+      "Both are valid syntax in Python 3.10+",
+      "Without parentheses, `ValueError` is ignored"
+    ],
+    "correctIndex": 1,
+    "explanation": "Python's grammar requires a parenthesized tuple when catching multiple exception types with `as` binding (and even without `as` in Python 3, though PEP 758 proposes unparenthesized `except A, B:` without `as` in Python 3.14).",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "Why is `KeyboardInterrupt` a direct subclass of `BaseException` rather than `Exception`?",
+    "options": [
+      "Because `KeyboardInterrupt` cannot be raised manually",
+      "Because `KeyboardInterrupt` has no traceback",
+      "So user pressing Ctrl+C can abort long-running loops even if library code catches `except Exception:`",
+      "So `try ... finally` blocks skip execution on Ctrl+C"
+    ],
+    "correctIndex": 2,
+    "explanation": "Keeping `KeyboardInterrupt` and `SystemExit` outside `Exception` prevents ordinary error-handling `except Exception:` blocks from accidentally trapping user interrupts or `sys.exit()`.",
+    "difficulty": "Easy",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "What does `faulthandler.enable()` in the standard library help diagnose that normal Python `try/except` cannot catch?",
+    "options": [
+      "Slow Python list comprehensions",
+      "`SyntaxError` in dynamically imported modules",
+      "Uncaught `ValueError` inside `asyncio` tasks",
+      "Hard C-level crashes like segmentation faults (`SIGSEGV`), `SIGABRT`, or bus errors in C extensions, dumping Python tracebacks of all threads to stderr"
+    ],
+    "correctIndex": 3,
+    "explanation": "A segfault in a C extension bypasses Python's exception machinery entirely. `faulthandler` installs low-level signal handlers to print the Python stack frames leading up to the crash.",
+    "difficulty": "Hard",
+    "topic": "Exception Handling"
+  },
+  {
+    "questionText": "In `pathlib`, what does `Path('/var/log') / 'nginx' / 'access.log'` evaluate to on POSIX vs Windows?",
+    "options": [
+      "Overloads `/` to join path components cleanly into a `PosixPath` or `WindowsPath` object matching the host OS",
+      "Divides strings and raises `TypeError`",
+      "Always outputs backslash-separated strings",
+      "Creates the directories on disk immediately"
+    ],
+    "correctIndex": 0,
+    "explanation": "`pathlib.Path` represents filesystem paths as rich objects with operator `/` joining, `.read_text()`, `.write_bytes()`, `.suffix`, `.stem`, and `.mkdir(parents=True, exist_ok=True)`.",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What happens when accessing a missing key on `d = collections.defaultdict(list)` via `d['missing']` vs `d.get('missing')`?",
+    "options": [
+      "Both insert a new empty list into `d`",
+      "`d['missing']` invokes `list()` to insert and return a new empty list in `d`, whereas `d.get('missing')` returns `None` without modifying `d`",
+      "`d['missing']` raises `KeyError`",
+      "`d.get('missing')` invokes `list()`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`default_factory` is triggered solely by `__missing__`, which Python calls only for `d[key]` lookup misses, leaving `.get()` and `key in d` free of side effects.",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "How does `collections.Counter('abracadabra').most_common(2)` behave?",
+    "options": [
+      "Returns `{'a': 5, 'b': 2}`",
+      "Returns `['a', 'b']` without counts",
+      "Returns `[('a', 5), ('b', 2)]`, the top 2 elements and their counts ordered from most frequent",
+      "Raises `TypeError` on strings"
+    ],
+    "correctIndex": 2,
+    "explanation": "`Counter` counts hashable elements into a dict subclass (returning 0 for missing keys) and provides `.most_common(n)` for top-k frequency queries.",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "Which standard library module provides `heapq` (min-heap priority queue) functions, and how do you use it as a max-heap?",
+    "options": [
+      "`heapq.maxheapify()` converts a list into a max-heap natively",
+      "`heapq` returns a custom immutable `Heap` class",
+      "`heapq.heappush()` takes O(N) time",
+      "`heapq` operates on regular `list`s as a min-heap; negate numeric priorities (or wrap comparable objects) to simulate a max-heap"
+    ],
+    "correctIndex": 3,
+    "explanation": "`heapq` maintains the min-heap invariant in-place on standard Python lists with O(log N) `heappush`/`heappop`. Negating numbers (or storing `(-priority, seq, item)`) yields max-heap ordering.",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "Why does `json.dumps({1: 'a', 2: 'b'})` followed by `json.loads(...)` return `{'1': 'a', '2': 'b'}` with string keys?",
+    "options": [
+      "The JSON specification strictly requires object keys to be strings, so `json.dumps` coerces int/float/bool keys to strings",
+      "It is a bug in `json.loads`",
+      "JSON converts integers into strings everywhere, including values",
+      "`json.dumps` raises `TypeError` on integer keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "JSON objects only support string keys; round-tripping integer or tuple dict keys through JSON alters key types or fails (`tuple` keys raise `TypeError`).",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What security vulnerability makes `pickle.loads(untrusted_bytes)` dangerous on data received from external users or networks?",
+    "options": [
+      "`pickle` only works on Python 2",
+      "Unpickling can execute arbitrary Python code during deserialization via `__reduce__` instructions, enabling remote code execution (RCE)",
+      "`pickle` leaks environment variables into the output bytes",
+      "`pickle` silently truncates strings over 64KB"
+    ],
+    "correctIndex": 1,
+    "explanation": "Never unpickle untrusted data! The `pickle` VM can import modules and invoke arbitrary callables when reconstructing objects. Use safe data formats like JSON, MessagePack, or safetensors for untrusted inputs.",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "In `re` (regular expressions), what is the difference between `re.match(pattern, text)` and `re.search(pattern, text)`?",
+    "options": [
+      "`re.match` finds all matches while `re.search` finds only one",
+      "`re.search` only checks the end of `text`",
+      "`re.match` only checks for a match anchored at index 0 (beginning of `text`), whereas `re.search` scans anywhere in `text` for the first match",
+      "`re.match` requires compiled patterns while `re.search` does not"
+    ],
+    "correctIndex": 2,
+    "explanation": "A very common Python bug is using `re.match` expecting it to find a substring anywhere in a line; use `re.search` (or `re.fullmatch` when the entire string must match).",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "Why should you use `secrets.token_urlsafe(32)` or `secrets.compare_digest()` instead of `random` and `==` for API tokens and auth checks?",
+    "options": [
+      "`random` only generates numbers below 1.0",
+      "`secrets` runs 100x faster than `random`",
+      "`==` raises `TypeError` on long cryptographic strings",
+      "`random` uses a predictable Mersenne Twister PRNG (unsuitable for security) and `==` can leak token prefixes via timing side-channels, whereas `secrets` uses OS CSPRNG and constant-time comparison"
+    ],
+    "correctIndex": 3,
+    "explanation": "Observing 624 outputs of Mersenne Twister allows predicting future `random` values. Always use `secrets` for passwords, reset tokens, CSRF tokens, and HMAC verification.",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "In `datetime`, what distinguishes an 'aware' `datetime` from a 'naive' `datetime`?",
+    "options": [
+      "An aware `datetime` carries timezone offset info (`tzinfo` not `None`), whereas a naive `datetime` lacks timezone context; comparing them directly raises `TypeError`",
+      "Naive `datetime` objects cannot represent leap years",
+      "Aware `datetime` objects only store UTC timestamps as integers",
+      "Naive `datetime` objects automatically convert to local timezone on print"
+    ],
+    "correctIndex": 0,
+    "explanation": "Since Python 3.12 deprecated `datetime.utcnow()` (which returned a naive UTC datetime!), best practice is `datetime.now(datetime.timezone.utc)` or `zoneinfo.ZoneInfo` for unambiguous timezone-aware timestamps.",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What does `subprocess.run(['ls', '-l'], check=True, capture_output=True, text=True)` do if the command exits with status 2?",
+    "options": [
+      "Returns `None` silently",
+      "Raises `subprocess.CalledProcessError` (containing `.returncode`, `.stdout`, and `.stderr`) because `check=True` was specified",
+      "Retries the command twice",
+      "Prints output to terminal without capturing it"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without `check=True`, `subprocess.run` returns a `CompletedProcess` even on non-zero exit codes. Passing `shell=False` (the default with a list of args) also protects against shell injection.",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "Why is `decimal.Decimal('0.1') + decimal.Decimal('0.2') == decimal.Decimal('0.3')` `True`, whereas `0.1 + 0.2 == 0.3` with binary `float` is `False`?",
+    "options": [
+      "`float` rounds to 2 decimal places internally",
+      "`Decimal` uses rational fractions `p/q` exclusively",
+      "`0.1` and `0.2` have non-terminating binary representations in IEEE 754 `float`, whereas `Decimal` stores exact base-10 digits (crucial for currency/financial math)",
+      "Python's `==` is broken for floats"
+    ],
+    "correctIndex": 2,
+    "explanation": "Binary floating-point introduces tiny representation rounding (`0.30000000000000004`), so use `math.isclose()` for scientific floats and `Decimal` (constructed from strings, not floats!) for financial calculations.",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What does `bisect.bisect_left(sorted_list, x)` compute in O(log N) time?",
+    "options": [
+      "The average of elements to the left of `x`",
+      "Sorts `sorted_list` in place using binary merge",
+      "Deletes all occurrences of `x` from `sorted_list`",
+      "The leftmost index where `x` can be inserted into `sorted_list` while maintaining sorted order (before any existing entries equal to `x`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "`bisect_left` and `bisect_right` perform fast C-accelerated binary search on sorted sequences (ideal for range lookups, grade brackets, or timeline queries; note `insort` still takes O(N) due to list shifting).",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "In `csv` module, why does `open('out.csv', 'w', newline='')` recommend passing `newline=''`?",
+    "options": [
+      "So the `csv.writer` controls its own line endings (`\\r\\n`) without Python's universal newline translation writing extra blank lines on Windows",
+      "Because `csv.writer` removes all newlines inside quoted fields otherwise",
+      "Because `newline=''` compresses the CSV file",
+      "Because omitting `newline=''` raises `UnicodeEncodeError`"
+    ],
+    "correctIndex": 0,
+    "explanation": "On Windows, default text mode translates `\\n` to `\\r\\n`. Since `csv.writer` emits `\\r\\n` itself, omitting `newline=''` turns `\\r\\n` into `\\r\\r\\n`, creating blank rows between every record.",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What is the key advantage of `sqlite3` in the Python standard library using parameterized queries `cur.execute('SELECT * FROM users WHERE name = ?', (user_input,))` over f-strings?",
+    "options": [
+      "Automatically converts SQL rows into Pandas DataFrames",
+      "Prevents SQL injection attacks completely and lets SQLite safely bind values and reuse query plans",
+      "Allows running queries asynchronously across threads without locks",
+      "Encrypts the `.db` file on disk"
+    ],
+    "correctIndex": 1,
+    "explanation": "String formatting/f-strings in SQL queries allow malicious input to alter SQL syntax. Parameter placeholders (`?` in `sqlite3`) keep SQL code strictly separated from data values.",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What does `shutil.copy2(src, dst)` do beyond `shutil.copy(src, dst)`?",
+    "options": [
+      "`copy2` copies entire directory trees recursively",
+      "`copy2` compresses the destination file",
+      "`copy2` attempts to preserve file metadata (modification/access timestamps and permissions) in addition to file contents",
+      "`copy2` copies files twice for checksum verification"
+    ],
+    "correctIndex": 2,
+    "explanation": "`shutil.copyfile` copies only contents, `shutil.copy` adds permissions (and accepts a destination directory), and `shutil.copy2` further preserves timestamps and metadata via `copystat`.",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What does `enum.Enum` prevent when comparing `Color.RED == 1` versus `enum.IntEnum`?",
+    "options": [
+      "Regular `Enum` raises `TypeError` on `==`",
+      "`IntEnum` cannot be used as dictionary keys",
+      "Both evaluate `Color.RED == 1` to `True`",
+      "`Color.RED == 1` is `False` for regular `Enum` (preserving type safety), whereas `IntEnum` subclasses `int` so `Color.RED == 1` is `True`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Using `Enum` (or `StrEnum` in Python 3.11+ when string interoperability is needed) avoids magic-number bugs while giving readable representations and iteration over members.",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "Why is `tempfile.NamedTemporaryFile(delete=True)` tricky to reopen by filename on Windows while still open inside the `with` block?",
+    "options": [
+      "On Windows, opening the file a second time by path fails with `PermissionError` unless `delete=False` (or Python 3.12's `delete_on_close=False`) is used and the file is closed first",
+      "Windows does not support temporary files in `tempfile`",
+      "`NamedTemporaryFile` writes only to RAM on Windows",
+      "`delete=True` deletes the file before writing starts"
+    ],
+    "correctIndex": 0,
+    "explanation": "POSIX allows unlinking or reopening open temp files freely, whereas Windows restricts sharing flags. Python 3.12 added `delete_on_close=False` specifically to solve this cross-platform pain point cleanly.",
+    "difficulty": "Hard",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "In `argparse`, what does `parser.add_argument('--verbose', action='store_true')` do?",
+    "options": [
+      "Requires the user to type `--verbose True`",
+      "Stores `True` if `--verbose` is passed on the CLI and `False` by default if omitted, without expecting a following value argument",
+      "Prints help text immediately when `--verbose` is passed",
+      "Counts how many times `--verbose` was repeated"
+    ],
+    "correctIndex": 1,
+    "explanation": "`action='store_true'` creates a boolean flag option, whereas `action='count'` counts repetitions like `-vvv` and `BooleanOptionalAction` (3.9+) generates both `--foo` and `--no-foo`.",
+    "difficulty": "Easy",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What is `tomllib` (added to the standard library in Python 3.11) used for?",
+    "options": [
+      "Writing and formatting TOML files back to disk",
+      "Tokenizing Python source code into AST nodes",
+      "Parsing TOML configuration files (such as `pyproject.toml`) cleanly as read-only dicts",
+      "Managing virtual environments"
+    ],
+    "correctIndex": 2,
+    "explanation": "`tomllib.load(fp)` / `tomllib.loads(s)` provides built-in PEP 680 TOML reading (requiring binary mode `'rb'` for `load`). Note that writing TOML still requires third-party packages like `tomli-w` or `tomlkit`.",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "In `logging`, what subtle trap happens if you call `logging.info('debug')` at module level before calling `logging.basicConfig(level=logging.INFO)`?",
+    "options": [
+      "`logging.info()` raises `RuntimeError`",
+      "The root logger automatically switches to `DEBUG`",
+      "`basicConfig` clears all previous handlers by default",
+      "`logging.info()` implicitly calls `basicConfig()` with default `WARNING` level, causing your later `logging.basicConfig(level=INFO)` call to become a no-op unless `force=True` is passed"
+    ],
+    "correctIndex": 3,
+    "explanation": "`basicConfig()` does nothing if the root logger already has handlers configured. Calling `logging.info()` triggers a default handler setup automatically, silently ignoring subsequent `basicConfig()` calls.",
+    "difficulty": "Hard",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "Why is `logging.info('User %s logged in', user)` generally better than `logging.info(f'User {user} logged in')`?",
+    "options": [
+      "Percent-style lazy formatting defers string interpolation unless the log level is actually enabled, saving CPU and aiding log aggregation grouping",
+      "f-strings raise `TypeError` inside `logging`",
+      "Percent-style formatting encrypts `user` automatically",
+      "f-strings are not evaluated until written to disk"
+    ],
+    "correctIndex": 0,
+    "explanation": "If `INFO` logging is disabled (e.g., level set to `WARNING`), an f-string still formats eagerly before calling `logging.info`, whereas lazy `%s` formatting skips work entirely.",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What does `ast.literal_eval(s)` safely parse that `eval(s)` dangerously executes?",
+    "options": [
+      "Only arithmetic expressions like `'2 + 2'`",
+      "Only Python literal structures (strings, bytes, numbers, tuples, lists, dicts, sets, booleans, `None`) without executing arbitrary expressions or function calls",
+      "Arbitrary `import` statements in a sandbox",
+      "JSON objects with unquoted keys"
+    ],
+    "correctIndex": 1,
+    "explanation": "`ast.literal_eval` inspects the AST nodes directly and rejects calls, attribute lookups, and statements, making it safe for parsing Python literal strings (though deeply nested inputs can still hit recursion limits).",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What does `time.perf_counter()` provide that `time.time()` does NOT for benchmarking code execution?",
+    "options": [
+      "Current UTC date and timezone",
+      "CPU-only time excluding sleep",
+      "A monotonic, highest-resolution clock unaffected by system wall-clock adjustments (like NTP jumps or daylight saving updates)",
+      "Exact instruction counts"
+    ],
+    "correctIndex": 2,
+    "explanation": "`time.time()` tracks wall-clock time and can jump backward or forward if the system clock syncs. `time.perf_counter()` is strictly monotonic for accurate elapsed timing (or `time.process_time()` for CPU-only time excluding sleeps).",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "In `urllib.parse`, what is the difference between `quote('hello world/test')` and `quote_plus('hello world/test')`?",
+    "options": [
+      "`quote_plus` leaves spaces unencoded",
+      "`quote` converts strings into Base64",
+      "They produce identical output on all strings",
+      "`quote` encodes spaces as `%20` (and leaves `/` safe by default), while `quote_plus` encodes spaces as `+` and also encodes `/` as `%2F` (suited for query strings)"
+    ],
+    "correctIndex": 3,
+    "explanation": "URL path segments use `%20` for spaces (`quote`), whereas `application/x-www-form-urlencoded` query parameters use `+` for spaces (`quote_plus` / `urlencode`).",
+    "difficulty": "Hard",
+    "topic": "Standard Library"
+  },
+  {
+    "questionText": "What does `hashlib.pbkdf2_hmac('sha256', password_bytes, salt, 600_000)` provide over a plain `hashlib.sha256(password_bytes).hexdigest()` for storing passwords?",
+    "options": [
+      "Reversible decryption of the original password",
+      "Per-user random salting (defeating rainbow tables) and hundreds of thousands of slow key-stretching iterations (dramatically slowing brute-force GPU cracking)",
+      "Faster hashing in 1 nanosecond",
+      "Automatic storage in `sqlite3`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fast hashes like raw SHA-256 can be brute-forced at billions of guesses per second on GPUs. Salted key-derivation functions (PBKDF2, scrypt, Argon2) intentionally add memory/CPU work per guess.",
+    "difficulty": "Medium",
+    "topic": "Standard Library"
+  }
+]

@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "What fundamentally distinguishes a Harvard architecture microcontroller from a Von Neumann architecture microcontroller?",
+    "options": [
+      "Harvard microcontrollers cannot execute code from RAM",
+      "Harvard uses separate instruction and data memories/buses allowing simultaneous fetch and data access, whereas Von Neumann shares a single bus and memory space",
+      "Von Neumann microcontrollers lack a Program Counter register",
+      "Von Neumann supports only 8-bit arithmetic while Harvard supports only 32-bit"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Harvard architecture provides physically separate instruction and data buses so the CPU can fetch the next opcode while reading or writing data concurrently without bus contention.",
+    "difficulty": "Easy",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "In ARM Cortex-M microcontrollers, what is the role of the Link Register (LR / R14)?",
+    "options": [
+      "It stores the current processor clock frequency divider",
+      "It always points to the bottom of the heap memory",
+      "It holds the return address when a subroutine (`BL`) is called or an EXC_RETURN value during exception entry",
+      "It caches the next floating-point instruction"
+    ],
+    "correctIndex": 2,
+    "explanation": "Executing `BL` saves the next instruction address into R14 (LR) for fast function return, and hardware exception entry loads a special EXC_RETURN token into LR.",
+    "difficulty": "Easy",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "Why does an ARM Cortex-M processor store the `MSP` (Main Stack Pointer) vs. `PSP` (Process Stack Pointer)?",
+    "options": [
+      "MSP points to Flash memory while PSP points to EEPROM",
+      "MSP is used for DMA descriptors while PSP is used for UART FIFOs",
+      "PSP is strictly 16 bits wide while MSP is 32 bits wide",
+      "MSP is used by reset, OS kernel, and exception/interrupt handlers, while PSP is typically assigned to unprivileged user application threads/tasks"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dual stack pointers cleanly isolate OS kernel/ISR stack frames (MSP) from individual RTOS task stacks (PSP), simplifying context switches and stack protection.",
+    "difficulty": "Easy",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "In memory-mapped I/O on a microcontroller, how does the CPU configure or read a hardware peripheral register such as `GPIOA->ODR`?",
+    "options": [
+      "By reading and writing specific reserved addresses in the standard unified address space using normal load/store instructions",
+      "Only through the JTAG debug port",
+      "By pulsing the external RESET pin",
+      "Using special dedicated `IN` and `OUT` x86-style I/O opcodes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Memory-mapped peripherals occupy fixed address ranges in the MCU's bus matrix, allowing C pointers to volatile addresses (`LDR`/`STR`) to control hardware directly.",
+    "difficulty": "Easy",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "What happens to the CPU clock and peripherals in a typical microcontroller `Deep Sleep` / `STOP` low-power mode compared to `Sleep` (WFI) mode?",
+    "options": [
+      "Both Flash and SRAM lose all contents immediately",
+      "Sleep gates only the CPU core clock while peripherals keep running, whereas Deep Sleep/STOP also shuts down high-speed oscillators/PLLs and leaves only low-power wakeup sources active",
+      "Deep Sleep doubles the core voltage to retain SRAM",
+      "Sleep mode executes instructions at half clock speed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Executing `WFI` (Sleep) stops the core clock until an interrupt arrives; Deep Sleep powers down PLLs, HSE crystals, and Flash, cutting current from milliamps to microamps.",
+    "difficulty": "Easy",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "What is the purpose of a `GPIO open-drain` output configuration compared to a `push-pull` output?",
+    "options": [
+      "Open-drain disables ESD protection diodes on the pad",
+      "Open-drain doubles the output slew rate on both rising and falling edges",
+      "Open-drain drives only a low-side pull-down transistor (and floats high-Z otherwise, relying on a pull-up resistor), enabling wired-AND buses like I2C and 5 V level shifting",
+      "Push-pull cannot output logic 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because an open-drain pin only pulls actively low and releases to high-impedance for high, multiple devices can share a bus line (like I2C SDA/SCL) without push-pull shoot-through contention.",
+    "difficulty": "Easy",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "Why do microcontrollers commonly provide atomic `Bit Set/Reset Registers` (`BSRR`) alongside standard `Output Data Registers` (`ODR`) for GPIO?",
+    "options": [
+      "To increase maximum current per pin from 8 mA to 100 mA",
+      "To bypass the APB peripheral clock enable",
+      "To convert GPIO pins into analog ADC inputs",
+      "To allow setting or clearing individual GPIO pins in a single atomic write without an unsafe read-modify-write sequence on ODR"
+    ],
+    "correctIndex": 3,
+    "explanation": "Writing `ODR |= mask` performs read-modify-write, which can corrupt another pin modified by an ISR in between; writing a 1 to `BSRR` sets or resets target bits atomically in hardware.",
+    "difficulty": "Easy",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "In a little-endian 32-bit MCU (such as ARM Cortex-M or RISC-V in default mode), if the 32-bit word `0x12345678` is stored at byte address `0x20000000`, what byte resides at `0x20000000`?",
+    "options": [
+      "0x78",
+      "0x12",
+      "0x34",
+      "0x56"
+    ],
+    "correctIndex": 0,
+    "explanation": "Little-endian ordering places the least significant byte (`0x78`) at the lowest memory address (`0x20000000`) and the most significant byte (`0x12`) at `0x20000003`.",
+    "difficulty": "Easy",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "Why must peripheral clocks typically be enabled in the RCC (Reset and Clock Control) register BEFORE reading or writing a peripheral's configuration registers?",
+    "options": [
+      "Without a clock, the CPU executes Thumb instructions backward",
+      "Unclocked peripherals stay clock-gated to save dynamic power, so bus writes are ignored or trigger a bus fault",
+      "Enabling the clock erases the peripheral's Flash sector",
+      "Peripheral registers are stored in external SPI EEPROM until clocked"
+    ],
+    "correctIndex": 1,
+    "explanation": "MCUs gate clocks to all peripherals out of reset for low power; accessing an unclocked peripheral's APB/AHB registers has no effect or generates a bus error.",
+    "difficulty": "Easy",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "In an ARM Cortex-M4/M7 with an FPU enabled, what is `lazy stacking` (FPCCR.LSPEN) during exception entry?",
+    "options": [
+      "Running floating-point math in software emulation inside interrupts",
+      "Disabling the FPU permanently after the first HardFault",
+      "Reserving space on the stack for FPU registers S0-S15 without actually pushing them unless the ISR executes a floating-point instruction, cutting interrupt latency",
+      "Skipping saving integer registers R0-R3 until an ISR explicitly reads them"
+    ],
+    "correctIndex": 2,
+    "explanation": "If an ISR never uses the FPU, pushing 16+ float registers wastes dozens of cycles; lazy stacking reserves the stack frame and defers saving S0-S15/FPSCR unless the ISR touches an FPU instruction.",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "Why do high-speed Cortex-M MCUs (> 48 MHz) require configuring `Flash wait states` and an `instruction prefetch / ART accelerator` when raising SYSCLK via the PLL?",
+    "options": [
+      "SRAM is slower than Flash memory at all frequencies",
+      "Wait states slow down the PLL crystal oscillator directly",
+      "Flash wait states prevent brownout resets",
+      "Internal NOR Flash read access takes ~20-35 ns (~30-50 MHz limit), so higher CPU clocks require wait states unless masked by wide-word prefetch buffers and line caches"
+    ],
+    "correctIndex": 3,
+    "explanation": "Embedded Flash cells cannot keep pace with 100-480 MHz CPU clocks; adding wait states prevents corrupted opcode fetches, while 128/256-bit wide Flash lines + prefetch caches hide the latency.",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "On an ARM Cortex-M3/M4/M7, what happens if an unaligned 32-bit `LDM` / `STM` or `LDRD` instruction executes, or if `CCR.UNALIGN_TRP` is set during an unaligned `LDR`?",
+    "options": [
+      "The processor triggers a `UsageFault` exception (escalating to `HardFault` if UsageFault is disabled)",
+      "The core automatically switches to big-endian mode",
+      "The core silently rounds the address down to 0x00000000",
+      "The MMU remaps the unaligned access to CCM RAM"
+    ],
+    "correctIndex": 0,
+    "explanation": "While single `LDR`/`STR` support unaligned addresses when `UNALIGN_TRP=0` (at a cycle penalty), multi-word `LDM`/`STM`/`LDRD` always require 4-byte alignment or raise a UsageFault.",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "In a RISC-V embedded microcontroller (`RV32IMAC`), what do the extension letters `M`, `A`, and `C` stand for?",
+    "options": [
+      "Microcontroller, Asynchronous, and Cryptography",
+      "Integer Multiply/Divide (`M`), Atomic memory operations (`A`), and 16-bit Compressed instructions (`C`)",
+      "Multicore, Arbitration, and Clock-gating",
+      "Memory-map, Analog, and Cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard RISC-V 32-bit MCU profiles pair base `RV32I` with `M` (hardware mul/div), `A` (LR/SC and AMO atomics), and `C` (16-bit compact encodings for high Flash code density).",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "What is the purpose of an `MPU (Memory Protection Unit)` in real-time embedded MCUs compared to a full OS `MMU`?",
+    "options": [
+      "An MPU provides virtual-to-physical page translation and swap files on SD cards",
+      "An MPU accelerates floating-point division",
+      "An MPU enforces access permissions (R/W/Execute-Never/Privileged-only) and cacheability attributes on fixed/power-of-two physical address regions without virtual address translation overhead",
+      "An MPU replaces the hardware watchdog timer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike an MMU, an MPU uses physical addresses directly for deterministic real-time latency while catching stack overflows, null-pointer writes, and unprivileged task isolation violations via MemManage faults.",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "Why should a microcontroller set the `XN (Execute Never)` attribute in the MPU on SRAM, peripheral registers, and stack regions whenever possible?",
+    "options": [
+      "To enable write-back data caching on GPIO registers",
+      "To triple the SRAM clock speed",
+      "To prevent DMA from writing to SRAM",
+      "To mitigate code-injection / return-oriented stack-smashing exploits by triggering a fault if the CPU ever tries to fetch instructions from data/peripheral regions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Marking writable data/stack and I/O regions Execute-Never ensures buffer-overflow payloads or corrupted function pointers cannot execute arbitrary instructions out of SRAM or peripherals.",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "In ARM Cortex-M, why is `bit-banding` (or atomic load-exclusive/store-exclusive `LDREX`/`STREX`) used for thread-safe flag updates?",
+    "options": [
+      "Bit-banding maps each bit in a 1 MB region to a 32-bit alias word for single-instruction atomic bit writes, while `LDREX`/`STREX` implements lock-free atomic read-modify-write via a reservation monitor",
+      "They store variables inside the CPU's instruction cache",
+      "They allow 8-bit MCUs to address 64 GB of RAM",
+      "They pause all external interrupts for 1000 cycles automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Both mechanisms avoid disabling global interrupts (`PRIMASK`) for simple shared-variable updates: bit-banding turns bit RMW into an atomic bus write, while `LDREX`/`STREX` detects interleaved interference.",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "What architectural risk occurs if a `Memory-Mapped Peripheral` region is accidentally configured as `Cacheable` / `Bufferable` in the MPU or Cortex-M7 attributes?",
+    "options": [
+      "The peripheral runs twice as fast without bus errors",
+      "Status register polling loops can read stale cached values instead of hardware state, and register writes may be reordered, merged, or delayed",
+      "The JTAG debugger disconnects permanently",
+      "Flash memory becomes write-protected"
+    ],
+    "correctIndex": 1,
+    "explanation": "Peripheral I/O regions must be configured as `Device` or `Strongly-Ordered` memory types (non-cacheable) so every load/store hits the peripheral bus in strict program order.",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "In a microcontroller clock tree, what are the distinct roles of `HCLK` (AHB), `PCLK1/PCLK2` (APB), and the `PLL`?",
+    "options": [
+      "HCLK drives only external USB pins",
+      "APB is always faster than AHB and feeds the CPU core directly",
+      "The PLL multiplies a stable crystal/RC reference up to high frequency; prescalers divide it down to HCLK (CPU/DMA/memory bus) and lower-speed PCLK domains (timers, UART, I2C)",
+      "The PLL converts AC mains voltage into 3.3 V DC"
+    ],
+    "correctIndex": 2,
+    "explanation": "A clock tree uses a PLL to synthesize high-frequency SYSCLK, then derives AHB (HCLK) for high-bandwidth CPU/DMA/SRAM transfers and slower APB buses for low-speed peripherals to save power.",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "What happens in a Cortex-M7 system with an active `D-Cache` (Write-Back) when a DMA controller writes new UART/ADC samples into an SRAM buffer before the CPU reads it?",
+    "options": [
+      "DMA automatically flushes the entire Flash memory",
+      "The CPU enters HardFault whenever DMA touches SRAM",
+      "The CPU D-Cache automatically snoops every AHB DMA write in all Cortex-M7 MCUs",
+      "Because Cortex-M7 lacks hardware cache coherency with DMA, the CPU may read stale cached lines unless software invalidates the D-Cache over that buffer (or places DMA buffers in non-cacheable SRAM)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cortex-M7 L1 caches are not hardware-coherent with DMA masters; software must invalidate D-cache before reading DMA-written buffers and clean D-cache before DMA reads CPU-written buffers, or use MPU non-cacheable regions.",
+    "difficulty": "Hard",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "Why is the ARM `DMB` / `DSB` / `ISB` memory barrier instruction family critical in modern pipelined Cortex-M/Cortex-A firmware?",
+    "options": [
+      "DMB orders explicit memory accesses; DSB stalls until all prior memory accesses (and cache/MPU updates) complete; ISB flushes the instruction pipeline so subsequent instructions see updated control registers",
+      "To clear all general-purpose registers R0-R12 to zero",
+      "To switch the core from Thumb mode to x86 mode",
+      "To reset the watchdog counter atomically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Write buffers and pipelines can reorder or overlap accesses; e.g., after updating `VTOR`, `CONTROL`, or MPU registers, `DSB` + `ISB` guarantees subsequent instructions execute under the new hardware configuration.",
+    "difficulty": "Hard",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "In a Cortex-M microcontroller with `Tightly Coupled Memory (TCM)` (ITCM and DTCM), why do deterministic motor-control ISRs often relocate critical code and variables into ITCM/DTCM?",
+    "options": [
+      "TCM automatically disables all interrupts during execution",
+      "ITCM and DTCM sit on dedicated zero-wait-state local core buses immune to AXI/AHB bus-matrix arbitration stalls, cache misses, and Flash wait states",
+      "TCM survives total power loss without a battery",
+      "TCM allows 64-bit instructions in Thumb mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike cached Flash or shared AHB SRAM, TCM delivers guaranteed single-cycle deterministic access latency even while DMA saturates the main system bus.",
+    "difficulty": "Hard",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "What causes `HardFault` escalation on ARM Cortex-M when a `BusFault` or `MemManage` fault occurs while that specific configurable fault handler is disabled (or happens inside a higher/equal priority handler)?",
+    "options": [
+      "The CPU resets immediately via the IWDG",
+      "The processor drops to unprivileged Thread mode",
+      "The processor promotes the fault into the fixed-priority (-1) `HardFault` handler, setting `HFSR.FORCED = 1` while keeping the underlying cause bits in `CFSR`",
+      "The MCU silently skips the faulting instruction and continues"
+    ],
+    "correctIndex": 2,
+    "explanation": "If `SHCSR` leaves MemManage/BusFault/UsageFault disabled or the current execution priority blocks them, Cortex-M escalates to `HardFault` (`HFSR.FORCED`) so fatal faults are never silently ignored.",
+    "difficulty": "Hard",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "What is `bus matrix starvation / AHB contention` when an MCU runs Ethernet/Camera DMA continuously into the same SRAM bank that the CPU uses for stack and variables?",
+    "options": [
+      "SRAM permanently loses bits when accessed simultaneously by two masters",
+      "The AHB bus automatically halves the crystal frequency",
+      "DMA overwrites the CPU Program Counter",
+      "High-priority DMA bursts stall CPU instruction/data accesses on shared single-port SRAM, hurting ISR latency; fixed by placing CPU stack/code in a separate SRAM bank or DTCM"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multi-layer AHB matrices allow parallel concurrent accesses only when masters target DIFFERENT slave banks (e.g., CPU on SRAM1/DTCM while DMA writes SRAM2).",
+    "difficulty": "Hard",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "In a Cortex-M `EXC_RETURN` mechanism, what does the value `0xFFFFFFFD` in LR signify when returning from an interrupt handler?",
+    "options": [
+      "Return to Thread mode using PSP (Process Stack Pointer) with an extended/basic frame (specifically basic 8-word frame without active FPU state)",
+      "Return to ARM 32-bit state instead of Thumb state",
+      "Return to Handler mode using MSP without FPU context",
+      "Trigger a software reset immediately"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bit 2 of `EXC_RETURN` selects PSP (1) vs. MSP (0), bit 3 selects Thread (1) vs. Handler (0) mode, and bit 4 selects basic frame (1) vs. extended FPU frame (0); `0xFFFFFFFD` returns to Thread mode on PSP.",
+    "difficulty": "Hard",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "What happens on `GPIO` pins during MCU power-on reset before firmware initializes them, and why does hardware design care?",
+    "options": [
+      "All GPIOs automatically output the system clock",
+      "Most general-purpose GPIOs default to high-impedance floating inputs (analog/input mode), so external pull-ups or pull-downs are required on MOSFET gates, relays, or CS# lines to prevent erratic switching at boot",
+      "GPIOs stay shorted to ground until the PLL locks",
+      "All GPIOs drive logic HIGH at 20 mA by default"
+    ],
+    "correctIndex": 1,
+    "explanation": "While reset keeps pins high-Z (except debug/boot pins), floating gates on power transistors or active-low chip-select lines can glitch dangerously unless pulled to a safe idle state by external resistors.",
+    "difficulty": "Medium",
+    "topic": "MCU Architecture"
+  },
+  {
+    "questionText": "Why should Interrupt Service Routines (ISRs) be kept as short and fast as possible in embedded firmware?",
+    "options": [
+      "Long ISRs exceed the 64-byte compiler limit for ISR functions",
+      "ISRs consume 10x more Flash memory per instruction",
+      "Long ISRs block lower/equal-priority interrupts, increase jitter for other real-time events, and delay foreground tasks; heavy work should be deferred to an RTOS task or main-loop flag/queue",
+      "The CPU clock stops completely while inside an ISR"
+    ],
+    "correctIndex": 2,
+    "explanation": "Spending excessive time in interrupt context starves other hardware events and breaks real-time responsiveness; standard practice latches data/flags in the ISR and defers processing.",
+    "difficulty": "Easy",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is the critical difference between `polling` and `interrupt-driven` peripheral I/O?",
+    "options": [
+      "Polling always achieves lower latency than interrupts under heavy multi-task load",
+      "Polling is only possible on 32-bit MCUs",
+      "Interrupts require external pull-up resistors on every UART pin",
+      "Polling busy-waits in a CPU loop checking status flags (wasting cycles and power), whereas interrupts let the CPU sleep or run other work until hardware asynchronously signals readiness"
+    ],
+    "correctIndex": 3,
+    "explanation": "Polling wastes CPU bandwidth and prevents low-power sleep while spinning on a status register, whereas interrupts notify the processor only when an event actually occurs.",
+    "difficulty": "Easy",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "On an ARM Cortex-M NVIC, how does `priority numbering` work (e.g., priority 1 vs. priority 5)?",
+    "options": [
+      "Lower numerical value represents HIGHER urgency (priority 0 is the highest programmable priority and preempts priority 5)",
+      "All priorities are strictly equal once interrupts are enabled",
+      "Only odd-numbered priorities can preempt even-numbered priorities",
+      "Higher numerical value means higher urgency (5 preempts 1)"
+    ],
+    "correctIndex": 0,
+    "explanation": "In ARM Cortex-M NVIC, 0 is the highest configurable interrupt priority (with negative fixed priorities -3 Reset, -2 NMI, -1 HardFault above it); numerically lower priorities preempt higher numbers.",
+    "difficulty": "Easy",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What happens if an ISR forgets to clear the peripheral's interrupt pending flag (e.g., `TIM_SR_UIF` or `EXTI_PR`) before returning?",
+    "options": [
+      "The hardware automatically clears all peripheral flags on `BX LR`",
+      "For level-triggered peripheral IRQ lines, the NVIC sees the line still asserted and immediately re-enters the same ISR endlessly, locking up main execution",
+      "The peripheral disables its own clock permanently",
+      "The next interrupt vector in the table executes instead"
+    ],
+    "correctIndex": 1,
+    "explanation": "Most MCU peripheral IRQ lines are level-sensitive signals OR'd from status bits; failing to clear the source status bit causes continuous ISR re-entry (interrupt storm).",
+    "difficulty": "Easy",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "In a hardware timer configured with input clock `f_clk = 72 MHz`, `Prescaler (PSC) = 7199`, and `Auto-Reload Register (ARR) = 9999` (up-counting from 0 to ARR inclusive), what is the update interrupt period?",
+    "options": [
+      "7.2 seconds",
+      "10 ms",
+      "1.0 second",
+      "100 ms"
+    ],
+    "correctIndex": 2,
+    "explanation": "The timer tick frequency is `72 MHz / (7199 + 1) = 10 kHz` (0.1 ms per tick). Counting `9999 + 1 = 10,000` ticks yields `10,000 * 0.1 ms = 1.0 s`.",
+    "difficulty": "Easy",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is `contact bounce` on a mechanical push-button connected to an external edge-triggered GPIO interrupt (`EXTI`), and why is connecting a raw button directly to an ISR problematic?",
+    "options": [
+      "Buttons always oscillate at 10 MHz continuously",
+      "EXTI lines only detect falling edges when debounced",
+      "Mechanical switches generate 100 V spikes that erase Flash",
+      "Mechanical contacts chatter open/closed for 5-20 ms, firing dozens of spurious interrupts per single human press"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mechanical switch contacts physically bounce for milliseconds, triggering multiple rapid rising/falling edges; debouncing via periodic timer sampling or RC + Schmitt trigger + blanking window fixes it.",
+    "difficulty": "Easy",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is a hardware timer's `Input Capture` mode primarily used for?",
+    "options": [
+      "Latching the timer counter value automatically in hardware on an external signal edge to measure pulse width, period, or frequency accurately without ISR latency error",
+      "Generating analog sine waves",
+      "Resetting the CPU when stack overflows",
+      "Clocking external SPI flash chips"
+    ],
+    "correctIndex": 0,
+    "explanation": "Input capture snapshots the free-running timer count into CCR the exact clock cycle an edge arrives at the pin, eliminating variable software interrupt latency from timing measurements.",
+    "difficulty": "Easy",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "In C firmware, why must a global flag variable modified inside an ISR and read in a `while (!flag) {}` main loop be declared `volatile`?",
+    "options": [
+      "To store the variable in non-volatile Flash memory",
+      "To prevent the compiler from optimizing away repeated memory reads by caching `flag` in a CPU register across loop iterations",
+      "To place the variable in faster CPU registers permanently",
+      "To guarantee 32-bit atomic writes on an 8-bit CPU"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because the compiler does not see the ISR called directly from `main()`, without `volatile` it assumes `flag` never changes inside the loop and hoists the read once into a register, creating an infinite hang.",
+    "difficulty": "Easy",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is the role of the ARM Cortex-M `SysTick` timer?",
+    "options": [
+      "It checks Flash ECC parity on every bus read",
+      "It acts as an external independent watchdog clocked by LSI",
+      "It is a dedicated 24-bit down-counter integrated in the core itself, commonly used as the RTOS tick or `HAL_Delay()` timebase across all Cortex-M vendors",
+      "It drives high-speed USB OTG differential signaling"
+    ],
+    "correctIndex": 2,
+    "explanation": "SysTick is a standard Core-peripheral 24-bit timer present across Cortex-M devices, providing a portable periodic OS tick interrupt.",
+    "difficulty": "Easy",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What hardware optimization does ARM Cortex-M NVIC perform called `tail-chaining`?",
+    "options": [
+      "Linking two GPIO pins together physically",
+      "Appending DMA descriptors automatically at the end of an ISR",
+      "Running two ISRs simultaneously on one single-core CPU",
+      "When a second interrupt is pending as an active ISR finishes, NVIC skips unstacking and re-stacking R0-R3/R12/LR/PC/xPSR, jumping directly to the next ISR in ~6 cycles"
+    ],
+    "correctIndex": 3,
+    "explanation": "Instead of popping 8 registers only to immediately push them back for a pending ISR, tail-chaining transitions straight from one handler's exit to the next handler's entry, saving ~18+ cycles.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is `late-arriving` interrupt preemption in an ARM Cortex-M NVIC?",
+    "options": [
+      "If a higher-priority interrupt arrives while the core is already stacking registers for a lower-priority interrupt, NVIC completes the same stack push and vectors directly to the higher-priority ISR first",
+      "Executing an ISR after the watchdog resets",
+      "Ignoring any interrupt that arrives more than 1 ms late",
+      "Delaying low-priority interrupts until Deep Sleep"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because the hardware stacking sequence (`R0-R3, R12, LR, PC, xPSR`) is identical for any exception, if a higher-priority IRQ asserts before vector fetch finishes, NVIC seamlessly services the higher-priority handler first.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "In NVIC `Priority Grouping` (`AIRCR.PRIGROUP`), what is the difference between `preemption priority` and `subpriority`?",
+    "options": [
+      "Preemption priority applies only to DMA channels",
+      "Preemption priority determines whether an active ISR can be interrupted mid-flight by another IRQ, whereas subpriority only breaks ties when two pending IRQs await execution simultaneously without preempting each other",
+      "Subpriority disables the NVIC vector table",
+      "Subpriority preempts preemption priority"
+    ],
+    "correctIndex": 1,
+    "explanation": "Two interrupts sharing the same preemption priority cannot nest inside each other; subpriority decides which pending one runs first when both arrive together or wait behind a running ISR.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is the purpose of `preload` (shadow) registers (`ARR` preload / `CCR` preload) in microcontroller timers?",
+    "options": [
+      "To double the timer bit width from 16-bit to 32-bit",
+      "To preload firmware from Flash into SRAM",
+      "To prevent corrupted partial duty cycles or skipped timer periods if software updates `ARR` or `CCR` mid-cycle, applying the new value synchronously at the next Update Event",
+      "To invert PWM polarity automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "If software shrinks `ARR` below the current `CNT` value without preload buffering, `CNT` keeps counting up to `0xFFFF` before overflowing; shadow registers latch updates cleanly on the update boundary.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "Why is an `interrupt-safe` critical section on an 8-bit/16-bit MCU required when reading a 32-bit `volatile uint32_t tick_count` updated by a timer ISR?",
+    "options": [
+      "`volatile` forces the compiler to use floating-point registers",
+      "8-bit MCUs cannot store 32-bit numbers in RAM",
+      "Timer ISRs corrupt Flash constants unless interrupts are disabled globally forever",
+      "`volatile` alone does not guarantee atomicity; reading a 32-bit variable takes multiple 8/16-bit loads, so an ISR firing mid-read can cause a torn value (e.g., `0x0000FFFF` -> `0x00010000` read as `0x0001FFFF` or `0x00000000`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multi-byte reads on narrower buses are non-atomic (`torn reads`); guarding the read with brief interrupt masking (or double-reading until two consecutive reads match) prevents rollover corruption.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "On ARM Cortex-M, how does `BASEPRI` masking differ from `PRIMASK` (`__disable_irq()`)?",
+    "options": [
+      "`PRIMASK` disables ALL configurable-priority interrupts globally, whereas `BASEPRI` blocks only interrupts at or below (numerically >=) a specified threshold while leaving ultra-high-priority ISRs (e.g., motor PWM fault) enabled",
+      "`PRIMASK` only masks SysTick",
+      "There is no difference between `PRIMASK` and `BASEPRI`",
+      "`BASEPRI` disables NMI and HardFault"
+    ],
+    "correctIndex": 0,
+    "explanation": "RTOS kernels like FreeRTOS use `BASEPRI` so kernel critical sections never add jitter to zero-latency high-priority interrupts (such as motor control or high-speed DMA) placed above `configMAX_SYSCALL_INTERRUPT_PRIORITY`.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is `VTOR` (Vector Table Offset Register) on ARM Cortex-M, and why must its address meet specific power-of-two alignment?",
+    "options": [
+      "VTOR sets the UART baud rate divisor",
+      "VTOR relocates the exception vector table (e.g., from bootloader Flash to application Flash or SRAM); hardware ORs the vector index into the low address bits, requiring alignment to at least the table size rounded up to a power of 2 (typically >= 128/256/512 bytes)",
+      "VTOR stores the ADC calibration offset",
+      "VTOR can only point to external QSPI EEPROM"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because Cortex-M combines the VTOR base address with `(exception_number << 2)` via bitwise logic rather than a full adder, misaligning VTOR corrupts exception vector lookups.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What happens in C timing code if you compute timeout expiration as `if (millis() >= start_time + timeout)` instead of `if ((uint32_t)(millis() - start_time) >= timeout)`?",
+    "options": [
+      "Both expressions behave identically across wraparound",
+      "The subtraction version fails after 1 millisecond",
+      "When `start_time + timeout` wraps past `UINT32_MAX` back to small numbers, `millis() >= wrapped_target` becomes immediately true (premature timeout), whereas unsigned modular subtraction handles rollover seamlessly",
+      "Unsigned subtraction causes undefined behavior in C99"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unsigned subtraction `(now - start) >= duration` uses modulo-2^32 arithmetic and remains exact across 32-bit timer wraparound (as long as `duration < 2^31` / `2^32`), whereas addition comparison breaks near rollover.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "How can two 16-bit hardware timers be cascaded (`Master-Slave timer synchronization`) to measure a 32-bit event period without software overflow counting races?",
+    "options": [
+      "Run Timer B at twice the frequency of Timer A",
+      "Trigger an NMI on every single Timer A tick",
+      "Connect both timers' output pins externally with a capacitor",
+      "Configure Timer A's Update Event (`TRGO`) as the external clock input (`ITRx`) for Timer B, so Timer B increments in hardware on every Timer A overflow"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hardware master-slave chaining clocks the upper 16-bit slave counter directly from the master counter's overflow trigger, forming a true 32-bit counter (though software reading both must still check for rollover between reads).",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is `One-Pulse Mode (OPM)` in a general-purpose microcontroller timer, and where is it commonly used?",
+    "options": [
+      "The timer runs once after a trigger (software or external edge), outputs a precisely timed pulse after a programmable delay, and automatically stops (`CEN` cleared) without needing an ISR to stop it",
+      "The timer generates a 50% duty cycle clock forever",
+      "The timer triggers a system reset after one clock cycle",
+      "OPM reduces ADC sampling resolution to 1 bit"
+    ],
+    "correctIndex": 0,
+    "explanation": "OPM allows hardware-exact microsecond/nanosecond delayed single pulses (such as triac firing, ultrasonic pings, or camera strobe triggers) with zero software stop-latency jitter.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "Why is `write-1-to-clear` (`W1C`) or `write-0-to-clear` (`W0C`) used in many interrupt status registers instead of requiring a read-modify-write (`SR &= ~FLAG`)?",
+    "options": [
+      "To double the interrupt latency intentionally",
+      "So software can clear a specific flag in one write without accidentally clearing a DIFFERENT interrupt flag that hardware set between the CPU's read and write",
+      "Because NOR gates cannot clear bits with `0`",
+      "To force software to use floating-point writes"
+    ],
+    "correctIndex": 1,
+    "explanation": "If software did `SR &= ~FLAG_A` and hardware set `FLAG_B` right after the read, writing back the masked value would accidentally wipe out `FLAG_B` (lost interrupt). W1C (`SR = FLAG_A`) only clears `FLAG_A`.",
+    "difficulty": "Hard",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "In a pipelined Cortex-M4/M7 running at 168+ MHz with slower APB peripheral buses (42 MHz), what subtle bug can cause a `ghost` (spurious) double-entry into the same ISR?",
+    "options": [
+      "Using `PSP` instead of `MSP` in Thread mode",
+      "Enabling the instruction cache",
+      "Clearing the peripheral IRQ flag at the very END of the ISR: the posted bus write sits in the write buffer while `BX LR` returns immediately, so the NVIC still sees the IRQ line high and re-triggers the ISR",
+      "Declaring the ISR function `static`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because Cortex-M write buffers and APB bridges delay peripheral flag clearing by several CPU cycles, clearing the flag at the start of the ISR (or adding a read-back/DSB before exit) prevents phantom re-entry.",
+    "difficulty": "Hard",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is a `hardware quadrature encoder interface` mode on an MCU timer (`Encoder Mode`)?",
+    "options": [
+      "It converts SPI into I2S audio",
+      "It encodes PWM signals into Manchester code",
+      "It measures supply voltage ripple",
+      "The timer decodes 90-degree phase-shifted `A` and `B` channel edges directly in hardware to increment or decrement `CNT` automatically based on rotation direction without CPU interrupts per edge"
+    ],
+    "correctIndex": 3,
+    "explanation": "High-RPM motor encoders generate hundreds of thousands of edges per second; hardware quadrature counting tracks position and direction in `CNT` at zero CPU cost and rejects single-channel jitter.",
+    "difficulty": "Medium",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "In an RTOS system with `SysTick` running at 1 kHz, what is `tickless idle` mode, and how do timers support it?",
+    "options": [
+      "When only idle task runs, the RTOS calculates how long until the next scheduled task wakeup, reprograms a low-power timer for that exact interval, stops SysTick, enters Deep Sleep, and adjusts the OS tick count upon wakeup",
+      "Using the hardware watchdog to wake up every microsecond",
+      "Disabling all interrupts permanently whenever CPU load hits 0%",
+      "Running the SysTick ISR at 1 MHz during sleep"
+    ],
+    "correctIndex": 0,
+    "explanation": "Waking up 1000 times/second from Deep Sleep just to increment a tick wastes huge battery energy; tickless idle sleeps continuously until the next real timer deadline or external interrupt.",
+    "difficulty": "Hard",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "Why is an `NMI` (Non-Maskable Interrupt) reserved strictly for critical hardware fault events (e.g., clock security system failure, power-fail warning, or ECC double-bit error) rather than normal peripherals?",
+    "options": [
+      "NMI cannot read SRAM variables",
+      "NMI cannot be masked by `PRIMASK`, `BASEPRI`, or `FAULTMASK`, so using it for routine I/O breaks RTOS critical sections and atomic data protection",
+      "NMI runs only when the CPU is in Deep Sleep",
+      "NMI has the lowest priority in the NVIC (-3 is lower than 255)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because software critical sections cannot defer NMI, sharing non-lock-free RTOS structures or normal peripherals with NMI causes race conditions; NMI is reserved for emergency fail-safe shutdowns.",
+    "difficulty": "Hard",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "When chaining two 16-bit timers (`TIM_HIGH` clocked by `TIM_LOW` overflow) in firmware, how can software atomically read a coherent 32-bit timestamp while both counters are running?",
+    "options": [
+      "Read `TIM_LOW` once, then `TIM_HIGH` once without checking rollover",
+      "Stop `TIM_LOW` for 10 ms before every read",
+      "Read `high1 = TIM_HIGH`, then `low = TIM_LOW`, then `high2 = TIM_HIGH`; if `high1 != high2`, re-read `low` with `high2` so a rollover between reads never produces a 65536-tick error",
+      "Disable the PLL during the read"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reading `high -> low -> high` detects if `TIM_LOW` wrapped around right between reading the two registers; repeating when `high1 != high2` guarantees a tear-free 32-bit reading.",
+    "difficulty": "Hard",
+    "topic": "Interrupts & Timers"
+  },
+  {
+    "questionText": "What is the primary difference between a `preemptive priority-based RTOS scheduler` and a `cooperative (non-preemptive) scheduler`?",
+    "options": [
+      "Preemptive schedulers cannot use interrupts",
+      "A preemptive scheduler runs only one task forever, whereas cooperative runs tasks simultaneously on one core",
+      "Cooperative schedulers require an MMU while preemptive schedulers do not",
+      "A preemptive scheduler immediately suspends a running lower-priority task when a higher-priority task becomes ready, whereas a cooperative task runs until it explicitly yields or blocks"
+    ],
+    "correctIndex": 3,
+    "explanation": "Preemptive real-time kernels guarantee bounded response times for high-priority events by interrupting lower-priority tasks on tick or ISR wakeups, rather than waiting for voluntary yields.",
+    "difficulty": "Easy",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What are the typical states of an RTOS task in a kernel such as FreeRTOS or Zephyr?",
+    "options": [
+      "Running, Ready, Blocked (Waiting on timeout/event), and Suspended",
+      "Fetch, Decode, Execute, Writeback",
+      "Reset, Fault, Sleep, Brownout",
+      "Compiled, Linked, Flashed, Erased"
+    ],
+    "correctIndex": 0,
+    "explanation": "A task is either actively executing on the CPU (`Running`), runnable and waiting its turn (`Ready`), waiting for a semaphore/queue/delay (`Blocked`), or explicitly disabled (`Suspended`).",
+    "difficulty": "Easy",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "Why must every RTOS task normally contain an infinite loop (`for (;;) { ... }`) and NEVER simply `return` from its entry function (unless explicitly calling `vTaskDelete(NULL)`)?",
+    "options": [
+      "Because C forbids returning from void functions",
+      "Returning off the end of a task function pops an invalid return address from the task stack (or hits an exit trap), crashing the system or causing a HardFault",
+      "Returning causes the compiler to delete the task's Flash code",
+      "Infinite loops run faster than `while` loops"
+    ],
+    "correctIndex": 1,
+    "explanation": "An RTOS task is spawned onto its own stack with no caller frame above it; falling off the end of the function returns into garbage/error traps unless the task deletes itself via the kernel API.",
+    "difficulty": "Easy",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What happens in a priority-based preemptive RTOS if a high-priority task contains a busy-wait loop (`while (1) { /* no delay/block */ }`)?",
+    "options": [
+      "The compiler converts the busy-wait into `vTaskDelay`",
+      "The RTOS automatically lowers its priority after 10 ms",
+      "All lower-priority tasks (including the Idle task) are completely starved and never execute",
+      "SysTick stops incrementing immediately"
+    ],
+    "correctIndex": 2,
+    "explanation": "A ready/running high-priority task that never blocks on a delay, semaphore, or queue monopolizes the CPU, starving every task below its priority.",
+    "difficulty": "Easy",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "In an RTOS, what is the primary conceptual difference between a `Binary Semaphore` and a `Mutex`?",
+    "options": [
+      "Mutexes can be given inside ISRs safely while semaphores cannot",
+      "Binary semaphores cannot be used between two tasks",
+      "A binary semaphore is 32 bits wide while a mutex is 1 bit wide",
+      "A mutex enforces ownership (only the acquiring task may unlock it) and typically implements priority inheritance to protect shared resources, whereas a binary semaphore has no ownership and is suited for ISR-to-task signaling"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mutexes track the owning task so priority inheritance works and accidental cross-task unlocks are caught; semaphores are signaling tokens often posted from ISRs to unblock worker tasks.",
+    "difficulty": "Easy",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What is `priority inversion` in a real-time system?",
+    "options": [
+      "When a high-priority task is blocked waiting for a mutex held by a low-priority task, while an unrelated medium-priority task preempts the low-priority task indefinitely",
+      "When priority 0 is mistakenly configured as lowest priority",
+      "When an ISR runs at higher priority than `main()`",
+      "When two tasks share the same priority and run round-robin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because the medium-priority task prevents the low-priority mutex holder from running and releasing the lock, the high-priority task effectively suffers unbounded delay behind medium-priority work.",
+    "difficulty": "Easy",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "How does `Priority Inheritance` inside an RTOS mutex solve unbounded priority inversion?",
+    "options": [
+      "It disables all hardware interrupts whenever a mutex is locked",
+      "It temporarily elevates the priority of the low-priority mutex holder up to match the highest-priority task waiting on that mutex until the mutex is released",
+      "It deletes the medium-priority task permanently",
+      "It forces all tasks to run at priority 0"
+    ],
+    "correctIndex": 1,
+    "explanation": "Temporarily boosting the lock holder prevents medium-priority tasks from preempting it, allowing it to finish its critical section quickly and hand the mutex to the high-priority task.",
+    "difficulty": "Easy",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "Why does an RTOS like FreeRTOS provide separate `...FromISR()` APIs (e.g., `xQueueSendFromISR`) instead of allowing blocking APIs (`xQueueSend` with timeout > 0) inside an ISR?",
+    "options": [
+      "`FromISR` APIs allocate dynamic heap memory on every call",
+      "Normal APIs only work in big-endian mode",
+      "ISRs do not have a task control block (TCB) and CANNOT block/sleep waiting for space; additionally, ISR-safe APIs avoid invalid critical-section nesting and return a `pxHigherPriorityTaskWoken` flag to request context switch on ISR exit",
+      "Normal APIs use floating-point math"
+    ],
+    "correctIndex": 2,
+    "explanation": "Interrupt handlers execute outside any task context and must never block; `FromISR` variants never block and defer context switching via `PendSV` after the ISR completes.",
+    "difficulty": "Easy",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What happens during an RTOS `context switch` on an ARM Cortex-M processor?",
+    "options": [
+      "Only the Program Counter is changed; tasks share all CPU registers",
+      "The entire SRAM is copied to Flash memory",
+      "The CPU performs a soft reset and jumps to `main()`",
+      "Hardware pushes R0-R3, R12, LR, PC, xPSR onto the outgoing task's PSP; the `PendSV` handler saves R4-R11 (and callee-saved FPU registers if active), stores PSP in the old TCB, loads the next TCB's PSP, restores R4-R11, and returns via `EXC_RETURN`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cortex-M splits context saving between automatic exception stacking (caller-saved registers) and software `PendSV` handling (callee-saved R4-R11 and stack-pointer swap).",
+    "difficulty": "Easy",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "Why is the ARM Cortex-M `PendSV` exception (configured at the LOWEST interrupt priority) used to perform RTOS context switches instead of switching directly inside `SysTick` or peripheral ISRs?",
+    "options": [
+      "Running PendSV at lowest IRQ priority ensures a context switch only executes AFTER all active higher-priority hardware ISRs have finished, avoiding delaying real-time interrupts or switching mid-ISR nesting",
+      "Because PendSV bypasses the NVIC completely",
+      "Because SysTick cannot write to PSP",
+      "Because PendSV runs twice as fast as SysTick"
+    ],
+    "correctIndex": 0,
+    "explanation": "If SysTick preempted another peripheral ISR and tried to switch tasks immediately, it would fault (`UsageFault` on returning to Thread mode while an IRQ is still active) or add latency; deferring to lowest-priority PendSV lets all hardware ISRs drain first.",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What is the key difference between `vTaskDelay(100)` and `vTaskDelayUntil(&lastWakeTime, 100)` in a periodic control-loop task?",
+    "options": [
+      "`vTaskDelay` sleeps for 100 microseconds while `vTaskDelayUntil` sleeps for 100 seconds",
+      "`vTaskDelay` sleeps relative to WHEN it is called (accumulating drift from task execution time and preemptions), whereas `vTaskDelayUntil` wakes at fixed absolute tick intervals (`lastWakeTime + 100`) for drift-free periodic execution",
+      "There is no difference between them",
+      "`vTaskDelayUntil` disables preemption permanently"
+    ],
+    "correctIndex": 1,
+    "explanation": "For PID loops or sensor sampling at fixed Hz, `vTaskDelay` adds processing duration to each period causing phase drift; `vTaskDelayUntil` maintains an exact average cadence.",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What is a `Task Notification` in FreeRTOS compared to a `Binary Semaphore` or `1-item Queue`?",
+    "options": [
+      "A UART debug message printed automatically on every tick",
+      "A hardware pin on the microcontroller",
+      "A lightweight 32-bit notification value/state built directly into each task's TCB, making unblocking ~45% faster and using zero extra RAM for separate kernel objects",
+      "A mechanism that allows tasks to share the same stack"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because every TCB already contains a notification field, notifying a known task avoids allocating and traversing separate queue/semaphore control blocks (ideal for single-consumer ISR-to-task wakeup).",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What happens if an RTOS `Task Stack` overflows in a microcontroller without an MPU guard region?",
+    "options": [
+      "The CPU stops incrementing the stack pointer at 0x20000000",
+      "The stack automatically moves into Flash memory",
+      "The compiler prevents stack overflow at compile time for all recursive and nested calls",
+      "The task silently overwrites adjacent RAM (such as its own TCB, another task's stack, or global variables), causing delayed, hard-to-reproduce crashes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Stack overflow corrupts neighboring heap/TCB/data memory silently; mitigation uses stack watermarking (`uxTaskGetStackHighWaterMark`), canary checks on context switch, or MPU guard regions at the stack bottom.",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What are the four classic Coffman conditions that must ALL hold simultaneously for a `deadlock` between two tasks holding `Mutex_A` and `Mutex_B`?",
+    "options": [
+      "Mutual exclusion, Hold and wait, No preemption (of locks), and Circular wait",
+      "Interrupts enabled, Cache enabled, DMA active, and Watchdog disabled",
+      "Round-robin slicing, Stack overflow, Heap fragmentation, and Drift",
+      "Preemption, Starvation, Polling, and Inversion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Breaking any single condition—most commonly `circular wait` by enforcing a strict global lock acquisition hierarchy (always lock `Mutex_A` before `Mutex_B`)—eliminates resource deadlocks.",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "In FreeRTOS memory management (`heap_1` through `heap_5`), why do safety-critical embedded systems avoid `heap_3` (`malloc`/`free` wrapper) or dynamic allocation after startup?",
+    "options": [
+      "`heap_3` stores variables in EEPROM",
+      "`malloc`/`free` are non-deterministic in execution time, not thread-safe without locking, and long-running systems can suffer `heap fragmentation` causing unexpected allocation failures months later",
+      "`malloc` only allocates 1-byte buffers",
+      "Static allocation consumes twice as much CPU time"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mission-critical firmware statically allocates tasks, queues, and memory pools (`xTaskCreateStatic` / fixed-block pools) at initialization to guarantee zero fragmentation and deterministic timing.",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "In an RTOS, how does a `Counting Semaphore` differ from a `Binary Semaphore`?",
+    "options": [
+      "A binary semaphore implements priority inheritance while counting does not",
+      "A counting semaphore can only be taken once and never given back",
+      "A counting semaphore maintains an integer count up to `maxCount`, allowing it to track multiple queued resource units or count rapid ISR events without losing pulses before the worker task wakes up",
+      "A counting semaphore stores 64-byte payload structs"
+    ],
+    "correctIndex": 2,
+    "explanation": "A binary semaphore saturates at 1 (merging multiple `Give` calls before `Take`), whereas a counting semaphore records every release up to `maxCount` or manages a pool of N identical buffers/peripherals.",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What is the role of an RTOS `Event Group` (Event Flags) compared to a single semaphore?",
+    "options": [
+      "It schedules hardware PWM channels",
+      "It replaces the NVIC interrupt vector table",
+      "It logs all CPU instructions to an SD card",
+      "It allows a task to block atomically until ANY bit (`OR`) or ALL bits (`AND`) in a multi-bit mask are set by multiple independent tasks/ISRs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Event groups let a supervisor task synchronize across multiple subsystems (e.g., wait until `WIFI_CONNECTED | MQTT_READY | SENSOR_CALIBRATED` are all set) cleanly without polling multiple semaphores.",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "Why must any FreeRTOS ISR that calls `...FromISR()` APIs have its NVIC interrupt priority configured numerically >= `configMAX_SYSCALL_INTERRUPT_PRIORITY` (lower or equal urgency)?",
+    "options": [
+      "Because higher-urgency ISRs (numerically < `MAX_SYSCALL`) are NEVER masked by RTOS `BASEPRI` critical sections; if they touched RTOS kernel lists simultaneously with a critical section, kernel memory would corrupt",
+      "Because NVIC refuses to fire interrupts with numbers below 5",
+      "Because `FromISR` functions lower the NVIC priority dynamically",
+      "Because `BASEPRI` only masks priority 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "FreeRTOS critical sections raise `BASEPRI` to `configMAX_SYSCALL_INTERRUPT_PRIORITY`; interrupts above that boundary keep running zero-latency but are forbidden from touching RTOS APIs.",
+    "difficulty": "Hard",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What is `Rate Monotonic Scheduling (RMS)` in real-time theory, and how does it assign static task priorities?",
+    "options": [
+      "Priorities rotate dynamically based on random numbers",
+      "Tasks with SHORTER periods (higher execution rates) receive HIGHER static priorities; for N independent periodic tasks, if total CPU utilization U <= N*(2^(1/N) - 1) (~69.3% as N->inf), all deadlines are guaranteed met",
+      "Tasks with longer periods receive higher priority",
+      "All tasks run at equal priority with 1 ms time slicing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Liu & Layland proved RMS is optimal among fixed-priority schedulers: shorter-period tasks get higher priority, guaranteeing schedulability under the ~69.3% worst-case utilization bound (or higher via response-time analysis).",
+    "difficulty": "Hard",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "How does `Earliest Deadline First (EDF)` compare to `Rate Monotonic Scheduling (RMS)` for periodic real-time tasks?",
+    "options": [
+      "EDF only works on dual-core processors",
+      "EDF cannot handle preemption",
+      "EDF dynamically prioritizes the ready task whose absolute deadline is nearest, achieving up to 100% theoretical CPU utilization schedulability on a single core (though overload behavior is less predictable than RMS)",
+      "EDF uses static priorities and caps utilization at 50%"
+    ],
+    "correctIndex": 2,
+    "explanation": "EDF is an optimal dynamic-priority algorithm reaching 100% schedulable utilization, whereas RMS can suffer misses above ~69-88% depending on period ratios; however, under transient overload RMS cleanly sheds only low-priority tasks.",
+    "difficulty": "Hard",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What subtle bug occurs if an `RTOS Software Timer` callback function calls `vTaskDelay()` or blocks indefinitely on a queue?",
+    "options": [
+      "Only that single software timer pauses while others run normally",
+      "The hardware SysTick resets to zero",
+      "The compiler refuses to link the timer module",
+      "All software timer callbacks execute sequentially inside ONE shared `Timer Service (Daemon)` task; blocking inside one callback stalls EVERY other software timer in the system"
+    ],
+    "correctIndex": 3,
+    "explanation": "RTOS software timers share a single daemon task (`Tmr Svc`); timer callbacks must execute quickly and never block (`timeout = 0`), deferring slow work to dedicated worker tasks.",
+    "difficulty": "Hard",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What is `Priority Ceiling Protocol (PCP)` (Immediate/Original) vs. basic `Priority Inheritance`?",
+    "options": [
+      "PCP assigns each mutex a ceiling equal to the highest priority of any task that can lock it and boosts the holder immediately upon acquisition, preventing BOTH chained blocking and mutual deadlocks",
+      "Priority Ceiling disables all queues",
+      "PCP lowers task priority to 0 when acquiring a mutex",
+      "PCP requires two CPUs"
+    ],
+    "correctIndex": 0,
+    "explanation": "While basic priority inheritance only boosts when contention occurs (still allowing deadlocks and chained blocking), immediate PCP boosts immediately to the resource ceiling, guaranteeing at most one block per task and deadlock freedom.",
+    "difficulty": "Hard",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "In a `Symmetric Multiprocessing (SMP)` RTOS (e.g., dual-core RP2040 or ESP32), why does disabling local CPU interrupts (`__disable_irq()`) NO LONGER protect a shared variable accessed by a task on Core 1?",
+    "options": [
+      "Because `__disable_irq()` disables interrupts on all cores globally",
+      "Because Core 1 keeps executing concurrently in parallel and can read/write the shared RAM simultaneously; inter-core synchronization requires hardware `spinlocks` (atomic CAS/LDREX-STREX) in addition to masking local interrupts",
+      "Because variables on Core 1 are read-only",
+      "Because dual-core MCUs share no RAM"
+    ],
+    "correctIndex": 1,
+    "explanation": "Masking interrupts only stops preemption on the local core; true SMP mutual exclusion requires hardware atomic spinlocks to serialize concurrent cores while also preventing local ISR preemption.",
+    "difficulty": "Hard",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "What happens in FreeRTOS if a task calls `xQueueReceive` with a large `struct` by value vs. passing a pointer to a pre-allocated buffer pool?",
+    "options": [
+      "Queues in FreeRTOS cannot hold pointers",
+      "Passing pointers corrupts the MMU",
+      "Passing a large struct by value `memcpy`s the entire struct into queue storage on send and out on receive (expensive for big frames like Ethernet/camera packets), whereas passing pointers/descriptors gives zero-copy O(1) transfer",
+      "Copying a 2 KB struct takes zero CPU cycles"
+    ],
+    "correctIndex": 2,
+    "explanation": "FreeRTOS queues copy items by value (`memcpy`), which is great for small structs/events, whereas large payloads should stay in fixed buffer pools with only buffer pointers/indices queued.",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "In `Idle Hook` (`vApplicationIdleHook()`) design on an RTOS, what strict rule must the hook obey?",
+    "options": [
+      "It must allocate dynamic heap buffers every tick",
+      "It must call `vTaskDelay(100)` on every iteration",
+      "It must run at the highest priority in the system",
+      "It must NEVER call any blocking RTOS API because the Idle task must always remain Ready when no other task can run"
+    ],
+    "correctIndex": 3,
+    "explanation": "The scheduler assumes at least one task (Idle) is always runnable; blocking the Idle task leaves the scheduler with no runnable task and triggers an assertion/crash.",
+    "difficulty": "Medium",
+    "topic": "RTOS & Tasks"
+  },
+  {
+    "questionText": "In standard UART asynchronous serial communication (`8N1` at `115200` baud), how many total bit times are transmitted per 1 byte of payload, and what is the maximum byte throughput?",
+    "options": [
+      "10 bits per byte (1 Start + 8 Data + 1 Stop) -> 11,520 B/s",
+      "11 bits per byte -> 10,472 B/s",
+      "9 bits per byte -> 12,800 B/s",
+      "8 bits per byte -> 14,400 B/s"
+    ],
+    "correctIndex": 0,
+    "explanation": "`8N1` frames each 8-bit byte with 1 start bit and 1 stop bit (10 bits total), yielding `115200 / 10 = 11,520` bytes/sec maximum.",
+    "difficulty": "Easy",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "Why must both UART devices agree on a shared baud rate within roughly +/-2-3% tolerance, even though there is no clock wire?",
+    "options": [
+      "Because UART transmits a separate 20 MHz clock over the GND pin",
+      "Because the receiver resynchronizes ONLY on the falling Start bit edge and samples the next ~9-10 bits using its internal clock; cumulative clock drift exceeding ~half a bit width causes framing/bit errors",
+      "Because UART automatically switches to SPI if clock drifts by 1%",
+      "Because parity bits correct 50% clock drift"
+    ],
+    "correctIndex": 1,
+    "explanation": "Over a 10-bit frame, sampling near the center of the last data/stop bit leaves +/-5% total combined TX+RX clock error budget (~+/-2-2.5% per side) before sample points slide across bit boundaries.",
+    "difficulty": "Easy",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "What are the four standard signals of a full-duplex `SPI` bus, and how does the controller select one of multiple peripherals?",
+    "options": [
+      "D+, D-, VBUS, ID; selected by USB enumeration",
+      "SDA, SCL, TX, RX; selected by 7-bit address bytes",
+      "SCLK, MOSI (COPI), MISO (CIPO), and CS#/SS#; the controller asserts a dedicated active-low Chip Select (CS#) line per target device",
+      "CAN_H, CAN_L, GND, VCC; selected by arbitration ID"
+    ],
+    "correctIndex": 2,
+    "explanation": "SPI is a synchronous full-duplex shift-register bus using SCLK, MOSI, and MISO shared across devices, with an individual active-low CS# pin selecting one target at a time.",
+    "difficulty": "Easy",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In SPI configuration, what do `CPOL` (Clock Polarity) and `CPHA` (Clock Phase) define across Modes 0-3?",
+    "options": [
+      "CPOL enables DMA while CPHA enables CRC",
+      "CPOL selects 3.3 V vs. 5 V logic levels",
+      "CPOL sets MSB-first vs. LSB-first, and CPHA sets baud rate",
+      "CPOL sets the idle clock state (0=low, 1=high) and CPHA selects whether data is sampled on the leading/first edge (0) or trailing/second edge (1) of SCLK"
+    ],
+    "correctIndex": 3,
+    "explanation": "Matching CPOL and CPHA between MCU SPI master and sensor/flash slave ensures data bits are shifted out on one clock edge and reliably sampled mid-bit on the opposite edge.",
+    "difficulty": "Easy",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "Why does an `I2C` bus strictly require external pull-up resistors on both `SDA` and `SCL` lines?",
+    "options": [
+      "Because I2C drivers are open-drain/open-collector and can only pull lines LOW; pull-up resistors are what pull SDA/SCL back HIGH when released",
+      "To limit short-circuit current on push-pull drivers",
+      "To terminate 100-ohm differential transmission lines",
+      "To generate the 400 kHz clock frequency passively"
+    ],
+    "correctIndex": 0,
+    "explanation": "Open-drain I2C outputs sink current to GND for logic '0' and turn off (high-Z) for logic '1'; without pull-ups, lines stay stuck low and cannot rise.",
+    "difficulty": "Easy",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In I2C protocol framing, how are `START` and `STOP` conditions distinguished from ordinary data bits?",
+    "options": [
+      "START and STOP are encoded as 0xAA and 0x55 bytes",
+      "START is a HIGH-to-LOW transition on SDA while SCL is HIGH; STOP is a LOW-to-HIGH transition on SDA while SCL is HIGH",
+      "START is a 10-volt pulse on SCL",
+      "SDA only transitions while SCL is HIGH for normal data bits"
+    ],
+    "correctIndex": 1,
+    "explanation": "During normal I2C data bits, SDA is only allowed to change while SCL is LOW; violating that rule while SCL is HIGH unambiguously signals START or STOP.",
+    "difficulty": "Easy",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "Why is `CAN` (Controller Area Network) widely used in automotive and industrial machinery over bare UART or I2C?",
+    "options": [
+      "CAN requires no termination resistors on any bus length",
+      "CAN uses 48-volt power over the data pins",
+      "CAN uses differential signaling (`CAN_H`/`CAN_L`) for high noise immunity, multi-master non-destructive bitwise arbitration by message priority ID, and built-in hardware CRC/ACK/fault confinement",
+      "CAN achieves 10 Gbps speeds over unshielded ribbon cables"
+    ],
+    "correctIndex": 2,
+    "explanation": "Differential twisted-pair signaling rejects common-mode EMI, while dominant-over-recessive arbitration lets the highest-priority frame win without collision loss or retransmission delay.",
+    "difficulty": "Easy",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "Why does a standard high-speed `CAN` bus require two `120-ohm` termination resistors placed physically at BOTH extreme ends of the main trunk cable?",
+    "options": [
+      "To bias the bus to 12 V continuously",
+      "To divide the baud rate by 2",
+      "To protect transceivers from reverse battery polarity",
+      "To match the ~120-ohm characteristic impedance of twisted-pair cable, preventing signal reflections AND pulling the differential bus back to the recessive state (`CAN_H == CAN_L`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without 120-ohm end terminations, fast edges reflect back and corrupt bits, and CAN transceivers (which actively drive dominant differential voltage and float recessive) cannot return quickly to 0 V differential.",
+    "difficulty": "Easy",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "What is the key physical-layer advantage of `RS-485` over `RS-232` in industrial long-distance serial links?",
+    "options": [
+      "RS-485 uses balanced differential signaling (`A`/`B`), supporting multi-drop half-duplex networks up to ~1200 m with strong common-mode noise rejection, unlike single-ended RS-232",
+      "RS-232 runs at 100 Mbps while RS-485 runs at 300 bps",
+      "RS-485 requires no ground reference and works over a single wire",
+      "RS-485 supports full-duplex Ethernet TCP/IP natively"
+    ],
+    "correctIndex": 0,
+    "explanation": "Differential voltage (`V_A - V_B`) cancels induced EMI noise common to both twisted wires, enabling multi-node industrial buses (like Modbus RTU) over hundreds of meters.",
+    "difficulty": "Easy",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In I2C, what is `clock stretching`, and why can software bit-banged I2C masters break when talking to a smart slave sensor?",
+    "options": [
+      "The pull-up resistor heats up and slows down edges",
+      "A slave holds `SCL` LOW after an address/byte to pause the master until the slave is ready; a naive bit-banged master that drives SCL push-pull or ignores reading SCL high fails to pause and corrupts data",
+      "Clock stretching only occurs on SPI Mode 3",
+      "A master doubles the SCL frequency mid-byte"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because SCL is open-drain, a busy slave can hold SCL low to throttle the master; hardware I2C controllers monitor SCL actually rising high before counting the high phase.",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "How do you recover a `stuck I2C bus` where a slave device crashed or reset mid-read and is continuously holding `SDA` LOW?",
+    "options": [
+      "Issue a STOP condition immediately while SDA is low (impossible because SDA cannot rise)",
+      "Short SDA to VCC with a jumper wire",
+      "Temporarily reconfigure SCL as GPIO open-drain and clock out up to 9 SCL pulses until the slave finishes shifting its stuck byte and releases SDA, followed by a STOP condition",
+      "Change the pull-up resistors to 1 megaohm"
+    ],
+    "correctIndex": 2,
+    "explanation": "If the MCU resets mid-I2C-read, the slave keeps driving a '0' bit waiting for the remaining SCLK pulses; toggling SCL up to 9 times lets the slave reach its NACK slot and release SDA.",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In I2C pull-up resistor sizing (`R_p`), what trade-off governs choosing between too small a resistor (e.g., 470 ohm) vs. too large a resistor (e.g., 47 kohm) on a 400 kHz Fast-Mode bus?",
+    "options": [
+      "Pull-up value has no effect on rise time or V_OL",
+      "Too large an R_p damages the slave EEPROM",
+      "Too small an R_p makes the clock run twice as fast",
+      "Too large an R_p gives slow `R_p * C_bus` rise times violating max t_r (300 ns in Fast Mode); too small an R_p exceeds the 3 mA sink capability of I2C open-drain drivers, raising V_OL above 0.4 V"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bus capacitance C_b limits maximum R_p (`R_p_max ~ t_r / (0.8473 * C_b)`), while sink current limit (`I_OL = 3 mA`) sets minimum R_p (`R_p_min = (V_DD - V_OL_max) / I_OL`).",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "What happens in SPI if an MCU master initiates a `1-byte read` from a slave sensor without clocking anything out on `MOSI`?",
+    "options": [
+      "SPI has no autonomous slave clock; the master MUST transmit a dummy byte (e.g., `0xFF` or `0x00`) on MOSI to generate 8 SCLK pulses so the slave shifts its byte back on MISO",
+      "The slave sends data over the CS# pin",
+      "MOSI and MISO swap roles automatically",
+      "The slave drives SCLK automatically to send data back"
+    ],
+    "correctIndex": 0,
+    "explanation": "SPI is strictly a synchronized shift-register exchange driven by the master's SCLK; reading N bytes always requires transmitting N dummy bytes on MOSI to generate clock edges.",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In `CAN` arbitration, if Node A starts transmitting frame ID `0x105` and Node B starts transmitting frame ID `0x120` simultaneously on an idle bus, what happens?",
+    "options": [
+      "Both frames collide and corrupt, forcing random backoff timers like Ethernet",
+      "Because dominant (`0`) overrides recessive (`1`), Node B transmits `1` while sensing `0` at the differing bit (`0x105` has 0 where `0x120` has 1), loses arbitration immediately, switches to receive mode, and Node A finishes `0x105` completely intact with zero wasted bandwidth",
+      "Node B wins because `0x120 > 0x105`",
+      "Both nodes enter Bus-Off error state immediately"
+    ],
+    "correctIndex": 1,
+    "explanation": "CAN uses wired-AND dominant (`0`) over recessive (`1`) arbitration: lower numerical IDs transmit `0` earlier and win non-destructively while higher-ID nodes back off on the exact differing bit.",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "Why does `CAN` require `bit stuffing` (inserting an opposite-polarity bit after 5 consecutive identical bits) in its frames?",
+    "options": [
+      "To eliminate the need for 120-ohm termination",
+      "To encrypt the CAN payload",
+      "Because CAN is NRZ-encoded without a clock wire; bit stuffing guarantees frequent signal edges so receivers' phase-locked bit-timing logic stays synchronized and avoids long flat DC runs",
+      "To double the data payload from 8 to 16 bytes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without transitions, slight oscillator drift between CAN nodes would cause bit-slip; inserting a stuff bit after 5 identical bits forces regular edges for hard/soft resynchronization (and 6 identical bits becomes an error frame).",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In `USB 2.0` (`Full Speed` 12 Mbps / `High Speed` 480 Mbps), what is the host-device communication model?",
+    "options": [
+      "Shared open-drain bus using pull-up clock stretching",
+      "Differential current-loop without packet framing",
+      "Peer-to-peer multi-master where any USB mouse can initiate bus transfers anytime",
+      "Strictly host-polled: the USB host schedules all transactions on the bus via `IN`/`OUT`/`SETUP` token packets, and devices only respond when polled by the host"
+    ],
+    "correctIndex": 3,
+    "explanation": "A USB device never pushes data spontaneously on the wire; the host controller polls endpoints (`Interrupt`, `Bulk`, `Isochronous`, `Control`) according to descriptors and bus frame scheduling.",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "Why is `UART IDLE Line detection` combined with `Circular DMA` a widely used pattern for receiving variable-length packets (e.g., GPS NMEA or Modbus) on modern MCUs?",
+    "options": [
+      "DMA buffers incoming bytes silently in RAM at zero CPU cost, and the hardware `IDLE` interrupt fires once after >= 1 byte-time of silence on RX—notifying firmware immediately when a variable-length burst ends without per-byte interrupts",
+      "Because UART hardware refuses to receive more than 1 byte without IDLE detection",
+      "IDLE detection doubles the UART baud rate",
+      "Circular DMA automatically parses JSON packets in hardware"
+    ],
+    "correctIndex": 0,
+    "explanation": "Per-byte interrupts burn CPU at high baud rates, while fixed-length DMA stalls if a short packet arrives; combining DMA Half/Full-Transfer interrupts with `UART IDLE` handles arbitrary packet sizes efficiently.",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In `I2C` repeated-start (`Sr`) transactions (e.g., writing a sensor's register address then reading 2 bytes back), why is `Repeated START` used instead of `STOP` followed by `START`?",
+    "options": [
+      "Because I2C slaves cannot respond to a new `START` after `STOP`",
+      "In multi-master I2C (or multi-threaded access), releasing the bus with `STOP` allows another master to grab the bus and overwrite the sensor's internal register pointer before the read; `Repeated START` holds ownership atomically",
+      "To increase SCL frequency to 10 MHz during the read",
+      "Because `STOP` erases the slave's EEPROM"
+    ],
+    "correctIndex": 1,
+    "explanation": "Issuing `Sr` without a `STOP` keeps the bus busy/owned by the active master, guaranteeing atomic register-address-write + data-read sequences.",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In `I2S` (Inter-IC Sound) digital audio interfaces, what are the three primary signals (`SCK/BCLK`, `WS/LRCLK`, `SD`), and what does `WS` indicate?",
+    "options": [
+      "WS carries 5 V phantom power to microphones",
+      "WS selects between I2C and SPI mode",
+      "WS (Word Select / Left-Right Clock) toggles at the audio sample rate `f_s` to distinguish Left channel (0) vs. Right channel (1) words shifted serially on SD by bit clock BCLK",
+      "WS is an open-drain interrupt line"
+    ],
+    "correctIndex": 2,
+    "explanation": "I2S separates bit clock (`BCLK = 2 * bits * f_s`), channel word-select (`LRCLK = f_s`, switching 1 BCLK early before MSB), and serial PCM data (`SD`).",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "When driving an `RS-485` half-duplex transceiver (`DE` = Driver Enable, `/RE` = Receiver Enable) from an MCU UART, what common timing bug truncates the final byte of a transmission?",
+    "options": [
+      "Setting baud rate to 9600 instead of 115200",
+      "Using a 120-ohm termination resistor",
+      "Enabling the UART RX FIFO",
+      "Deasserting `DE` immediately when the `TXE` (Transmit Data Register Empty) flag fires instead of waiting for `TC` (Transmission Complete), cutting off the last byte while it is still shifting out of the shift register"
+    ],
+    "correctIndex": 3,
+    "explanation": "`TXE` triggers as soon as the holding register moves into the shift register (a full 10-bit frame BEFORE the wire finishes); switching the RS-485 driver to receive mode before `TC` chops off the final byte.",
+    "difficulty": "Hard",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In `CAN FD` (Flexible Data-rate), how does it overcome Classical CAN's 8-byte payload and 1 Mbps speed ceiling while preserving multi-node arbitration?",
+    "options": [
+      "Arbitration and ACK still run at the nominal slow bit rate (up to 1 Mbps), while the data phase switches temporarily via the `BRS` bit to a much faster bit rate (up to 5-8+ Mbps) with payloads up to 64 bytes",
+      "It packs 64 bytes into a single 8-bit field using gzip",
+      "It removes arbitration entirely and uses token passing",
+      "It uses optical fiber instead of copper"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arbitration physics limit the arbitration phase to propagation delay across the whole cable; once one node wins arbitration, CAN FD shifts gears (`BRS`) for high-speed unidirectional transmission of up to 64 data bytes.",
+    "difficulty": "Hard",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "Why does `Quad-SPI (QSPI / OSPI)` memory-mapped XIP (Execute-In-Place) flash achieve much higher throughput than standard SPI even at the same clock frequency?",
+    "options": [
+      "It stores instructions inside the CPU's GPIO port",
+      "It uses 4 (or 8) parallel bidirectional data lines (`IO0..IO3`), Double Transfer Rate (DDR) on both clock edges, and continuous-read (mode-bit) burst framing without resending the 8-bit read opcode every transfer",
+      "It eliminates the CS# pin",
+      "It runs over differential LVDS at 100 V"
+    ],
+    "correctIndex": 1,
+    "explanation": "4x/8x parallel I/O lanes plus optional DTR clocking and XIP instruction-omission cut flash fetch overhead dramatically, letting MCUs execute code directly from external NOR flash via cache.",
+    "difficulty": "Hard",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In `CAN` error confinement, what triggers a node to transition from `Error Active` -> `Error Passive` -> `Bus Off`, and why does `Bus Off` exist?",
+    "options": [
+      "Receiving any frame with ID > 0x700 forces Bus Off",
+      "A single CRC error puts the node permanently into Bus Off",
+      "Transmit Error Counter (TEC) > 127 enters Error Passive and TEC > 255 enters Bus Off, disconnecting a broken/shorted node from transmitting so it cannot jam the entire vehicle/factory bus indefinitely",
+      "Bus Off increases transmit drive current by 10x"
+    ],
+    "correctIndex": 2,
+    "explanation": "A failing node with mismatched baud rate or shorted driver would otherwise flood active error frames and take down the entire bus; fault confinement isolates it into Bus Off at TEC > 255.",
+    "difficulty": "Hard",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "When designing a high-speed `SPI` link (e.g., 40-80 MHz) over PCB traces to an external flash or ADC, why can round-trip propagation delay (`2 * t_prop + slave t_v`) limit maximum SCLK frequency, and how do modern MCUs compensate?",
+    "options": [
+      "Switching from Mode 0 to I2C eliminates propagation delay",
+      "Using 10 kohm series resistors on SCLK speeds up propagation",
+      "SPI has zero setup/hold requirements at high frequency",
+      "The master clocks data out on edge 1 and samples MISO half a cycle (or 1 cycle) later; at 50+ MHz, board/pad/slave delay exceeds half an SCLK period, fixed by shifting MISO sampling delay (`delayed sample` / `DQS` strobe)"
+    ],
+    "correctIndex": 3,
+    "explanation": "At 50 MHz (10 ns half-period), MCU output delay + PCB round-trip + slave clock-to-out can easily exceed 10 ns; hardware `delayed sample clock` or source-synchronous `DQS` strobes recover timing margin.",
+    "difficulty": "Hard",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "In `Ethernet RMII` (Reduced Media Independent Interface) between an MCU MAC and an external PHY, what exact reference clock frequency is required and why?",
+    "options": [
+      "50 MHz shared reference clock (`REF_CLK`) driving 2-bit-wide `TXD[1:0]` and `RXD[1:0]` data paths (`50 MHz * 2 bits = 100 Mbps`)",
+      "125 MHz over differential pairs",
+      "12 MHz shared with USB",
+      "25 MHz for both TX and RX"
+    ],
+    "correctIndex": 0,
+    "explanation": "RMII halves the pin count of 25 MHz 4-bit MII by doubling the clock to 50 MHz over 2-bit data buses (achieving 100 Mbps Fast Ethernet with fewer MCU pins, though tighter PCB skew/jitter specs).",
+    "difficulty": "Medium",
+    "topic": "Communication Protocols"
+  },
+  {
+    "questionText": "What is the primary purpose of a `DMA (Direct Memory Access)` controller in an embedded microcontroller?",
+    "options": [
+      "To execute C functions faster without using the stack",
+      "To transfer data autonomously between peripherals and memory (or memory-to-memory) without CPU instruction intervention per word, freeing the CPU for compute or low-power sleep",
+      "To encrypt Flash memory contents during factory programming",
+      "To double the external crystal oscillator frequency"
+    ],
+    "correctIndex": 1,
+    "explanation": "DMA acts as a dedicated bus master that moves blocks of bytes/words on peripheral hardware requests (DRQ), eliminating per-byte CPU interrupts and load/store overhead.",
+    "difficulty": "Easy",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a microcontroller `memory map` / `linker script`, what belongs in the `.text`, `.rodata`, `.data`, and `.bss` sections?",
+    "options": [
+      "`.data` is erased before `main()` runs and never initialized",
+      "`.bss` is stored permanently in Flash and never copied to RAM",
+      "`.text` and `.rodata` stay in non-volatile Flash; `.data` (initialized non-zero globals) has initial values in Flash copied to SRAM at startup; `.bss` (zero-initialized globals) occupies SRAM only and is zeroed at startup",
+      "`.text` is stored on the stack while `.rodata` is allocated on the heap"
+    ],
+    "correctIndex": 2,
+    "explanation": "Startup code (`Reset_Handler`) copies `.data` initializers from LMA (Flash) to VMA (SRAM) and zero-fills `.bss` in SRAM before calling `main()`, while `.text` code and `.rodata` constants execute/read directly from Flash.",
+    "difficulty": "Easy",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a DMA configuration, what is the difference between `Normal (Single-Shot)` mode and `Circular (Ring-Buffer)` mode?",
+    "options": [
+      "Normal mode works only with Flash while Circular mode works only with EEPROM",
+      "Circular mode disables peripheral clock gating",
+      "Circular mode transfers data only in reverse address order",
+      "Normal mode stops when the transfer counter `NDTR` reaches 0, whereas Circular mode automatically reloads `NDTR` and resets the memory address back to the buffer start for continuous streaming"
+    ],
+    "correctIndex": 3,
+    "explanation": "Circular DMA continuously loops over a buffer indefinitely—ideal for continuous ADC sampling, I2S audio, or UART RX ring buffers—emitting Half-Transfer (HT) and Transfer-Complete (TC) interrupts.",
+    "difficulty": "Easy",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "How does `ping-pong (double) buffering` with DMA Half-Transfer (`HT`) and Transfer-Complete (`TC`) interrupts prevent data corruption in continuous ADC or audio streaming?",
+    "options": [
+      "While DMA fills the second half of the buffer, the CPU safely processes the already-completed first half after `HT`, and vice versa after `TC`, preventing producer-consumer overwrites",
+      "It pauses the ADC for 10 ms between every sample",
+      "It stores half of the samples in GPIO registers",
+      "It halves the sampling rate automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Partitioning a circular buffer (or using hardware double-buffer mode with two pointers) decouples DMA writes and CPU reads into disjoint halves so the CPU gets a full half-buffer window before overwrite.",
+    "difficulty": "Easy",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a typical ARM Cortex-M standard 4 GB memory map (`0x0000_0000` to `0xFFFF_FFFF`), which address ranges are reserved by architecture convention for `Code (Flash)`, `SRAM`, and `Peripherals`?",
+    "options": [
+      "All three share `0x0000_0000–0x0000_FFFF`",
+      "`0x0000_0000–0x1FFF_FFFF` for Code, `0x2000_0000–0x3FFF_FFFF` for SRAM, and `0x4000_0000–0x5FFF_FFFF` for Peripherals (with `0xE000_0000+` for Core PPB like NVIC/SysTick)",
+      "`0x0000_0000` for Peripherals and `0xFFFF_0000` for Code",
+      "`0x8000_0000` for SRAM and `0x2000_0000` for NVIC"
+    ],
+    "correctIndex": 1,
+    "explanation": "ARM Cortex-M defines a fixed architectural memory map: Code (`0x0000_0000`), SRAM (`0x2000_0000`), Peripherals (`0x4000_0000`), External RAM/Device (`0x6000_0000–0xDFFF_FFFF`), and Private Peripheral Bus (`0xE000_0000`).",
+    "difficulty": "Easy",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a GCC GNU `ld` linker script, what do `LMA` (Load Memory Address) and `VMA` (Virtual/Execution Memory Address) represent for the `.data` section?",
+    "options": [
+      "Both LMA and VMA must always be identical for `.data`",
+      "LMA refers to external SD card storage",
+      "LMA is the Flash address where `.data` initial values are stored in the binary image, and VMA is the SRAM runtime address where code accesses `.data`",
+      "LMA is the CPU stack pointer and VMA is the heap limit"
+    ],
+    "correctIndex": 2,
+    "explanation": "`AT > FLASH` sets the `.data` LMA in Flash so `objcopy`/`flash` programs the initializers into non-volatile memory, while `> RAM` sets its runtime VMA in SRAM.",
+    "difficulty": "Easy",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "Why is the MCU `Stack` normally placed at the TOP of SRAM growing downward while `Heap` (or static `.data`/`.bss`) grows upward from the bottom of SRAM?",
+    "options": [
+      "To make it impossible for stack and heap to collide",
+      "Because Flash memory starts at the top of SRAM",
+      "Because ARM Cortex-M can only push bytes upward",
+      "To maximize shared free RAM flexibility between the two opposite-growing regions (maximizing usable space before a stack-heap collision occurs)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Placing the downward-growing full-descending stack at `_estack` (end of SRAM) and static data + upward-growing heap at the bottom lets both share the remaining free SRAM pool without hard pre-splitting.",
+    "difficulty": "Easy",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a DMA transfer configuration, what do `Peripheral Increment (PINC)` and `Memory Increment (MINC)` control?",
+    "options": [
+      "Whether the DMA adds +1/+2/+4 bytes to the peripheral address or memory address after each beat (`PINC=0, MINC=1` when reading from a fixed peripheral DR register into an array)",
+      "Whether Flash memory is erased before transfer",
+      "Whether DMA increases the CPU clock speed",
+      "Whether DMA transfers bits MSB-first or LSB-first"
+    ],
+    "correctIndex": 0,
+    "explanation": "A UART/ADC data register stays at one fixed address (`PINC=0`), while the destination array in SRAM advances element by element (`MINC=1`); memory-to-memory copies enable both increments.",
+    "difficulty": "Easy",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "What is the purpose of a `DMAMUX` (DMA Request Multiplexer) found on modern microcontrollers?",
+    "options": [
+      "To convert 16-bit DMA transfers into 1-bit transfers",
+      "To flexibly route any peripheral DMA request signal (UART, SPI, TIM, ADC) to any available DMA channel/stream in software rather than locking peripherals to rigid hardwired channels",
+      "To multiplex JTAG SWDIO with SWCLK",
+      "To merge two UART TX pins into one physical pin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Older MCUs hardwired fixed peripheral-to-channel tables causing channel conflicts; a `DMAMUX` acts as a programmable crossbar routing any request trigger to any free DMA channel.",
+    "difficulty": "Easy",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "Why must `Source/Destination Data Width` (`PSIZE`/`MSIZE`) and `Burst` alignment be carefully checked in a DMA controller (especially with hardware FIFOs)?",
+    "options": [
+      "DMA ignores data width and always transfers 64 bits",
+      "Burst transfers disable SRAM refresh",
+      "Misaligned addresses for 16-bit/32-bit DMA beats or illegal burst boundary crossings (e.g., 1 KB AHB burst boundary) trigger a DMA Transfer Error (`TEIF`) or BusFault",
+      "32-bit MSIZE deletes the lower 24 bits of peripheral data"
+    ],
+    "correctIndex": 2,
+    "explanation": "AMBA AHB requires bursts not to cross 1 KB address boundaries and transfers to align to beat size (`PSIZE`/`MSIZE`); packing 8-bit peripheral reads into 32-bit memory bursts via a DMA FIFO reduces bus cycles if aligned properly.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "What is `Scatter-Gather` (Linked-List Descriptor) DMA, and when is it superior to basic single-buffer DMA?",
+    "options": [
+      "It only works on 8-bit microcontrollers without SRAM",
+      "DMA scatters random noise onto ADC inputs",
+      "DMA clears SRAM sectors randomly at boot",
+      "DMA reads a chain of memory descriptors (`src, dst, count, next_ptr`) autonomously, allowing non-contiguous buffers (e.g., packet headers + disjoint payload chunks) to be gathered/scattered in one hardware pass without CPU intervention"
+    ],
+    "correctIndex": 3,
+    "explanation": "Networking stacks (Ethernet/USB) and display/SD drivers keep headers and payloads in separate buffers; scatter-gather descriptors stream them seamlessly in one continuous transaction without extra `memcpy`.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a `Bootloader + Application` Flash memory map, why are Flash erase blocks / sectors aligned differently from small 4-byte writes, and what happens if you try to overwrite a single `0 -> 1` bit in NOR Flash without erasing?",
+    "options": [
+      "NOR Flash programming can ONLY change bits from `1 -> 0` (at byte/word/double-word granularity); turning any `0 -> 1` requires erasing an entire sector/page (typically 2 KB to 128 KB) back to `0xFF`",
+      "NOR Flash writes only `0 -> 1` and erases to `0x00`",
+      "NOR Flash allows unlimited in-place byte overwrites like SRAM",
+      "NOR Flash erases 1 byte at a time automatically on every write"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because Flash erase is sector-wide (`0 -> 1`) and programming is fine-grained (`1 -> 0`), firmware upgrades, EEPROM emulation, and log storage must respect sector boundaries and wear-leveling.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "What happens if an MCU executes code from the SAME single-bank internal Flash array while simultaneously triggering a Flash `Erase` or `Program` operation on another sector?",
+    "options": [
+      "The CPU runs twice as fast during Flash programming",
+      "Instruction fetches from that Flash bank stall (`Read-While-Write` unavailable on single-bank Flash) for milliseconds—blocking ALL Flash-based ISRs until erase completes—unless the flashing routine and active ISRs/vectors run from SRAM or a second Flash bank",
+      "The Flash automatically backs up its contents to GPIO",
+      "The erase takes 1 clock cycle"
+    ],
+    "correctIndex": 1,
+    "explanation": "Single-bank Flash cannot be read while high-voltage erase/program charge pumps are active; stalling for 20-100 ms misses real-time interrupts or trips watchdogs unless OTA/EEPROM code runs in SRAM or dual-bank Flash.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In some STM32/NXP microcontrollers, why can `CCM RAM` (Core Coupled Memory) NOT be used as a source or destination buffer for general DMA controllers?",
+    "options": [
+      "CCM RAM is only 16 bytes large",
+      "CCM RAM is read-only memory",
+      "CCM RAM is wired exclusively to the CPU core's D-bus/I-bus (not onto the AHB bus matrix), so DMA masters have no physical bus path to access it",
+      "CCM RAM loses power whenever interrupts are enabled"
+    ],
+    "correctIndex": 2,
+    "explanation": "Putting RTOS stacks or hot lookup tables in CCM gives zero-wait CPU access free of DMA contention, whereas placing a DMA descriptor/buffer in CCM fails with a DMA Transfer Error because DMA cannot reach CCM.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "What is `Memory Remapping / Boot Aliasing` at address `0x0000_0000` in microcontrollers like STM32?",
+    "options": [
+      "It swaps endianness at runtime",
+      "It mirrors external SD cards onto `0x0000_0000`",
+      "Address `0x0000_0000` is permanently mapped to UART1",
+      "The ARM core always fetches initial MSP (`0x0000_0000`) and Reset_Handler (`0x0000_0004`) at reset; BOOT pins/option bytes alias either Main Flash (`0x0800_0000`), System ROM Bootloader, or SRAM (`0x2000_0000`) to `0x0000_0000`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Aliasing `0x0800_0000` or System Boot ROM to `0x0000_0000` lets the core boot identically from `0x0000_0000` while allowing jump to factory ROM recovery or SRAM debugging via `BOOT0`/`SYSCFG`.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a `linker script`, why might you explicitly create a `.ramfunc` section (`__attribute__((section(\".ramfunc\")))`)?",
+    "options": [
+      "To place time-critical routines (e.g., Flash IAP erase/program functions, ultra-low-latency ISRs, or XIP QSPI reconfiguration code) in Flash LMA and copy them into SRAM VMA at startup for execution from RAM",
+      "To prevent the debugger from placing breakpoints",
+      "To convert C functions into Python bytecode",
+      "To store const strings that should never be read"
+    ],
+    "correctIndex": 0,
+    "explanation": "Code that reconfigures external QSPI Flash or erases internal single-bank Flash cannot fetch instructions from that Flash while it is busy/reconfiguring, so it must execute out of SRAM via `.ramfunc`.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "What is `DMA Priority Arbitration` when four DMA channels simultaneously request transfers on one DMA controller?",
+    "options": [
+      "The lowest-priority channel preempts the highest-priority channel",
+      "The DMA arbiter grants the bus beat-by-beat using programmable priority levels (`Very High` -> `Low`), breaking ties by channel number (e.g., Channel 0 beats Channel 1)",
+      "All four transfers execute simultaneously on a single AHB master port",
+      "The CPU halts permanently until all 4 channels finish"
+    ],
+    "correctIndex": 1,
+    "explanation": "A single DMA engine shares one master port onto the bus matrix; assigning high-rate/no-FIFO streams (like SPI/ADC/I2S) higher DMA priority than slow UART/mem-to-mem copies prevents peripheral overrun.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a microcontroller with `ECC` (Error-Correcting Code) on internal Flash or SRAM, how does single-error correction, double-error detection (`SECDED`) protect reliability?",
+    "options": [
+      "It copies all RAM to an external SD card automatically",
+      "It disables caching permanently",
+      "Hardware appends ECC syndrome bits per 64-bit/32-bit word, transparently correcting any 1-bit flip in hardware and raising a BusFault/NMI on uncorrectable 2-bit errors (or erased-Flash reads if ECC mismatches)",
+      "It stops the CPU on every single bit flip"
+    ],
+    "correctIndex": 2,
+    "explanation": "SECDED guards automotive/industrial MCUs against alpha-particle SEUs and aged Flash charge loss; note that reading partially programmed or blank Flash words with invalid ECC can trigger unexpected ECC faults.",
+    "difficulty": "Hard",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "Why can setting a `DMA Memory-to-Memory` transfer at `Very High` priority with long `16-beat bursts` starve real-time CPU interrupt handling or high-speed peripheral DMA?",
+    "options": [
+      "Because mem-to-mem DMA disables NVIC interrupts",
+      "Because DMA uses the CPU's general-purpose registers R0-R7",
+      "Because mem-to-mem DMA runs only inside HardFault",
+      "Because an unthrottled mem-to-mem DMA runs continuously without waiting for peripheral DRQ pacing, saturating the AHB/AXI bus and locking out lower-priority masters until its burst/count completes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Peripheral-paced DMA yields the bus between sample requests, whereas mem-to-mem DMA requests back-to-back continuously; giving it lower priority or smaller bursts preserves real-time bus bandwidth.",
+    "difficulty": "Hard",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "On an ARM Cortex-M7 with 32-byte `D-Cache` cache lines, what alignment and size rule MUST a DMA RX buffer satisfy if you plan to call `SCB_InvalidateDCache_by_Addr()` safely?",
+    "options": [
+      "Both the buffer start address AND buffer byte length must be multiples of the 32-byte cache line size; otherwise invalidating the partial edge line discards adjacent CPU variables sharing that same 32-byte cache line",
+      "The buffer must reside in Flash memory",
+      "No alignment is needed; 1-byte buffers are safe",
+      "The buffer must be aligned to 4 KB boundaries only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cache invalidation operates on whole 32-byte lines; if a dirty local variable or struct sits in the same 32-byte line alongside an unaligned DMA buffer, invalidating wipes out the CPU's recent write to that neighbor.",
+    "difficulty": "Hard",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "What is `XIP` (Execute-In-Place) on external QSPI/OSPI Flash, and what happens if an ISR fires while software briefly switches the QSPI controller out of memory-mapped mode to erase/write a settings sector?",
+    "options": [
+      "The QSPI chip handles two commands concurrently on one CS# pin",
+      "Fetching any instruction or vector from `0x9000_0000` (QSPI XIP range) while QSPI is in indirect command mode causes a BusFault or corrupted fetch unless interrupts are disabled or all active code/vectors reside in internal SRAM/Flash",
+      "XIP works only for data arrays, not instructions",
+      "The CPU seamlessly runs XIP code during QSPI command mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "External NOR Flash cannot respond to random XIP reads while its state machine is busy erasing/programming; any ISR or code touching external Flash during that window must run entirely from internal memory.",
+    "difficulty": "Hard",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a `2D DMA / MDMA` (or `DMA2D` Chrom-ART) engine used in embedded displays, what does `output offset / stride` allow?",
+    "options": [
+      "Rotating the physical LCD glass by 90 degrees",
+      "Compressing JPEG images inside the SPI peripheral",
+      "Transferring rectangular sub-regions (dirty rectangles or glyphs) directly into a larger framebuffer by automatically skipping `(framebuffer_width - rect_width)` pixels at the end of every row",
+      "Doubling display refresh rate without changing pixel clock"
+    ],
+    "correctIndex": 2,
+    "explanation": "Standard 1D DMA only copies contiguous linear memory; 2D stride support copies/blends rectangular UI tiles directly into non-contiguous framebuffer scanlines in a single hardware command.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "In a linker script, what does `KEEP(*(.isr_vector))` prevent when compiling with `-ffunction-sections -fdata-sections` and linking with `--gc-sections`?",
+    "options": [
+      "It locks SRAM against DMA writes",
+      "It prevents the compiler from optimizing `for` loops",
+      "It keeps all unused library functions in Flash for debugging",
+      "It prevents the linker from garbage-collecting (stripping) the interrupt vector table even though no C function explicitly calls or references `.isr_vector` directly"
+    ],
+    "correctIndex": 3,
+    "explanation": "With `--gc-sections`, the linker discards any section unreachable from the entry symbol `Reset_Handler`; since hardware reads `.isr_vector` indirectly, `KEEP()` prevents the entire vector table from being stripped.",
+    "difficulty": "Hard",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "What is `EEPROM emulation` in MCU internal Flash, and why does a naive single-page erase-and-write approach fail in power-loss-prone systems?",
+    "options": [
+      "If power fails right after erasing the single Flash page before rewriting the updated record, ALL stored calibration/config data is lost; dual-page ping-pong appending with sequence/status headers ensures atomic power-fail recovery",
+      "Erasing Flash permanently destroys the MCU after 10 cycles",
+      "Single-page EEPROM emulation only works at 1.2 V",
+      "Internal Flash cannot store integers smaller than 32 bits"
+    ],
+    "correctIndex": 0,
+    "explanation": "Powering off mid-erase wipes a single sector; robust Flash EEPROM emulation appends versioned `(key, value, CRC)` records across two alternating pages and only erases the old page after the new page is committed.",
+    "difficulty": "Hard",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "Why do linker scripts sometimes define a `NOINIT` (`.noinit`) SRAM section excluded from startup `.bss` zero-initialization?",
+    "options": [
+      "To speed up Flash execution by 50%",
+      "To store crash/HardFault post-mortem breadcrumbs, reset counters, or bootloader handoff flags that must survive a software/watchdog warm reset intact in SRAM",
+      "To map peripherals into Flash space",
+      "To bypass MPU read permissions"
+    ],
+    "correctIndex": 1,
+    "explanation": "SRAM contents typically survive a soft or watchdog reset as long as VDD stays valid; putting crash diagnostics in `.noinit` keeps startup code from wiping the evidence before `main()` logs it.",
+    "difficulty": "Medium",
+    "topic": "DMA & Memory Map"
+  },
+  {
+    "questionText": "For a 12-bit Successive Approximation Register (`SAR`) ADC with reference voltage `V_REF = 3.300 V`, what is the ideal 1 LSB voltage step size?",
+    "options": [
+      "~0.20 mV",
+      "~8.06 mV",
+      "~0.806 mV (`3.300 V / 4096`)",
+      "~3.30 mV"
+    ],
+    "correctIndex": 2,
+    "explanation": "A 12-bit ADC has `2^12 = 4096` quantization levels, so `1 LSB = 3.300 V / 4096 = 0.8057 mV` (approximately `0.806 mV`).",
+    "difficulty": "Easy",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "According to the Nyquist-Shannon sampling theorem, what minimum sampling rate `f_s` is theoretically required to capture a signal bandlimited to `f_max` without aliasing?",
+    "options": [
+      "f_s = f_max",
+      "f_s > 100 * f_max",
+      "f_s >= f_max / 2",
+      "f_s > 2 * f_max"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sampling strictly faster than twice the highest signal frequency (`f_s > 2 * f_max`) prevents high-frequency components from folding back (aliasing) into the baseband.",
+    "difficulty": "Easy",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "What is the role of an analog `anti-aliasing low-pass filter` placed before an MCU ADC input?",
+    "options": [
+      "To attenuate frequencies above `f_s / 2` BEFORE sampling occurs, because once aliased into digital samples, out-of-band noise cannot be separated by digital filtering",
+      "To amplify 60 Hz mains hum",
+      "To convert a 12-bit ADC into a 24-bit ADC",
+      "To isolate the ADC ground from the MCU VSS pin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Any signal or noise above the Nyquist frequency `f_s / 2` aliases down to indistinguishable baseband frequencies during sampling; only an analog filter ahead of the sampler can stop it.",
+    "difficulty": "Easy",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "In a `SAR ADC`, what happens during the `sampling (acquisition) phase` vs. the `conversion phase`?",
+    "options": [
+      "The sampling capacitor discharges to ground before conversion",
+      "During sampling, the internal sampling capacitor `C_SH` charges to the input pin voltage through the analog mux; then the switch opens and the SAR binary-searches bit-by-bit from MSB to LSB using a capacitive DAC and comparator",
+      "During sampling, the ADC writes PWM pulses to the pin",
+      "SAR ADCs convert all 12 bits simultaneously with 4095 comparators"
+    ],
+    "correctIndex": 1,
+    "explanation": "A SAR ADC closes the sample-and-hold switch for `t_sample` to charge `C_SH`, then isolates `C_SH` and performs `N` successive binary comparisons (`N` clock cycles for an N-bit result).",
+    "difficulty": "Easy",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "In PWM generation (`f_PWM = f_timer / (ARR + 1)`), what determines the `duty cycle` and `resolution`?",
+    "options": [
+      "Higher PWM frequency ALWAYS increases PWM bit resolution at a fixed timer clock",
+      "ARR controls duty cycle while CCR controls frequency",
+      "Duty cycle = `CCR / (ARR + 1)` (approx), and resolution in bits is `log2(ARR + 1)`",
+      "Duty cycle depends solely on the CPU crystal voltage"
+    ],
+    "correctIndex": 2,
+    "explanation": "With a fixed timer tick frequency, `ARR` sets both period and number of steps (`ARR + 1`), trading off PWM frequency against bit resolution (`f_timer = f_PWM * 2^bits`).",
+    "difficulty": "Easy",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "How can a microcontroller `PWM output` be converted into a low-cost `analog DC voltage` (PWM DAC)?",
+    "options": [
+      "By connecting the PWM pin directly to a crystal oscillator",
+      "By toggling the GPIO open-drain pull-up every 10 seconds",
+      "By feeding the PWM into an I2C pull-up resistor",
+      "By passing the PWM square wave through an external RC (or active) low-pass filter whose cutoff frequency is well below the PWM frequency, extracting the average DC value `V_DD * Duty`"
+    ],
+    "correctIndex": 3,
+    "explanation": "A low-pass filter attenuates the PWM switching fundamental and harmonics while passing its DC average (`Duty * V_high`), creating an adjustable analog output without a dedicated DAC peripheral.",
+    "difficulty": "Easy",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "What is the key architectural trade-off between a `SAR ADC` and a `Sigma-Delta (Delta-Sigma) ADC`?",
+    "options": [
+      "SAR offers fast latency and easy multi-channel muxing at 10-16 bits (100 kSPS-5 MSPS), whereas Sigma-Delta uses oversampling and noise shaping to reach 16-24 bits with steep digital filtering at lower effective bandwidths and higher group delay",
+      "Sigma-Delta ADCs cannot measure DC voltages",
+      "Sigma-Delta ADCs have 1-cycle latency and zero digital filtering",
+      "SAR ADCs achieve 24-bit resolution without calibration"
+    ],
+    "correctIndex": 0,
+    "explanation": "SAR ADCs excel at multiplexed control loops and fast snapshots; Sigma-Delta ADCs excel at slow, ultra-high-resolution precision measurements like load cells, thermocouples, and audio.",
+    "difficulty": "Easy",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "Why do microcontroller datasheets specify a maximum external `source impedance R_AIN` (or require increasing ADC `sample time`) when measuring a high-impedance sensor like a 100 kohm resistor divider?",
+    "options": [
+      "Because the SAR comparator requires 10 mA DC current from the sensor",
+      "Because high source impedance creates a long `RC` time constant `(R_AIN + R_switch) * C_SH`; if the ADC sample window is too short, `C_SH` fails to settle within 0.5 LSB, causing large gain/cross-talk errors",
+      "Because R_AIN changes the timer prescaler",
+      "Because high source impedance burns out the internal V_REF"
+    ],
+    "correctIndex": 1,
+    "explanation": "During `t_sample`, `C_SH` (~5-15 pF) must settle to within `0.5 LSB` (`ln(2^(N+1)) ~ 9` RC time constants for 12-bit); high-Z dividers need longer `SMP` cycles, an op-amp buffer, or an external `C_ext >> C_SH` charge reservoir.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "What is the purpose of `dead-time insertion` in complementary `half-bridge / 3-phase motor` PWM outputs (`TIMx_CHy` and `TIMx_CHyN`)?",
+    "options": [
+      "To reduce the motor RPM to zero permanently",
+      "To eliminate the need for MOSFET gate drivers",
+      "To insert a brief blanking gap where BOTH high-side and low-side MOSFETs are OFF between switching transitions, preventing catastrophic `shoot-through` VDD-to-GND short circuits due to finite gate turn-off delays",
+      "To increase PWM switching losses intentionally"
+    ],
+    "correctIndex": 2,
+    "explanation": "Power MOSFETs/IGBTs take tens to hundreds of nanoseconds to turn off; without hardware dead-time (`BDTR.DTG`), the incoming transistor turns on before the outgoing one turns off, shorting the DC bus.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "Why is `center-aligned (up-down) PWM` preferred over `edge-aligned PWM` in 3-phase motor control (`FOC`) and synchronized current sensing?",
+    "options": [
+      "Center-aligned PWM requires no dead-time",
+      "Center-aligned PWM doubles the timer's maximum clock frequency",
+      "Edge-aligned PWM cannot generate 50% duty cycle",
+      "Symmetric pulses cut ripple/harmonic EMI and ensure ALL active phase pulses stay centered around the timer peak/zero points, allowing the ADC to sample phase currents cleanly right at the midpoint (`CNT == 0` or `ARR`) away from switching transients"
+    ],
+    "correctIndex": 3,
+    "explanation": "In center-aligned mode, all three phase switching edges occur away from the valley/peak center (`TRGO` trigger), giving a noise-free window to trigger the ADC right when low-side shunts carry steady current.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "What is the hardware `Break (BKIN)` input on an advanced motor-control PWM timer (`TIM1`/`TIM8`)?",
+    "options": [
+      "An asynchronous fail-safe hardware pin (driven by overcurrent/overvoltage comparators) that forces all complementary PWM outputs into a safe disabled/idle state within nanoseconds—even if the CPU is stalled or crashed",
+      "A pin that pauses the SysTick timer during sleep",
+      "An input that switches the timer into UART mode",
+      "A software breakpoint for GDB debugging"
+    ],
+    "correctIndex": 0,
+    "explanation": "Waiting for an ISR to react to an overcurrent short can fry power MOSFETs in microseconds; the hardware `BKIN` path immediately disables PWM gates asynchronously in hardware.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "How does `oversampling and decimation` (e.g., summing 16x 12-bit samples and right-shifting by 2) increase the Effective Number of Bits (`ENOB`) by +2 bits (to 14 bits)?",
+    "options": [
+      "Shifting a static constant noiseless reading right by 2 adds 2 real bits of accuracy",
+      "Summing N = 4^k samples containing ~1 LSB of uncorrelated white noise reduces quantization/random noise RMS by `2^k` relative to signal, gaining `k` extra bits of resolution (`ENOB + 0.5*log2(OSR)`)",
+      "Oversampling removes all integral nonlinearity (INL) and offset errors automatically",
+      "It forces the SAR comparator to double its reference voltage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Oversampling by `4^k` improves SNR by `6*k dB` (`k` extra bits) ONLY if small uncorrelated noise (at least ~0.5-1 LSB dither) toggles adjacent codes across the samples so averaging interpolates between steps.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "What is the difference between `INL` (Integral Nonlinearity) and `DNL` (Differential Nonlinearity) in an ADC or DAC datasheet?",
+    "options": [
+      "Zero INL means zero offset error",
+      "INL is measured in Hertz while DNL is measured in Ohms",
+      "DNL measures how much each individual step width deviates from an ideal 1 LSB (with `DNL <= -1 LSB` meaning missing codes), whereas INL measures maximum cumulative deviation of the transfer curve from a straight line",
+      "DNL only applies to DACs and INL only applies to ADCs"
+    ],
+    "correctIndex": 2,
+    "explanation": "DNL characterizes step-to-step uniformity (catching missing codes/non-monotonicity), whereas INL captures overall bow/S-curve distortion across full scale.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "Why do MCU ADC readings sometimes jump wildly when multiple high-current digital GPIOs or internal peripherals switch simultaneously with a noisy `V_DD` / `V_SSA`?",
+    "options": [
+      "SAR ADCs invert polarity when current exceeds 10 mA",
+      "Digital pins borrow capacitance from Flash memory",
+      "ADC digital registers reset when GPIOs toggle",
+      "Most general MCUs tie `V_REF+` internally to `V_DDA` (or `V_DD`), so switching droop/ripple on the supply directly shifts the ADC reference and injects ground-bounce noise unless `V_DDA`/`V_REF+` is LC/RC filtered and properly decoupled"
+    ],
+    "correctIndex": 3,
+    "explanation": "ADC output equals `round((V_in / V_REF+) * 2^N)`; any noise on `V_REF+` directly modulates the conversion result, making dedicated `V_DDA` decoupling, clean analog ground routing, and quiet sampling windows vital.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "In an MCU with an internal `1.20 V Bandgap Reference` (`V_REFINT`) calibrated at the factory, how can firmware accurately measure `V_DDA` (battery voltage) WITHOUT an external precision reference IC?",
+    "options": [
+      "Measure the known internal `V_REFINT` ADC channel against `V_DDA`: `V_DDA = V_REFINT_CAL_VOLTAGE * (ADC_FULL_SCALE / ADC_VREFINT_RAW)`",
+      "Divide the CPU clock frequency by the temperature sensor count",
+      "Short V_REF+ to GND through a GPIO",
+      "Read the UART baud rate register"
+    ],
+    "correctIndex": 0,
+    "explanation": "Since `V_REFINT` stays stable (~1.2 V) while `V_DDA` varies with battery discharge, sampling `V_REFINT` reveals `V_DDA` directly (`V_DDA = 3.3V * VREFINT_CAL / VREFINT_DATA`), calibrating all other channels too.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "In a DAC output stage, what is the purpose of enabling the DAC's internal `output buffer` vs. bypassing it, and what is the trade-off?",
+    "options": [
+      "Bypassing the buffer disables DMA triggers",
+      "The buffer provides low output impedance to drive resistive/capacitive loads without voltage sag, but adds small offset/rail headroom limits (cannot swing fully to 0 V or V_DDA, losing ~50-200 mV near rails)",
+      "Bypassing the buffer increases output drive current to 100 mA",
+      "The buffer converts the DAC into a 1-bit comparator"
+    ],
+    "correctIndex": 1,
+    "explanation": "An unbuffered R-2R/string DAC has high output impedance (several kohms) so any load sags it, whereas enabling the internal op-amp buffer drives loads cleanly at the expense of slight output rail saturation near GND and V_DDA.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "What causes `channel-to-channel crosstalk` (ghosting) when scanning multiple ADC channels rapidly (e.g., Channel 0 at 3.3 V followed immediately by floating/high-Z Channel 1)?",
+    "options": [
+      "The analog multiplexer shorts all channels permanently",
+      "DMA increments the ADC channel register backward",
+      "Residual charge left on the shared internal sampling capacitor `C_SH` from Channel 0 cannot fully bleed/settle through Channel 1's high source impedance during a short `t_sample`, pulling Channel 1's reading toward Channel 0",
+      "Channel 0 writes directly into Channel 1's DMA slot"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because all muxed channels share one `C_SH` capacitor, switching from a 3.3 V channel to a high-impedance 0 V channel leaks previous charge unless `t_sample` is lengthened, input is buffered, or a dummy GND/sample precedes it.",
+    "difficulty": "Hard",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "What is `Timer-triggered ADC conversion` (`TRGO -> ADC EXTTRIG`) + `DMA`, and why is it superior to calling `HAL_ADC_Start()` inside a software `SysTick` loop for DSP/FFT?",
+    "options": [
+      "Software loops have lower jitter than hardware timer triggers",
+      "Timer triggers bypass the SAR comparator",
+      "DMA doubles the ADC bit resolution automatically",
+      "Hardware timer `TRGO` triggers each ADC sample with sub-nanosecond determinism and zero software ISR jitter, while DMA moves samples straight to RAM—eliminating phase noise/spectral smearing in FFT or control loops"
+    ],
+    "correctIndex": 3,
+    "explanation": "Interrupt latency and RTOS preemption cause sampling-interval jitter (`delta_t`) that injects severe phase noise into FFT spectra and derivative terms (`d/dt`); hardware `TRGO -> ADC -> DMA` removes CPU jitter completely.",
+    "difficulty": "Hard",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "In high-resolution digital power / motor control, how does `High-Resolution Timer (HRTIM)` or `dithered PWM` overcome the timer-clock resolution limit (e.g., getting 14-bit PWM precision at 200 kHz from a 100 MHz timer)?",
+    "options": [
+      "HRTIM uses DLL-calibrated picosecond delay lines to subdivide one clock period into ~180 ps steps, while dithered PWM modulates CCR +/-1 LSB across consecutive cycles to achieve fractional average resolution",
+      "By connecting the timer to an external 32.768 kHz crystal",
+      "By slowing the switching frequency down to 6 kHz",
+      "By disabling dead-time"
+    ],
+    "correctIndex": 0,
+    "explanation": "At 200 kHz with a 100 MHz clock, integer `ARR = 500` (~9 bits) causes limit-cycling in power converters; delay-line HRTIM (~ps steps) or cycle-by-cycle sigma-delta dithering restores fine effective duty resolution.",
+    "difficulty": "Hard",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "In a `3-phase inverter` using `injected` vs. `regular` ADC channels, why do motor-control MCUs provide a high-priority `Injected ADC group`?",
+    "options": [
+      "To bypass the internal sample-and-hold capacitor",
+      "To allow an immediate hardware PWM trigger to preempt an ongoing background `regular` ADC scan (temperature/potentiometer/bus V), convert critical phase currents within microseconds, and automatically resume the background scan afterward",
+      "To convert PWM back into UART frames",
+      "To inject AC noise into the ADC pin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Background slow measurements via DMA must never delay time-critical phase-current sampling aligned to the PWM midpoint; injected channels act like an interrupt at the ADC hardware level.",
+    "difficulty": "Hard",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "What is `Sinc^3` digital filtering inside an isolated/Sigma-Delta modulator interface (`DFSDM` / `SDADC`), and how does its notch frequency reject 50/60 Hz or PWM switching noise?",
+    "options": [
+      "It amplifies 50/60 Hz hum by 20 dB",
+      "It is an analog RC filter outside the chip",
+      "A `Sinc^3` filter has deep spectral zeros (notches) at integer multiples of `f_data = f_mod / OSR`, allowing tuning OSR to place exact nulls right on the PWM switching frequency or 50/60 Hz mains ripple",
+      "It uses a SAR comparator instead of a bitstream"
+    ],
+    "correctIndex": 2,
+    "explanation": "Matching the `DFSDM` decimation output rate to the PWM frequency (or 50/60 Hz) places deep `Sinc^3` attenuation nulls directly on switching ripple without complex analog filters.",
+    "difficulty": "Hard",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "When measuring a `0-24 V` industrial sensor into a `3.3 V` MCU ADC using a resistor divider (`R1` top, `R2` bottom), what failure mode should a clamping Schottky diode or series resistor protect against if the sensor cable shorts to 24 V or `V_DD` is powered off?",
+    "options": [
+      "A clamping diode doubles the ADC input impedance",
+      "Resistor dividers only work with AC voltages",
+      "The ADC reads negative numbers without a clamping diode",
+      "Excessive fault current injecting into the MCU's internal ESD clamp diode to `V_DD` can back-power `V_DD` above 3.6 V or latch up/destroy the ADC mux and chip"
+    ],
+    "correctIndex": 3,
+    "explanation": "If a voltage divider feeds > `V_DD + 0.3 V` when unpowered or during a 24 V surge, internal ESD diodes conduct into the `V_DD` rail (commonly capped at ~5 mA injection); limiting current with series R and external Schottky/TVS clamps protects the MCU.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "Why is an `External Hardware Watchdog` or an `Independent Watchdog (IWDG)` clocked by its own dedicated low-speed RC oscillator (`LSI`) instead of the main PLL clock?",
+    "options": [
+      "If the main HSE crystal fails, the PLL loses lock, or software accidentally misconfigures `RCC` clocks, an IWDG on an isolated `LSI` clock keeps counting and still resets the stalled MCU",
+      "Because PLL clocks cannot drive down-counters",
+      "To allow the debugger to disable it with a single breakpoint",
+      "Because LSI is faster than the 200 MHz PLL"
+    ],
+    "correctIndex": 0,
+    "explanation": "True fault-tolerant watchdogs must be clock-independent from the system they supervise so even a catastrophic main-clock halt triggers a safe hardware recovery reset.",
+    "difficulty": "Easy",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What is the key difference between an `Independent Watchdog (IWDG)` and a `Window Watchdog (WWDG)`?",
+    "options": [
+      "WWDG works only in Deep Sleep mode",
+      "IWDG allows feeding anytime before timeout `T_max`, whereas WWDG requires feeding ONLY within a bounded time window (`T_min < t < T_max`)—catching runaway code stuck in a tight loop that blindly keeps kicking the watchdog too fast",
+      "IWDG triggers a SoftFault while WWDG only toggles a GPIO",
+      "WWDG cannot trigger a system reset"
+    ],
+    "correctIndex": 1,
+    "explanation": "If firmware gets trapped in an infinite loop containing a watchdog refresh, a standard IWDG never expires; a WWDG triggers an immediate reset if refreshed too early (before the window opens) OR too late.",
+    "difficulty": "Easy",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "How does `SWD` (Serial Wire Debug) on ARM Cortex-M differ from classic 4/5-pin `JTAG`?",
+    "options": [
+      "JTAG is 2-wire while SWD is 8-wire parallel",
+      "SWD cannot set hardware breakpoints",
+      "SWD uses only 2 pins (`SWDIO` bidirectional data + `SWCLK` clock, plus optional `SWO` trace) instead of 4-5 JTAG pins while providing full CoreSight halt/step/memory/breakpoint access",
+      "SWD only works for programming external EEPROMs"
+    ],
+    "correctIndex": 2,
+    "explanation": "SWD replaces JTAG's TDI/TDO/TMS/TCK with a 2-pin packet protocol (`SWCLK` + `SWDIO`), saving scarce package pins on compact MCUs while keeping full ARM CoreSight debug capability.",
+    "difficulty": "Easy",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What is the critical difference between a `Hardware Breakpoint` (FPB) and a `Software Breakpoint` (`BKPT` instruction) on an embedded MCU?",
+    "options": [
+      "Hardware breakpoints require removing the MCU from the PCB",
+      "Software breakpoints never halt the CPU",
+      "Software breakpoints work in OTP ROM while hardware breakpoints only work in RAM",
+      "Hardware breakpoints use dedicated comparator registers in the Flash Patch and Breakpoint unit (limited to ~4-8 breakpoints, works in read-only Flash/ROM), whereas software breakpoints overwrite RAM opcodes with `BKPT` (unlimited count, works only in writable RAM)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because internal Flash cannot be patched per-byte instantaneously on every step without erasing sectors, Cortex-M uses FPB hardware address comparators (~6-8 slots) for Flash debugging and `BKPT` patching in RAM.",
+    "difficulty": "Easy",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What is a `Watchpoint` (`DWT` data comparator) used for when hunting an elusive memory corruption bug in embedded C?",
+    "options": [
+      "To halt the CPU (or emit trace) the exact cycle a specific SRAM address is written or read—catching wild pointer/DMA/buffer-overflow corruptions in the act",
+      "To measure Flash erase time",
+      "To refresh the watchdog timer automatically",
+      "To replace `printf` over UART"
+    ],
+    "correctIndex": 0,
+    "explanation": "Setting a hardware DWT data watchpoint on a corrupted global variable or stack canary address stops execution right on the offending `STR` instruction (pointing straight to the guilty code).",
+    "difficulty": "Easy",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What is `Brownout Reset (BOR / BOD)` in a microcontroller, and why is it essential even if there is an external power switch?",
+    "options": [
+      "BOR is only for reducing UART baud error",
+      "BOR holds the CPU cleanly in reset whenever `V_DD` falls below a safe operating threshold (e.g., during slow battery sag or power-off ramp), preventing the CPU from executing corrupted instructions or accidentally scrambling Flash/EEPROM at undervoltage",
+      "BOR increases `V_DD` from 1.8 V to 5.0 V",
+      "BOR disables all GPIOs permanently after 1000 hours"
+    ],
+    "correctIndex": 1,
+    "explanation": "At marginal voltage (`< V_DD_min`), Flash reads and CPU ALU logic fail unpredictably before total power loss; hardware BOR asserts reset cleanly until supply rises safely past hysteresis.",
+    "difficulty": "Easy",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "Why is calling blocking `printf()` directly over a `115200` baud UART inside a real-time ISR or motor-control loop a classic debugging trap (`Heisenbug`)?",
+    "options": [
+      "UART TX pins cannot transmit ASCII strings inside interrupts",
+      "`printf()` erases `.rodata` format strings after printing",
+      "Printing 50 bytes at 115200 baud blocks execution for ~4.3 milliseconds—completely altering interrupt timing, masking race conditions, or causing buffer overruns and watchdog resets",
+      "`printf()` automatically disables the FPU"
+    ],
+    "correctIndex": 2,
+    "explanation": "Slow UART polling during debug injects millisecond-scale perturbations that change race outcomes (`Heisenbugs`); non-blocking `SWO ITM`, `SEGGER RTT` ring buffers, or GPIO toggle probes preserve real-time timing.",
+    "difficulty": "Easy",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "How does `SEGGER RTT` (Real-Time Transfer) or `ARM ITM` (`SWO`) output debug logs dramatically faster than UART `printf()`?",
+    "options": [
+      "RTT compresses logs into MP3 audio",
+      "ITM uses the external SPI Flash as a serial cable",
+      "Both require halting the CPU on every character",
+      "RTT writes bytes directly into a lock-free SRAM ring buffer read over SWD asynchronously by the debug probe in microseconds (no UART baud delay), while ITM shifts trace bytes over the dedicated high-speed `SWO` pin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Writing to an SRAM ring buffer (`RTT`) or single-cycle `ITM->PORT[0]` register takes nanoseconds/microseconds instead of milliseconds, allowing telemetry logging even inside real-time ISRs.",
+    "difficulty": "Easy",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What is the primary function of an `ADC Analog Watchdog` hardware comparator inside a microcontroller?",
+    "options": [
+      "To monitor ADC conversion results in hardware against programmable high/low thresholds and fire an immediate interrupt/timer-break when a voltage goes out of bounds without CPU polling",
+      "To discharge the sampling capacitor between scans",
+      "To reboot the MCU whenever UART receives invalid parity",
+      "To increase PWM switching frequency when battery voltage drops"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hardware analog watchdogs compare every DMA-streamed ADC conversion against `HTR`/`LTR` limits automatically, instantly flagging over-temperature, under-voltage, or over-current faults at zero CPU overhead.",
+    "difficulty": "Easy",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "In PWM dimming of an LED or DC motor speed control, why is a PWM frequency above ~20 kHz often selected over 500 Hz?",
+    "options": [
+      "Microcontroller timers only support frequencies above 20 kHz",
+      "Frequencies above ~20 kHz sit above human hearing (eliminating audible coil/ceramic-capacitor whine) and prevent visible flicker on cameras or fast eye motion",
+      "Lower frequencies consume infinite current",
+      "500 Hz PWM destroys silicon MOSFETs thermally"
+    ],
+    "correctIndex": 1,
+    "explanation": "Magnetostriction in inductors and piezoelectric ceramic caps creates annoying audible whine in the 1-15 kHz range; pushing PWM past ~20 kHz moves switching noise into the ultrasonic band.",
+    "difficulty": "Easy",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "What is `differential ADC sampling` (`AIN+` minus `AIN-`) vs. `single-ended ADC sampling` (`AIN` referenced to `V_SSA`), and when is differential mode critical?",
+    "options": [
+      "Differential mode doubles the clock speed of the SPI bus",
+      "Single-ended mode requires two external crystals",
+      "Differential sampling measures the voltage difference between two balanced input pins, rejecting common-mode ground bounce and induced EMI noise across long sensor leads or low-side current shunts",
+      "Differential mode only measures AC voltages above 100 V"
+    ],
+    "correctIndex": 2,
+    "explanation": "By subtracting `AIN-` from `AIN+` right at the input stage, common-mode shifts on noisy motor grounds or twisted-pair sensor wires cancel out before quantization.",
+    "difficulty": "Medium",
+    "topic": "ADC/DAC & PWM"
+  },
+  {
+    "questionText": "In an RTOS system with 5 concurrent tasks, why is calling `IWDG_Refresh()` directly inside a `100 ms` hardware timer ISR considered an anti-pattern?",
+    "options": [
+      "Refreshing inside an ISR doubles power consumption",
+      "Watchdog registers cannot be written from ISRs",
+      "Timer ISRs reset the IWDG counter to zero automatically",
+      "If a high-priority task deadlocks or starves lower-priority tasks, the timer ISR STILL runs and blindly keeps feeding the watchdog, hiding the system hang completely"
+    ],
+    "correctIndex": 3,
+    "explanation": "A watchdog should confirm ALL critical software tasks are making forward progress; best practice uses a supervisor check-in bitmap where the watchdog is kicked only when every monitored task has checked in.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "How does a `post-mortem HardFault handler` on ARM Cortex-M determine the exact PC address of the instruction that caused a crash?",
+    "options": [
+      "It inspects `LR` (`EXC_RETURN` bit 2) in assembly to pick either `MSP` or `PSP`, passes that stack frame pointer to a C handler, and reads `stacked_pc` at offset `+24` (`frame[6]`) along with `CFSR`/`BFAR`/`MMFAR`",
+      "It resets the MCU and reads address `0x0000_0000`",
+      "It inspects the IWDG prescaler register",
+      "It reads the UART receive buffer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hardware automatically pushes `R0, R1, R2, R3, R12, LR, PC, xPSR` onto the active stack (`MSP` or `PSP`) before entering `HardFault_Handler`; decoding `frame[6]` (`PC`) and `CFSR` pinpoints the exact fault instruction and address.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "On ARM Cortex-M, what do `CFSR` sub-registers (`MMFSR`, `BFSR`, `UFSR`) and `BFARVALID` reveal during fault debugging?",
+    "options": [
+      "Exact timer duty cycles",
+      "`UFSR` identifies divide-by-zero, undefined instruction, or unaligned usage faults; `BFSR` flags imprecise/precise bus faults and `BFARVALID=1` indicates `BFAR` holds the exact offending memory address",
+      "Which GPIO pin was toggled last",
+      "Total Flash erase cycle count"
+    ],
+    "correctIndex": 1,
+    "explanation": "Checking `SCB->CFSR` (`UFSR`/`BFSR`/`MMFSR`) immediately distinguishes a null/bad peripheral bus read (`PRECISEERR` + `BFAR`), stack corruption, or divide-by-zero (`DIVBYZERO`).",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What is the difference between a `Precise BusFault` and an `Imprecise BusFault` (`BFSR.IMPRECISERR`) on Cortex-M?",
+    "options": [
+      "There is no difference between them",
+      "Imprecise BusFault only happens when the JTAG cable is unplugged",
+      "Precise BusFault occurs on reads/immediate faults where `stacked_pc` points right at the culprit instruction, whereas Imprecise BusFault comes from a delayed asynchronous write-buffer store so `stacked_pc` points several instructions later",
+      "Precise BusFault disables the watchdog automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because store buffers let the CPU retire instructions ahead of slow bus writes, a bad write faults asynchronously (`IMPRECISERR`); temporarily setting `SCnSCB->ACTLR |= DISDEFWBUF` turns writes synchronous so `PC` pinpoints the exact line.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What is the purpose of checking the `Reset Cause Flags` (`RCC->CSR` / `RSTSR`) at boot (POR, BOR, IWDG, WWDG, SFT, PIN)?",
+    "options": [
+      "To erase `.bss` faster",
+      "To calibrate the internal ADC bandgap",
+      "To adjust the CPU crystal frequency",
+      "To identify in telemetry/field logs whether a device booted cleanly from power-on or recovered from a software hang (IWDG/WWDG), brownout sag (BOR), or HardFault reset, and conditionally enter safe/recovery mode"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reading (and then clearing via `RMVF`) hardware reset flags lets firmware distinguish normal power-up from field watchdog loops or power-supply brownouts and trigger safe fallbacks or crash dumps.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "When debugging motor-control or power-converter firmware with a hardware breakpoint (`CoreSight`), why can halting the CPU suddenly destroy power MOSFETs unless `DBGMCU` peripheral freeze bits are enabled?",
+    "options": [
+      "Because halting the CPU core stops the software control loop while hardware PWM timers keep running with frozen duty cycle (driving 100% static current into windings) and IWDG keeps counting unless `DBGMCU_APB_FZ` freezes timers/watchdogs on core halt",
+      "Because the breakpoint raises V_DD to 12 V",
+      "Because SWD shorts SWCLK to the motor phase",
+      "Because breakpoints invert timer dead-time"
+    ],
+    "correctIndex": 0,
+    "explanation": "If the CPU halts while PWM outputs stay active at a fixed duty cycle, inductor currents climb destructively in milliseconds; `DBGMCU` freeze registers halt watchdogs and force timers into safe idle on debug halt.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "How does `DWT->CYCCNT` (Data Watchpoint and Trace Cycle Counter) on Cortex-M3/M4/M7/M33 help profile firmware performance?",
+    "options": [
+      "It measures external PCB temperature",
+      "It counts exact CPU clock cycles elapsed between two points (`t2 - t1`) with single-cycle precision at near-zero overhead without needing a free general-purpose timer",
+      "It counts Flash erase cycles across product lifetime",
+      "It transmits waveforms over USB"
+    ],
+    "correctIndex": 1,
+    "explanation": "Enabling `CoreDebug->DEMCR |= TRCENA` and `DWT->CTRL |= CYCCNTENA` gives a 32-bit cycle-accurate stopwatch for benchmarking DSP routines, ISRs, and mutex critical sections.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What does `ETM` (Embedded Trace Macrocell) provide that `SWO/ITM` and normal breakpoints cannot?",
+    "options": [
+      "Automated C code formatting",
+      "EEPROM programming without power",
+      "Real-time non-intrusive instruction-by-instruction execution trace of EVERY branch and instruction at full CPU clock speed (via multi-pin trace port or on-chip ETB buffer), reconstructing exact crash history leading up to a fault",
+      "Analog oscilloscope sampling of `V_DD`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Breakpoints only show where you stopped, not how you got there; ETM records compressed branch/instruction streams non-intrusively so debuggers can rewind execution history before a rare crash.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What happens when a production microcontroller activates `Readout Protection (RDP Level 2)` or permanently fuses `JTAG/SWD disable`?",
+    "options": [
+      "Only UART baud rates double",
+      "The internal Flash becomes SRAM",
+      "The watchdog timer is permanently disabled",
+      "Debug port access (SWD/JTAG) and boot-from-RAM/ROM external Flash readout are permanently locked out to protect IP, meaning firmware bugs can no longer be attached to with a debugger on those field units"
+    ],
+    "correctIndex": 3,
+    "explanation": "Security locking (RDP2/eFuse) blocks IP theft and tampering via SWD/JTAG permanently (RDP1 blocks Flash reads until full mass erase), so production units must rely on signed OTA, crash logs, and telemetry.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "How can a `Logic Analyzer` paired with spare `GPIO debug pins` (`LED_SET / LED_CLR` around ISRs and tasks) reveal subtle real-time timing bugs faster than a source-level debugger?",
+    "options": [
+      "Toggling a GPIO via `BSRR` takes only 1-2 CPU cycles (~10 ns), letting a logic analyzer visualize exact ISR execution durations, RTOS preemption overlaps, and SPI/I2C bus correlation in real time without halting the CPU",
+      "Toggling GPIOs automatically fixes priority inversion",
+      "GPIO pins decode C variable names directly",
+      "Logic analyzers replace the crystal oscillator"
+    ],
+    "correctIndex": 0,
+    "explanation": "Non-intrusive GPIO instrumentation captures true real-time concurrency alongside physical protocol lines (CS#, SCLK, PWM) at nanosecond accuracy where single-stepping would break hardware timing.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "Why is an `Early Wakeup Interrupt (EWI)` available on some Window Watchdogs (`WWDG_EWI`) right before the reset counter expires (`CNT == 0x40`)?",
+    "options": [
+      "To wake the MCU from shipping sleep mode",
+      "To give firmware one final emergency interrupt window (~1 tick before hard reset) to put actuators into safe state, save crash diagnostics/PC/stack to `.noinit` or backup SRAM, and log the impending failure",
+      "To overclock the CPU before reset",
+      "To cancel the reset silently and keep buggy code running forever"
+    ],
+    "correctIndex": 1,
+    "explanation": "If a hang occurs, `EWI` fires at the last tick before hardware reset so safety-critical systems can de-energize motors/heaters cleanly and capture the faulting task/PC snapshot.",
+    "difficulty": "Medium",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What subtle bug occurs if `SWD` pins (`SWDIO` / `SWCLK`, e.g., `PA13` / `PA14`) are reconfigured as ordinary GPIOs right at the top of `main()`?",
+    "options": [
+      "The MCU refuses to boot from Flash",
+      "The internal PLL stops locking",
+      "The SWD debug probe immediately loses communication right after reset (`bricking` normal hot-attach/flash unless connect-under-reset with hardware NRST line is used before `main()` runs)",
+      "All timers invert their PWM output"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reassigning SWDIO/SWCLK early locks out subsequent SWD connections until the probe holds hardware `NRST` low while halting at `Reset_Handler` (Connect Under Reset).",
+    "difficulty": "Hard",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "In a `CoreDump` / `Stack Unwinding` crash-reporting system stored in `.noinit` or backup Flash, why is keeping `frame pointers` (`-fno-omit-frame-pointer`) or matching exact ELF `.debug_frame` symbols essential?",
+    "options": [
+      "ELF symbols are stored inside CPU hardware registers",
+      "Frame pointers double SRAM capacity",
+      "`-fno-omit-frame-pointer` prevents stack overflows automatically",
+      "Without unwind tables or frame pointers, optimized `-O2` ARM Thumb code shares `SP`-relative frames of variable sizes, making multi-level call-stack backtraces impossible from raw stack words alone"
+    ],
+    "correctIndex": 3,
+    "explanation": "Optimizing compilers reclaim the frame pointer register unless told otherwise; saving the raw stack dump plus build ID lets offline tools (`addr2line`/GDB with the archived `.elf`) unwind exact call stacks reliably.",
+    "difficulty": "Hard",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "How does a `Watchdog Window` interact with `Low-Power Sleep / STOP` modes on an MCU where `IWDG` cannot be paused in STOP mode?",
+    "options": [
+      "If the LSI-clocked IWDG stays active during multi-second STOP sleep, it will reset the device mid-sleep unless firmware uses an RTC/LPTIM wakeup timer to wake briefly and feed IWDG before timeout (or enables `IWDG_STOP` freeze option bytes if supported)",
+      "Watchdogs only count while the CPU executes `NOP`",
+      "STOP mode disables `NRST` reset permanently",
+      "The IWDG stops counting automatically in STOP mode on all MCUs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Many battery-powered devices accidentally reset every ~4-32 seconds in deep sleep because the independent LSI watchdog keeps running while the CPU sleeps; periodic RTC wakeups or option-byte freeze bits resolve it.",
+    "difficulty": "Hard",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "When an `external supervisor / watchdog IC` monitors an MCU via a `WDI` toggle pin, why should the MCU toggle `WDI` using a normal push-pull GPIO pulse rather than leaving a hardware timer PWM toggling `WDI` autonomously?",
+    "options": [
+      "Because PWM timers cannot drive external pins",
+      "A hardware PWM keeps toggling `WDI` indefinitely even if the CPU crashes in a HardFault or deadlock, completely defeating the external watchdog's purpose!",
+      "Push-pull GPIOs consume zero power",
+      "External watchdogs only accept I2C frames"
+    ],
+    "correctIndex": 1,
+    "explanation": "If autonomous timer hardware drives `WDI`, a completely wedged CPU still appears alive to the external supervisor; `WDI` must be kicked strictly by software after verifying system health.",
+    "difficulty": "Hard",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "In `GDB + OpenOCD / J-Link` debugging of an RTOS application, what does `RTOS thread awareness` (`configure -rtos FreeRTOS`) enable?",
+    "options": [
+      "It speeds up UART baud rate automatically",
+      "It compiles C code directly inside OpenOCD",
+      "The debug server parses the RTOS kernel's `pxCurrentTCB` and ready/delayed task lists in SRAM, displaying every task's individual call stack and register state in GDB (`info threads`) even while halted",
+      "It removes the need for `PendSV`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without RTOS awareness, GDB sees only the single currently running stack; walking kernel TCB lists reconstructs saved `R4-R11`/`PC` contexts for every blocked or ready task.",
+    "difficulty": "Hard",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "What is `Semihosting` in ARM debugging, and why should it NEVER remain enabled in standalone production firmware?",
+    "options": [
+      "Semihosting encrypts SWD packets",
+      "Semihosting turns UART1 into USB",
+      "Semihosting cuts Flash power usage in half",
+      "Semihosting routes `printf`/file I/O to the host PC over `BKPT 0xAB` software traps; if run without a debugger attached, hitting `BKPT` triggers a HardFault or hangs the MCU permanently"
+    ],
+    "correctIndex": 3,
+    "explanation": "Semihosting relies on the debug probe intercepting `BKPT 0xAB` instructions; once detached from the probe in the field, that `BKPT` immediately faults or stalls execution.",
+    "difficulty": "Hard",
+    "topic": "Debugging & Watchdogs"
+  },
+  {
+    "questionText": "In Embedded C, why is `#include <stdint.h>` (`uint8_t`, `int16_t`, `uint32_t`) strongly preferred over `int`, `short`, and `long` for hardware registers and protocol packets?",
+    "options": [
+      "Because `int` and `long` sizes vary across 8-bit, 16-bit, 32-bit, and 64-bit targets/ABIs, whereas fixed-width types guarantee exact bit-widths across toolchains",
+      "Because `int` is always unsigned in C99",
+      "Because `uint32_t` executes twice as fast as `int`",
+      "Because `<stdint.h>` allocates variables in Flash"
+    ],
+    "correctIndex": 0,
+    "explanation": "`int` is 16 bits on AVR/MSP430 and 32 bits on ARM, and `long` differs between LP64 and ILP32; exact-width `<stdint.h>` types keep register layouts and wire structs unambiguous.",
+    "difficulty": "Easy",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "Why is defining hardware register pointers as `volatile uint32_t * const reg = (volatile uint32_t *)0x40020000;` correct in Embedded C, and what does placing `const` AFTER `*` mean?",
+    "options": [
+      "The compiler ignores `volatile` whenever `const` is present",
+      "The register is stored on the stack",
+      "The pointed-to hardware register is `volatile` (reads/writes cannot be optimized away or cached), while the pointer address itself (`0x40020000`) is `const` (cannot be accidentally reassigned)",
+      "The hardware register itself becomes read-only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reading right-to-left: `const` pointer to `volatile uint32_t` ensures the fixed peripheral base address cannot change while every dereference emits an actual load/store instruction.",
+    "difficulty": "Easy",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "Can a hardware read-only status register (like an ADC data register or timer counter) legitimately be declared BOTH `const` and `volatile` (`const volatile uint32_t *`) in C?",
+    "options": [
+      "No, `const` and `volatile` are illegal together in C",
+      "Yes, and it forces the compiler to cache the value forever",
+      "No, because `volatile` means writable only",
+      "Yes! `const` prevents firmware from accidentally writing to the read-only register at compile time, while `volatile` tells the compiler the hardware can change its value behind the CPU's back"
+    ],
+    "correctIndex": 3,
+    "explanation": "In C, `const` means 'read-only by software', NOT 'constant in hardware'; pairing `const volatile` (CMSIS `__I`) is standard for read-only peripheral status/data registers.",
+    "difficulty": "Easy",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "What is a `Bootloader` in an embedded microcontroller, and what is its main responsibility at power-up?",
+    "options": [
+      "A small resident program placed at the MCU's reset entry address that initializes minimal clocks/comms, verifies application image integrity (CRC/signature), optionally accepts a firmware update over UART/CAN/USB/BLE, and jumps to the main application",
+      "An RTOS task that runs only after HardFault",
+      "A compiler plugin that optimizes C loops",
+      "A hardware fuse that sets VDD to 3.3 V"
+    ],
+    "correctIndex": 0,
+    "explanation": "A custom bootloader decouples field firmware updates from JTAG probes by validating and launching the main application—or entering recovery/update mode when triggered or when the app image is corrupt.",
+    "difficulty": "Easy",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "When a bootloader jumps to an application located at `APP_ADDR` (e.g., `0x0800_8000`) on an ARM Cortex-M MCU, what four critical steps must happen before jumping to the application's `Reset_Handler`?",
+    "options": [
+      "Disable Flash prefetch and write `0x00` to `PC`",
+      "Deinitialize/stop active bootloader peripherals/timers/SysTick and mask interrupts, set `SCB->VTOR = APP_ADDR`, load the application's initial `MSP` from `*(uint32_t*)APP_ADDR`, and branch to `*(uint32_t*)(APP_ADDR + 4)` (Reset_Handler)",
+      "Switch to unprivileged mode and overwrite `0x0000_0000` with zeros",
+      "Erase the bootloader sector, enable all interrupts, allocate heap, and call `main()` directly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Leaving bootloader timers/DMA/SysTick running or forgetting `VTOR` relocation or `__set_MSP(*app_base)` causes the application's interrupts to vector into bootloader handlers or corrupt stack memory.",
+    "difficulty": "Easy",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "Why is the bitwise idiom `REG &= ~(1U << 5);` safer than `REG &= ~(1 << 5);` on a 16-bit or 32-bit MCU when manipulating bit 31 (`1 << 31`)?",
+    "options": [
+      "`1U` executes in half a clock cycle",
+      "`1 << 31` always evaluates to 0 in C",
+      "In C, `1` is a `signed int`; left-shifting `1 << 31` on a 32-bit signed `int` (or `1 << 15` on 16-bit) shifts into the sign bit, which is Undefined Behavior in C, whereas `1U` is unsigned and well-defined",
+      "Unsigned literals cannot be bitwise-inverted"
+    ],
+    "correctIndex": 2,
+    "explanation": "Using `1U` (or `UINT32_C(1)`) avoids signed-shift Undefined Behavior that aggressive optimizing compilers (`-O2`/`-O3`) can exploit or warn against when touching MSB register bits.",
+    "difficulty": "Easy",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "Why should `sizeof` and structure padding be watched carefully if an Embedded C struct is overlaid onto a binary UART/CAN/USB packet buffer (`struct __attribute__((packed))`)?",
+    "options": [
+      "Structs cannot contain `uint8_t` fields",
+      "C structs never contain padding bytes on ARM",
+      "`__attribute__((packed))` compresses integers using Huffman coding",
+      "Compilers normally insert alignment padding bytes between misaligned struct fields (e.g., `uint8_t` followed by `uint32_t`), changing layout from wire bytes; however, `__attribute__((packed))` can generate slow/faulting unaligned accesses on strict architectures"
+    ],
+    "correctIndex": 3,
+    "explanation": "For portable, fast, fault-free protocol parsing, explicit byte serialization (`memcpy` or shift/mask deserializers) beats casting raw wire buffers to packed structs—avoiding endianness and alignment traps.",
+    "difficulty": "Easy",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In `OTA (Over-The-Air)` firmware updates, what is an `A/B (Dual-Bank / Dual-Slot) Bootloader` architecture, and why is it preferred for reliable field devices?",
+    "options": [
+      "It keeps two complete application slots (`Slot A` active, `Slot B` staging): the new image downloads and verifies CRC/signature into the inactive slot while the old app keeps running, supporting instant atomic swap and automatic `rollback` if the new image fails self-test",
+      "It erases the active application before checking if the new download succeeded",
+      "It stores firmware inside external pull-up resistors",
+      "It runs two applications simultaneously on one CPU core"
+    ],
+    "correctIndex": 0,
+    "explanation": "Single-slot bootloaders risk bricking devices if power/network dies mid-update; A/B dual-slot schemes validate the entire candidate image before booting it and revert to the known-good slot if health checks or watchdog fail.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "Why must a bootloader verify BOTH a cryptographic signature (e.g., ECDSA / Ed25519 over SHA-256) AND/OR version/rollback counter—rather than just a `CRC-32`—on connected IoT/automotive systems?",
+    "options": [
+      "CRC-32 cannot detect random bit flips in Flash",
+      "CRC-32 only detects accidental corruption (anyone can forge a valid CRC for malicious firmware), whereas asymmetric signatures prove authenticity/integrity and monotonic rollback counters block downgrade attacks to older vulnerable firmware",
+      "SHA-256 compresses firmware size by 50%",
+      "ECDSA replaces the need for Flash sectors"
+    ],
+    "correctIndex": 1,
+    "explanation": "Secure boot pairs a trusted root public key in immutable bootloader/OTP Flash with signature verification and anti-rollback version checks (e.g., MCUboot) so attackers cannot flash unauthorized or downgraded images.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In Embedded C, what classic bug happens if you write `#define SQUARE(x) x * x` and invoke `SQUARE(a + 1)` or `SQUARE(i++)`?",
+    "options": [
+      "Inline functions cannot be used in embedded C",
+      "Preprocessor macros type-check arguments automatically",
+      "Macro expansion produces `a + 1 * a + 1` (operator precedence bug) and `i++ * i++` (double evaluation + Undefined Behavior); an `inline` function (`static inline int square(int x)`) avoids both safely",
+      "`SQUARE(i++)` increments `i` only once in C"
+    ],
+    "correctIndex": 2,
+    "explanation": "Function-like preprocessor macros perform blind text substitution causing precedence hazards and multiple side-effect evaluations; `static inline` functions give full type safety and zero call overhead.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In C firmware, what is the `strict aliasing` violation if you read a `float` variable's IEEE-754 bit pattern via `uint32_t bits = *(uint32_t *)&my_float;` at `-O2`?",
+    "options": [
+      "`memcpy` is slower than pointer casting at `-O2`",
+      "IEEE-754 floats are 16 bits wide in C99",
+      "Casting pointers in C always triggers a hardware BusFault",
+      "Accessing a `float` object through an unrelated `uint32_t *` pointer violates C's strict-aliasing rules (Undefined Behavior), letting `-O2` compilers miscompile or return stale values; `memcpy(&bits, &my_float, sizeof(bits))` is strictly standard-compliant and compiles to a single register move"
+    ],
+    "correctIndex": 3,
+    "explanation": "GCC/Clang optimize away loads assuming `uint32_t *` and `float *` do not alias; `memcpy` of 4 bytes is recognized as an intrinsic and compiles to zero call overhead (`VMOV`/`MOV`) safely.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In `Fixed-Point Arithmetic` (e.g., `Q15` or `Q16.16`) on a Cortex-M0/M0+ without an FPU, why is fixed-point strongly preferred over `float`/`double` in fast control loops?",
+    "options": [
+      "Floating-point math on an FPU-less MCU calls slow software emulation libraries taking ~50-200+ cycles per add/multiply and pulling in kilobytes of libgcc code, whereas fixed-point uses fast single/few-cycle integer ALU shifts and multiplies",
+      "Fixed-point math has infinite dynamic range",
+      "`double` is 8 bits wide on Cortex-M0",
+      "Cortex-M0 has no integer multiplier"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using scaled integers (e.g., `int32_t` with implicit `2^-16` fraction) keeps PID and DSP loops deterministic and fast on FPU-less microcontrollers without software floating-point bloat.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "What danger arises in `Q15` or integer arithmetic when multiplying two `int16_t` numbers (`int16_t a, b; int32_t prod = a * b;`) on a 16-bit MCU vs. a 32-bit MCU?",
+    "options": [
+      "Casting `(int32_t)a` reduces precision",
+      "On a 16-bit MCU (`int` = 16 bits), `a * b` overflows `int` BEFORE assignment to `int32_t` unless cast via `((int32_t)a * b)`, and in Q15 fixed-point `-1.0 * -1.0` (`-32768 * -32768 >> 15`) overflows `INT16_MAX` without saturation",
+      "Integer multiplication never overflows in C",
+      "`int16_t` automatically widens to `int64_t` before multiplication"
+    ],
+    "correctIndex": 1,
+    "explanation": "C integer promotion promotes operands only to `int` (16-bit on 16-bit MCUs), causing silent signed overflow unless cast to `int32_t` first; furthermore, Q15 `-1.0 * -1.0 = +1.0` overflows Q15 max (`+0.99997`) without saturation.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In a `Bootloader`, why should the application firmware's linker script leave a small shared `Boot-Flags / Metadata` section (or RTC backup register) outside `.bss`, and how can the app request entering DFU/bootloader mode cleanly?",
+    "options": [
+      "The app erases the bootloader's own vector table",
+      "The app shorts `BOOT0` to `VCC` in software",
+      "The app writes a magic token (e.g., `0xB00710AD`) into an uninitialized SRAM/backup register and triggers `NVIC_SystemReset()`, giving the bootloader a clean hardware-reset peripheral state while knowing it should stay in update mode",
+      "The app jumps directly to `0x0000_0000` without resetting peripherals"
+    ],
+    "correctIndex": 2,
+    "explanation": "Jumping backward from an active RTOS/DMA app into the bootloader leaves clocks, PLLs, NVIC, and DMA dirty; resetting via `NVIC_SystemReset()` with a persistent magic cookie guarantees a pristine reset state.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "Why is compiling embedded C with `-ffreestanding` or `-nostdlib` / `newlib-nano` (`--specs=nano.specs`) common on small microcontrollers?",
+    "options": [
+      "`newlib-nano` converts C into Rust automatically",
+      "`-ffreestanding` disables all pointers in C",
+      "Standard `printf` refuses to print integers on ARM",
+      "Standard desktop `glibc`/`newlib` `printf`/`malloc` pulls in tens to hundreds of KB of Flash and assumes OS syscalls (`_sbrk`, `_write`); `newlib-nano` strips bloat and provides minimal retargetable syscalls for constrained Flash/RAM"
+    ],
+    "correctIndex": 3,
+    "explanation": "Full standard libraries consume huge `.text` and `.bss` buffers (`stdout` buffers, locale tables, float formatting); `newlib-nano` (or custom lightweight `snprintf`) keeps footprint tiny and deterministic.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In C++, why do safety-critical embedded guidelines (like MISRA C++ / AUTOSAR) generally forbid `exceptions (try/catch)` and `RTTI (dynamic_cast)` in hard real-time firmware?",
+    "options": [
+      "Stack unwinding tables bloat Flash `.eh_frame` size significantly and exception throw paths have non-deterministic worst-case execution time (WCET), while `new` throwing `std::bad_alloc` breaks deterministic error handling",
+      "Exceptions require an external EEPROM",
+      "C++ templates cannot run on ARM Cortex-M",
+      "C++ classes cannot access volatile memory-mapped registers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Compiling with `-fno-exceptions -fno-rtti` keeps Modern C++ zero-overhead (`constexpr`, templates, RAII, strong types) while eliminating hidden unwind-table ROM overhead and unbounded throw latency.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In Embedded C, what is `reentrancy`, and why can a function using a `static` local buffer (like standard `strtok()` or `asctime()`) fail catastrophically when shared between an RTOS task and an ISR (or two tasks)?",
+    "options": [
+      "`strtok()` disables the SysTick timer",
+      "A non-reentrant function mutates shared global/static state across calls; preempting it mid-execution from another task or ISR overwrites that shared static state and corrupts the caller's data",
+      "Static buffers automatically become thread-local in C99",
+      "Reentrant functions cannot take pointer arguments"
+    ],
+    "correctIndex": 1,
+    "explanation": "Making functions reentrant by storing all state on the caller's stack (or in a caller-supplied context struct like `strtok_r()`) guarantees safe concurrent/nested execution.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "Why is `signed integer overflow` in C (e.g., `int32_t x = INT32_MAX; if (x + 1 < x) ...`) dangerous even when targeting 2's-complement hardware?",
+    "options": [
+      "2's-complement CPUs reset on signed overflow",
+      "Signed addition takes 100 cycles on ARM",
+      "Because C defines signed overflow as Undefined Behavior, the optimizing compiler may legally assume `x + 1 < x` is ALWAYS false and delete your entire overflow check at `-O2`!",
+      "The compiler automatically converts `int32_t` to `float`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Compilers exploit UB for algebraic optimization: `x + 1 > x` simplifies to `true` regardless of wraparound; overflow checks must use unsigned arithmetic or explicit bounds checks (`x > INT32_MAX - 1`) before adding.",
+    "difficulty": "Medium",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "What is the purpose of a `Lookup Table (LUT)` in `.rodata` (`static const int16_t sin_lut[256]`) vs. calling `sinf()` from `<math.h>` inside a high-frequency motor-control or audio ISR?",
+    "options": [
+      "`static const` variables are stored in CPU cache registers",
+      "Lookup tables automatically calibrate ADC gain errors",
+      "`sinf()` cannot return negative numbers",
+      "`const` places the LUT in Flash `.rodata` (costing zero SRAM) and computing `sin` via table lookup + linear interpolation takes ~5-15 deterministic cycles vs. hundreds of cycles for transcendental `sinf()`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Replacing expensive trigonometric/exponential series evaluations with `const` Flash LUTs (optionally interpolated) hits microsecond ISR budgets cleanly without burning RAM.",
+    "difficulty": "Easy",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "When writing a `fail-safe firmware bootloader` that supports `Position-Independent Code (PIC)` vs. `fixed-address` linking, why is an application normally linked specifically to its exact Flash slot address (`ORIGIN = 0x08008000`)?",
+    "options": [
+      "Because absolute jumps, function-pointer tables, `.rodata` literal pools, and `.isr_vector` entries contain absolute Flash addresses; flashing a binary linked for `0x08008000` into `Slot B` (`0x08048000`) will crash unless either A/B hardware bank-swapping aliases the active bank to the same base address or PIC/re-linking is used",
+      "Linkers cannot specify custom `ORIGIN` addresses",
+      "Cortex-M cannot branch past 64 KB",
+      "Flash memory only executes instructions at `0x08008000`"
+    ],
+    "correctIndex": 0,
+    "explanation": "In A/B OTA designs without MMU/bank-swap hardware, either MCUboot swaps Slot B into Slot A's execution address, dual-bank Flash remaps the active bank to `0x08000000`, or two slot-specific builds are shipped.",
+    "difficulty": "Hard",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In a `Bootloader` validating a downloaded firmware binary in Flash, why should the final `image_valid / magic_footer` word be written LAST—only AFTER every firmware byte and signature/CRC check passes?",
+    "options": [
+      "Writing the first byte last reverses little-endian byte order",
+      "If power fails mid-programming, the un-written magic word stays erased (`0xFFFFFFFF`), guaranteeing the bootloader immediately knows the partial image is incomplete and refuses to boot half-flashed code",
+      "NOR Flash requires writing addresses strictly from highest to lowest",
+      "Writing the magic word first speeds up UART downloads"
+    ],
+    "correctIndex": 1,
+    "explanation": "Atomic commit markers written only after full payload verification ensure any mid-update power loss leaves the slot visibly invalid rather than jumping into corrupted half-programmed instructions.",
+    "difficulty": "Hard",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "Why does `volatile` NOT act as a compiler or CPU memory barrier between `volatile` and `NON-volatile` memory accesses in Embedded C?",
+    "options": [
+      "Compilers never reorder non-volatile memory writes",
+      "`volatile` automatically inserts `DSB` and `ISB` instructions on every line",
+      "`volatile` prevents reordering ONLY among `volatile` accesses relative to each other; the compiler is still free to hoist or sink non-volatile DMA buffer writes across a `volatile` DMA-start register write unless a compiler barrier (`__asm volatile(\"\" ::: \"memory\")`) and `DMB/DSB` are used!",
+      "Non-volatile buffers cannot be passed to DMA"
+    ],
+    "correctIndex": 2,
+    "explanation": "A classic subtle driver bug: filling a normal `uint8_t buf[64]` then writing `DMA->CR = START` (`volatile`) lets the compiler reorder `buf` writes AFTER `DMA->CR = START` unless a full memory barrier (`__DMB()` / `memory` clobber) separates them.",
+    "difficulty": "Hard",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In `CMSIS` / GCC linker startup, what happens if `.bss` zeroing or `.data` copying in `Reset_Handler` is broken or skipped before jumping to `main()`?",
+    "options": [
+      "Flash memory turns into zeros",
+      "Hardware automatically zeroes all SRAM on reset",
+      "The compiler initializes all globals inside `main()` automatically",
+      "Global/static variables assumed to start at `0` retain random SRAM power-up garbage, and initialized non-zero globals (`int x = 5;`) hold uninitialized SRAM noise instead of `5`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Physical SRAM powers up with arbitrary bit states (and retains old values across warm resets); the C runtime contract (`0` for `.bss`, initial values for `.data`) depends strictly on `Reset_Handler` startup loops.",
+    "difficulty": "Hard",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "When writing a custom `Bootloader` that uses `AES-CTR / AES-GCM` encrypted firmware images stored over an untrusted flash or transport link, why must the encryption `IV / Nonce` NEVER be reused across different firmware releases with the same key?",
+    "options": [
+      "In CTR/GCM stream modes, encrypting two different firmware images with the same `(Key, Nonce)` produces identical keystreams (`C1 ^ C2 = P1 ^ P2`), leaking plaintext bytes and enabling trivial forgery/keystream recovery",
+      "Reusing an IV wears out NOR Flash faster",
+      "AES-GCM doubles image size whenever an IV is reused",
+      "Microcontroller AES hardware locks up permanently on repeated IVs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stream-cipher modes like CTR and GCM depend strictly on unique `(Key, Nonce)` pairs per encrypted image; nonce reuse breaks confidentiality completely and compromises GCM authentication keys.",
+    "difficulty": "Hard",
+    "topic": "Embedded C & Bootloaders"
+  },
+  {
+    "questionText": "In `link-time optimization (-flto)` or high `-O3` builds of startup/delay code, why can a naive busy-wait delay loop `for (volatile uint32_t i = 0; i < 10000; i++);` vary wildly across silicon revisions or compilers, whereas `for (uint32_t i = 0; i < 10000; i++);` disappears completely?",
+    "options": [
+      "`-flto` disables all interrupts inside loops",
+      "Without `volatile`, the compiler optimizes away an empty loop with zero side effects into 0 instructions; even WITH `volatile`, loop duration still fluctuates with Flash wait states, cache hits, pipeline alignment, and interrupts—making hardware timers (`SysTick`/`DWT`) essential for accurate delays",
+      "`volatile` loops run at exact microsecond accuracy regardless of CPU clock",
+      "Empty `for` loops cause a HardFault at `-O3`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dead-code elimination deletes empty non-volatile loops completely, and instruction-counting loops fail whenever clock speed, compiler codegen, or I-cache state changes; microsecond delays should poll `DWT->CYCCNT` or a hardware timer.",
+    "difficulty": "Hard",
+    "topic": "Embedded C & Bootloaders"
+  }
+]

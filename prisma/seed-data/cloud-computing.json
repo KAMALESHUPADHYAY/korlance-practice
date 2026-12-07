@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "In cloud computing, what is the primary responsibility model for Function-as-a-Service (FaaS) platforms like AWS Lambda or Google Cloud Functions?",
+    "options": [
+      "The cloud provider manages servers, OS patching, scaling, and runtime execution while the customer supplies application code and configuration",
+      "The customer patches the host Linux kernel and manages hypervisors",
+      "The customer reserves dedicated physical bare-metal racks",
+      "Functions must remain running 24/7 even when idle"
+    ],
+    "correctIndex": 0,
+    "explanation": "FaaS abstracts away server provisioning, OS maintenance, and automatic scaling—including scaling to zero—so developers focus on event-driven function code.",
+    "difficulty": "Easy",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "What is a 'cold start' in serverless FaaS platforms such as AWS Lambda?",
+    "options": [
+      "Shutting down a VM due to CPU overheating",
+      "Rebooting an EC2 instance after an OS update",
+      "A failed deployment caused by syntax errors",
+      "The extra initialization latency incurred when the platform provisions a new execution environment, loads the runtime/code, and runs global init logic for an idle function"
+    ],
+    "correctIndex": 3,
+    "explanation": "When no warm container exists for incoming traffic, the platform downloads deployment artifacts, starts a microVM/container, and executes runtime initialization before invoking the handler.",
+    "difficulty": "Easy",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "Which AWS compute pricing model offers up to ~70–90% discounts for fault-tolerant, stateless batch workloads that can tolerate a 2-minute interruption notice?",
+    "options": [
+      "On-Demand Instances",
+      "Dedicated Hosts",
+      "Spot Instances",
+      "Convertible Reserved Instances"
+    ],
+    "correctIndex": 2,
+    "explanation": "Spot Instances use spare cloud compute capacity at steep discounts, with the trade-off that the provider can reclaim capacity on short notice when demand rises.",
+    "difficulty": "Easy",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "What is the key architectural difference between horizontal scaling (scaling out) and vertical scaling (scaling up) for compute instances?",
+    "options": [
+      "Scaling out increases disk size only",
+      "Scaling out adds more parallel instances behind a load balancer, whereas scaling up upgrades a single instance to more vCPUs and RAM",
+      "Scaling up requires Kubernetes, whereas scaling out cannot use load balancers",
+      "Scaling out can only be done manually"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vertical scaling hits single-machine hardware limits and often requires downtime to resize, whereas horizontal scaling distributes load across multiple instances for higher fault tolerance and elasticity.",
+    "difficulty": "Easy",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "In AWS Lambda, what determines the amount of CPU power and network bandwidth allocated to a function execution?",
+    "options": [
+      "The programming language runtime chosen",
+      "The configured Memory (`MemorySize`) setting, which scales CPU linearly with memory",
+      "The IAM role attached to the function",
+      "The size of the S3 bucket triggering the function"
+    ],
+    "correctIndex": 1,
+    "explanation": "AWS Lambda allocates vCPU capacity proportionally to the configured memory limit (reaching 1 full vCPU at 1,769 MB and scaling up to 6 vCPUs at 10,240 MB).",
+    "difficulty": "Easy",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "Which cloud service model gives you full root access to the guest operating system while the provider manages physical hardware and virtualization?",
+    "options": [
+      "Infrastructure-as-a-Service (IaaS), such as AWS EC2 or GCE",
+      "Function-as-a-Service (FaaS)",
+      "Software-as-a-Service (SaaS)",
+      "Database-as-a-Service (DBaaS)"
+    ],
+    "correctIndex": 0,
+    "explanation": "IaaS provides virtualized compute, storage, and networking resources where customers control the OS, middleware, and applications.",
+    "difficulty": "Easy",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "What happens if an AWS Lambda function fails during an *asynchronous* invocation (such as an S3 event or SNS notification)?",
+    "options": [
+      "The caller immediately receives an HTTP 500 response synchronously",
+      "S3 deletes the uploaded object",
+      "The Lambda function is deleted",
+      "Lambda automatically retries twice by default and can route exhausted events to a configured Dead-Letter Queue (SQS/SNS) or On-Failure destination"
+    ],
+    "correctIndex": 3,
+    "explanation": "For asynchronous invocations, Lambda queues the event internally, performs up to two automatic retries with backoff, and supports DLQs or Event Destinations for failed payloads.",
+    "difficulty": "Easy",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "What is the role of an Auto Scaling Group's 'cooldown period' (or warm-up window)?",
+    "options": [
+      "To turn off all EC2 instances overnight",
+      "To cool down physical server racks",
+      "To prevent the auto scaler from launching or terminating additional instances prematurely before newly launched instances finish booting and affect metrics",
+      "To encrypt EBS volumes during boot"
+    ],
+    "correctIndex": 2,
+    "explanation": "A cooldown/warm-up period avoids oscillation ('thrashing') by allowing recent scaling actions time to stabilize metrics before triggering another scaling step.",
+    "difficulty": "Easy",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "Why is storing user session state inside local memory or `/tmp` on auto-scaled web servers considered an anti-pattern?",
+    "options": [
+      "Local RAM is slower than DynamoDB",
+      "Load balancers forbid HTTP cookies",
+      "Instances are ephemeral and traffic is load-balanced across nodes, so users lose session data on scale-in, replacement, or routing to another node",
+      "Linux clears `/tmp` every 5 seconds"
+    ],
+    "correctIndex": 2,
+    "explanation": "Stateless compute tiers externalize sessions to shared stores (Redis, DynamoDB, or signed JWTs) so any instance can serve any request and nodes can be replaced freely.",
+    "difficulty": "Easy",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "How does AWS Lambda 'Provisioned Concurrency' differ from 'Reserved Concurrency'?",
+    "options": [
+      "Provisioned Concurrency caps maximum scaling, whereas Reserved Concurrency pre-warms instances",
+      "Provisioned Concurrency keeps a specified number of execution environments pre-initialized to eliminate cold starts, whereas Reserved Concurrency sets a hard concurrency ceiling and guaranteed pool for that function",
+      "They are identical features with different billing units",
+      "Reserved Concurrency allows infinite execution timeouts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reserved Concurrency isolates concurrency quota (protecting downstream DBs or guaranteeing capacity from the account pool), while Provisioned Concurrency pre-runs init code so environments stay warm.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "Why should database connection pools (like PostgreSQL TCP connections) be initialized outside the Lambda handler function—and often paired with RDS Proxy?",
+    "options": [
+      "Initializing outside the handler reuses connections across warm invocations, while RDS Proxy prevents thousands of concurrent Lambdas from exhausting PostgreSQL's max connection limit",
+      "PostgreSQL rejects connections opened inside handler functions",
+      "RDS Proxy compiles Python Lambda code into Go",
+      "Connections opened outside the handler persist across different AWS accounts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Code outside the handler runs once per execution environment lifecycle (allowing connection reuse), and a managed proxy multiplexes bursts of Lambda connections onto a bounded database pool.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "What is the maximum execution timeout for a single AWS Lambda invocation, and what should you use for workflows lasting hours?",
+    "options": [
+      "5 minutes; use API Gateway timeouts to extend it",
+      "60 seconds; increase MemorySize to extend timeout",
+      "24 hours; no orchestration is needed",
+      "15 minutes; orchestrate multi-step long workflows with AWS Step Functions or queue-backed containers (ECS/Fargate/Batch)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lambda enforces a 15-minute (900-second) hard execution limit per invocation; long-running or human-approval workflows belong in Step Functions, SQS+ECS/Fargate, or AWS Batch.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "When running AWS Lambda functions inside a private VPC subnet, why did older architectures suffer huge cold-start delays—and how did AWS Hyperplane ENIs solve it?",
+    "options": [
+      "Hyperplane ENIs bypass security groups completely",
+      "VPCs disabled S3 downloads inside Lambda",
+      "Lambda previously booted a full Windows VM inside the VPC",
+      "Each Lambda invocation previously created and attached a dedicated ENI synchronously (~10s); AWS now shares pre-created Hyperplane ENIs per VPC subnet/security-group pair across invocations"
+    ],
+    "correctIndex": 3,
+    "explanation": "Creating a fresh Elastic Network Interface per cold start added seconds of latency; Hyperplane multiplexes Lambda traffic over shared NAT/ENI infrastructure initialized at function deployment/update time.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "Which AWS orchestration pattern uses Step Functions, EventBridge, or SQS+Lambda to process a spike of 50,000 webhook events without overwhelming a relational database?",
+    "options": [
+      "Direct synchronous API Gateway -> Lambda -> RDS calls with unlimited concurrency",
+      "Replacing RDS with S3 static hosting",
+      "Queue-based load leveling: API Gateway buffers requests into SQS, and Lambda polls SQS with `MaximumConcurrency` capped to match RDS capacity",
+      "Increasing API Gateway timeout to 15 minutes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Decoupling ingestion via SQS absorbs traffic bursts durably, while Lambda's Event Source Mapping `MaximumConcurrency` caps parallel workers so downstream databases aren't crushed.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "What does AWS `Lambda SnapStart` (for Java/Python/.NET) do to reduce cold starts?",
+    "options": [
+      "It runs functions on ARM Graviton CPUs only",
+      "It runs initialization once at publish time, snapshots memory and disk state of the initialized Firecracker microVM, caches it, and resumes new instances directly from that snapshot",
+      "It disables JVM garbage collection",
+      "It converts Java bytecode into WebAssembly"
+    ],
+    "correctIndex": 1,
+    "explanation": "SnapStart eliminates heavy framework startup overhead (like Spring Boot classloading) by restoring pre-initialized microVM snapshots in sub-second time.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "When configuring an SQS Event Source Mapping for AWS Lambda, why should you return `batchItemFailures` instead of throwing an error on a single bad message in a 10-message batch?",
+    "options": [
+      "Throwing an exception fails and retries all 10 messages—including the 9 already-processed ones—whereas `ReportBatchItemFailures` retries only the failed message IDs",
+      "Throwing an error deletes the entire SQS queue",
+      "Lambda ignores exceptions from SQS triggers",
+      "`batchItemFailures` automatically converts messages to JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Partial batch response reporting lets Lambda acknowledge successfully processed messages while returning only failed message identifiers back to SQS for retry or DLQ routing.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "In EC2 Auto Scaling, how does a 'Target Tracking' scaling policy differ from a 'Step Scaling' policy?",
+    "options": [
+      "Target Tracking automatically adjusts capacity to hold a metric (e.g., 60% average CPU) near a target value like a thermostat, whereas Step Scaling executes explicit step adjustments at defined alarm thresholds",
+      "Step Scaling only scales down, whereas Target Tracking only scales up",
+      "Target Tracking requires manual approval for every instance",
+      "Step Scaling cannot use CloudWatch alarms"
+    ],
+    "correctIndex": 0,
+    "explanation": "Target Tracking manages scale-out and scale-in policies automatically around a single metric setpoint, whereas Step Scaling gives fine-grained control over exact instance increments per alarm breach severity.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "What is AWS Firecracker, and why did AWS build it for Lambda and Fargate?",
+    "options": [
+      "A web application firewall for S3",
+      "A distributed SQL query engine",
+      "A Docker image registry",
+      "A lightweight open-source Virtual Machine Monitor (VMM) built on KVM that boots minimal microVMs in milliseconds with hardware-virtualized multi-tenant isolation and tiny memory overhead"
+    ],
+    "correctIndex": 3,
+    "explanation": "Traditional VMs take too long to boot and use heavy memory, while standard Linux containers share a kernel; Firecracker combines KVM hardware isolation with container-like boot speed (~125ms) and ~5 MiB overhead.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "When optimizing an AWS Lambda function's cost, why can *increasing* allocated memory from 512 MB to 1024 MB sometimes result in a LOWER total bill?",
+    "options": [
+      "AWS gives a 50% discount above 1024 MB",
+      "Functions above 1024 MB are completely free",
+      "Doubling memory doubles allocated CPU, so CPU-bound tasks can finish more than 2x faster, reducing GB-seconds billed",
+      "Higher memory disables CloudWatch Logs charges"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lambda bills by `memory_GB * duration_ms`; if doubling memory cuts CPU-bound execution time by more than half, total GB-seconds drop alongside faster user latency.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "Why is building a fan-out / map-reduce pipeline using `Step Functions Distributed Map` superior to running a single Lambda loop over 100,000 S3 objects?",
+    "options": [
+      "Distributed Map runs entirely inside the browser",
+      "Distributed Map processes objects in up to 10,000 parallel child executions reading directly from S3 manifests while bypassing the 256 KB Step Functions payload limit and 15-minute Lambda timeout",
+      "Distributed Map requires zero IAM permissions",
+      "Single Lambda functions can only read 10 S3 objects per day"
+    ],
+    "correctIndex": 1,
+    "explanation": "Step Functions Distributed Map coordinates massive parallel processing over millions of S3 objects or CSV/JSON rows without hitting single-function timeouts or state-machine payload limits.",
+    "difficulty": "Medium",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "When using `SnapStart` on AWS Lambda, what subtle security/correctness bug occurs if your global init code generates a random UUID, cryptographic seed, or caches a temporary credential?",
+    "options": [
+      "Lambda deletes the snapshot immediately",
+      "All microVMs restored from the same published snapshot share the exact frozen memory state—including identical PRNG state or stale pre-init secrets—unless refreshed using `afterRestore` hooks",
+      "UUIDs automatically become sequential integers",
+      "SnapStart disables TLS encryption"
+    ],
+    "correctIndex": 1,
+    "explanation": "Restoring multiple sandboxes from one memory snapshot clones any randomness or secrets initialized before the snapshot; runtime hooks (`CRaC afterRestore`) or post-restore seeding must re-seed RNGs and refresh ephemeral state.",
+    "difficulty": "Hard",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "How do 'AWS Lambda Web Adapter' or 'Cloudflare Workers / Edge Functions' differ fundamentally from traditional regional FaaS for global low-latency SSR or auth checks?",
+    "options": [
+      "Edge runtimes (V8 isolates) run globally across hundreds of PoPs with near-zero (~0–5ms) cold starts rather than booting microVMs in a single region, though with tighter CPU/memory/API constraints",
+      "Edge functions run full Docker containers with GPUs in every ISP",
+      "Edge functions can only serve static PNG files",
+      "Edge functions require a VPC NAT Gateway"
+    ],
+    "correctIndex": 0,
+    "explanation": "V8-isolate edge platforms execute lightweight JS/Wasm close to end users worldwide with negligible cold start, trading away full Linux/heavy-runtime flexibility and local regional DB proximity.",
+    "difficulty": "Hard",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "In AWS EC2, what does an `Auto Scaling Lifecycle Hook` (`autoscaling:EC2_INSTANCE_TERMINATING`) allow you to do cleanly during scale-in?",
+    "options": [
+      "Force immediate hard power-off in 0 seconds",
+      "Prevent Spot reclamation permanently",
+      "Upgrade the instance from t3.micro to c6i.8xlarge",
+      "Pause instance termination in `Terminating:Wait` so a script or Lambda drains in-flight jobs, deregisters targets, or flushes local logs before calling `CompleteLifecycleAction`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lifecycle hooks put terminating (or launching) instances into a wait state for a configurable heartbeat timeout so graceful draining or log shipping completes before the VM is destroyed.",
+    "difficulty": "Hard",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "When consuming an Amazon Kinesis Data Stream or DynamoDB Stream with AWS Lambda, what happens when a single poison-pill record keeps throwing an unhandled exception?",
+    "options": [
+      "Lambda skips it immediately and moves to the next shard",
+      "Kinesis deletes the shard automatically",
+      "By default, Lambda retries that exact batch indefinitely until the record expires from the stream (up to 24h–7 days), stalling the entire shard unless `MaximumRetryAttempts`, `BisectBatchOnFunctionError`, and a failure destination are configured",
+      "Lambda splits the record into multiple SQS queues"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because stream processing preserves per-shard ordering, an un-handled poison record blocks shard progress; configuring bounded retries, batch bisection, and an on-failure DLQ isolates bad records.",
+    "difficulty": "Hard",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "What is the key difference between AWS Nitro Enclaves and standard EC2 security groups/KMS encryption?",
+    "options": [
+      "Nitro Enclaves automatically replicate EBS snapshots to GCP",
+      "Nitro Enclaves allow SSH access from the public internet without keys",
+      "Nitro Enclaves create an isolated, hardened VM partition with no persistent storage, no interactive shell, and no external networking—cryptographically attested by KMS so even EC2 root admins cannot inspect plaintext enclave memory",
+      "Nitro Enclaves only run static HTML websites"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nitro Enclaves use cryptographic attestation documents verified by AWS KMS (`kms:RecipientAttestation`) so only the exact measured enclave binary can decrypt sensitive keys or PII inside isolated memory.",
+    "difficulty": "Hard",
+    "topic": "Compute & Serverless"
+  },
+  {
+    "questionText": "In CIDR notation, how many total IPv4 addresses are in a `10.0.0.0/24` subnet, and how many are usable in AWS VPC (which reserves 5 IPs per subnet)?",
+    "options": [
+      "256 total; 254 usable",
+      "256 total; 251 usable",
+      "512 total; 507 usable",
+      "128 total; 123 usable"
+    ],
+    "correctIndex": 1,
+    "explanation": "A `/24` block contains `2^(32-24) = 256` IPv4 addresses; AWS reserves the first 4 (network, VPC router, DNS, future use) and the last 1 (broadcast), leaving 251 usable IPs.",
+    "difficulty": "Easy",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "What makes a VPC subnet a 'public subnet' vs a 'private subnet' in AWS?",
+    "options": [
+      "A public subnet has a route table entry pointing `0.0.0.0/0` to an Internet Gateway (IGW), whereas a private subnet does not have a direct route to an IGW",
+      "Public subnets use IPv6 only, whereas private subnets use IPv4",
+      "Public subnets automatically disable Security Groups",
+      "Private subnets cannot communicate with other subnets in the same VPC"
+    ],
+    "correctIndex": 0,
+    "explanation": "A subnet's public/private status is strictly defined by its associated route table having a direct route to an Internet Gateway (`igw-...`), rather than its IP range or name.",
+    "difficulty": "Easy",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "What is the key difference between a VPC Security Group (SG) and a Network ACL (NACL) in AWS?",
+    "options": [
+      "NACLs can reference other NACLs by ID",
+      "NACLs are stateful and apply to EC2 instances directly",
+      "Security Groups support explicit DENY rules while NACLs do not",
+      "Security Groups are stateful (return traffic is automatically allowed) and operate at the ENI/instance level with allow-only rules; NACLs are stateless and operate at the subnet boundary with ordered allow/deny rules"
+    ],
+    "correctIndex": 3,
+    "explanation": "Security Groups evaluate all allow rules together and track connection state so responses return automatically; NACLs evaluate numbered rules top-to-bottom independently for inbound and outbound traffic.",
+    "difficulty": "Easy",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "Why do instances in a private subnet use a NAT Gateway (placed in a public subnet) instead of an Internet Gateway directly?",
+    "options": [
+      "Because Internet Gateways only support UDP",
+      "To host public websites directly on private IP addresses",
+      "To encrypt all internal VPC traffic with TLS",
+      "To enable private instances to initiate outbound internet requests (e.g., OS updates or external APIs) while blocking unsolicited inbound connections from the internet"
+    ],
+    "correctIndex": 3,
+    "explanation": "A NAT Gateway translates private source IPs to its Elastic IP for outbound connections while dropping unsolicited inbound traffic initiated from the internet.",
+    "difficulty": "Easy",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "Which AWS Load Balancer operates at Layer 7 (HTTP/HTTPS) and supports path-based routing, host-based routing, and gRPC?",
+    "options": [
+      "Network Load Balancer (NLB)",
+      "Gateway Load Balancer (GWLB)",
+      "Application Load Balancer (ALB)",
+      "Classic NAT Gateway"
+    ],
+    "correctIndex": 2,
+    "explanation": "ALB inspects Layer 7 HTTP/HTTPS headers, paths, query strings, and cookies, whereas NLB operates at Layer 4 (TCP/UDP/TLS) for ultra-low latency and static IP support.",
+    "difficulty": "Easy",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "Which DNS record type allows pointing a zone apex/root domain (e.g., `example.com`) cleanly to an AWS CloudFront distribution or ALB without violating DNS CNAME rules?",
+    "options": [
+      "MX record",
+      "Route 53 Alias record (or ANAME/CNAME flattening)",
+      "PTR record",
+      "TXT record"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard DNS forbids CNAME records at the zone apex (`example.com`) alongside NS/SOA records; Route 53 Alias records resolve to AWS endpoints internally at the apex at zero extra query cost.",
+    "difficulty": "Easy",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "What is an Availability Zone (AZ) within a cloud region?",
+    "options": [
+      "One or more discrete data centers with independent power, cooling, and physical security, interconnected via low-latency redundant fiber within a region",
+      "A single rack inside one data center",
+      "A separate continent across the ocean",
+      "A public DNS server"
+    ],
+    "correctIndex": 0,
+    "explanation": "AZs within a region are physically isolated against localized disasters (power/flood/fire) yet close enough (~1–2ms RTT) for synchronous or fast database replication.",
+    "difficulty": "Easy",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "Which AWS service monitors and logs metadata about IP traffic accepted or rejected by network interfaces in a VPC?",
+    "options": [
+      "VPC Flow Logs",
+      "CloudTrail",
+      "AWS Inspector",
+      "Route 53 Resolver"
+    ],
+    "correctIndex": 0,
+    "explanation": "VPC Flow Logs capture 5-tuple metadata (source/dest IP, ports, protocol, bytes, ACCEPT/REJECT) for troubleshooting Security Group/NACL drops and security auditing.",
+    "difficulty": "Easy",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "What is the purpose of a VPC Endpoint (Gateway Endpoint or Interface Endpoint / PrivateLink)?",
+    "options": [
+      "To assign public IPv4 addresses to private EC2 instances",
+      "To merge two overlapping CIDR blocks",
+      "To create SSH tunnels automatically for developers",
+      "To route traffic from private VPC subnets to AWS services (like S3, DynamoDB, Secrets Manager) or partner services privately over the AWS backbone without traversing the public internet or NAT Gateways"
+    ],
+    "correctIndex": 3,
+    "explanation": "VPC Endpoints keep traffic entirely inside the provider network, improving security posture and eliminating NAT Gateway per-GB data processing charges for S3/DynamoDB access.",
+    "difficulty": "Easy",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "You have 100 VPCs across 3 regions that need full mesh connectivity plus on-premises Site-to-Site VPN/Direct Connect access. Why is AWS Transit Gateway preferred over VPC Peering here?",
+    "options": [
+      "Transit Gateway eliminates CIDR blocks completely",
+      "VPC Peering cannot connect two VPCs in the same region",
+      "VPC Peering is non-transitive and requires `N*(N-1)/2` connections (4,950 peerings for 100 VPCs), whereas Transit Gateway acts as a central hub-and-spoke router",
+      "VPC Peering only supports IPv6"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because VPC Peering does not support transitive routing (`A-B` and `B-C` does not allow `A-C`), connecting many VPCs creates an unmanageable mesh; Transit Gateway centralizes routing via hub attachments.",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "What happens if you try to create a VPC Peering connection between two VPCs that both use the CIDR block `10.0.0.0/16`?",
+    "options": [
+      "AWS automatically translates overlapping IPs during peering",
+      "The peering connection cannot be established (or routed) because VPC Peering requires non-overlapping CIDR blocks; AWS PrivateLink (Interface Endpoints) or NAT must be used instead",
+      "Only odd IP addresses are routed",
+      "Traffic routes over the public internet automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard VPC Peering forbids overlapping IPv4/IPv6 CIDRs due to routing ambiguity; exposing specific services via AWS PrivateLink avoids CIDR overlap restrictions.",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "When configuring an AWS Network ACL (NACL) for a public subnet serving HTTPS (port 443) web traffic to external browsers, what outbound rule is often forgotten and causes timeouts?",
+    "options": [
+      "Allowing outbound port 22 SSH",
+      "Allowing outbound TCP ephemeral ports (`1024–65535`) so stateless return packets can reach client browsers",
+      "Allowing outbound ICMP ping",
+      "Allowing outbound port 443 to `0.0.0.0/0`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because NACLs are stateless, allowing inbound port 443 does not permit return traffic automatically; the client's source port is an ephemeral port (`1024–65535`), which must be explicitly allowed outbound.",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "How do AWS Gateway Endpoints (for S3 and DynamoDB) differ from Interface Endpoints (powered by AWS PrivateLink)?",
+    "options": [
+      "Gateway Endpoints add a prefix-list target directly in VPC route tables (free of hourly/per-GB fees), whereas Interface Endpoints provision ENIs with private IPs in subnets and charge hourly + per-GB fees",
+      "Interface Endpoints are free while Gateway Endpoints cost $0.05/GB",
+      "Gateway Endpoints support all 200+ AWS services",
+      "Interface Endpoints cannot be accessed from on-premises over Direct Connect"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gateway Endpoints exist solely for S3 and DynamoDB at zero cost via route table entries (note: on-premises VPN/DX cannot route through a Gateway Endpoint directly, requiring an Interface Endpoint for S3 if hybrid access is needed).",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "When should you choose an AWS Network Load Balancer (NLB) instead of an Application Load Balancer (ALB)?",
+    "options": [
+      "When you need HTTP path-based routing to different microservices",
+      "When terminating HTTP/2 redirects based on user-agent headers",
+      "When you need WAF integration directly on the load balancer",
+      "When you need static Anycast/Elastic IPs, extreme throughput with ultra-low latency, non-HTTP TCP/UDP protocols, or preservation of the original client IP at L4"
+    ],
+    "correctIndex": 3,
+    "explanation": "NLB operates at Layer 4 handling millions of requests per second with deterministic static IPs per AZ, source IP preservation, and arbitrary TCP/UDP traffic.",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "In a multi-AZ architecture, why is placing a NAT Gateway in *every* Availability Zone recommended over sharing a single NAT Gateway across all AZs?",
+    "options": [
+      "Each NAT Gateway only supports 10 private IP addresses",
+      "NAT Gateways refuse packets from other AZs",
+      "A single NAT Gateway is an AZ-level single point of failure, and cross-AZ traffic through it incurs inter-AZ data transfer charges ($0.01–$0.02/GB each way)",
+      "AWS forbids routing across AZs inside a VPC"
+    ],
+    "correctIndex": 2,
+    "explanation": "If the AZ hosting a single NAT Gateway suffers an outage, private instances in healthy other AZs lose outbound internet access; one NAT Gateway per AZ provides AZ fault isolation and avoids cross-AZ transfer costs.",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "What is the role of an AWS `Gateway Load Balancer` (GWLB)?",
+    "options": [
+      "To serve static React websites from S3",
+      "To terminate GraphQL queries",
+      "To transparently insert and horizontally scale third-party virtual network appliances (firewalls, IDS/IPS, deep packet inspection) in the traffic path using GENEVE encapsulation",
+      "To replace Internet Gateways in public subnets"
+    ],
+    "correctIndex": 2,
+    "explanation": "GWLB operates at Layer 3/4 using GENEVE (port 6081) to bump-in-the-wire traffic through fleets of inline security inspection appliances without altering packet source/destination headers.",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "How does AWS Direct Connect differ from an IPsec Site-to-Site VPN for connecting an enterprise data center to a VPC?",
+    "options": [
+      "Site-to-Site VPN is faster and uses private fiber",
+      "Direct Connect establishes a dedicated private physical fiber link (consistent bandwidth, lower jitter, no public internet traversal), whereas Site-to-Site VPN creates encrypted IPsec tunnels over the public internet",
+      "Direct Connect encrypts all traffic end-to-end by default without MACsec/IPsec",
+      "Direct Connect takes 5 minutes to provision via Terraform"
+    ],
+    "correctIndex": 1,
+    "explanation": "Direct Connect bypasses the unpredictable public internet via dedicated optical cross-connects at colocation facilities, though provisioning takes weeks and does not encrypt traffic itself unless paired with MACsec or an IPsec VPN.",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "In Route 53, what is the difference between `Geolocation` routing and `Latency-based` routing?",
+    "options": [
+      "Geolocation routes based strictly on the user's geographic country/continent/state (useful for compliance/localization), whereas Latency-based routing directs users to the AWS region providing the lowest measured network RTT",
+      "Latency-based routing ignores region health checks",
+      "Geolocation routing always guarantees the fastest RTT",
+      "They are identical aliases"
+    ],
+    "correctIndex": 0,
+    "explanation": "Proximity on a map does not always match fiber paths; Geolocation enforces regional boundaries (e.g., GDPR EU routing), while Latency-based routing optimizes for lowest measured round-trip time.",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "What does enabling `Cross-Zone Load Balancing` on an Application Load Balancer or Network Load Balancer do?",
+    "options": [
+      "Allows unencrypted HTTP traffic on port 443",
+      "Replicates EC2 disks across AZs",
+      "Routes traffic across different AWS regions",
+      "Distributes incoming requests evenly across all healthy registered targets in *all* enabled AZs rather than only targets within the load balancer node's own AZ"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without cross-zone load balancing (disabled by default on NLB), if AZ-A has 2 targets and AZ-B has 8 targets, each AZ's LB node still receives 50% of DNS traffic, overloading AZ-A targets by 4x.",
+    "difficulty": "Medium",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "When an Application Load Balancer sits in front of an NGINX/Node backend, why does the backend see the ALB's private IP at the TCP socket layer, and how does it recover the real client IP?",
+    "options": [
+      "Backends query Route 53 for the client's IP",
+      "Because ALB drops the TCP header completely",
+      "Because VPCs encrypt source IPs",
+      "Because ALB terminates TCP and opens a new backend connection; backends read the `X-Forwarded-For` HTTP header (or use Proxy Protocol v2 on NLB)"
+    ],
+    "correctIndex": 3,
+    "explanation": "ALB acts as a Layer 7 reverse proxy, terminating client TCP/TLS and appending the client's IP to `X-Forwarded-For` (be careful to trust only the rightmost IP added by your trusted proxy to avoid header spoofing).",
+    "difficulty": "Hard",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "What is the purpose of BGP (Border Gateway Protocol) with `ECMP` (Equal-Cost Multi-Path) over multiple AWS Site-to-Site VPN tunnels on a Transit Gateway?",
+    "options": [
+      "To convert IPv4 packets into IPv6",
+      "To disable IPsec encryption for faster speeds",
+      "To aggregate bandwidth across multiple 1.25 Gbps IPsec tunnels and provide automatic sub-minute dynamic route failover when a tunnel drops",
+      "To host DNS records inside the VPN"
+    ],
+    "correctIndex": 2,
+    "explanation": "A single AWS VPN tunnel is capped around 1.25 Gbps; enabling BGP ECMP across multiple tunnels on Transit Gateway spreads flows across tunnels while dynamically withdrawing failed paths.",
+    "difficulty": "Hard",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "Why is `mTLS` (Mutual TLS) or an AWS `Signed Origin Header` / Security Group prefix list needed when placing CloudFront in front of an ALB?",
+    "options": [
+      "CloudFront cannot send traffic over HTTPS without mTLS",
+      "Otherwise attackers can discover the ALB's public DNS name and bypass CloudFront WAF, caching, and DDoS protections by hitting the ALB directly",
+      "ALB rejects GET requests without mTLS",
+      "Route 53 forbids pointing CloudFront to an ALB"
+    ],
+    "correctIndex": 1,
+    "explanation": "Restricting the ALB's Security Group inbound rules to the `com.amazonaws.global.cloudfront.origin-facing` managed prefix list and validating a secret custom header (`X-Origin-Verify`) blocks direct origin-bypass attacks.",
+    "difficulty": "Hard",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "In a VPC with a centralized Inspection VPC (Transit Gateway + Gateway Load Balancer + Firewall), what routing misconfiguration causes asymmetric routing and dropped packets?",
+    "options": [
+      "Sending outbound packet `VPC-A -> Inspection -> Internet` while return traffic bypasses the Inspection VPC (`Internet -> VPC-A`), or using different AZ firewall appliances for request vs response without appliance state sync",
+      "Using `/24` subnets instead of `/28` subnets",
+      "Attaching two route tables to two different subnets",
+      "Enabling DNS hostnames on the VPC"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stateful firewalls drop return packets if they never saw the original SYN packet; enabling Transit Gateway `Appliance Mode` keeps bidirectional flows pinned to the same AZ firewall.",
+    "difficulty": "Hard",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "How does AWS Global Accelerator improve availability and performance for global TCP/UDP workloads compared to DNS-only (Route 53) failover?",
+    "options": [
+      "It provides two static Anycast IPs that ingest user traffic at the nearest AWS Edge location over the uncongested AWS global backbone and reroute between healthy regional endpoints instantaneously without waiting for client DNS TTL caching",
+      "It caches dynamic SQL query responses at edge PoPs",
+      "It replaces TLS certificates with HTTP",
+      "It compresses TCP packets by 90%"
+    ],
+    "correctIndex": 0,
+    "explanation": "DNS-based failover suffers from stubborn client/ISP DNS TTL caching; Global Accelerator uses Anycast IPs directly at AWS edge PoPs, shifting traffic across regions within seconds upon health-check failure.",
+    "difficulty": "Hard",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "What subtle networking risk arises when running large EKS clusters or Lambda workloads in a small `/24` VPC subnet?",
+    "options": [
+      "Security Groups stop working after 100 IPs",
+      "Linux containers cannot use private `10.x.x.x` addresses",
+      "TCP ports wrap around at 255",
+      "IP exhaustion: because each Pod (with AWS VPC CNI) or Hyperplane ENI consumes a real VPC IPv4 address, pods fail to schedule once the subnet's ~251 IPs run out"
+    ],
+    "correctIndex": 3,
+    "explanation": "AWS VPC CNI assigns primary/secondary VPC IPs to pods by default; exhausting subnet IPs halts pod scaling and requires larger subnets, secondary VPC CIDRs (`100.64.0.0/10`), CNI prefix delegation, or IPv6.",
+    "difficulty": "Hard",
+    "topic": "VPC & Cloud Networking"
+  },
+  {
+    "questionText": "How does a container differ fundamentally from a traditional Virtual Machine (VM)?",
+    "options": [
+      "A container runs its own full guest operating system kernel inside a hypervisor",
+      "Containers cannot access local disk storage",
+      "Containers share the host operating system kernel while isolating processes, filesystems, and network stacks via Linux namespaces and cgroups, making them lighter and faster to start",
+      "VMs cannot run Linux applications"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because containers share the host OS kernel rather than booting a separate guest OS kernel, they start in milliseconds and pack far more densely on host machines.",
+    "difficulty": "Easy",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "Which two Linux kernel primitives underpin container isolation and resource limits?",
+    "options": [
+      "Hypervisors and Swap partitions",
+      "Namespaces (isolating PID, net, mount, IPC, user views) and cgroups (limiting/accounting CPU, memory, and I/O)",
+      "BIOS interrupts and RAID arrays",
+      "iptables and crontab only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Namespaces restrict what a containerized process can *see* (process tree, network interfaces, mounts), while control groups (cgroups) restrict how much CPU, memory, and I/O it can *consume*.",
+    "difficulty": "Easy",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "In a Dockerfile, why should `COPY package*.json ./` and `RUN npm ci` appear *before* `COPY . .`?",
+    "options": [
+      "Docker throws a syntax error if `COPY . .` comes first",
+      "To leverage Docker build layer caching: source-code edits only invalidate the final `COPY . .` layer without re-downloading dependencies on every build",
+      "Because `npm ci` deletes source files",
+      "It shrinks the final runtime binary size by half"
+    ],
+    "correctIndex": 1,
+    "explanation": "Docker invalidates build cache for an instruction and all subsequent instructions once a copied file changes; placing rarely changing dependency manifests first keeps dependency layers cached.",
+    "difficulty": "Easy",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "What is the smallest deployable computing unit in Kubernetes?",
+    "options": [
+      "Pod",
+      "Deployment",
+      "Node",
+      "ContainerD"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Pod wraps one or more tightly coupled containers that share a single network namespace (IP/ports), IPC namespace, and optional shared volumes.",
+    "difficulty": "Easy",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "What is the primary role of a Kubernetes `Service` (such as `ClusterIP` or `LoadBalancer`)?",
+    "options": [
+      "To build container images from Dockerfiles",
+      "To schedule pods onto physical nodes",
+      "To store container logs permanently",
+      "To provide a stable virtual IP, DNS name, and load-balancing abstraction across a dynamic set of ephemeral Pod IPs matched by label selectors"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because Pods are mortal and receive new IPs upon recreation or scaling, a Service exposes a stable endpoint routing traffic to healthy Pods matching its selector.",
+    "difficulty": "Easy",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "Which Kubernetes control-plane component acts as the distributed key-value store persisting the entire cluster's desired state?",
+    "options": [
+      "kubelet",
+      "kube-proxy",
+      "etcd",
+      "coredns"
+    ],
+    "correctIndex": 2,
+    "explanation": "`etcd` is a Raft-backed consistent key-value store that serves as the single source of truth for all Kubernetes API objects; only the `kube-apiserver` communicates directly with `etcd`.",
+    "difficulty": "Easy",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "What happens if a Kubernetes `Deployment` specifies `replicas: 3` and one of those Pods crashes due to an unhandled exception?",
+    "options": [
+      "The cluster permanently drops to 2 replicas",
+      "Kubernetes deletes the entire Deployment",
+      "The ReplicaSet controller notices only 2 active pods instead of 3 and schedules a replacement Pod (while kubelet restarts the crashed container per `restartPolicy`)",
+      "The node is immediately drained and terminated"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kubernetes controllers run continuous reconciliation loops comparing desired state (`replicas: 3`) against observed state and automatically self-heal deviations.",
+    "difficulty": "Easy",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "Which `kubectl` command streams live logs from a pod named `api-7b9c` (or a specific container inside it)?",
+    "options": [
+      "kubectl exec api-7b9c -- cat logs",
+      "kubectl logs -f api-7b9c",
+      "kubectl describe pod api-7b9c",
+      "kubectl get events api-7b9c"
+    ],
+    "correctIndex": 1,
+    "explanation": "`kubectl logs -f <pod>` follows stdout/stderr output from the pod's container (with `-c <container>` when multiple containers exist and `--previous` for crashed prior containers).",
+    "difficulty": "Easy",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "What is the main advantage of using a multi-stage Dockerfile build?",
+    "options": [
+      "It uses a heavy builder image (compilers, SDKs, build tools) to compile artifacts and copies only the minimal binary/assets into a tiny runtime base image (like `distroless` or `alpine`), reducing image size and attack surface",
+      "It runs unit tests inside production containers at runtime",
+      "It compiles one image for Windows and Linux in the same layer",
+      "It bypasses container registries"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multi-stage builds discard build-time dependencies, source code, and toolchains from the final image, cutting image pulls from ~1 GB down to tens of megabytes and removing unnecessary binaries/shells.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "In Kubernetes, how do `livenessProbe`, `readinessProbe`, and `startupProbe` differ in purpose?",
+    "options": [
+      "They all trigger identical container restarts",
+      "`livenessProbe` scales replicas up, while `readinessProbe` scales nodes down",
+      "`readinessProbe` restarts the container immediately on failure",
+      "`readinessProbe` removes a Pod from Service endpoints until it's ready for traffic; `livenessProbe` restarts a deadlocked container; `startupProbe` protects slow-booting apps from premature liveness kills"
+    ],
+    "correctIndex": 3,
+    "explanation": "Separating readiness (traffic routing) from liveness (container restart) avoids killing temporarily overloaded pods during dependency blips, while startupProbe delays liveness checks during long initializations.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "In Kubernetes resource management, what happens when a container exceeds its CPU `limit` versus exceeding its memory `limit`?",
+    "options": [
+      "Exceeding CPU limit kills the pod immediately (`OOMKilled`), while exceeding memory limit throttles RAM",
+      "Neither limit is enforced by kubelet",
+      "Both CPU and memory limits trigger OOMKilled",
+      "Exceeding CPU limit causes Linux CFS CPU throttling (slower execution), whereas exceeding memory limit triggers an immediate `OOMKilled` (exit code 137) termination by the kernel"
+    ],
+    "correctIndex": 3,
+    "explanation": "CPU is a compressible resource (throttled at CFS quota boundaries), whereas memory is incompressible—exceeding the cgroup memory limit triggers the Linux Out-Of-Memory killer.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "When should you use a Kubernetes `StatefulSet` instead of a `Deployment`?",
+    "options": [
+      "For stateless REST API microservices behind an Ingress",
+      "Whenever you want zero persistent storage",
+      "For stateful workloads (databases, Kafka, ZooKeeper) requiring stable ordinal Pod identities (`web-0`, `web-1`), stable headless DNS names, dedicated persistent volumes per replica, and ordered scaling/updates",
+      "To run one pod on every cluster node"
+    ],
+    "correctIndex": 2,
+    "explanation": "Deployments treat all pods as interchangeable cattle sharing PVCs if any; StatefulSets preserve sticky pod identities and bind each ordinal pod to its own `PersistentVolumeClaim`.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "Which Kubernetes workload controller ensures a copy of a Pod (e.g., Prometheus Node Exporter, Fluent Bit, or CNI agent) runs on *every* eligible node in the cluster?",
+    "options": [
+      "ReplicaSet",
+      "DaemonSet",
+      "StatefulSet",
+      "CronJob"
+    ],
+    "correctIndex": 1,
+    "explanation": "A DaemonSet automatically schedules one Pod per node (including newly joined nodes), making it standard for node-level logging, monitoring, and storage/network daemons.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "How does a Kubernetes `Ingress` (or Gateway API) differ from a `LoadBalancer` Service when exposing 20 HTTP microservices externally?",
+    "options": [
+      "A `LoadBalancer` Service provisions one cloud LB per Service (expensive), whereas an `Ingress` shares a single L7 proxy/load balancer routing traffic by hostname and URL path to all 20 ClusterIP Services",
+      "Ingress only supports raw UDP traffic",
+      "LoadBalancer Services cannot route to ClusterIP pods",
+      "Ingress runs outside the cluster without an Ingress Controller"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ingress (implemented by controllers like NGINX, AWS Load Balancer Controller, Envoy/Cilium) consolidates TLS termination and host/path routing onto a shared load balancer instead of provisioning 20 separate cloud LBs.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "What is the purpose of a `PodDisruptionBudget` (PDB) in Kubernetes?",
+    "options": [
+      "To guarantee a minimum number (or percentage) of healthy Pods remain available during voluntary disruptions such as `kubectl drain`, node upgrades, or cluster autoscaler scale-down",
+      "To cap monthly cloud billing for a namespace",
+      "To prevent application OOM crashes",
+      "To limit how much disk space a pod uses"
+    ],
+    "correctIndex": 0,
+    "explanation": "With `minAvailable` or `maxUnavailable`, a PDB blocks eviction API requests (such as node drains during maintenance) that would drop healthy replicas below safe thresholds.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "What do `Taints` (on Nodes) and `Tolerations` (on Pods) accomplish together in Kubernetes scheduling?",
+    "options": [
+      "They encrypt pod network traffic",
+      "Taints delete idle pods after 5 minutes",
+      "Tolerations force a Pod onto a specific node even without affinity",
+      "Taints repel Pods from specialized nodes (e.g., GPU nodes or spot nodes) unless a Pod explicitly declares a matching Toleration allowing it to schedule there"
+    ],
+    "correctIndex": 3,
+    "explanation": "Taints keep general workloads off dedicated hardware; remember that a Toleration *permits* scheduling onto a tainted node—it doesn't guarantee it unless paired with `nodeAffinity` or `nodeSelector`.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "Why is a `NetworkPolicy` critical inside a multi-tenant or production Kubernetes cluster?",
+    "options": [
+      "NetworkPolicies accelerate Pod image pulls",
+      "Without a NetworkPolicy, CoreDNS stops resolving names",
+      "By default Kubernetes allows unrestricted Pod-to-Pod network traffic across all namespaces; NetworkPolicies enforce L3/L4 firewall allow-lists restricting which pods/namespaces/CIDRs can talk to each other",
+      "NetworkPolicies automatically issue TLS certificates"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kubernetes' flat network model permits every pod to reach every other pod unless constrained by CNI-enforced `NetworkPolicy` (or Cilium/Calico) ingress/egress rules.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "How does Kubernetes `HorizontalPodAutoscaler` (HPA) interact with `Cluster Autoscaler` or `Karpenter`?",
+    "options": [
+      "HPA provisions EC2 instances directly while Cluster Autoscaler scales Pod replicas",
+      "HPA adds/removes Pod replicas based on CPU/memory/custom metrics; when new Pods hit `Pending` due to insufficient node capacity, Cluster Autoscaler/Karpenter provisions new VM nodes",
+      "Karpenter replaces kube-apiserver",
+      "They cannot be used in the same cluster"
+    ],
+    "correctIndex": 1,
+    "explanation": "HPA scales application workload Pod counts, while node autoscalers (Cluster Autoscaler or Karpenter) react to unschedulable Pending pods to add right-sized nodes and consolidate underutilized nodes.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "What is the role of the `preStop` lifecycle hook and `terminationGracePeriodSeconds` during a zero-downtime Kubernetes rolling update?",
+    "options": [
+      "They prevent Docker Hub rate limits",
+      "Because Service endpoint removal and `SIGTERM` happen asynchronously in parallel, a brief `preStop` sleep (e.g., 5–10s) lets kube-proxy/Ingress update routing tables before the app stops accepting connections and exits gracefully",
+      "They pause `etcd` snapshots during deployments",
+      "They force `SIGKILL` immediately to speed up rollouts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without a short `preStop` delay, `SIGTERM` can reach the container milliseconds before kube-proxy/ALB finishes removing its IP from endpoints, causing 502 errors on in-flight/new connections.",
+    "difficulty": "Hard",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "Why does setting `resources.limits.cpu` on latency-sensitive microservices sometimes *hurt* tail latency (p99), leading many teams to set CPU `requests` without a CPU `limit`?",
+    "options": [
+      "Linux CFS enforces CPU limits in short 100ms quota periods; bursty threads can exhaust a container's 100ms quota in 10ms and get frozen for the remaining 90ms even when the host node has idle CPU",
+      "CPU limits disable hyperthreading on the node",
+      "Without CPU limits, Kubernetes bills $0 for compute",
+      "CPU limits trigger OOMKilled errors"
+    ],
+    "correctIndex": 0,
+    "explanation": "CFS quota throttling stalls multi-threaded runtimes (JVM, Go, Node) mid-request for tens of milliseconds whenever short bursts hit the quota ceiling, even on underutilized nodes; relying on CPU requests (`cpu.shares`) protects fair sharing under contention without artificial idle throttling.",
+    "difficulty": "Hard",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "What architectural problem does a Service Mesh (like Istio or Linkerd) solve, and how does Istio 'Ambient Mesh' reduce its traditional overhead?",
+    "options": [
+      "Service Meshes eliminate the need for CNI plugins",
+      "A Service Mesh replaces Kubernetes etcd with Envoy",
+      "Ambient Mesh installs a full Kubernetes cluster inside every pod",
+      "A Service Mesh handles mTLS, L7 retries, circuit breaking, and observability transparently; Ambient Mesh replaces per-pod Envoy sidecars with a shared per-node ztunnel (L4) and optional waypoint proxies (L7)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Traditional sidecar meshes inject an Envoy proxy container into every pod (consuming substantial RAM/CPU and lifecycle complexity); sidecarless Ambient Mesh moves L4 mTLS to a lightweight node daemon and L7 features to shared waypoints.",
+    "difficulty": "Hard",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "What is the 'Operator Pattern' in Kubernetes?",
+    "options": [
+      "Human SREs SSHing into nodes to restart pods",
+      "Running `kubectl apply` inside a bash cron job",
+      "Extending the Kubernetes API with Custom Resource Definitions (CRDs) and custom controllers that encode domain-specific operational logic (backups, upgrades, failover for Postgres/Kafka) via reconciliation loops",
+      "Using privileged root containers for all workloads"
+    ],
+    "correctIndex": 2,
+    "explanation": "Operators watch CRDs (e.g., `PostgresCluster`) and automate complex stateful Day-2 tasks—like primary election, PITR backups, and rolling minor upgrades—using the same declarative controller model as built-in K8s resources.",
+    "difficulty": "Hard",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "In Kubernetes security, why are default `Secrets` stored in `etcd` considered weak unless additional safeguards are configured, and what are the standard production hardening steps?",
+    "options": [
+      "Base64 is military-grade encryption and needs no hardening",
+      "Kubernetes Secrets are stored in plain text inside Docker Hub",
+      "Kubernetes Secrets are merely base64-encoded (not encrypted) in manifests and etcd by default; production clusters enable KMS envelope encryption at rest for etcd, restrict RBAC, or use External Secrets Operator / CSI Secrets Store with Vault or Cloud Secrets Manager",
+      "Secrets can only be accessed by DaemonSets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Base64 is trivial encoding, not encryption; securing secrets requires etcd KMS encryption-at-rest, tight RBAC (`get`/`list`/`watch` limits on Secrets), and ideally external secret managers or sealed/gitops-safe secret injection.",
+    "difficulty": "Hard",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "How does `eBPF`-based CNI networking (such as Cilium) improve Kubernetes performance and observability compared to legacy `iptables` kube-proxy?",
+    "options": [
+      "It moves all networking out of the Linux kernel into JavaScript",
+      "It runs packet forwarding and Service load balancing via O(1) eBPF hash maps inside kernel hooks, avoiding O(N) sequential `iptables` rule traversal at thousands of Services while providing kernel-level L7/DNS observability",
+      "It disables Pod IP addresses completely",
+      "It requires hardware FPGA cards on every node"
+    ],
+    "correctIndex": 1,
+    "explanation": "`iptables` rules scale linearly (`O(N)`) and require full rule-chain rewrites on Service churn; Cilium uses eBPF maps (`O(1)` lookup) attached at socket/TC/XDP hooks for faster forwarding and native NetworkPolicy/Hubble telemetry.",
+    "difficulty": "Hard",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "How does a Kubernetes `ConfigMap` differ from a `Secret` in intended usage and management?",
+    "options": [
+      "ConfigMaps store non-confidential configuration (e.g., feature flags, URLs, nginx.conf) in plain text, whereas Secrets hold sensitive credentials (API keys, TLS certs) with restricted RBAC and KMS encryption-at-rest support",
+      "ConfigMaps can only be mounted as volumes while Secrets can only be env vars",
+      "Secrets automatically rotate database passwords every hour",
+      "ConfigMaps are encrypted with RSA-4096 by default"
+    ],
+    "correctIndex": 0,
+    "explanation": "Separating non-sensitive configuration (`ConfigMap`) from sensitive data (`Secret`) lets teams apply strict RBAC, audit logging, and KMS etcd encryption specifically to Secret objects.",
+    "difficulty": "Medium",
+    "topic": "Containers & Kubernetes"
+  },
+  {
+    "questionText": "Which storage type in cloud platforms stores unstructured files (images, backups, Parquet data lakes) as immutable objects with flat key namespaces over HTTP(S)?",
+    "options": [
+      "Block Storage (e.g., AWS EBS)",
+      "Instance NVMe Ephemeral Store",
+      "Shared File Storage (e.g., AWS EFS)",
+      "Object Storage (e.g., AWS S3, GCS)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Object storage manages blobs + metadata via REST APIs (`GET`/`PUT`) inside buckets, offering massive durability (e.g., 99.999999999% — 11 nines on S3) and virtually limitless capacity without mounting a POSIX filesystem.",
+    "difficulty": "Easy",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What is the key difference between Block Storage (AWS EBS) and File Storage (AWS EFS / NFS)?",
+    "options": [
+      "Block storage is only accessible via HTTP REST APIs",
+      "EBS can be mounted simultaneously by 1,000 EC2 instances in read-write mode across regions",
+      "EFS has lower latency than local NVMe block storage for PostgreSQL",
+      "Block storage attaches raw virtual disk volumes typically to one EC2 instance in a single AZ (high IOPS, ideal for OS/DBs), whereas EFS provides a managed POSIX network filesystem concurrently mountable by many instances across AZs"
+    ],
+    "correctIndex": 3,
+    "explanation": "EBS delivers low-latency block volumes (supporting `io2` / `gp3` high IOPS for databases), while EFS exposes shared NFSv4 storage accessible across multiple AZs and containers simultaneously.",
+    "difficulty": "Easy",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What is the primary purpose of a Content Delivery Network (CDN) such as CloudFront or Cloudflare?",
+    "options": [
+      "To compile backend TypeScript code",
+      "To replace relational databases",
+      "To cache and serve static/cacheable content from geographically distributed Edge locations close to users, reducing latency and offloading origin server traffic",
+      "To provide persistent block storage for EC2"
+    ],
+    "correctIndex": 2,
+    "explanation": "A CDN caches responses at edge Points of Presence (PoPs) worldwide, cutting round-trip distances, absorbing traffic spikes, terminating TLS closer to clients, and lowering origin egress load.",
+    "difficulty": "Easy",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "Which S3 storage class automatically moves objects between frequent and infrequent access tiers based on changing access patterns without retrieval fees?",
+    "options": [
+      "S3 Glacier Deep Archive",
+      "S3 Intelligent-Tiering",
+      "S3 Standard-IA",
+      "S3 One Zone-IA"
+    ],
+    "correctIndex": 1,
+    "explanation": "S3 Intelligent-Tiering monitors object access and automatically shifts data across frequent, infrequent, and optional archive tiers for a small per-object monitoring fee with zero retrieval charges.",
+    "difficulty": "Easy",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What does an S3 Lifecycle Policy allow you to automate?",
+    "options": [
+      "Transitioning objects to cheaper storage classes (e.g., Glacier after 90 days) and expiring/deleting old objects or incomplete multipart uploads automatically",
+      "Compressing SQL tables inside RDS",
+      "Rotating IAM user passwords",
+      "Converting JSON files into Parquet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lifecycle rules govern object aging—moving cold logs to IA/Glacier and purging expired versions or aborted multipart upload parts to control storage bills.",
+    "difficulty": "Easy",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "Why is storing persistent database files on EC2 'Instance Store' (ephemeral NVMe) dangerous without replication?",
+    "options": [
+      "Data on Instance Store volumes is permanently lost if the underlying host fails, stops, or terminates",
+      "Instance Store has slower throughput than S3",
+      "Instance Store cannot be formatted as ext4",
+      "Instance Store charges per HTTP GET request"
+    ],
+    "correctIndex": 0,
+    "explanation": "Instance Store volumes are physically attached to the host server and vanish upon stop/termination/hardware failure, making them suitable only for caches, scratch space, or replicated distributed stores.",
+    "difficulty": "Easy",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "Which HTTP response header tells a CDN and browser how long (in seconds) a fetched asset may be cached before revalidation?",
+    "options": [
+      "Content-Type",
+      "Authorization",
+      "X-Frame-Options",
+      "Cache-Control: public, max-age=31536000"
+    ],
+    "correctIndex": 3,
+    "explanation": "`Cache-Control` directives (`max-age`, `s-maxage`, `no-store`, `stale-while-revalidate`) control shared CDN and private browser caching policies.",
+    "difficulty": "Easy",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What happens when you enable `Bucket Versioning` in Amazon S3 and issue a standard `DELETE` without specifying a `VersionId`?",
+    "options": [
+      "All historical versions are permanently erased immediately",
+      "S3 rejects all DELETE requests",
+      "S3 inserts a `Delete Marker` as the current version while preserving previous versions for recovery unless deleted explicitly by VersionId",
+      "S3 moves the bucket into Glacier"
+    ],
+    "correctIndex": 2,
+    "explanation": "Versioning protects against accidental overwrites and deletions: a normal DELETE merely places a delete marker on top, leaving prior object versions intact.",
+    "difficulty": "Easy",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What is a CDN 'cache invalidation' vs 'cache busting via content-hashed filenames' (e.g., `app.8f3a1c.js`)?",
+    "options": [
+      "Cache invalidation renames files in S3 automatically",
+      "Cache busting appends a content hash to URLs so assets can use `max-age=31536000, immutable` without ever needing slow/costly CDN invalidation purges on deploys",
+      "Content-hashed filenames prevent browsers from caching JS files",
+      "Cache invalidation only clears browser cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Issuing global CDN invalidations on every deploy can incur propagation delays and API costs; fingerprinting static bundle filenames lets immutable assets stay cached for a year while new HTML points straight to new URLs.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "How do S3 `Presigned URLs` allow web/mobile clients to upload or download private objects securely?",
+    "options": [
+      "By making the entire S3 bucket temporarily public",
+      "The backend signs a time-limited URL using its IAM credentials, authorizing the client to perform a specific `PUT` or `GET` directly against S3 without proxying large files through app servers",
+      "By embedding the AWS Secret Access Key in the query string",
+      "By disabling HTTPS on the bucket"
+    ],
+    "correctIndex": 1,
+    "explanation": "Presigned URLs offload heavy file bytes from backend servers directly to S3 while enforcing short expiration windows, HTTP method restrictions, and optional `Content-Type`/`Content-Length` constraints.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "Why is AWS EBS `gp3` generally preferred over older `gp2` volumes?",
+    "options": [
+      "`gp3` decouples IOPS and throughput provisioning from disk size (providing 3,000 baseline IOPS and 125 MB/s at ~20% lower $/GB) instead of forcing you to over-provision gigabytes just to get IOPS",
+      "`gp3` can be mounted across multiple regions simultaneously",
+      "`gp2` does not support encryption at rest",
+      "`gp3` uses S3 underneath instead of block storage"
+    ],
+    "correctIndex": 0,
+    "explanation": "With `gp2`, baseline IOPS scale at 3 IOPS/GB (requiring 1 TB just for 3,000 IOPS and relying on burst credits); `gp3` gives 3,000 IOPS baseline at any size and lets you scale IOPS/MBps independently.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What is the purpose of CloudFront `Origin Access Control (OAC)` when serving a private S3 bucket?",
+    "options": [
+      "To allow users to upload directly to S3 without signing in",
+      "To replicate S3 buckets across accounts",
+      "To compress JPEG images into WebP",
+      "To ensure only your CloudFront distribution (using SigV4 signing) can fetch objects from the S3 bucket while keeping S3 Block Public Access enabled"
+    ],
+    "correctIndex": 3,
+    "explanation": "OAC (replacing legacy OAI) authenticates CloudFront requests to private S3 origins—even supporting SSE-KMS encrypted buckets—so users cannot bypass CloudFront to hit S3 directly.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "When uploading a 50 GB database backup or video file to S3, why should you use `S3 Multipart Upload`?",
+    "options": [
+      "Single PUT requests cannot use TLS",
+      "Multipart Upload automatically converts videos into MP4",
+      "Single `PUT` requests are capped at 5 GB; Multipart Upload splits the file into parts uploaded in parallel for higher throughput, resilient per-part retries, and resumability",
+      "Multipart Upload stores parts free of charge forever"
+    ],
+    "correctIndex": 2,
+    "explanation": "S3 limits single-PUT uploads to 5 GB (5 TB max via multipart); parallel part uploads saturate network links and avoid restarting a 50 GB upload from byte 0 if a transient socket error occurs.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What is the difference between `max-age` and `s-maxage` in an HTTP `Cache-Control` header?",
+    "options": [
+      "`max-age` applies only to images, while `s-maxage` applies to JSON",
+      "`s-maxage` forces HTTPS redirects",
+      "`s-maxage` overrides `max-age` specifically for shared caches (CDNs/proxies), letting you cache longer at the CDN edge while keeping shorter browser TTLs",
+      "`max-age` is measured in milliseconds while `s-maxage` is in seconds"
+    ],
+    "correctIndex": 2,
+    "explanation": "Setting `Cache-Control: public, max-age=60, s-maxage=3600` tells browsers to cache for 1 minute while letting CDNs serve cached responses for 1 hour (easily invalidated by you on updates).",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What consistency model does Amazon S3 provide today for `PUT`, overwrite `PUT`, `DELETE`, and `LIST` operations?",
+    "options": [
+      "Eventual consistency on overwrites and deletes",
+      "Strong read-after-write consistency for all GET, PUT, DELETE, and LIST operations",
+      "Causal consistency only within the same AZ",
+      "Strong consistency only if S3 Select is enabled"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since December 2020, Amazon S3 delivers strong read-after-write consistency automatically for new objects, overwrites, deletes, and bucket listings with no performance penalty.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What happens if an organization accidentally leaves incomplete S3 Multipart Uploads failing in a bucket without a Lifecycle Rule?",
+    "options": [
+      "Uploaded incomplete parts remain stored indefinitely in hidden storage, silently accumulating monthly S3 storage costs",
+      "S3 deletes incomplete parts automatically after 1 hour",
+      "The bucket refuses all future GET requests",
+      "Incomplete parts are automatically merged into valid objects"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aborted or crashed multipart uploads leave orphaned chunks incurring ongoing storage charges until aborted via API or cleaned up by an `AbortIncompleteMultipartUpload` lifecycle rule.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "How does `Vary` header misuse (e.g., `Vary: User-Agent` or `Vary: *`) severely degrade CDN cache hit ratios?",
+    "options": [
+      "It disables HTTP/2 multiplexing",
+      "It encrypts every response with a different TLS key",
+      "It blocks mobile browsers from loading CSS",
+      "It forces the CDN to store a separate cache key per unique client User-Agent string (thousands of browser versions), fragmenting the cache and driving most traffic to the origin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because `Vary` multiplies the CDN cache key space by every distinct header value, varying on high-entropy headers like `User-Agent` or `Cookie` destroys cache hit ratios; normalize headers at the edge instead.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "When restoring a large EBS volume from an S3-backed EBS Snapshot (`1 TB`) for an immediate disaster-recovery failover, why are initial disk reads unusually slow—and how do you eliminate that lag?",
+    "options": [
+      "You must copy the snapshot to EFS first",
+      "Snapshots are compressed with bzip2 on the EC2 CPU forever",
+      "EBS snapshots drop half the blocks by default",
+      "EBS restores blocks lazily from S3 on first access (`lazy loading`); enabling `Fast Snapshot Restore (FSR)` pre-hydrates blocks for instant full IOPS"
+    ],
+    "correctIndex": 3,
+    "explanation": "New EBS volumes created from snapshots pull blocks asynchronously on demand (causing first-read latency spikes); FSR or pre-warming via `dd`/`fio` avoids cold-read penalties.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What is S3 'Object Lock' in `Compliance Mode` used for?",
+    "options": [
+      "Preventing concurrent writes from overwriting a file for 5 seconds",
+      "Encrypting objects with client-side passwords",
+      "Enforcing WORM (Write-Once-Read-Many) immutability where nobody—not even the AWS account root user—can delete or overwrite objects until the retention period expires (e.g., ransomware protection & SEC 17a-4 compliance)",
+      "Locking CloudFront cache TTLs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Governance mode can be overridden by privileged IAM permissions, whereas Compliance mode enforces strict immutable retention that even root credentials cannot bypass.",
+    "difficulty": "Medium",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What is the 'thundering herd' (cache stampede) problem at a CDN edge when a popular cached key expires, and how do `Request Collapsing` and `stale-while-revalidate` prevent it?",
+    "options": [
+      "CDN deletes the origin server on cache miss",
+      "Thousands of simultaneous edge misses hit the origin at once; Request Collapsing forwards only one origin request per edge node while `stale-while-revalidate` serves the stale copy immediately and refreshes asynchronously",
+      "`stale-while-revalidate` forces browsers to clear local storage",
+      "Request Collapsing drops 99% of user requests with HTTP 503"
+    ],
+    "correctIndex": 1,
+    "explanation": "Coalescing concurrent cache misses (collapsed forwarding) plus background asynchronous revalidation protects origin backends from sudden origin-miss spikes.",
+    "difficulty": "Hard",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "In Amazon S3, how do you achieve optimistic locking / conditional writes (e.g., leader election or preventing two writers from overwriting each other's object) without DynamoDB?",
+    "options": [
+      "Use S3 conditional `PUT` headers (`If-None-Match: *` to fail if the key exists, or `If-Match: <ETag>` to update only if the ETag matches)",
+      "It is completely impossible in S3",
+      "Enable S3 Transfer Acceleration",
+      "Use S3 One Zone-IA"
+    ],
+    "correctIndex": 0,
+    "explanation": "Amazon S3 natively supports atomic conditional writes via `If-None-Match: *` and `If-Match: <ETag>`, returning `412 Precondition Failed` on concurrent conflicts.",
+    "difficulty": "Hard",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "When designing an analytical data lake on S3 (e.g., queried by Athena, Spark, or Trino), why does storing 1 million tiny 1 KB JSON files perform orders of magnitude worse than compacted 128 MB Parquet files?",
+    "options": [
+      "Per-object HTTP API latency, S3 LIST/metadata overhead, and inability to skip unreferenced columns dwarf query execution; compacting into columnar Parquet enables predicate pushdown, column pruning, and vectorized reads",
+      "S3 forbids more than 10,000 files per prefix",
+      "JSON cannot store floating-point numbers",
+      "Parquet files do not count toward S3 storage billing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Small-file bloat incurs massive S3 `GET`/`HEAD` request latency and listing costs; compacting into ~128–512 MB Apache Parquet/Iceberg files with row-group min/max stats cuts I/O and query runtime dramatically.",
+    "difficulty": "Hard",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "How does an 'Origin Shield' (or tiered mid-tier caching layer) in a CDN architecture improve cache efficiency for global traffic?",
+    "options": [
+      "It moves your database into CloudFront",
+      "It blocks all traffic from outside North America",
+      "It replaces HTTPS with plain HTTP",
+      "It places a centralized caching layer between all global edge PoPs and your origin so misses from 400+ edge locations coalesce at the shield instead of hitting your origin 400+ times"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without a mid-tier shield, each regional edge cache misses independently to the origin; Origin Shield consolidates misses into one high-hit-ratio intermediate cache close to the origin.",
+    "difficulty": "Hard",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What architectural risk occurs if a web app authenticates users via cookies and caches `/api/profile` in a CDN with `Cache-Control: public`?",
+    "options": [
+      "The CDN strips all CSS files",
+      "Cookies automatically expire after 1 second",
+      "Web cache poisoning / cross-user data leak: User A's personalized response gets cached at the edge and served to User B; personalized endpoints must use `Cache-Control: private, no-store` (or never be cached in shared caches)",
+      "The CDN converts GET requests into POST requests"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shared CDN caches ignore user session separation unless keyed carefully; returning private user PII with `public` caching headers is a classic high-severity vulnerability.",
+    "difficulty": "Hard",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "Why does Amazon EFS in `General Purpose` mode sometimes stall large high-concurrency workloads unless `Bursting` vs `Elastic` throughput mode is understood?",
+    "options": [
+      "EFS General Purpose mode supports only 1 connection",
+      "Under legacy Bursting throughput mode, baseline throughput scales strictly with stored GiB (`50 KB/s per GiB`), so a small 10 GB filesystem can exhaust burst credits and throttle down to ~500 KB/s unless switched to Elastic or Provisioned throughput",
+      "EFS deletes files larger than 1 MB automatically",
+      "EFS locks the entire filesystem whenever one client writes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Small EFS filesystems under Bursting mode run out of burst credits quickly under sustained I/O; switching to `Elastic` throughput scales bandwidth automatically with workload demand.",
+    "difficulty": "Hard",
+    "topic": "Storage & CDN"
+  },
+  {
+    "questionText": "What is the Principle of Least Privilege in cloud IAM?",
+    "options": [
+      "Granting AdministratorAccess to all developers during the first 6 months",
+      "Granting an identity only the minimal permissions (actions, resources, and conditions) strictly necessary to perform its intended task",
+      "Sharing one root access key across the entire engineering team",
+      "Disabling authentication inside private VPC subnets"
+    ],
+    "correctIndex": 1,
+    "explanation": "Least privilege minimizes blast radius if credentials are compromised or misused by restricting both allowed API actions and target resource ARNs.",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "Why should EC2 instances, ECS tasks, and Lambda functions use IAM Roles instead of embedding static IAM User access keys (`AKIA...`) in code or environment variables?",
+    "options": [
+      "IAM Roles automatically issue short-lived, auto-rotated temporary STS credentials via instance metadata or task endpoints, eliminating long-lived leaked static keys",
+      "Static IAM keys cannot access S3 buckets",
+      "IAM Roles work without internet connectivity or AWS APIs",
+      "Static IAM keys expire every 5 minutes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Temporary STS tokens from IAM roles rotate automatically and are scoped to the attached execution environment, avoiding hardcoded secrets in repositories or AMIs.",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "In AWS IAM policy evaluation across a single account, what happens if an identity has one policy with `Allow` on `s3:*` and another attached policy with an explicit `Deny` on `s3:DeleteObject`?",
+    "options": [
+      "The Allow policy overrides the Deny policy",
+      "Both policies cancel out and default to Allow",
+      "AWS asks the user to confirm via email",
+      "An explicit Deny always overrides any Allow, so `s3:DeleteObject` is denied"
+    ],
+    "correctIndex": 3,
+    "explanation": "AWS IAM evaluation starts with implicit deny; any Allow permits the action *unless* an explicit Deny appears in any applicable policy (identity, resource, boundary, or SCP).",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "In the AWS Shared Responsibility Model for EC2 (IaaS), who is responsible for patching the guest operating system and configuring Security Group firewall rules?",
+    "options": [
+      "AWS exclusively",
+      "The DNS registrar",
+      "The customer",
+      "The hardware vendor"
+    ],
+    "correctIndex": 2,
+    "explanation": "AWS secures the cloud ('of' the cloud: physical data centers, network fabric, hypervisors), while the customer secures what is 'in' the cloud (guest OS patches, firewall rules, IAM, and application data).",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "Why is enabling Multi-Factor Authentication (MFA) on the AWS Account Root User and avoiding its use for daily tasks mandatory best practice?",
+    "options": [
+      "Daily API calls from the root user cost 10x more",
+      "The root user cannot create S3 buckets",
+      "The root user has unrestricted permissions across the entire account (including billing, closing the account, and changing root email) that cannot be restricted by IAM policies",
+      "The root user is deleted automatically after 30 days"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because root user privileges cannot be scoped down by IAM policies, locking it with hardware/virtual MFA and using least-privilege IAM/SSO roles for daily administration prevents catastrophic account takeover.",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "Which AWS service records all control-plane and management API calls across your AWS account for security auditing and forensics?",
+    "options": [
+      "Amazon CloudWatch Metrics",
+      "AWS CloudTrail",
+      "AWS X-Ray",
+      "Amazon Inspector"
+    ],
+    "correctIndex": 1,
+    "explanation": "CloudTrail logs *who* made an API call, *when*, from *what IP*, and with *what parameters*, forming the foundational audit log for cloud governance.",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "How does AWS Secrets Manager differ from storing secrets in plain-text Terraform variables or git repositories?",
+    "options": [
+      "Secrets Manager encrypts secrets at rest with KMS, enforces IAM access control, audits reads in CloudTrail, and supports automated credential rotation (e.g., for RDS databases)",
+      "Secrets Manager commits secrets safely into public GitHub repos",
+      "Secrets Manager converts passwords into public DNS TXT records",
+      "Secrets Manager disables TLS on database connections"
+    ],
+    "correctIndex": 0,
+    "explanation": "Centralized secrets stores avoid secret sprawl in git history/logs and provide KMS encryption, fine-grained IAM gating, audit trails, and built-in rotation Lambdas.",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What is the role of an AWS Web Application Firewall (AWS WAF) attached to CloudFront or an ALB?",
+    "options": [
+      "To manage SSH keys for Linux servers",
+      "To encrypt EBS snapshots",
+      "To assign private IPs to EC2 instances",
+      "To inspect HTTP/HTTPS requests at Layer 7 and block SQL injection, XSS, bad bots, geographic blocks, and rate-based HTTP floods"
+    ],
+    "correctIndex": 3,
+    "explanation": "WAF filters malicious Layer 7 web traffic using managed rule sets, custom regex/IP rules, and rate-limiting before requests reach application backends.",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What does 'encryption in transit' typically rely on between clients, load balancers, and cloud services?",
+    "options": [
+      "Base64 encoding",
+      "SHA-256 hashing of URLs",
+      "AES-GCM on EBS disk blocks only",
+      "TLS (Transport Layer Security / HTTPS) certificates managed via ACM or PKI"
+    ],
+    "correctIndex": 3,
+    "explanation": "TLS protects data moving over networks against eavesdropping and tampering, whereas KMS disk/bucket encryption protects data at rest.",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "In AWS Organizations, what is a Service Control Policy (SCP)?",
+    "options": [
+      "A policy that grants extra IAM permissions directly to developers",
+      "A CloudWatch alarm for CPU utilization",
+      "An organization-level guardrail attached to OUs or member accounts that sets the *maximum* available permissions (even restricting the member account's AdministratorAccess users)",
+      "A billing discount tier"
+    ],
+    "correctIndex": 2,
+    "explanation": "SCPs never grant permissions on their own; they act as permission boundaries across member accounts—for example, denying launching resources outside approved regions or disabling CloudTrail.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "Why is IMDSv2 (Instance Metadata Service v2) strongly preferred over IMDSv1 on AWS EC2 instances?",
+    "options": [
+      "IMDSv2 removes IAM roles from EC2 instances",
+      "IMDSv2 requires a session-oriented PUT request with a TTL header and a hop limit of 1, mitigating SSRF (Server-Side Request Forgery) attacks and accidental credential leaks from containers",
+      "IMDSv1 does not work with Linux",
+      "IMDSv2 speeds up instance boot time by 10x"
+    ],
+    "correctIndex": 1,
+    "explanation": "Classic SSRF vulnerabilities tricked web apps into issuing simple HTTP GET requests to `169.254.169.254` to steal IAM role tokens; IMDSv2 blocks simple GET SSRF via PUT session tokens and `X-Forwarded-For` rejection.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "How does GitHub Actions OIDC federation (`sts:AssumeRoleWithWebIdentity`) improve CI/CD cloud security compared to storing AWS IAM user keys in GitHub Secrets?",
+    "options": [
+      "GitHub Actions exchanges a short-lived signed OIDC JWT token directly with AWS STS for scoped temporary credentials per workflow run/branch, eliminating static long-lived AWS keys",
+      "It makes the S3 deployment bucket publicly writable",
+      "It shares one permanent IAM key across all GitHub organizations",
+      "It disables CloudTrail logging during CI runs"
+    ],
+    "correctIndex": 0,
+    "explanation": "OIDC trust policies can restrict role assumption to a specific repo, environment, and `main` branch (`sub` claim), removing static secret rotation headaches and leaked key risk.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What is an IAM `Permissions Boundary` used for when delegating role creation to application teams?",
+    "options": [
+      "To cap the maximum permissions that an IAM role or user created by a developer can ever exercise, preventing privilege escalation even if the developer can attach arbitrary policies",
+      "To block inbound network packets on port 22",
+      "To separate VPC subnets across AZs",
+      "To set a monthly dollar budget limit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Effective permissions equal the *intersection* of identity policies and the permissions boundary; requiring developers to attach a boundary when creating app roles stops them from creating a backdoor Admin role.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "In AWS KMS (Key Management Service), what is 'envelope encryption' used for encrypting large objects in S3 or EBS?",
+    "options": [
+      "Sending the entire 10 GB file over the network to the KMS HSM for encryption",
+      "Storing plaintext keys inside S3 object tags",
+      "Compressing files into ZIP envelopes with passwords",
+      "KMS generates a unique Data Encryption Key (DEK) to encrypt the data locally at high speed, then encrypts (wraps) that small DEK using the KMS Key (KEK) and stores the encrypted DEK alongside the ciphertext"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because KMS APIs cap direct payload sizes at 4 KB, envelope encryption keeps heavy bulk encryption local while protecting the data key under hardware-backed KMS keys.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What is the 'Confused Deputy' problem in cross-account IAM roles (`AssumeRole`), and how does `sts:ExternalId` prevent it?",
+    "options": [
+      "A developer forgetting their MFA token",
+      "Two EC2 instances receiving the same private IP",
+      "A third-party SaaS vendor holding an overly broad role trust policy could be tricked by another malicious tenant into assuming *your* role; requiring a secret customer-specific `ExternalId` in the trust policy blocks cross-tenant abuse",
+      "An S3 bucket policy overriding a Security Group"
+    ],
+    "correctIndex": 2,
+    "explanation": "When a SaaS provider accesses multiple customer AWS accounts, a malicious tenant who guesses a victim's Role ARN could enter it into the SaaS dashboard unless the victim's trust condition enforces a unique unguessable `ExternalId`.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "In AWS EKS, how does IRSA (IAM Roles for Service Accounts) or EKS Pod Identity secure pod access to AWS APIs?",
+    "options": [
+      "Every pod shares the worker EC2 node's overly broad IAM instance profile",
+      "Each Kubernetes `ServiceAccount` binds to a dedicated fine-grained IAM role via OIDC/Pod Identity agent, so Pod A (billing) cannot access Pod B's (payments) S3 buckets even on the same node",
+      "Pods embed AWS access keys inside Dockerfiles",
+      "All pods run as cluster-admin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without pod-level IAM isolation, any compromised pod on a node inherits the worker node's IAM instance role; IRSA/Pod Identity enforces least privilege per microservice.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "How does AWS Systems Manager `Session Manager` improve EC2 operational security compared to opening SSH port 22 with bastion hosts?",
+    "options": [
+      "It opens port 22 to `0.0.0.0/0` temporarily",
+      "It requires no inbound ports (port 22 stays closed), no SSH keypairs, logs every session command to S3/CloudWatch, and authenticates access purely via IAM policies",
+      "It runs only over unencrypted Telnet",
+      "It disables Linux user permissions inside EC2"
+    ],
+    "correctIndex": 1,
+    "explanation": "The SSM agent establishes an outbound TLS connection to AWS endpoints, eliminating internet-exposed SSH ports, key management, and jump boxes while providing full IAM + CloudTrail session auditing.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What is the difference between an AWS Identity-based IAM Policy and a Resource-based Policy (like an S3 Bucket Policy or KMS Key Policy)?",
+    "options": [
+      "Identity policies attach to Users/Groups/Roles; Resource policies attach directly to resources, specify a `Principal`, and can grant cross-account access directly without assuming a role",
+      "Resource policies can never use `Deny` statements",
+      "Identity policies only apply to S3 buckets",
+      "Cross-account access ignores Resource policies completely"
+    ],
+    "correctIndex": 0,
+    "explanation": "For same-account access, either an identity policy OR a resource policy allow suffices (absent explicit denies); for cross-account access, BOTH the caller's identity policy and the target's resource policy (or assumed role trust) must allow it.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What does `Amazon GuardDuty` analyze to detect compromised credentials, crypto-mining, or suspicious exfiltration without deploying agents on every workload?",
+    "options": [
+      "Only application source code inside GitHub",
+      "Only billing invoices at month end",
+      "Browser cookies on end-user laptops",
+      "Continuously analyzes AWS CloudTrail management/S3 data events, VPC Flow Logs, and DNS query logs using threat intelligence and anomaly detection"
+    ],
+    "correctIndex": 3,
+    "explanation": "GuardDuty ingests provider-side telemetry streams (CloudTrail, VPC Flow Logs, DNS logs, EKS audit logs) out-of-band with zero performance impact on instances.",
+    "difficulty": "Medium",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "In AWS KMS, why is an explicit `Allow` in the KMS Key Policy mandatory—unlike S3 buckets where IAM Identity Policies alone work inside the same account?",
+    "options": [
+      "IAM Identity Policies can never contain `kms:*` actions",
+      "KMS keys do not support IAM policies at all",
+      "KMS Key Policies do not trust IAM Identity Policies in the account unless the Key Policy includes a statement delegating trust to the account root (`arn:aws:iam::<acct>:root`)",
+      "KMS requires MFA for every single `Decrypt` API call"
+    ],
+    "correctIndex": 2,
+    "explanation": "By design, if you remove the default root-account delegation statement from a KMS Key Policy, even Account Administrators with `AdministratorAccess` cannot use the key via IAM policies alone (preventing lockout only via root recovery).",
+    "difficulty": "Hard",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "How does a `VPC Endpoint Policy` + `aws:SourceVpce` / `aws:PrincipalOrgID` condition on an S3 Bucket Policy protect against data exfiltration?",
+    "options": [
+      "It blocks all GET requests from EC2 instances",
+      "It encrypts S3 filenames with MD5",
+      "Even if an attacker steals valid IAM credentials, S3 denies access unless requests originate from your organization's accounts (`PrincipalOrgID`) via your approved private VPC Endpoint (`SourceVpce`)",
+      "It disables TLS certificates on the bucket"
+    ],
+    "correctIndex": 2,
+    "explanation": "Data-perimeter policies combine `aws:PrincipalOrgID`, `aws:ResourceOrgID`, and `aws:SourceVpce`/`aws:SourceIp` so stolen credentials used from an attacker's external AWS account or laptop are rejected at the S3 boundary.",
+    "difficulty": "Hard",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What is the subtle danger of granting a developer `iam:PassRole` on `*` alongside `ec2:RunInstances` or `lambda:CreateFunction`?",
+    "options": [
+      "It deletes all existing IAM roles",
+      "Privilege escalation: the developer can launch an EC2 instance or Lambda attached to an existing high-privilege Admin role and execute commands inside it to gain admin access",
+      "It disables MFA across the account",
+      "`iam:PassRole` only grants read-only access to billing"
+    ],
+    "correctIndex": 1,
+    "explanation": "`iam:PassRole` must always be scoped to specific role ARNs (and optionally `iam:PassedToService` conditions) so users cannot pass privileged roles to compute services they control.",
+    "difficulty": "Hard",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "In cross-account AWS KMS usage, why does giving Role A `s3:GetObject` on Bucket B still fail with `AccessDenied` when Bucket B uses a Customer Managed Key (CMK) for SSE-KMS?",
+    "options": [
+      "Role A also needs `kms:Decrypt` permission in BOTH Role A's identity policy AND the CMK's Key Policy (cross-account KMS access requires explicit key policy grant or IAM role grant)",
+      "Cross-account S3 buckets cannot use SSE-KMS",
+      "S3 automatically switches to plaintext HTTP across accounts",
+      "KMS keys automatically copy themselves to the caller's account"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reading SSE-KMS encrypted objects requires S3 permissions plus `kms:Decrypt`; unlike S3-managed SSE-S3 keys, CMK Key Policies must explicitly authorize external accounts/principals.",
+    "difficulty": "Hard",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What security vulnerability does Software Bill of Materials (SBOM) generation + container image signing (e.g., Sigstore Cosign) + admission controllers (Kyverno/OPA) mitigate in cloud-native pipelines?",
+    "options": [
+      "Cross-AZ NAT Gateway data charges",
+      "SQL injection inside browser localStorage",
+      "DDoS amplification on UDP port 53",
+      "Supply-chain attacks such as running tampered/unsigned container images or failing to detect newly disclosed CVEs (like Log4Shell) across deployed images"
+    ],
+    "correctIndex": 3,
+    "explanation": "Signing builds with Cosign and verifying signatures at Kubernetes admission time ensures only trusted CI-built artifacts deploy, while SBOMs let teams pinpoint vulnerable dependencies instantaneously.",
+    "difficulty": "Hard",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What is the purpose of enabling 'Block Public Access' at the AWS account or S3 bucket level?",
+    "options": [
+      "It blocks authenticated IAM users inside the same account from accessing S3",
+      "It prevents CloudFront with Origin Access Control from reading the bucket",
+      "It encrypts filenames in the AWS Console",
+      "It overrides bucket ACLs and bucket policies to block accidental public read/write exposure of S3 objects across the account"
+    ],
+    "correctIndex": 3,
+    "explanation": "S3 Block Public Access acts as a safety guardrail preventing misconfigured ACLs or overly permissive bucket policies from accidentally exposing private buckets to the public internet.",
+    "difficulty": "Easy",
+    "topic": "IAM & Cloud Security"
+  },
+  {
+    "questionText": "What does 'Infrastructure as Code' (IaC) solve compared to clicking through cloud web consoles ('ClickOps')?",
+    "options": [
+      "It eliminates the need for cloud accounts",
+      "It reduces cloud compute prices by 50% automatically",
+      "It defines cloud resources declaratively in version-controlled files, enabling peer review, repeatability across dev/staging/prod, automated testing, and drift detection",
+      "It prevents runtime application bugs in Python"
+    ],
+    "correctIndex": 2,
+    "explanation": "IaC applies software engineering rigor (Git diffs, PR reviews, modular reuse, automated CI plans) to infrastructure provisioning, preventing snowflake environments and undocumented manual changes.",
+    "difficulty": "Easy",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What is the difference between `terraform plan` and `terraform apply`?",
+    "options": [
+      "`terraform plan` deletes all resources, while `terraform apply` backs them up",
+      "`terraform plan` performs a dry-run comparing desired HCL configuration, state, and live cloud resources to preview proposed creates/updates/destroys without mutating infrastructure, whereas `terraform apply` executes those changes",
+      "`terraform plan` downloads provider plugins only",
+      "`terraform apply` only validates HCL syntax without calling cloud APIs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reviewing `terraform plan` output (and saving an explicit plan file with `-out=tfplan` in CI) prevents unintended destructive replacements before `apply` mutates real infrastructure.",
+    "difficulty": "Easy",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "Why is the Terraform state file (`terraform.tfstate`) critical, and why should you never store it only on a developer's laptop or commit it with secrets to Git?",
+    "options": [
+      "State maps HCL resource blocks to real cloud IDs and tracks metadata/dependencies—losing it orphans resources; moreover, state often stores sensitive attributes (DB passwords, keys) in plaintext JSON",
+      "Terraform deletes `.tf` files after reading state",
+      "Cloud providers cannot list resources if state is remote",
+      "State files are compiled binary executables"
+    ],
+    "correctIndex": 0,
+    "explanation": "Remote encrypted backends (e.g., S3 with KMS encryption + versioning + state locking, or Terraform Cloud) protect sensitive state values and give teams a single shared source of truth.",
+    "difficulty": "Easy",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What is 'declarative' IaC (Terraform, CloudFormation) versus 'imperative' scripting (bash + AWS CLI)?",
+    "options": [
+      "Declarative IaC describes the desired end state and lets the engine figure out the dependency graph and diff, whereas imperative scripts specify exact step-by-step commands that break on re-runs without manual idempotency logic",
+      "Imperative scripting automatically tracks state in S3",
+      "Declarative IaC requires writing Python loops for every resource",
+      "Imperative scripts never create duplicate resources on re-run"
+    ],
+    "correctIndex": 0,
+    "explanation": "Declarative tools build a Directed Acyclic Graph (DAG) of resources, parallelize independent creations, and compute minimal updates/deletes automatically when config changes.",
+    "difficulty": "Easy",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "Which command initializes a Terraform working directory by downloading required providers, configuring the backend, and fetching modules?",
+    "options": [
+      "terraform setup",
+      "terraform refresh",
+      "terraform validate",
+      "terraform init"
+    ],
+    "correctIndex": 3,
+    "explanation": "`terraform init` must be run in a new directory or whenever providers, modules, or backend configurations change.",
+    "difficulty": "Easy",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "In Terraform, what is the difference between a `resource` block and a `data` source block?",
+    "options": [
+      "A `resource` block can only read existing resources",
+      "A `data` source stores user database rows",
+      "A `resource` block creates, updates, and manages the lifecycle of an infrastructure object, whereas a `data` source queries read-only information about existing external resources (e.g., latest Ubuntu AMI ID or shared VPC)",
+      "A `data` source destroys resources on `terraform destroy`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Data sources let Terraform configurations reference pre-existing infrastructure or dynamic provider lookups without taking ownership of managing or destroying them.",
+    "difficulty": "Easy",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What does 'infrastructure drift' mean in Terraform?",
+    "options": [
+      "Moving VMs between cloud regions automatically",
+      "A divergence between the actual state of live cloud resources (e.g., modified manually in the AWS Console) and what is recorded in Terraform configuration/state",
+      "Slow network throughput between subnets",
+      "Upgrading Terraform CLI versions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Manual console hotfixes cause drift; periodic scheduled `terraform plan` checks detect drift early so teams can reconcile configuration or revert unauthorized console edits.",
+    "difficulty": "Easy",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What is the purpose of a Terraform `module`?",
+    "options": [
+      "To store AWS billing CSVs",
+      "To package reusable, parameterized groups of resources (e.g., a standardized VPC + subnets + NAT module) with clear inputs and outputs across teams and environments",
+      "To replace Docker containers",
+      "To lock the state file during apply"
+    ],
+    "correctIndex": 1,
+    "explanation": "Modules enforce organizational standards, security defaults, and DRY infrastructure composition by encapsulating complex multi-resource patterns behind clean input variables and outputs.",
+    "difficulty": "Easy",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What is the purpose of the `.terraform.lock.hcl` dependency lock file?",
+    "options": [
+      "To pin exact provider plugin versions and cryptographic checksums so every developer and CI runner downloads identical, verified provider binaries",
+      "To prevent two engineers from running `terraform apply` at the same time",
+      "To encrypt `terraform.tfvars`",
+      "To lock EC2 instances against termination"
+    ],
+    "correctIndex": 0,
+    "explanation": "`.terraform.lock.hcl` (which should be committed to Git) ensures reproducible builds across teammates and platforms and guards against unexpected upstream provider upgrades.",
+    "difficulty": "Easy",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "Why is state locking (e.g., DynamoDB table or S3 `use_lockfile = true` in modern Terraform S3 backends) essential for team workflows?",
+    "options": [
+      "It prevents anyone from reading `.tf` files on GitHub",
+      "It encrypts IAM passwords inside HCL files",
+      "It speeds up `terraform plan` by caching API calls in DynamoDB",
+      "It stops two concurrent CI pipelines or engineers from running `terraform apply` simultaneously on the same state, preventing race conditions, duplicate resources, and corrupted state"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without state locking, concurrent applies read stale state, apply overlapping mutations, and overwrite each other's state writes, leaving orphaned infrastructure.",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "In Terraform, why is `for_each` generally preferred over `count` when creating multiple similar resources (e.g., a list of IAM users or subnets)?",
+    "options": [
+      "`count` cannot create more than 3 resources",
+      "`for_each` runs twice as fast in parallel",
+      "`count` indexes instances by numeric position (`[0]`, `[1]`), so removing an element from the middle shifts indices and forces Terraform to destroy/recreate all subsequent resources; `for_each` keys instances by stable map/set strings",
+      "`count` disables resource dependencies"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because `for_each` identifies resources in state by map keys (e.g., `aws_iam_user.dev[\"alice\"]`), deleting `\"alice\"` leaves `\"bob\"` untouched instead of shifting array indices.",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What does the `lifecycle { create_before_destroy = true }` meta-argument do in Terraform when an immutable attribute change forces resource replacement?",
+    "options": [
+      "It deletes the old resource first to save money",
+      "It ignores all future changes to the resource",
+      "It provisions the new replacement resource and updates downstream references before destroying the old resource, minimizing or eliminating downtime (assuming no unique name collisions)",
+      "It prevents `terraform destroy` from ever deleting the resource"
+    ],
+    "correctIndex": 2,
+    "explanation": "By default Terraform destroys before recreating; `create_before_destroy` flips the order—essential for Launch Templates, Target Groups, or TLS certs attached to live load balancers (often paired with `name_prefix`).",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "When should you use `lifecycle { prevent_destroy = true }` versus `ignore_changes`?",
+    "options": [
+      "`ignore_changes` prevents destruction while `prevent_destroy` ignores tags",
+      "`prevent_destroy` causes Terraform to error and abort any plan that would destroy a critical stateful resource (like a production RDS DB or S3 bucket), whereas `ignore_changes` tells Terraform not to revert attributes managed externally (like autoscaled `desired_capacity` or tags)",
+      "Both delete resources during `terraform refresh`",
+      "Neither works on AWS resources"
+    ],
+    "correctIndex": 1,
+    "explanation": "`prevent_destroy` acts as a safety guardrail against accidental deletion in plans, while `ignore_changes` prevents Terraform from fighting external runtime controllers (like HPA or EC2 Auto Scaling).",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "How do you safely bring an existing manually-created cloud resource (e.g., a production S3 bucket) under Terraform management without recreating it?",
+    "options": [
+      "Use a declarative `import { to = ... id = ... }` block (Terraform 1.5+) or `terraform import` CLI alongside writing matching HCL configuration until `terraform plan` shows zero changes",
+      "Delete the bucket and let Terraform recreate it",
+      "Copy-paste the AWS Console JSON into `terraform.tfstate` by hand",
+      "Run `terraform taint` on the bucket"
+    ],
+    "correctIndex": 0,
+    "explanation": "Terraform 1.5+ declarative `import` blocks (and `-generate-config-out`) let teams review imports in `terraform plan` and PRs cleanly without risky manual state surgery.",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What happens if you refactor a Terraform resource's address (e.g., renaming `aws_s3_bucket.logs` to `aws_s3_bucket.app_logs` or moving it into a module) *without* updating state?",
+    "options": [
+      "Terraform detects the rename automatically and keeps the bucket untouched",
+      "Terraform renames the bucket in AWS automatically",
+      "Terraform refuses to run `plan`",
+      "Terraform plans to DESTROY the old resource and CREATE a brand-new one at the new address—unless you use a `moved { from = ... to = ... }` block (or `terraform state mv`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Using declarative `moved` blocks lets you refactor module structures and resource names safely inside Git PRs without destroying live infrastructure.",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What is the main drawback of using Terraform Workspaces (`terraform workspace select prod`) to separate `dev`, `staging`, and `prod` environments that share one state backend?",
+    "options": [
+      "Workspaces cannot change variable values",
+      "Workspaces delete `dev` when `prod` is applied",
+      "Workspaces only work with local state files",
+      "All workspaces share identical HCL structure, provider/account defaults, and blast-radius/backend access unless carefully isolated—making directory-per-environment or separate state backends/accounts safer for production isolation"
+    ],
+    "correctIndex": 3,
+    "explanation": "While workspaces work well for ephemeral feature environments, separating production into isolated state files, folders, and AWS accounts minimizes accidental cross-environment impact and simplifies RBAC.",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "How do tools like Pulumi, AWS CDK, or OpenTofu differ from standard HashiCorp Terraform HCL?",
+    "options": [
+      "OpenTofu replaces Docker containers",
+      "Pulumi and CDK require clicking in the AWS Console",
+      "CDK/Pulumi let you author IaC in general-purpose languages (TypeScript, Python, Go) with loops/types/unit tests; OpenTofu is a Linux Foundation open-source fork of Terraform HCL adding features like client-side state encryption",
+      "CDK does not generate CloudFormation or state files"
+    ],
+    "correctIndex": 2,
+    "explanation": "CDK synthesizes CloudFormation, Pulumi manages its own engine/state in general-purpose languages, and OpenTofu maintains HCL compatibility under an open-source license with extras like native state encryption.",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What does marking an input variable or output with `sensitive = true` in Terraform actually protect—and what does it NOT protect?",
+    "options": [
+      "It encrypts the value inside `terraform.tfstate` with AES-256",
+      "It redacts the value from CLI stdout/stderr (`plan`/`apply` logs), but the value is STILL stored in plaintext inside `terraform.tfstate`",
+      "It deletes the secret after `apply` finishes",
+      "It prevents passing the variable to any resource"
+    ],
+    "correctIndex": 1,
+    "explanation": "`sensitive = true` only masks terminal output; state backends must still be encrypted and access-restricted (or use Terraform 1.10+ ephemeral values / write-only arguments where supported).",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "Why is running `terraform apply -target=...` routinely in production pipelines discouraged as a normal workflow?",
+    "options": [
+      "It leaves the codebase out of sync with live state, can skip dependent updates, and masks broken dependencies that fail on the next full `apply`",
+      "It destroys all resources not listed in `-target`",
+      "It disables state locking",
+      "It ignores `.tfvars` files"
+    ],
+    "correctIndex": 0,
+    "explanation": "`-target` is an emergency recovery tool (e.g., breaking dependency cycles or recovering partial failures); routine usage accumulates unapplied drift across untargeted resources.",
+    "difficulty": "Medium",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "Why can `count = length(data.aws_subnets.selected.ids)` or `for_each = toset(aws_subnet.app[*].id)` fail during `terraform plan` with 'Invalid count argument: value depends on resource attributes that cannot be determined until apply'?",
+    "options": [
+      "Because `count` and `for_each` keys must be known at plan time to construct the resource graph; deriving them from attributes of not-yet-created resources (like computed IDs/ARNs) forces unknown graph dimensions",
+      "Because `toset()` only works on integers",
+      "Because Terraform cannot iterate over more than 2 subnets",
+      "Because data sources run after `apply`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Terraform builds the DAG during `plan`; keying `for_each` on known static map keys from variables (rather than unknown computed resource IDs) resolves graph addresses cleanly at plan time.",
+    "difficulty": "Hard",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What is the 'monolithic state' anti-pattern in Terraform, and how do teams decompose large cloud platforms cleanly?",
+    "options": [
+      "Storing state inside Kubernetes ConfigMaps",
+      "Splitting each EC2 instance into 10 separate GitHub repos",
+      "Disabling state locking so everyone applies concurrently",
+      "Putting VPC, EKS, RDS, IAM, and 50 microservices in one giant state file makes `plan`/`apply` painfully slow, widens blast radius, and blocks teams via single-lock contention; splitting into layered states (networking, data, platform, app) connected via data sources or remote state fixes it"
+    ],
+    "correctIndex": 3,
+    "explanation": "Aligning state boundaries to change frequency and blast radius (e.g., foundational VPC vs stateful DB vs fast-changing app services) speeds up CI plans and isolates failures.",
+    "difficulty": "Hard",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "How does Terraform `ephemeral` resources and write-only (`*_wo`) attributes (introduced in Terraform 1.10/1.11) solve the long-standing plaintext-secrets-in-state problem?",
+    "options": [
+      "They automatically rotate AWS root credentials",
+      "They store secrets in plain text inside Git commits instead of state",
+      "Ephemeral blocks (e.g., generating a password or fetching from Secrets Manager) exist only in memory during the run and are never persisted to `terraform.tfstate` or plan files",
+      "They delete the resource 5 minutes after `apply`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pairing `ephemeral` resources (like `ephemeral \"aws_secretsmanager_secret_version\"` or `ephemeral \"random_password\"`) with provider write-only attributes (`password_wo`) keeps secrets completely out of state and saved plans.",
+    "difficulty": "Hard",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What happens in Terraform if you configure an `aws_security_group` with inline `ingress` blocks AND simultaneously attach separate `aws_security_group_rule` / `aws_vpc_security_group_ingress_rule` resources to that same Security Group?",
+    "options": [
+      "Terraform merges both rule sets cleanly forever",
+      "They fight on every `apply`: the inline `ingress` attribute removes rules added by standalone rule resources, and standalone rules re-add them endlessly (perpetual diff); you must pick one pattern exclusively",
+      "AWS merges them into a Network ACL",
+      "Terraform locks the VPC permanently"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mixing inline rules and standalone rule resources on the same Security Group causes perpetual plan churn because each resource tries to reconcile the group's rule set differently.",
+    "difficulty": "Hard",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "In GitOps-driven IaC (such as Atlantis, Spacelift, or Terraform Cloud VCS workflows), why is saving the exact plan binary (`terraform plan -out=tfplan`) during PR review and applying that exact file after merge safer than running a blind `terraform apply -auto-approve` on merge?",
+    "options": [
+      "Because `tfplan` compiles HCL into binary machine code",
+      "Because live infrastructure could drift or concurrent PRs could merge between review and apply; applying a saved plan guarantees Terraform aborts if state changed since the approved plan was generated",
+      "Because `-auto-approve` ignores provider credentials",
+      "Because saved plans never call cloud APIs"
+    ],
+    "correctIndex": 1,
+    "explanation": "A saved plan file embeds the exact state serial/checksum and computed diffs reviewed by the approver, preventing unexpected destructive surprises from stale plans.",
+    "difficulty": "Hard",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "How does Policy-as-Code (e.g., OPA/Rego, Checkov, or HashiCorp Sentinel) integrate into an IaC CI/CD pipeline?",
+    "options": [
+      "It evaluates Terraform JSON plans or HCL against automated security/compliance rules (e.g., 'no public S3 buckets', 'all EBS volumes encrypted') before `apply` is permitted",
+      "It runs only after production outages occur",
+      "It replaces unit tests in application code",
+      "It disables CloudTrail logging during CI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shifting compliance checks left onto the Terraform plan JSON blocks misconfigurations before they ever reach cloud APIs.",
+    "difficulty": "Hard",
+    "topic": "Terraform & IaC"
+  },
+  {
+    "questionText": "What is the key difference between Continuous Integration (CI), Continuous Delivery, and Continuous Deployment?",
+    "options": [
+      "They are three names for writing Git commit messages",
+      "Continuous Integration deploys directly to production without running tests",
+      "Continuous Delivery forbids automated testing",
+      "CI automatically builds and tests code on every commit; Continuous Delivery keeps artifacts release-ready for one-click/gated production release; Continuous Deployment automatically releases every passing build straight to production"
+    ],
+    "correctIndex": 3,
+    "explanation": "Continuous Delivery stops just short of production with an automated release pipeline and optional manual approval gate, while Continuous Deployment removes the manual gate entirely.",
+    "difficulty": "Easy",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "What are the 'Three Pillars of Observability' in modern cloud-native systems?",
+    "options": [
+      "Firewalls, Bastion Hosts, and VPNs",
+      "CPU, RAM, and Swap",
+      "Metrics (numerical time-series), Logs (timestamped structured event records), and Traces (end-to-end distributed request spans)",
+      "Git, Docker, and Terraform"
+    ],
+    "correctIndex": 2,
+    "explanation": "Metrics detect *what* is degraded at scale (latency/error spikes), Logs capture detailed context *why* an event happened, and Distributed Traces pinpoint *where* across microservices time was spent or failed.",
+    "difficulty": "Easy",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "In a Blue-Green deployment strategy, how is a new application release rolled out and rolled back?",
+    "options": [
+      "Servers are updated one-by-one in place over 6 hours",
+      "Users receive half of their files from Blue and half from Green simultaneously",
+      "Two identical environments exist (Blue = live, Green = new version); after validating Green, the router/load balancer switches 100% of traffic from Blue to Green, enabling instant rollback by switching back to Blue",
+      "The database is deleted and rebuilt on every deploy"
+    ],
+    "correctIndex": 2,
+    "explanation": "Blue-Green eliminates in-place upgrade risk and delivers near-instant rollback at the cost of temporarily running double compute capacity (and requiring backward-compatible DB schemas).",
+    "difficulty": "Easy",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "How does a Canary deployment differ from a Blue-Green deployment?",
+    "options": [
+      "Canary switches 100% of users immediately",
+      "Canary shifts a small percentage of live traffic (e.g., 1% -> 5% -> 25% -> 100%) to the new version while monitoring error/latency metrics to limit blast radius before full rollout",
+      "Canary only deploys to developer laptops",
+      "Canary requires shutting down the old version before starting the new one"
+    ],
+    "correctIndex": 1,
+    "explanation": "Canary releases expose real production traffic incrementally to catch regressions affecting only a small slice of users rather than 100% of traffic at once.",
+    "difficulty": "Easy",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "Why is outputting logs in structured JSON format (`{\"level\":\"error\",\"trace_id\":\"abc\",\"order_id\":42}`) strongly preferred over unstructured plain-text strings?",
+    "options": [
+      "Structured JSON fields can be automatically parsed, indexed, filtered, and correlated by `trace_id` or `order_id` in log aggregators (CloudWatch Insights, Datadog, Loki/ELK) without brittle regexes",
+      "JSON logs use zero disk space",
+      "Plain-text logs cannot be written to stdout",
+      "JSON automatically fixes runtime exceptions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Structured logging turns logs into queryable data, letting on-call engineers filter instantly by tenant, user, HTTP status, or trace ID during incidents.",
+    "difficulty": "Easy",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "What is the purpose of OpenTelemetry (OTel)?",
+    "options": [
+      "A proprietary closed-source AWS database engine",
+      "A Linux container runtime replacing containerd",
+      "A Terraform provider for Route 53",
+      "A vendor-neutral CNCF open standard providing unified SDKs, APIs, and Collectors for instrumenting and exporting traces, metrics, and logs to any observability backend"
+    ],
+    "correctIndex": 3,
+    "explanation": "OpenTelemetry prevents vendor lock-in by letting teams instrument applications once and route telemetry through an OTel Collector to Jaeger, Prometheus, Grafana Tempo, Datadog, or CloudWatch.",
+    "difficulty": "Easy",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "In Site Reliability Engineering (SRE), how do an SLI, SLO, and SLA relate to one another?",
+    "options": [
+      "They are interchangeable terms for server uptime",
+      "SLA is always stricter than SLO",
+      "SLI is a legal contract, while SLA is a Prometheus metric",
+      "SLI is the measured metric (e.g., % of requests < 200ms); SLO is the internal reliability target for that SLI (e.g., 99.9%); SLA is an external customer contract specifying financial/credit penalties if missed"
+    ],
+    "correctIndex": 3,
+    "explanation": "SLOs are set stricter than external SLAs so engineering teams react and burn down error budgets well before breaching contractual SLAs.",
+    "difficulty": "Easy",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "What are the 'Four Golden Signals' of monitoring defined by Google SRE?",
+    "options": [
+      "CPU, Memory, Disk, Network",
+      "Git commits, PRs, Issues, Deploys",
+      "Latency, Traffic, Errors, and Saturation",
+      "DNS, TLS, TCP, HTTP"
+    ],
+    "correctIndex": 2,
+    "explanation": "Monitoring Latency (distinguishing successful vs failed requests), Traffic (demand rate), Errors (explicit & implicit failures), and Saturation (how full constrained resources are) captures user-facing service health.",
+    "difficulty": "Easy",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "Why should cloud-native containerized applications write logs to `stdout`/`stderr` rather than managing log files on local container disks?",
+    "options": [
+      "Docker containers do not have a `/var` directory",
+      "Containers are ephemeral; streaming to `stdout`/`stderr` lets container runtimes and DaemonSet log collectors (Fluent Bit/Vector) capture, ship, and rotate logs uniformly without filling container disks",
+      "Writing to `stdout` automatically encrypts PII",
+      "Linux forbids writing log files inside containers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Writing logs to `stdout`/`stderr` follows Twelve-Factor App principles, decoupling application code from log rotation, storage, and shipping pipelines.",
+    "difficulty": "Easy",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "Why is tracking `p95` and `p99` tail latency critical instead of relying solely on average (`mean`) response time?",
+    "options": [
+      "Averages mask slow outliers: if 99% of requests take 10ms and 1% time out at 10,000ms, the mean (~110ms) looks acceptable while 1 in 100 user requests (and fan-out microservices) suffers severe 10-second hangs",
+      "Averages are slower to calculate in SQL",
+      "p99 always equals the median (`p50`)",
+      "Mean latency ignores HTTP 200 responses"
+    ],
+    "correctIndex": 0,
+    "explanation": "Latency distributions are heavily right-skewed; in microservice architectures where one page load fans out to 20 backend calls, even a 1% tail delay affects ~18% of page loads.",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "Why can you NOT simply average `p99` percentiles calculated independently per pod/AZ (`AVG(p99)`), and how does Prometheus solve this?",
+    "options": [
+      "Percentiles are non-additive across hosts/time windows; Prometheus stores cumulative bucketed **Histograms** (`_bucket`, `_sum`, `_count`) and computes accurate aggregated quantiles via `histogram_quantile(0.99, sum by (le) (rate(...)))`",
+      "Prometheus automatically averages p99 values accurately",
+      "Averages of percentiles are exact if all pods have equal CPU",
+      "Histograms cannot measure latency"
+    ],
+    "correctIndex": 0,
+    "explanation": "Averaging per-instance `p99` summaries produces mathematically invalid results (especially under unequal traffic); summing bucket counts across pods before calling `histogram_quantile()` yields valid cluster-wide quantiles.",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "What is the 'High Cardinality' problem in time-series metrics systems like Prometheus or CloudWatch?",
+    "options": [
+      "Storing too many server racks in one region",
+      "Logging JSON arrays to stdout",
+      "Having more than 4 CPU cores per pod",
+      "Putting unbounded unique values (such as `user_id`, `request_id`, or raw URL paths with IDs) as metric labels/dimensions, causing an explosion of millions of time series that crashes memory/TSDB indexes and spikes billing"
+    ],
+    "correctIndex": 3,
+    "explanation": "Every unique combination of metric name + label values creates a distinct time series; high-cardinality identifiers belong in **logs** and **traces**, while metrics should keep bounded labels (e.g., normalized route `/users/:id` and `status_code`).",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "How does distributed tracing propagate request context across HTTP/gRPC boundaries and async queues?",
+    "options": [
+      "By embedding the entire database inside HTTP cookies",
+      "By querying every service's local `/tmp` directory",
+      "By injecting W3C Trace Context headers (`traceparent`, `tracestate`) containing the `trace_id` and parent `span_id` into outgoing requests/messages so downstream services attach child spans to the same trace",
+      "By matching timestamps to the nearest minute"
+    ],
+    "correctIndex": 2,
+    "explanation": "Context propagation links spans from browser -> gateway -> microservice A -> Kafka -> worker B under one `trace_id`, visualizing the full critical path in a flamegraph.",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "When performing a zero-downtime deployment that requires altering a relational database schema (e.g., renaming or dropping a column), what is the 'Expand-and-Contract' (parallel change) migration pattern?",
+    "options": [
+      "Take the app offline, rename the column, and deploy new code simultaneously",
+      "1) Expand: add the new column and dual-write both old+new; 2) Backfill historical rows & deploy code reading new/writing both; 3) Contract: stop writing old column and drop it after old app instances drain",
+      "Run `TRUNCATE TABLE` during deployment",
+      "Duplicate the entire database cluster for every minor release"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because rolling/Blue-Green/Canary deploys run old and new application versions concurrently, Expand-and-Contract ensures every schema step remains backward-compatible with both running app versions.",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "How do 'Feature Flags' decouple *deployment* (pushing code to production) from *release* (exposing features to users)?",
+    "options": [
+      "Feature flags recompile Docker images dynamically in production",
+      "Code ships safely behind disabled runtime toggles, allowing trunk-based CI merges, progressive percentage rollouts, beta ring testing, and sub-second kill-switches without redeploying or rolling back containers",
+      "Feature flags disable database transactions",
+      "Feature flags replace Git branches completely without code merges"
+    ],
+    "correctIndex": 1,
+    "explanation": "Runtime feature flags let teams deploy dark code continuously, turn features on incrementally for internal/canary cohorts, and disable misbehaving features instantaneously.",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "In GitOps (e.g., Argo CD or Flux) for Kubernetes, how does the 'pull-based' model differ from traditional 'push-based' CI pipelines running `kubectl apply`?",
+    "options": [
+      "An in-cluster controller continuously watches the Git repository as the single source of truth, pulls signed/merged manifests, detects drift, and reconciles cluster state without exposing cluster kubeconfig admin credentials to external CI runners",
+      "Pull-based GitOps skips Git commits and pushes straight from laptops",
+      "Push-based CI continuously auto-heals manual `kubectl edit` drift 24/7",
+      "Argo CD deletes the Git repository after syncing"
+    ],
+    "correctIndex": 0,
+    "explanation": "In-cluster GitOps operators keep cluster admin credentials inside the VPC/cluster, continuously reconcile manual drift, and provide declarative sync history and instant Git-revert rollbacks.",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "How does an 'Error Budget' work in SRE practices to balance feature velocity against reliability?",
+    "options": [
+      "Zero errors are allowed under any circumstances",
+      "An error budget is the maximum number of unit tests allowed to fail in CI",
+      "An error budget is the cloud bill spent on CloudWatch alarms",
+      "If an SLO is 99.9% monthly availability, the error budget is 0.1% (~43.2 minutes of allowable downtime/errors); while budget remains, teams ship features rapidly, and if budget is exhausted, feature launches freeze in favor of reliability work"
+    ],
+    "correctIndex": 3,
+    "explanation": "Error budgets turn reliability from an emotional battle between Dev and Ops into an objective shared metric: 100% reliability is wasteful, so spending the budget on controlled velocity is intentional.",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "What is the key difference between Prometheus 'pull-based' scraping and statsd/OTLP 'push-based' metrics?",
+    "options": [
+      "Push-based metrics require zero network ports",
+      "Prometheus cannot monitor Kubernetes pods",
+      "Prometheus pulls `/metrics` over HTTP from discovered targets (naturally verifying target liveness via `up` and avoiding overloading a central collector if targets don't push), whereas push systems send metrics outbound (useful for short-lived serverless jobs)",
+      "Pull-based systems never store timestamps"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pull scraping integrates cleanly with service discovery and gives instant target-health detection (`up == 0`), while push/OTLP (or Prometheus Pushgateway/OTel Collector) suits ephemeral FaaS functions or firewalled edges.",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "Why should CI/CD pipelines build an application artifact (e.g., immutable Docker image tagged by Git SHA) *once* and promote that exact digest across `dev -> staging -> prod` rather than rebuilding per environment?",
+    "options": [
+      "Rebuilding per environment deletes Git tags",
+      "Docker registries prohibit building more than one image per day",
+      "Rebuilding per environment can pull drifted transitive dependencies or differ between what was tested in staging and what runs in production; promoting the same immutable SHA256 digest guarantees tested-artifact fidelity",
+      "Staging and prod must share the exact same database passwords baked into the image"
+    ],
+    "correctIndex": 2,
+    "explanation": "Building once and injecting environment-specific config at runtime guarantees that the exact binary verified by automated tests in staging is what executes in production.",
+    "difficulty": "Medium",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "In distributed tracing at 50,000 RPS, why is 'Tail-Based Sampling' superior to 'Head-Based Sampling'—and what architectural trade-off does it introduce?",
+    "options": [
+      "Tail-based sampling drops all error traces to save disk",
+      "Head-based sampling decides randomly at request start (missing 99% of rare errors), whereas Tail-based sampling buffers complete traces in the Collector to keep 100% of error/high-latency traces—at the cost of higher Collector RAM and trace-ID load balancing",
+      "Head-based sampling inspects database results before deciding",
+      "Tail-based sampling requires zero collector memory"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because all spans of a trace must arrive at the same OTel Collector instance before deciding whether an error or slow p99 occurred, tail sampling requires trace-ID-aware routing and stateful memory buffering.",
+    "difficulty": "Hard",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "What is a 'multi-window, multi-burn-rate' SLO alert (from the Google SRE Workbook), and why is it far better than naive static CPU or 5-minute error-rate alerts?",
+    "options": [
+      "It pages only when a fast burn rate threatens rapid error-budget exhaustion (e.g., burning 2% of a 30-day budget in 1h AND confirmed over a short 5m window to avoid flapping), cutting alert fatigue while catching both sudden outages and slow leaks",
+      "It sends an email alert every time CPU crosses 50%",
+      "It turns off all alerts on weekends",
+      "It checks only average daily latency once per month"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pairing a long window with a short confirmation window achieves high precision (no stale alerts after recovery) and high recall (catches both acute spikes and chronic degradation) tied directly to user impact.",
+    "difficulty": "Hard",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "In Prometheus PromQL, why does `rate(http_requests_total[5m])` handle pod restarts safely while direct subtraction would fail?",
+    "options": [
+      "`rate()` averages Gauge values only",
+      "`rate()` deletes all pods that restarted",
+      "Counters automatically save their value to etcd on crash",
+      "Prometheus counters only increase and reset to 0 on process restart; `rate()` automatically detects counter resets (`v[i] < v[i-1]`) and adjusts the per-second increase monotonically"
+    ],
+    "correctIndex": 3,
+    "explanation": "Counter monotonicity lets `rate()` and `increase()` account cleanly for restarts between scrapes (note: the range window `[5m]` should cover at least 2–4x the scrape interval to tolerate missed scrapes).",
+    "difficulty": "Hard",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "When running automated canary rollouts (e.g., Argo Rollouts or Flagger), what happens if the canary receives very low traffic (e.g., 1 request/minute) during a 5-minute analysis window?",
+    "options": [
+      "Prometheus hides errors below 100 RPS",
+      "Canary analysis automatically generates 1 million fake users",
+      "Argo Rollouts promotes immediately after 1 second",
+      "Statistical significance collapses (1 transient timeout gives a 20% error rate, causing false rollbacks—or zero errors mask a subtle bug); automated analysis requires minimum request thresholds, synthetic load, or Mann-Whitney U statistical tests against baseline"
+    ],
+    "correctIndex": 3,
+    "explanation": "Automated canary verification needs adequate sample size and proper baseline comparison (e.g., Kayenta / Mann-Whitney U test) so noisy low-RPS slices don't trigger spurious rollbacks or false passes.",
+    "difficulty": "Hard",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "What is 'Continuous Profiling' (e.g., eBPF-based Pyroscope or Parca) and how does it complement metrics and traces?",
+    "options": [
+      "It runs only in local IDE debuggers with breakpoints",
+      "It replaces unit testing in CI pipelines",
+      "It samples production CPU stacks and memory allocations continuously with <1% overhead, pinpointing the exact line of code or function causing high CPU/GC pauses even when traces only show a slow microservice span",
+      "It logs every SQL query parameter in plaintext"
+    ],
+    "correctIndex": 2,
+    "explanation": "Traces show *which* RPC call was slow, while always-on flamegraphs from continuous profiling reveal *which internal function/allocation* inside that service burned CPU or leaked heap memory.",
+    "difficulty": "Hard",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "Why is storing ephemeral build caches (Docker Buildx layers, Cargo/Maven/npm caches) securely isolated between untrusted fork Pull Requests and trusted `main` branch CI builds essential?",
+    "options": [
+      "Shared caches double S3 storage costs",
+      "Cache poisoning: a malicious PR from a public fork could write poisoned binaries into a shared CI cache that subsequent `main` release builds pull, compromising production artifacts",
+      "GitHub Actions forbids caching on `main`",
+      "Untrusted PRs delete Docker Hub repositories"
+    ],
+    "correctIndex": 1,
+    "explanation": "CI runners must scope caches by branch/ref (allowing PRs to read from `main` cache while never letting untrusted PRs write back to `main`'s cache) and block secrets on fork PRs.",
+    "difficulty": "Hard",
+    "topic": "CI/CD & Observability"
+  },
+  {
+    "questionText": "What is the difference between Recovery Time Objective (RTO) and Recovery Point Objective (RPO) in disaster recovery planning?",
+    "options": [
+      "RTO is the maximum acceptable downtime after a disaster before service is restored; RPO is the maximum acceptable age/amount of data loss measured backward in time (e.g., 5 minutes since last backup/replication)",
+      "RTO measures data loss in gigabytes while RPO measures server CPU",
+      "RPO is always larger than RTO by law",
+      "RTO applies only to S3 while RPO applies only to EC2"
+    ],
+    "correctIndex": 0,
+    "explanation": "RTO defines *how fast* systems must recover (`time`), whereas RPO defines *how much recent data* you can afford to lose (`data freshness`).",
+    "difficulty": "Easy",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is the core idea behind the 'FinOps' cloud financial management discipline?",
+    "options": [
+      "Bringing engineering, finance, and product teams together with unit-economics visibility, accountability, and continuous optimization so cloud spend maximizes business value rather than just cutting costs blindly",
+      "Turning off all production servers on weekends",
+      "Moving everything back to on-premises tape drives",
+      "Buying only On-Demand EC2 instances without tagging"
+    ],
+    "correctIndex": 0,
+    "explanation": "FinOps focuses on real-time cost visibility (cost per customer/transaction), shared ownership by engineers, and balanced speed/cost/quality decisions.",
+    "difficulty": "Easy",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "Why are consistent Resource Tags (`team`, `env`, `service`, `cost-center`) foundational for cloud FinOps?",
+    "options": [
+      "Tags automatically reduce EC2 hourly prices by 20%",
+      "Tags encrypt EBS volumes automatically",
+      "AWS forbids launching EC2 instances without tags",
+      "Tags enable accurate cost allocation, showback/chargeback per product/team, and automated cleanup of orphaned dev resources"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without enforced cost-allocation tags (via IaC and SCP/Tag Policies), shared cloud bills become an untraceable black box where no team feels accountable for waste.",
+    "difficulty": "Easy",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "If a service relies on two independent components in series—each with 99.9% availability—what is the combined overall availability (assuming independent failures)?",
+    "options": [
+      "99.95%",
+      "99.9%",
+      "~99.8% (0.999 * 0.999 = 0.998001)",
+      "99.9999%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Components in series multiply their availabilities (`0.999 * 0.999 = 99.8%`), meaning chaining many synchronous dependencies degrades composite uptime unless decoupled or made redundant in parallel.",
+    "difficulty": "Easy",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "Which AWS commitment pricing option gives up to ~66–72% savings in exchange for committing to a consistent $/hour compute spend over 1 or 3 years while retaining flexibility across EC2 families, Fargate, and Lambda?",
+    "options": [
+      "Spot Instances",
+      "Compute Savings Plans",
+      "EC2 On-Demand Capacity Reservations",
+      "Dedicated Hosts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Compute Savings Plans automatically apply discounts across instance families, OS, regions, Fargate, and Lambda, offering far more architectural flexibility than standard instance-specific Reserved Instances.",
+    "difficulty": "Easy",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is 'rightsizing' in cloud cost optimization?",
+    "options": [
+      "Buying the largest instance size available to avoid tuning",
+      "Analyzing actual CPU, memory, network, and IOPS utilization metrics to downsize over-provisioned instances/databases or switch to better-fitting families (like AWS Graviton ARM)",
+      "Deleting all production backups",
+      "Moving databases to Spot instances"
+    ],
+    "correctIndex": 1,
+    "explanation": "Many workloads run at <10% CPU/RAM because developers over-provision 'just in case'; rightsizing aligns instance specs (and modern CPU architectures like Graviton) with observed demand.",
+    "difficulty": "Easy",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is the purpose of an AWS `Health Check` paired with `Active-Passive` vs `Active-Active` multi-region disaster recovery?",
+    "options": [
+      "Active-Passive runs standby capacity (pilot light or warm standby) that takes over only on failure, whereas Active-Active serves live user traffic simultaneously from multiple regions for near-zero RTO and regional scale",
+      "Active-Passive is always more expensive than Active-Active",
+      "Active-Active cannot use DNS routing",
+      "Active-Passive achieves 0ms RTO without data replication"
+    ],
+    "correctIndex": 0,
+    "explanation": "Choosing among Backup & Restore, Pilot Light, Warm Standby, and Active-Active balances cost/complexity against progressively tighter RTO and RPO targets.",
+    "difficulty": "Easy",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is a common hidden 'zombie resource' that silently inflates monthly cloud bills even after EC2 instances are terminated?",
+    "options": [
+      "CloudFormation templates stored in Git",
+      "Deleted Lambda functions",
+      "Stopped IAM roles",
+      "Unattached EBS volumes, orphaned EBS snapshots, idle NAT Gateways, unassociated Elastic IPs, and idle Load Balancers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Terminating an EC2 instance leaves non-root EBS volumes, snapshots, and static Elastic IPs billing silently until explicitly cleaned up by automated governance or lifecycle tools.",
+    "difficulty": "Easy",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "How does migrating compatible Linux/container/Lambda workloads from x86 (`m6i`) to ARM64 AWS Graviton (`m7g`) instances benefit FinOps?",
+    "options": [
+      "Graviton automatically converts Windows apps to Linux",
+      "Graviton instances are completely free for 10 years",
+      "Graviton instances typically deliver ~20% lower hourly cost AND up to ~20–40% better price-performance and energy efficiency for containerized, JVM, Go, Python, and Node.js services",
+      "Graviton eliminates S3 storage fees"
+    ],
+    "correctIndex": 2,
+    "explanation": "Modern managed runtimes and multi-arch Docker images (`linux/amd64,linux/arm64`) adopt Graviton effortlessly for significant price-performance gains.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is the 'Retry Storm' (cascading failure) problem during a partial cloud outage, and which two patterns prevent it?",
+    "options": [
+      "Disabling timeouts completely fixes retry storms",
+      "Retrying immediately in a tight `while(true)` loop fixes outages faster",
+      "Aggressive uncoordinated client retries multiply traffic 5x–10x onto an already struggling dependency, preventing recovery; **exponential backoff with jitter** and **Circuit Breakers** (plus retry budgets) prevent amplification",
+      "Increasing database CPU cores fixes client retry loops instantaneously"
+    ],
+    "correctIndex": 2,
+    "explanation": "Synchronized fixed-interval retries create thundering herds that keep overloaded services down indefinitely; jitter spreads retries over time while circuit breakers fail fast to let dependencies heal.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "Why is 'data transfer (egress) cost' often one of the biggest surprises in cloud architecture bills—and what architectural choices minimize it?",
+    "options": [
+      "Inbound data ingress into AWS from the internet is $0.50/GB",
+      "Cloud providers charge significantly for internet egress (~$0.09/GB) and cross-AZ/cross-region traffic (~$0.01–$0.02/GB); serving static assets via CDN, using VPC Gateway Endpoints for S3/DynamoDB, and keeping chatty services/NAT Gateways AZ-local slash transfer bills",
+      "EBS disk writes charge $0.09/GB of network egress",
+      "S3 Glacier charges zero egress fees worldwide"
+    ],
+    "correctIndex": 1,
+    "explanation": "While ingress from the internet is generally free, chatty cross-AZ microservice/Kafka replication and routing S3 downloads through NAT Gateways instead of Gateway Endpoints accumulate huge hidden transfer charges.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is the 'Bulkhead Pattern' in resilient cloud architecture?",
+    "options": [
+      "Partitioning resources (connection pools, thread pools, queues, or cellular deployment units) into isolated compartments so a slowdown or exhaustion in one tenant/dependency cannot sink the entire system",
+      "Putting every microservice inside a single giant monolithic database",
+      "Running backups once per month",
+      "Compressing HTTP payloads with Brotli"
+    ],
+    "correctIndex": 0,
+    "explanation": "Like watertight ship compartments, isolating connection pools per downstream dependency or isolating tenants into cells prevents a single slow endpoint from exhausting all worker threads.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "How do 'Pilot Light' and 'Warm Standby' disaster recovery strategies differ in cost and RTO?",
+    "options": [
+      "Pilot Light has faster RTO than Active-Active",
+      "Pilot Light runs 100% full production capacity in 3 regions at all times",
+      "Warm Standby keeps zero data replicated between regions",
+      "Pilot Light keeps only core data replicated (DB/backups) with compute turned off until DR failover (lower cost, minutes-to-tens-of-minutes RTO); Warm Standby runs a scaled-down live copy of the full app stack ready to scale up rapidly (higher cost, faster RTO)"
+    ],
+    "correctIndex": 3,
+    "explanation": "DR architectures form a clear spectrum of ongoing standby spend vs recovery speed from Backup & Restore -> Pilot Light -> Warm Standby -> Active-Active.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "Why is scheduling non-production environments (dev/staging RDS, EKS node groups, EC2) to scale down or stop outside business hours an immediate high-ROI FinOps win?",
+    "options": [
+      "Reserved Instances only bill when instances are running",
+      "Stopping instances deletes all EBS volumes automatically",
+      "AWS gives free production credits if dev instances are stopped",
+      "A 50-hour/week business schedule instead of 168 hours/week cuts non-prod compute spend by ~70% without impacting engineers' working hours"
+    ],
+    "correctIndex": 3,
+    "explanation": "Evenings and weekends account for ~118 out of 168 hours per week; automated park/wake schedules (e.g., AWS Instance Scheduler or Kube-downscaler) eliminate idle off-hours spend effortlessly.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is 'Graceful Degradation' in high-availability systems?",
+    "options": [
+      "Crashing the entire website with HTTP 500 if the recommendations service times out",
+      "Slowing down database queries intentionally over time",
+      "Designing core user journeys to keep working with reduced non-critical functionality (e.g., serving cached fallback product recommendations or disabling live avatars) when secondary dependencies fail",
+      "Shutting down read replicas during peak traffic"
+    ],
+    "correctIndex": 2,
+    "explanation": "Checkout and login should never fail just because an auxiliary personalization or analytics microservice is degraded; fallback defaults and strict timeouts preserve critical revenue paths.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is Chaos Engineering (pioneered by Netflix's Chaos Monkey / AWS Fault Injection Service)?",
+    "options": [
+      "Deploying untested code straight to production on Fridays",
+      "Proactively injecting controlled, hypothesis-driven faults (terminating instances, adding network latency, blackholing an AZ) in controlled environments/production to verify resilience and uncover hidden failure modes before real outages hit",
+      "Randomly deleting customer S3 buckets without backups",
+      "Disabling monitoring alerts during incidents"
+    ],
+    "correctIndex": 1,
+    "explanation": "Untested failover paths often fail during real emergencies; disciplined Chaos Engineering experiments validate auto-healing, timeouts, circuit breakers, and runbooks empirically.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "In cloud financial governance, why can an unconstrained `CloudWatch Logs` / `Datadog` ingestion pipeline or unindexed debug logging suddenly exceed compute costs?",
+    "options": [
+      "Verbose `DEBUG` logs or high-cardinality metrics at high RPS incur per-GB ingestion (~$0.50+/GB) AND ongoing retention/query costs, sometimes outspending the EC2/Lambda tier that produced them",
+      "CloudWatch Logs bills $10 per log line",
+      "Logging forces EC2 instances into Dedicated Host billing",
+      "Debug logs automatically spin up extra NAT Gateways"
+    ],
+    "correctIndex": 0,
+    "explanation": "Observability bills grow stealthily; setting log retention policies (e.g., 14–30 days hot + S3 archival), sampling verbose access logs, and keeping `INFO`/`WARN` defaults in production prevent runaway observability spend.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "Why is 'AZ-affinity' (Zone-aware routing, e.g., Kubernetes `Topology Aware Routing` or Envoy locality-weighted LB) useful for both latency AND FinOps in high-throughput microservices?",
+    "options": [
+      "Keeping pod-to-pod and service-to-cache calls inside the same Availability Zone whenever healthy avoids cross-AZ data transfer fees ($0.01/GB each way) and shaves inter-AZ RTT",
+      "AZ-affinity eliminates the need for multiple Availability Zones",
+      "Cross-AZ traffic is completely blocked by default in VPCs",
+      "AZ-affinity doubles EBS disk capacity"
+    ],
+    "correctIndex": 0,
+    "explanation": "High-volume service meshes or Kafka consumers talking randomly across 3 AZs pay ~2/3 of traffic in cross-AZ transfer fees; topology-aware routing keeps traffic local within the AZ while falling back cross-AZ only if local endpoints fail.",
+    "difficulty": "Medium",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "When designing a multi-AZ system for high availability, why can auto-scaling or failing over *too* aggressively into healthy AZs cause a 'Metastable Failure'?",
+    "options": [
+      "DNS records expire permanently during AZ failures",
+      "Healthy AZs reject all incoming TCP packets after 1 failure",
+      "Load balancers automatically delete target groups during AZ failures",
+      "If AZ-C fails and AZ-A + AZ-B lack headroom (running at 70%+ utilization without `N+1`/`N+2` capacity), shifting 100% of load onto the remaining AZs triggers OOM crashes, retry storms, and cascading collapse across the whole region"
+    ],
+    "correctIndex": 3,
+    "explanation": "True multi-AZ resilience requires maintaining enough spare headroom (or fast pre-warmed capacity / load shedding) so surviving AZs absorb shifted traffic cleanly without crossing saturation cliffs.",
+    "difficulty": "Hard",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is 'Cellular Architecture' (used by AWS services and large-scale SaaS platforms) and how does it contain catastrophic blast radius?",
+    "options": [
+      "Running the entire global platform on mobile edge towers",
+      "Sharing one global Redis cluster across every customer worldwide",
+      "Partitioning users/tenants into completely independent, bounded 'cells' (each with its own compute, DB, queues, and control-plane isolation) behind a thin routing layer so a poison-pill bug or overload in Cell 1 cannot affect Cells 2..N",
+      "Running all microservices inside one giant Kubernetes namespace"
+    ],
+    "correctIndex": 2,
+    "explanation": "Capping maximum cell size prevents single-cluster scaling ceilings, limits deployment/bad-data blast radius to `1/N` of tenants, and makes failover behavior deterministic under stress.",
+    "difficulty": "Hard",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "Why is 'Static Stability' prized over 'Dynamic Recovery' during a major cloud control-plane outage (e.g., when EC2 `RunInstances` or IAM APIs are degraded)?",
+    "options": [
+      "Static stability hardcodes server IPs in client JavaScript bundles",
+      "A statically stable system can keep operating in a degraded AZ failure using *already provisioned* data-plane capacity without needing to call control-plane APIs (launching new instances, updating DNS/Route53, or resizing ASGs) to survive",
+      "Dynamic recovery requires zero spare capacity and always works faster",
+      "Static stability disables all health checks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Control planes are more complex and more likely to stall during large regional events; pre-provisioning sufficient multi-AZ data-plane capacity (so surviving AZs carry load immediately without calling `RunInstances`) keeps the data plane alive.",
+    "difficulty": "Hard",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "When optimizing Spot Instance fleets (e.g., via Karpenter or EC2 Fleet), why does choosing `price-capacity-optimized` allocation across diverse instance families (`m6i`, `m6a`, `m5`, `c6i`) dramatically reduce interruptions compared to `lowest-price`?",
+    "options": [
+      "`price-capacity-optimized` guarantees Spot instances can never be reclaimed",
+      "`lowest-price` packs every team onto the single cheapest Spot pool which gets exhausted and reclaimed simultaneously, whereas `price-capacity-optimized` spreads workloads across deep capacity pools with low interruption rates at competitive prices",
+      "`lowest-price` only launches GPU instances",
+      "Diverse instance families disable Kubernetes scheduling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Flexible instance selection across multiple generations, sizes, and AZs combined with `price-capacity-optimized` minimizes simultaneous fleet reclamations while preserving ~70% Spot savings.",
+    "difficulty": "Hard",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is 'Load Shedding' (adaptive concurrency / priority shedding) and why is it essential when a service hits saturation?",
+    "options": [
+      "Intentionally rejecting excess or low-priority requests early at the edge (HTTP 429/503) once concurrency approaches saturation so healthy capacity continues serving high-priority requests at low latency rather than collapsing completely",
+      "Accepting every incoming request until queues hit infinite length and every user times out",
+      "Shutting down half the database replicas during traffic spikes",
+      "Deleting user accounts to reduce database size"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without load shedding, Little's Law guarantees queue wait times grow unboundedly under overload, burning CPU on already-timed-out requests; dropping excess work early preserves goodput and critical paths.",
+    "difficulty": "Hard",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "When evaluating Savings Plans vs Reserved Instances vs On-Demand in a FinOps strategy, what coverage target is typically recommended rather than 100% commitment?",
+    "options": [
+      "Use Spot Instances for primary relational databases",
+      "Commit 100% of peak Black Friday traffic to 3-year All-Upfront RIs",
+      "Never buy Savings Plans unless compute exceeds $10M/month",
+      "Commit to ~60–80% of steady-state baseline compute (the 'valley' of daily/weekly usage) with Savings Plans/RIs, leaving variable daytime peaks and bursty workloads on On-Demand or Spot so you never pay for idle unused commitments"
+    ],
+    "correctIndex": 3,
+    "explanation": "Over-committing above baseline locks in sunk cost for unused off-peak capacity; layering ~70% commitment coverage for steady baseline + Spot/On-Demand elasticity minimizes total effective rate.",
+    "difficulty": "Hard",
+    "topic": "High Availability & FinOps"
+  },
+  {
+    "questionText": "What is 'Unit Economics' in mature FinOps (e.g., Cost per Active Tenant, Cost per 1M API Requests, or Cost per Order), and why does it beat tracking raw total monthly cloud spend alone?",
+    "options": [
+      "Raw monthly spend cannot be exported from AWS Cost Explorer",
+      "Unit economics converts AWS bills into Bitcoin",
+      "Total cloud spend naturally rises as business revenue and users grow; unit cost reveals whether architecture efficiency is actually improving or degrading independently of organic traffic growth",
+      "Unit economics eliminates the need for tagging"
+    ],
+    "correctIndex": 2,
+    "explanation": "A 30% rise in AWS spend alongside 100% user growth means unit cost *dropped* by 35%—signaling healthy scaling—whereas flat traffic with rising spend exposes architectural inefficiency or waste.",
+    "difficulty": "Hard",
+    "topic": "High Availability & FinOps"
+  }
+]

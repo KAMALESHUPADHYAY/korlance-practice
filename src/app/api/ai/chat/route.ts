@@ -1,0 +1,254 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { z } from "zod";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+
+const chatSchema = z.object({
+  message: z.string().trim().min(1, "Message cannot be empty").max(1500),
+  questionId: z.string().optional(),
+  attemptId: z.string().optional(),
+  domainSlug: z.string().optional(),
+});
+
+export async function GET() {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+    }
+
+    const messages = await prisma.aiChat.findMany({
+      where: { userId: session.user.id },
+      orderBy: { createdAt: "desc" },
+      take: 40,
+    });
+
+    return NextResponse.json({
+      messages: messages.reverse().map((m) => ({
+        id: m.id,
+        role: m.role,
+        content: m.content,
+        questionId: m.questionId,
+        domainSlug: m.domainSlug,
+        createdAt: m.createdAt,
+      })),
+    });
+  } catch (err) {
+    console.error("GET /api/ai/chat error:", err);
+    return NextResponse.json({ error: "Failed to load AI chat history" }, { status: 500 });
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Please sign in to use Korlance AI." }, { status: 401 });
+    }
+
+    const body = await req.json();
+    const parsed = chatSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "Invalid message" },
+        { status: 400 }
+      );
+    }
+
+    const userId = session.user.id;
+    const { message, questionId, attemptId, domainSlug } = parsed.data;
+
+    // DB-backed rate limit: max 30 messages/hour and 80/day per student
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+
+    const [hourlyCount, dailyCount] = await Promise.all([
+      prisma.aiChat.count({
+        where: { userId, role: "user", createdAt: { gte: oneHourAgo } },
+      }),
+      prisma.aiChat.count({
+        where: { userId, role: "user", createdAt: { gte: oneDayAgo } },
+      }),
+    ]);
+
+    if (hourlyCount >= 30 || dailyCount >= 80) {
+      return NextResponse.json(
+        {
+          error:
+            "You have reached the Korlance AI rate limit (30/hour or 80/day). Please take a short break and try again soon!",
+        },
+        { status: 429 }
+      );
+    }
+
+    // Build safe question context
+    let contextBlock = "";
+    let resolvedDomainSlug = domainSlug || null;
+
+    if (questionId) {
+      const question = await prisma.question.findUnique({
+        where: { id: questionId },
+        include: { domain: { select: { name: true, slug: true } } },
+      });
+
+      if (question) {
+        resolvedDomainSlug = question.domain.slug;
+        const options = question.options as string[];
+        let canRevealAnswer = false;
+        let studentChoiceText = "Not answered yet";
+        let displayedOptions = options;
+
+        if (attemptId) {
+          const attemptAnswer = await prisma.attemptAnswer.findFirst({
+            where: {
+              attemptId,
+              questionId,
+              attempt: { userId },
+            },
+            include: { attempt: true },
+          });
+
+          if (attemptAnswer) {
+            const order = attemptAnswer.optionOrder as number[];
+            displayedOptions = order.map((idx) => options[idx]);
+            const answered =
+              attemptAnswer.selectedShuffledIndex !== null ||
+              attemptAnswer.isSkipped ||
+              attemptAnswer.attempt.status === "COMPLETED";
+
+            canRevealAnswer = answered;
+            if (attemptAnswer.selectedShuffledIndex !== null) {
+              studentChoiceText = `${String.fromCharCode(65 + attemptAnswer.selectedShuffledIndex)}) ${
+                displayedOptions[attemptAnswer.selectedShuffledIndex]
+              }`;
+            } else if (attemptAnswer.isSkipped) {
+              studentChoiceText = "Skipped";
+            }
+          }
+        } else {
+          // If no active attemptId was supplied (e.g. from bookmarks), verify user has completed/seen it
+          const completedAns = await prisma.attemptAnswer.findFirst({
+            where: {
+              questionId,
+              attempt: { userId, status: "COMPLETED" },
+            },
+          });
+          if (completedAns) canRevealAnswer = true;
+        }
+
+        const formattedOpts = displayedOptions
+          .map((opt, idx) => `${String.fromCharCode(65 + idx)}) ${opt}`)
+          .join("\n");
+
+        if (canRevealAnswer) {
+          const correctText = options[question.correctIndex];
+          contextBlock = `\n[Current Question Context]
+Domain: ${question.domain.name} | Topic: ${question.topic} | Difficulty: ${question.difficulty}
+Question: ${question.questionText}
+Options:
+${formattedOpts}
+Student's Chosen Answer: ${studentChoiceText}
+Correct Answer: ${correctText}
+Official Explanation: ${question.explanation}`;
+        } else {
+          contextBlock = `\n[Active Unanswered Question Context]
+Domain: ${question.domain.name} | Topic: ${question.topic} | Difficulty: ${question.difficulty}
+Question: ${question.questionText}
+Options:
+${formattedOpts}
+IMPORTANT SECURITY RULE: The student has NOT submitted an answer to this question yet. Explain the underlying concept or give a helpful nudge, but DO NOT tell them which option letter/text is the correct answer.`;
+        }
+      }
+    } else if (domainSlug) {
+      contextBlock = `\n[Context] Student is currently browsing domain: ${domainSlug}.`;
+    }
+
+    const apiKey = process.env.ANTHROPIC_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json(
+        {
+          error:
+            "Korlance AI is not configured yet (missing ANTHROPIC_API_KEY on the server).",
+        },
+        { status: 503 }
+      );
+    }
+
+    // Load last 6 messages for conversational continuity
+    const recentHistory = await prisma.aiChat.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      take: 6,
+    });
+
+    const historyMessages = recentHistory
+      .reverse()
+      .map((m) => ({
+        role: m.role as "user" | "assistant",
+        content: m.content,
+      }));
+
+    const anthropic = new Anthropic({ apiKey });
+    const model = process.env.ANTHROPIC_MODEL || "claude-3-5-sonnet-latest";
+
+    const systemPrompt = `You are Korlance AI, a warm, encouraging, crystal-clear tutor for "Korlance Practice" (motto: "Practice Daily. Become Unstoppable.").
+Guidelines:
+- Keep explanations short, simple, and student-friendly (typically 3-6 concise sentences or bullet points).
+- Always include a concrete, relatable real-world or code example when explaining a concept.
+- If the student made a mistake on an answered question, kindly explain why their chosen option is wrong and why the right answer works.
+- Never overwhelm with jargon without explaining it simply.${contextBlock}`;
+
+    const response = await anthropic.messages.create({
+      model,
+      max_tokens: 450,
+      system: systemPrompt,
+      messages: [...historyMessages, { role: "user", content: message }],
+    });
+
+    const replyText =
+      response.content
+        .filter((block) => block.type === "text")
+        .map((block) => block.text)
+        .join("\n")
+        .trim() || "I'm here to help! Could you rephrase your question?";
+
+    const tokensUsed =
+      (response.usage?.input_tokens ?? 0) + (response.usage?.output_tokens ?? 0);
+
+    await prisma.aiChat.createMany({
+      data: [
+        {
+          userId,
+          questionId: questionId || null,
+          attemptId: attemptId || null,
+          domainSlug: resolvedDomainSlug,
+          role: "user",
+          content: message,
+          tokensUsed: 0,
+        },
+        {
+          userId,
+          questionId: questionId || null,
+          attemptId: attemptId || null,
+          domainSlug: resolvedDomainSlug,
+          role: "assistant",
+          content: replyText,
+          tokensUsed,
+        },
+      ],
+    });
+
+    return NextResponse.json({
+      reply: replyText,
+      remainingHourly: Math.max(0, 29 - hourlyCount),
+    });
+  } catch (err) {
+    console.error("POST /api/ai/chat error:", err);
+    return NextResponse.json(
+      { error: "Korlance AI ran into a temporary issue. Please try again." },
+      { status: 500 }
+    );
+  }
+}

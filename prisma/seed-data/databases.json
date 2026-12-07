@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "Which SQL join returns all rows from the left table and only matching rows from the right table, filling unmatched right columns with NULL?",
+    "options": [
+      "LEFT OUTER JOIN",
+      "INNER JOIN",
+      "RIGHT OUTER JOIN",
+      "CROSS JOIN"
+    ],
+    "correctIndex": 0,
+    "explanation": "A LEFT OUTER JOIN (or LEFT JOIN) preserves every row from the left table and pairs it with matching rows from the right table, returning NULL for right-table columns when no match exists.",
+    "difficulty": "Easy",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "What is the primary difference between the WHERE clause and the HAVING clause in SQL?",
+    "options": [
+      "HAVING can only filter numeric columns, whereas WHERE filters all types",
+      "HAVING can only be used without aggregate functions",
+      "WHERE is evaluated after SELECT, whereas HAVING is evaluated before FROM",
+      "WHERE filters rows before grouping, whereas HAVING filters groups after GROUP BY"
+    ],
+    "correctIndex": 3,
+    "explanation": "In logical SQL query processing, WHERE filters individual rows prior to aggregation, while HAVING filters grouped results produced by GROUP BY.",
+    "difficulty": "Easy",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "What does a CROSS JOIN between a table of 5 rows and a table of 4 rows produce when no WHERE filter is applied?",
+    "options": [
+      "5 rows",
+      "9 rows",
+      "20 rows",
+      "4 rows"
+    ],
+    "correctIndex": 2,
+    "explanation": "A CROSS JOIN computes the Cartesian product of both tables, producing 5 x 4 = 20 rows.",
+    "difficulty": "Easy",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "In SQL, what does the expression `COUNT(email)` return compared to `COUNT(*)`?",
+    "options": [
+      "COUNT(email) counts only distinct email values",
+      "COUNT(email) excludes rows where email is NULL, whereas COUNT(*) counts all rows",
+      "COUNT(email) throws an error if any email is NULL",
+      "COUNT(email) and COUNT(*) always return identical numbers"
+    ],
+    "correctIndex": 1,
+    "explanation": "COUNT(*) counts every row in the result or group regardless of NULLs, whereas COUNT(column) ignores rows where that column evaluates to NULL.",
+    "difficulty": "Easy",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "Which set operator combines the results of two SELECT queries while automatically removing duplicate rows?",
+    "options": [
+      "UNION ALL",
+      "CROSS APPLY",
+      "INTERSECT ALL",
+      "UNION"
+    ],
+    "correctIndex": 3,
+    "explanation": "UNION merges two compatible result sets and eliminates duplicate rows, whereas UNION ALL retains all duplicates and avoids the deduplication step.",
+    "difficulty": "Easy",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "What is the result of evaluating `NULL = NULL` in standard three-valued SQL logic?",
+    "options": [
+      "TRUE",
+      "FALSE",
+      "UNKNOWN",
+      "0"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because NULL represents an unknown value, comparing two NULLs with `=` yields UNKNOWN rather than TRUE; the `IS NULL` predicate must be used instead.",
+    "difficulty": "Easy",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "Which SQL clause is used to return only unique combinations of values across the selected columns?",
+    "options": [
+      "UNIQUE",
+      "DISTINCT",
+      "GROUP",
+      "ONLY"
+    ],
+    "correctIndex": 1,
+    "explanation": "SELECT DISTINCT removes duplicate rows from the query output based on all columns listed in the SELECT clause.",
+    "difficulty": "Easy",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "Which SQL keyword lets you replace a NULL expression with a fallback value from a list of arguments, returning the first non-NULL expression?",
+    "options": [
+      "COALESCE",
+      "IFNULL_ALL",
+      "NVL2",
+      "ISNOTNULL"
+    ],
+    "correctIndex": 0,
+    "explanation": "COALESCE(expr1, expr2, ...) is standard ANSI SQL and evaluates arguments in order, returning the first one that is not NULL.",
+    "difficulty": "Easy",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "In a self-join on an `employees(id, name, manager_id)` table, why are table aliases mandatory?",
+    "options": [
+      "SQL requires aliases on every table that has a foreign key",
+      "Self-joins cannot use an ON clause without aliases",
+      "Aliases distinguish the two references to the same table so column references are unambiguous",
+      "Aliases automatically create temporary indexes on manager_id"
+    ],
+    "correctIndex": 2,
+    "explanation": "When joining a table to itself, aliases such as `e` and `m` let the database engine and query writer unambiguously reference columns from each instance of the table.",
+    "difficulty": "Easy",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "What happens if you place a filter on the right table (`r.status = 'active'`) inside the WHERE clause of a `LEFT JOIN` instead of its `ON` clause?",
+    "options": [
+      "The query runs faster and keeps all unmatched left rows",
+      "Unmatched left rows have NULL for r.status, fail the WHERE condition, and turn the query into an effective INNER JOIN",
+      "SQL raises a syntax error because right-table columns cannot appear in WHERE",
+      "Only rows with r.status = NULL are returned"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because WHERE executes after the outer join, rows where the right table had no match (and thus `r.status` is NULL) fail `r.status = 'active'` and get discarded.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "Which SQL query pattern reliably finds all rows in table `A` that have no matching row in table `B`, even when `B.a_id` contains NULLs?",
+    "options": [
+      "SELECT * FROM A WHERE NOT EXISTS (SELECT 1 FROM B WHERE B.a_id = A.id)",
+      "SELECT * FROM A WHERE A.id NOT IN (SELECT B.a_id FROM B)",
+      "SELECT * FROM A INNER JOIN B ON A.id <> B.a_id",
+      "SELECT * FROM A RIGHT JOIN B ON A.id = B.a_id WHERE A.id IS NULL"
+    ],
+    "correctIndex": 0,
+    "explanation": "NOT IN returns zero rows if the subquery yields any NULL value because `x <> NULL` evaluates to UNKNOWN; NOT EXISTS handles NULLs safely and performs a proper anti-join.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "What is the logical order of execution for the clauses in a standard SQL SELECT query?",
+    "options": [
+      "SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY",
+      "WHERE -> FROM/JOIN -> GROUP BY -> SELECT -> HAVING -> ORDER BY",
+      "FROM/JOIN -> SELECT -> WHERE -> GROUP BY -> HAVING -> ORDER BY",
+      "FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY"
+    ],
+    "correctIndex": 3,
+    "explanation": "SQL logically builds the row set from FROM/JOIN, filters rows with WHERE, aggregates via GROUP BY and HAVING, projects expressions in SELECT, and finally sorts with ORDER BY.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "Which set operator returns rows present in the first query's result set that do not appear in the second query's result set in standard ANSI SQL?",
+    "options": [
+      "INTERSECT",
+      "EXCEPT",
+      "OUTER UNION",
+      "DIFFERENCE"
+    ],
+    "correctIndex": 1,
+    "explanation": "EXCEPT (called MINUS in Oracle) returns distinct rows from the left query that are absent from the right query.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "Why is `NATURAL JOIN` generally discouraged in production SQL codebases?",
+    "options": [
+      "It implicitly joins on all columns sharing identical names, so adding or renaming a column can silently alter join behavior",
+      "It always performs a full Cartesian product before filtering",
+      "It only works on primary key columns and ignores foreign keys",
+      "It cannot be combined with a WHERE clause"
+    ],
+    "correctIndex": 0,
+    "explanation": "NATURAL JOIN automatically matches every column with the same name across both tables, making queries fragile if schema changes introduce unrelated columns with matching names like `updated_at`.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "In PostgreSQL or SQL Server, what does a `LATERAL` join (or `CROSS APPLY`) allow a subquery in the FROM clause to do?",
+    "options": [
+      "Execute in parallel across multiple database servers",
+      "Bypass row-level security policies",
+      "Modify rows inside a SELECT statement",
+      "Reference columns from preceding tables in the same FROM clause"
+    ],
+    "correctIndex": 3,
+    "explanation": "A LATERAL subquery is evaluated per row of the preceding FROM item, enabling correlated table-valued subqueries such as fetching the top-N recent orders per customer.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "What does `SELECT department_id, COUNT(*) FROM employees GROUP BY GROUPING SETS ((department_id), ())` produce?",
+    "options": [
+      "An error because an empty grouping set `()` is invalid",
+      "Only the grand total row",
+      "One row per department plus a grand-total row across all departments",
+      "A Cartesian product of departments and employees"
+    ],
+    "correctIndex": 2,
+    "explanation": "GROUPING SETS lets you compute multiple groupings in a single pass; `()` represents the grand total aggregation over all rows.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "In SQL, how does `COUNT(*) FILTER (WHERE status = 'paid')` (or conditional `SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END)`) behave?",
+    "options": [
+      "It counts only rows matching the condition within each group while keeping other rows for sibling aggregates",
+      "It filters out all unpaid rows from the entire query before grouping",
+      "It creates a temporary table for paid orders",
+      "It can only be used without a GROUP BY clause"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aggregate FILTER clauses (or conditional CASE inside aggregates) restrict the rows fed into a specific aggregate function without discarding rows from the group as a whole.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "When joining Table X (3 rows with key `1, 1, NULL`) and Table Y (2 rows with key `1, NULL`) via `INNER JOIN ON X.k = Y.k`, how many rows are returned?",
+    "options": [
+      "5 rows",
+      "3 rows",
+      "4 rows",
+      "2 rows"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each of the two rows with key `1` in X matches the one row with key `1` in Y (2 x 1 = 2 rows), while NULL does not equal NULL under `=`.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "What is the purpose of the `IS DISTINCT FROM` predicate in standard SQL (supported by PostgreSQL and DuckDB)?",
+    "options": [
+      "It enforces a UNIQUE constraint at query runtime",
+      "It removes duplicate rows faster than SELECT DISTINCT",
+      "It compares two values like `<>` while treating NULL as a comparable value so `NULL IS DISTINCT FROM NULL` is FALSE",
+      "It checks whether a column has an active index"
+    ],
+    "correctIndex": 2,
+    "explanation": "`IS DISTINCT FROM` provides null-safe inequality comparison: comparing two NULLs evaluates to FALSE, and comparing a non-NULL value to NULL evaluates to TRUE.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "In a `FULL OUTER JOIN` between `orders(id, cust_id)` and `customers(id, name)`, when does a row appear with NULLs on the `orders` side?",
+    "options": [
+      "Whenever an order has a NULL cust_id",
+      "Whenever a customer has no matching rows in the orders table",
+      "Whenever both tables are empty",
+      "Whenever an order references a deleted customer"
+    ],
+    "correctIndex": 1,
+    "explanation": "FULL OUTER JOIN retains unmatched rows from both sides; a customer with zero orders appears once with NULL values for all `orders` columns.",
+    "difficulty": "Medium",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "In a `WITH RECURSIVE` CTE, which two query parts are joined with `UNION` or `UNION ALL`?",
+    "options": [
+      "An index scan member and a sequential scan member",
+      "A trigger definition and a view definition",
+      "A HAVING clause and a LIMIT clause",
+      "A non-recursive anchor (base) term and a recursive term that references the CTE itself"
+    ],
+    "correctIndex": 3,
+    "explanation": "A recursive CTE starts from an anchor member producing the initial working table, then repeatedly executes the recursive member against the prior iteration's output until no new rows are produced.",
+    "difficulty": "Hard",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "When traversing a cyclic graph using a `WITH RECURSIVE` CTE, how can you prevent infinite loops in PostgreSQL or standard SQL?",
+    "options": [
+      "Replace the anchor query with a CROSS JOIN",
+      "Always wrap the CTE in a LEFT JOIN",
+      "Use UNION instead of UNION ALL or track visited node IDs in an array/path column and filter `NOT id = ANY(path)` (or use the `CYCLE` clause)",
+      "Add an ORDER BY inside the recursive term"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tracking visited nodes in a path array (or using the SQL standard `CYCLE` clause) stops traversal when encountering an already-visited node; `UNION` alone also stops duplicates if the row state repeats.",
+    "difficulty": "Hard",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "Which operation converts a normalized key-value or category-metric table into wide columns in SQL, and what SQL standard feature or pattern is used?",
+    "options": [
+      "Unpivoting via CROSS JOIN LATERAL",
+      "Pivoting via `PIVOT` (in SQL Server/Oracle) or `GROUP BY` with conditional aggregation (`CASE WHEN`)",
+      "Sharding via `PARTITION BY`",
+      "Coalescing via `ROLLUP`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Turning row values into separate columns is pivoting, implemented natively with `PIVOT` in some dialects or portably using `GROUP BY` paired with conditional aggregates.",
+    "difficulty": "Hard",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "Given `ROLLUP(region, country, city)` in a `GROUP BY` clause, how many grouping sets does it generate?",
+    "options": [
+      "4 grouping sets",
+      "3 grouping sets",
+      "6 grouping sets",
+      "8 grouping sets"
+    ],
+    "correctIndex": 0,
+    "explanation": "ROLLUP(a, b, c) generates hierarchical prefixes plus the grand total: (a, b, c), (a, b), (a), and (), which is n + 1 = 4 grouping sets.",
+    "difficulty": "Hard",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "Why can `WHERE col_a = 1 OR col_b = 2` behave differently from `UNION` of two queries when `col_a` and `col_b` have separate single-column indexes?",
+    "options": [
+      "SQL forbids OR across two different columns",
+      "UNION ignores NULLs whereas OR treats NULLs as TRUE",
+      "An OR condition across distinct columns may force a full table scan or bitmap OR scan, whereas UNION ALL/UNION can use each index independently",
+      "OR changes the data type of col_a to match col_b"
+    ],
+    "correctIndex": 2,
+    "explanation": "A single B-Tree index scan cannot satisfy an OR across two unrelated columns; splitting into a UNION (or UNION ALL with mutually exclusive predicates) lets the planner perform two clean index scans.",
+    "difficulty": "Hard",
+    "topic": "SQL & Joins"
+  },
+  {
+    "questionText": "How does a SQL window function differ from a standard `GROUP BY` aggregate function?",
+    "options": [
+      "Window functions collapse matching rows into one summary row per group",
+      "Window functions compute values across a related set of rows while preserving each individual row in the output",
+      "Window functions can only be used inside subqueries",
+      "Window functions cannot compute SUM or AVG"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike GROUP BY, which reduces rows to one row per group, window functions (`OVER (...)`) retain all input rows and append a computed value for each row's window frame.",
+    "difficulty": "Easy",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "Which clause defines a window function in SQL?",
+    "options": [
+      "OVER (...)",
+      "WINDOWED BY",
+      "GROUP WITHIN",
+      "PARTITION ONLY"
+    ],
+    "correctIndex": 0,
+    "explanation": "The `OVER` clause specifies the partitioning, ordering, and frame bounds for a window function.",
+    "difficulty": "Easy",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "Given ties in ordering values (e.g., scores 100, 90, 90, 80), what ranks do `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` assign respectively?",
+    "options": [
+      "ROW_NUMBER: 1,1,1,1; RANK: 1,2,2,4; DENSE_RANK: 1,2,3,4",
+      "ROW_NUMBER: 1,2,2,4; RANK: 1,2,3,4; DENSE_RANK: 1,2,2,3",
+      "ROW_NUMBER: 1,2,3,4; RANK: 1,2,2,3; DENSE_RANK: 1,2,2,4",
+      "ROW_NUMBER: 1,2,3,4; RANK: 1,2,2,4; DENSE_RANK: 1,2,2,3"
+    ],
+    "correctIndex": 3,
+    "explanation": "ROW_NUMBER always assigns unique sequential integers; RANK leaves gaps after ties (skipping 3); DENSE_RANK assigns identical ranks to ties without leaving gaps.",
+    "difficulty": "Easy",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "Which window function accesses a column value from a preceding row within the same partition?",
+    "options": [
+      "LEAD()",
+      "LAG()",
+      "FIRST_VALUE()",
+      "PREV_ROW()"
+    ],
+    "correctIndex": 1,
+    "explanation": "LAG(expr, offset, default) looks backward by `offset` rows (default 1) in the ordered partition, whereas LEAD() looks forward.",
+    "difficulty": "Easy",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "What does an empty `OVER ()` clause do when used with `SUM(amount) OVER ()`?",
+    "options": [
+      "It treats the entire query result set as a single partition and returns the grand total on every row",
+      "It raises a syntax error because PARTITION BY is required",
+      "It sums only the current row's amount",
+      "It resets the sum whenever amount changes"
+    ],
+    "correctIndex": 0,
+    "explanation": "With no PARTITION BY or ORDER BY inside `OVER ()`, the window encompasses all rows in the result set, repeating the grand total on each row.",
+    "difficulty": "Easy",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "Which subclause inside `OVER (...)` splits the rows into independent groups before applying a window function?",
+    "options": [
+      "GROUP BY",
+      "SPLIT BY",
+      "SEGMENT BY",
+      "PARTITION BY"
+    ],
+    "correctIndex": 3,
+    "explanation": "PARTITION BY divides rows into partitions so that the window function resets and computes independently within each partition.",
+    "difficulty": "Easy",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "What does `NTILE(4) OVER (ORDER BY salary DESC)` do?",
+    "options": [
+      "Returns the top 4 salaries only",
+      "Multiplies each salary by 4",
+      "Divides the ordered rows into 4 roughly equal buckets numbered 1 through 4",
+      "Computes the 4-row moving average of salary"
+    ],
+    "correctIndex": 2,
+    "explanation": "NTILE(n) distributes ordered rows within a partition into `n` buckets as evenly as possible, assigning bucket numbers from 1 to `n`.",
+    "difficulty": "Easy",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "In a SQL query, why can you NOT filter directly on a window function result inside the `WHERE` clause?",
+    "options": [
+      "WHERE executes before window functions are evaluated; you must wrap the query in a CTE/subquery or use QUALIFY (where supported)",
+      "Window functions only return strings",
+      "Window functions are evaluated after ORDER BY",
+      "WHERE only accepts numeric constants"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because logical SQL evaluation processes WHERE and GROUP BY before window functions in the SELECT list, filtering on a window function requires a subquery/CTE or the QUALIFY clause in dialects like Snowflake/BigQuery/DuckDB.",
+    "difficulty": "Easy",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "What is the default window frame when `ORDER BY` is specified inside `OVER (ORDER BY x)` without an explicit frame clause?",
+    "options": [
+      "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+      "ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING",
+      "ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING",
+      "RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW"
+    ],
+    "correctIndex": 3,
+    "explanation": "When ORDER BY is present and no frame is specified, SQL defaults to `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, which includes all peer rows with equal ORDER BY values.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "Why does `LAST_VALUE(price) OVER (ORDER BY date)` often unexpectedly return the current row's `price` instead of the partition's final `price`?",
+    "options": [
+      "LAST_VALUE is broken for date columns",
+      "LAST_VALUE ignores ORDER BY",
+      "The default frame ends at CURRENT ROW (`RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`), so the frame stops at the current row unless you specify `UNBOUNDED FOLLOWING`",
+      "LAST_VALUE only inspects the first two rows"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because the default frame ends at CURRENT ROW when ORDER BY is present, LAST_VALUE only sees up to the current row (and its peers); adding `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING` fixes this.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "How do `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` and `RANGE BETWEEN 2 PRECEDING AND CURRENT ROW` differ?",
+    "options": [
+      "RANGE counts physical rows, while ROWS compares column values",
+      "ROWS counts physical rows before the current row, while RANGE includes rows whose ORDER BY value falls within [current_value - 2, current_value]",
+      "ROWS requires a numeric ORDER BY column, while RANGE works on any type",
+      "They are identical synonyms in standard SQL"
+    ],
+    "correctIndex": 1,
+    "explanation": "ROWS defines a physical offset by row count, whereas RANGE defines a logical value offset relative to the current row's ORDER BY value (and requires a single numeric/interval ORDER BY expression when using numeric offsets).",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "What does `SUM(sales) OVER (PARTITION BY region ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)` compute?",
+    "options": [
+      "Total sales across all regions",
+      "Only the sales of the first month in each region",
+      "The average sales of the previous and next month",
+      "A running cumulative sum of sales per region ordered by month"
+    ],
+    "correctIndex": 3,
+    "explanation": "Summing from UNBOUNDED PRECEDING to CURRENT ROW within each region partition produces a row-by-row running total ordered by month.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "Which query correctly calculates a 7-day moving average of daily revenue assuming one row per calendar day?",
+    "options": [
+      "AVG(revenue) OVER (PARTITION BY day)",
+      "AVG(revenue) OVER (ORDER BY day ROWS BETWEEN 7 PRECEDING AND 7 FOLLOWING)",
+      "AVG(revenue) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)",
+      "AVG(revenue) OVER (ORDER BY day RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Including 6 preceding rows plus the current row covers a 7-row (7-day) sliding window when rows represent consecutive calendar days.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "What happens if there are missing calendar days in a daily revenue table and you compute `AVG(revenue) OVER (ORDER BY dt ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`?",
+    "options": [
+      "SQL automatically inserts zero rows for missing dates",
+      "ROWS counts the prior 6 existing rows regardless of date gaps, potentially spanning more than 7 calendar days",
+      "The query raises a runtime error for non-contiguous dates",
+      "AVG treats missing dates as zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "ROWS counts physical rows, so gaps in dates cause the window to reach further back in calendar time; using `RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW` (or generating a date spine) avoids this.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "What does `LEAD(price, 2, 0) OVER (PARTITION BY sku ORDER BY dt)` return when there are fewer than 2 rows ahead in the partition?",
+    "options": [
+      "0",
+      "NULL",
+      "The last price in the partition",
+      "An out-of-bounds error"
+    ],
+    "correctIndex": 0,
+    "explanation": "The third argument to LEAD() (and LAG()) specifies the default value returned when the offset goes past the boundary of the partition; here it returns 0 instead of NULL.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "What does `PERCENT_RANK()` return for the first row in a partition (assuming >1 row) and for a 1-row partition?",
+    "options": [
+      "1 and 1",
+      "0 and 1",
+      "0 and 0",
+      "0.5 and 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "PERCENT_RANK() is defined as `(rank - 1) / (total_rows - 1)` and is explicitly defined as 0 when there is only one row in the partition.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "How does `CUME_DIST()` differ from `PERCENT_RANK()`?",
+    "options": [
+      "CUME_DIST() returns values between 0 and 100",
+      "CUME_DIST() equals `(number of rows <= current row) / total_rows` (range (0, 1]), whereas PERCENT_RANK() equals `(rank - 1) / (total_rows - 1)` (range [0, 1])",
+      "PERCENT_RANK() counts NULLs separately while CUME_DIST() throws an error on NULLs",
+      "CUME_DIST() does not require ORDER BY"
+    ],
+    "correctIndex": 1,
+    "explanation": "CUME_DIST() gives the fraction of partition rows with values less than or equal to the current row (always > 0 and <= 1), while PERCENT_RANK() starts at 0 for rank 1.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "Which clause lets you name a reusable window specification in a SQL query so multiple window functions can share it cleanly?",
+    "options": [
+      "WINDOW w AS (...)",
+      "DEFINE WINDOW",
+      "WITH WINDOW w",
+      "ALIAS OVER w"
+    ],
+    "correctIndex": 0,
+    "explanation": "The `WINDOW w AS (PARTITION BY ... ORDER BY ...)` clause (placed after HAVING and before ORDER BY) defines a named window that can be referenced as `OVER w`.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "When computing `SUM(val) OVER (ORDER BY grp)` with two rows having `grp = 10` and `val = 5` and `val = 7`, what do both rows return if no frame clause is written?",
+    "options": [
+      "5 and 12",
+      "NULL and 12",
+      "5 and 7",
+      "12 and 12"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because the default frame with ORDER BY is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, both rows with `grp = 10` are peers and include each other, yielding 5 + 7 = 12 for both.",
+    "difficulty": "Medium",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "How can you perform a top-N-per-group query (e.g., top 3 highest-paid employees per department) cleanly using window functions?",
+    "options": [
+      "Use `LIMIT 3` inside `OVER (PARTITION BY dept_id)`",
+      "Use `ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rn` in a CTE and filter `WHERE rn <= 3`",
+      "Use `MAX(salary, 3) OVER (PARTITION BY dept_id)`",
+      "Use `GROUP BY dept_id HAVING ROW_NUMBER() <= 3`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Assigning ROW_NUMBER (or DENSE_RANK if ties should all be kept) partitioned by group and ordered descending, then filtering `rn <= 3` in an outer query or QUALIFY, is the idiomatic top-N-per-group pattern.",
+    "difficulty": "Hard",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "In PostgreSQL 11+, what does the `GROUPS BETWEEN 1 PRECEDING AND 1 FOLLOWING` frame mode do?",
+    "options": [
+      "Counts distinct peer groups (rows sharing equal ORDER BY values) rather than individual physical rows or numeric value ranges",
+      "Groups rows by primary key before sorting",
+      "Only works with GROUP BY queries",
+      "Creates nested JSON arrays per partition"
+    ],
+    "correctIndex": 0,
+    "explanation": "GROUPS measures offsets in units of peer groups defined by the ORDER BY clause: `1 PRECEDING` includes all rows belonging to the immediately preceding distinct ORDER BY value.",
+    "difficulty": "Hard",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "What does the `EXCLUDE TIES` frame exclusion option do in standard SQL window frames (supported in PostgreSQL)?",
+    "options": [
+      "Removes duplicate rows from the final query output",
+      "Forces RANK() to behave like ROW_NUMBER()",
+      "Excludes both the current row and all its peers",
+      "Excludes peer rows of the current row from the window frame while keeping the current row itself"
+    ],
+    "correctIndex": 3,
+    "explanation": "Frame exclusion modifiers (`EXCLUDE CURRENT ROW`, `EXCLUDE GROUP`, `EXCLUDE TIES`, `EXCLUDE NO OTHERS`) refine which rows in the computed frame are aggregated; `EXCLUDE TIES` keeps the current row but omits its other peers.",
+    "difficulty": "Hard",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "How do you identify consecutive islands (gaps-and-islands) of sequential integer IDs in SQL using window functions?",
+    "options": [
+      "Use `NTILE(id)` partitioned by id",
+      "Compute `LAG(id) + LEAD(id)` and group by the sum",
+      "Compute `id - ROW_NUMBER() OVER (ORDER BY id)` as a grouping key; consecutive IDs yield the same difference",
+      "Use `CUME_DIST() OVER (ORDER BY id)` and filter > 0.5"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because both `id` and `ROW_NUMBER()` increment by 1 across consecutive rows, their difference stays constant within each contiguous island and jumps whenever a gap occurs.",
+    "difficulty": "Hard",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "When a query contains both `GROUP BY` and a window function such as `SUM(SUM(amount)) OVER ()`, why is the nested `SUM` valid?",
+    "options": [
+      "The inner `SUM(amount)` is evaluated during the GROUP BY phase, and the outer `SUM(...) OVER ()` sums those per-group aggregates during the window phase",
+      "It is never valid and always throws a syntax error",
+      "The outer SUM runs first and passes its value to GROUP BY",
+      "Both SUMs execute simultaneously on raw ungrouped rows"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because GROUP BY aggregation completes before window function evaluation, a window function can wrap an aggregate expression (e.g., computing each department's share of total company payroll).",
+    "difficulty": "Hard",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "In PostgreSQL or standard SQL, what does `IGNORE NULLS` (or `RESPECT NULLS`) control when applied to `LAST_VALUE` or `LAG`?",
+    "options": [
+      "Whether rows with NULL in the PARTITION BY column are dropped from the table",
+      "Whether NULLs sort first or last in ORDER BY",
+      "Whether the query returns 0 instead of NULL on empty tables",
+      "Whether NULL values in the target expression are skipped when searching for the last/previous value"
+    ],
+    "correctIndex": 3,
+    "explanation": "`IGNORE NULLS` causes functions like `LAST_VALUE` or `LAG` to skip over NULLs and carry forward the most recent non-NULL value, which is essential for forward-filling sparse time-series data.",
+    "difficulty": "Hard",
+    "topic": "Window Functions"
+  },
+  {
+    "questionText": "What is the main goal of database normalization in relational schema design?",
+    "options": [
+      "To store all application data in a single wide table",
+      "To encrypt all foreign key columns automatically",
+      "To eliminate redundant data and prevent insertion, update, and deletion anomalies",
+      "To eliminate the need for indexes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Normalization organizes attributes into well-structured relations based on functional dependencies to minimize redundancy and avoid data modification anomalies.",
+    "difficulty": "Easy",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "Which requirement defines First Normal Form (1NF)?",
+    "options": [
+      "Every non-key column depends on the whole primary key",
+      "Every column holds atomic (indivisible) values with no repeating groups or multi-valued arrays within a single cell",
+      "There are no transitive functional dependencies",
+      "Every determinant is a candidate key"
+    ],
+    "correctIndex": 1,
+    "explanation": "1NF requires atomic attribute values—each row-column intersection holds a single value rather than comma-separated lists or nested repeating groups—and no duplicate rows.",
+    "difficulty": "Easy",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "Storing `'red,blue,green'` in a single `colors` column of a `products` table violates which normal form?",
+    "options": [
+      "BCNF",
+      "2NF",
+      "3NF",
+      "1NF"
+    ],
+    "correctIndex": 3,
+    "explanation": "Storing a comma-separated list in one column violates atomicity, which is the core requirement of First Normal Form (1NF).",
+    "difficulty": "Easy",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What is a partial dependency, and which normal form eliminates it?",
+    "options": [
+      "A non-key attribute depending on another non-key attribute; eliminated by 3NF",
+      "A primary key depending on a foreign key; eliminated by 1NF",
+      "A non-key attribute depending on only part of a composite primary key; eliminated by 2NF",
+      "Two candidate keys overlapping; eliminated by 4NF"
+    ],
+    "correctIndex": 2,
+    "explanation": "Second Normal Form (2NF) requires 1NF and ensures that no non-prime attribute is functionally dependent on a proper subset of any candidate key (no partial dependencies).",
+    "difficulty": "Easy",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "If a table is already in 1NF and has a single-column primary key (with no other composite candidate keys), what can you conclude about 2NF?",
+    "options": [
+      "It can never satisfy 2NF",
+      "It automatically satisfies 2NF because no proper subset of a single-column key exists",
+      "It automatically satisfies 3NF and BCNF as well",
+      "It violates 2NF unless a foreign key is added"
+    ],
+    "correctIndex": 1,
+    "explanation": "Partial dependencies can only arise when a candidate key is composite (consists of 2+ attributes), so a 1NF relation with only single-attribute candidate keys is automatically in 2NF.",
+    "difficulty": "Easy",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What kind of dependency does Third Normal Form (3NF) specifically eliminate?",
+    "options": [
+      "Transitive dependencies where a non-prime attribute depends on another non-prime attribute",
+      "Multi-valued dependencies",
+      "Join dependencies",
+      "Repeating column groups"
+    ],
+    "correctIndex": 0,
+    "explanation": "3NF removes transitive dependencies of non-prime attributes on candidate keys (e.g., `employee_id -> dept_id -> dept_name` inside the `employees` table).",
+    "difficulty": "Easy",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What is an update anomaly in an unnormalized table?",
+    "options": [
+      "A query running slower when a table has many rows",
+      "An INSERT failing because a foreign key does not exist",
+      "Modifying a duplicated fact in some rows but missing other rows, leaving the database in an inconsistent state",
+      "A rollback triggered by a deadlock"
+    ],
+    "correctIndex": 2,
+    "explanation": "When the same fact (like a supplier's address) is repeated across many order rows, updating it in only a subset of rows creates contradictory values—an update anomaly.",
+    "difficulty": "Easy",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What is a deletion anomaly?",
+    "options": [
+      "Deleting a primary key causes an index rebuild",
+      "Deleting a row removes unrelated entity information that only existed in that row",
+      "A DELETE statement without a WHERE clause removes all rows",
+      "CASCADE delete fails on self-referencing tables"
+    ],
+    "correctIndex": 1,
+    "explanation": "For example, if course title is stored only in an `enrollments` table, deleting the last student enrolled in a course unintentionally erases the course's existence from the database.",
+    "difficulty": "Easy",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "In relational theory, what does the notation `X -> Y` (functional dependency) mean?",
+    "options": [
+      "Knowing the value of X uniquely determines the value of Y",
+      "X is a foreign key referencing Y",
+      "X is always greater than Y",
+      "Y must be NULL whenever X is NULL"
+    ],
+    "correctIndex": 0,
+    "explanation": "A functional dependency `X -> Y` means that if two tuples agree on all attributes in X, they must also agree on all attributes in Y.",
+    "difficulty": "Easy",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "A table `order_items(order_id, product_id, product_name, quantity)` has primary key `(order_id, product_id)`. Storing `product_name` here violates which highest normal form achieved?",
+    "options": [
+      "It is in 3NF",
+      "It is in BCNF",
+      "It violates 1NF",
+      "It is in 1NF only, violating 2NF because `product_name` depends only on `product_id`"
+    ],
+    "correctIndex": 3,
+    "explanation": "`product_name` depends solely on `product_id`, which is a proper subset of the composite key `(order_id, product_id)`, creating a partial dependency that violates 2NF.",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "A table `students(student_id, zip_code, city)` has primary key `student_id`, and `zip_code -> city`. Which normal form does this violate?",
+    "options": [
+      "1NF",
+      "3NF",
+      "2NF",
+      "4NF"
+    ],
+    "correctIndex": 1,
+    "explanation": "`student_id -> zip_code -> city` is a transitive dependency between non-prime attributes, violating 3NF.",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "How does Boyce-Codd Normal Form (BCNF) differ from 3NF?",
+    "options": [
+      "BCNF requires that for every non-trivial functional dependency `X -> Y`, X must be a superkey, removing exceptions 3NF allows when Y is a prime attribute",
+      "BCNF allows partial dependencies if indexes exist",
+      "BCNF only applies to tables with 4 or more columns",
+      "3NF is strictly stronger than BCNF"
+    ],
+    "correctIndex": 0,
+    "explanation": "3NF permits `X -> Y` when Y is a prime attribute (part of some candidate key) even if X is not a superkey; BCNF closes this loophole so every non-trivial determinant must be a superkey.",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What is a 'prime attribute' in database normalization?",
+    "options": [
+      "An attribute whose data type is INTEGER",
+      "The first column defined in CREATE TABLE",
+      "An attribute that has a NOT NULL constraint",
+      "An attribute that belongs to at least one candidate key of the relation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Any column that is part of at least one minimal candidate key is called a prime attribute; all other columns are non-prime.",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What is the key difference between a candidate key and a superkey?",
+    "options": [
+      "A superkey can only have one column",
+      "A candidate key may contain duplicate values",
+      "A superkey is any set of attributes that uniquely identifies a row, whereas a candidate key is a minimal superkey with no redundant attributes",
+      "A candidate key cannot be used as a primary key"
+    ],
+    "correctIndex": 2,
+    "explanation": "Every candidate key is a superkey, and removing any attribute from a candidate key breaks uniqueness, whereas a superkey may contain extra non-essential attributes.",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What type of dependency does Fourth Normal Form (4NF) eliminate?",
+    "options": [
+      "Non-trivial multi-valued dependencies (MVDs) where the determinant is not a superkey",
+      "Transitive dependencies",
+      "Partial dependencies",
+      "Cyclic foreign keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "4NF addresses multi-valued dependencies (e.g., an employee independently having multiple skills and multiple languages stored in one table as their Cartesian product).",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "In practice, when is controlled denormalization justified in a relational database?",
+    "options": [
+      "Whenever a developer wants to avoid writing foreign keys",
+      "When tables have fewer than 100 rows",
+      "Only during initial database installation",
+      "In read-heavy analytical/reporting workloads or materialized summaries where join overhead degrades latency and write consistency can be managed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Denormalization trades extra storage and write-synchronization effort (via triggers, batch jobs, or app logic) for faster read performance by reducing expensive multi-table joins.",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "How is a many-to-many (M:N) relationship between `authors` and `books` properly modeled in a normalized relational schema?",
+    "options": [
+      "Store an array of book_ids inside `authors`",
+      "Add author_id_1, author_id_2, author_id_3 columns to `books`",
+      "Introduce an associative junction table `book_authors(book_id, author_id)` with foreign keys to both tables",
+      "Combine `authors` and `books` into one table"
+    ],
+    "correctIndex": 2,
+    "explanation": "A junction (bridge) table decomposes an M:N relationship into two 1:N relationships, satisfying 1NF and avoiding repeating columns or multi-valued attributes.",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What does a 'lossless-join decomposition' guarantee when splitting a relation `R` into `R1` and `R2`?",
+    "options": [
+      "Zero disk space is consumed by foreign keys",
+      "Joining `R1` and `R2` on their common attributes recovers the exact original relation `R` with no spurious extra tuples",
+      "No NULL values will ever appear in `R1` or `R2`",
+      "Every query executes in O(1) time"
+    ],
+    "correctIndex": 1,
+    "explanation": "A decomposition into R1 and R2 is lossless if `(R1 ∩ R2) -> R1` or `(R1 ∩ R2) -> R2`, ensuring their natural join reconstructs `R` without generating phantom rows.",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What is 'dependency preservation' in schema decomposition?",
+    "options": [
+      "Keeping all tables in a single database file",
+      "Preserving column order during ALTER TABLE",
+      "Preventing ON DELETE CASCADE from running",
+      "Ensuring every functional dependency of the original schema can be enforced within individual decomposed tables without joining tables on every update"
+    ],
+    "correctIndex": 3,
+    "explanation": "If a decomposition is dependency-preserving, each functional dependency (or an equivalent cover) lives entirely inside one resulting relation, allowing local constraint checks.",
+    "difficulty": "Medium",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "Which trade-off exists between 3NF and BCNF when decomposing arbitrary relational schemas?",
+    "options": [
+      "3NF cannot be achieved if composite keys exist",
+      "BCNF preserves all dependencies while 3NF loses rows on join",
+      "3NF guarantees both lossless-join and dependency preservation, whereas BCNF guarantees lossless-join but cannot always preserve all dependencies",
+      "BCNF permits partial dependencies while 3NF forbids them"
+    ],
+    "correctIndex": 2,
+    "explanation": "Every schema has a lossless-join, dependency-preserving 3NF decomposition, whereas certain schemas (e.g., `R(A,B,C)` with `AB -> C` and `C -> B`) cannot reach BCNF without losing dependency preservation for `AB -> C`.",
+    "difficulty": "Hard",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "Given relation `R(A, B, C)` with functional dependencies `AB -> C` and `C -> B`, which normal form does `R` satisfy?",
+    "options": [
+      "BCNF and 4NF",
+      "3NF, but not BCNF",
+      "1NF, but not 2NF",
+      "2NF, but not 3NF"
+    ],
+    "correctIndex": 1,
+    "explanation": "The candidate keys are `AB` and `AC`, so `A`, `B`, and `C` are all prime attributes. `C -> B` has a non-superkey determinant `C` (violating BCNF), yet `B` is prime (satisfying 3NF).",
+    "difficulty": "Hard",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What does Fifth Normal Form (5NF / Project-Join Normal Form) eliminate?",
+    "options": [
+      "Join dependencies that are not implied by the candidate keys, such as a ternary relation that only breaks down cleanly into three pairwise projections",
+      "Simple transitive dependencies",
+      "NULL values in foreign key columns",
+      "Duplicate primary keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "5NF ensures a table cannot be losslessly decomposed into smaller projections (such as 3 binary tables) without the join dependency being enforced by candidate keys.",
+    "difficulty": "Hard",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "In Armstrong's axioms for functional dependencies, which three rules form a sound and complete inference system?",
+    "options": [
+      "Atomicity, Consistency, and Isolation",
+      "Projection, Selection, and Join",
+      "Reflexivity, Augmentation, and Transitivity",
+      "Union, Intersection, and Difference"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reflexivity (`Y ⊆ X => X -> Y`), Augmentation (`X -> Y => XZ -> YZ`), and Transitivity (`X -> Y and Y -> Z => X -> Z`) derive the complete closure of functional dependencies.",
+    "difficulty": "Hard",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "Why does an Entity-Attribute-Value (EAV) table design often create challenges compared to standard normalized relational tables?",
+    "options": [
+      "EAV tables violate 1NF by definition",
+      "EAV prevents native column-level data types, NOT NULL constraints, foreign keys, and simple multi-attribute indexing without complex self-joins",
+      "EAV only works in NoSQL databases",
+      "EAV cannot store string values"
+    ],
+    "correctIndex": 1,
+    "explanation": "By collapsing attributes into generic `(entity_id, attr_name, attr_value)` rows, EAV sacrifices schema enforcement, type safety, and straightforward query plans in favor of runtime schema flexibility.",
+    "difficulty": "Hard",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What is a 'canonical cover' (minimal cover) of a set of functional dependencies `F`?",
+    "options": [
+      "An equivalent simplified set of functional dependencies with singleton right-hand sides, no extraneous attributes, and no redundant dependencies",
+      "A single table containing all attributes of `F`",
+      "The set of all foreign keys in a schema",
+      "A cover index containing all columns of a table"
+    ],
+    "correctIndex": 0,
+    "explanation": "Computing a canonical cover removes redundant dependencies and extraneous left-hand attributes, serving as the basis for synthesizing a 3NF schema via Bernstein's algorithm.",
+    "difficulty": "Hard",
+    "topic": "Normalization"
+  },
+  {
+    "questionText": "What is the primary benefit of creating a B-Tree index on a frequently filtered column?",
+    "options": [
+      "It compresses the table data by 90%",
+      "It makes INSERT and UPDATE operations faster",
+      "It eliminates the need for primary keys",
+      "It allows O(log N) lookups and efficient range scans instead of O(N) full table scans"
+    ],
+    "correctIndex": 3,
+    "explanation": "A balanced B-Tree index keeps search keys sorted across a shallow tree (typically 3–5 levels even for millions of rows), enabling fast point lookups and range queries.",
+    "difficulty": "Easy",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "Why can creating too many indexes on a write-heavy table hurt performance?",
+    "options": [
+      "Indexes cannot be stored on SSDs",
+      "Every INSERT, UPDATE on indexed columns, or DELETE must also maintain each affected index, increasing write amplification and lock contention",
+      "SELECT queries slow down proportionally to the number of indexes",
+      "Databases limit tables to at most two indexes"
+    ],
+    "correctIndex": 1,
+    "explanation": "While indexes accelerate reads, each additional index incurs extra CPU, I/O, and WAL logging overhead whenever rows are inserted, deleted, or updated on indexed columns.",
+    "difficulty": "Easy",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "How does a clustered index (such as InnoDB's primary key index) differ from a non-clustered (secondary) index?",
+    "options": [
+      "A clustered index stores the actual table row data in its leaf nodes ordered by the index key, so a table can have only one clustered order",
+      "A clustered index can never be unique",
+      "A non-clustered index holds a full copy of every column in the table by default",
+      "A clustered index cannot be used for range queries"
+    ],
+    "correctIndex": 0,
+    "explanation": "A clustered index physically organizes the table's rows at its B+Tree leaf pages; secondary indexes store the indexed key plus a pointer (row ID or primary key) to look up the rest of the row.",
+    "difficulty": "Easy",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "For which type of query is a Hash index well-suited, and what is its main limitation compared to a B-Tree index?",
+    "options": [
+      "Faster than B-Tree for full-text search",
+      "Great for prefix `LIKE 'abc%'` searches, but unable to handle `=`",
+      "Great for `ORDER BY`, but unable to handle unique constraints",
+      "Great for equality (`=`) lookups, but unable to accelerate range queries (`<`, `>`, `BETWEEN`) or sorting (`ORDER BY`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hash indexes map keys to buckets via a hash function, supporting O(1) equality checks while destroying key order, which prevents range scans and ordered traversal.",
+    "difficulty": "Easy",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "Given a composite B-Tree index on `(last_name, first_name, city)`, which query CANNOT effectively use the index for a direct index seek?",
+    "options": [
+      "WHERE last_name = 'Smith'",
+      "WHERE last_name = 'Smith' AND first_name = 'Jane'",
+      "WHERE first_name = 'Jane' AND city = 'Boston'",
+      "WHERE last_name = 'Smith' AND first_name = 'Jane' AND city = 'Boston'"
+    ],
+    "correctIndex": 2,
+    "explanation": "B-Tree composite indexes follow the leftmost prefix rule: keys are sorted first by `last_name`, so filtering only on `first_name` and `city` skips the leading column and prevents a standard index seek.",
+    "difficulty": "Easy",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "What happens to a B-Tree index lookup on `users(email)` when a query filters with `WHERE LOWER(email) = 'alice@example.com'`?",
+    "options": [
+      "Applying a function to the indexed column prevents using the plain index unless an expression/functional index on `LOWER(email)` exists",
+      "The database automatically uses the standard `email` index",
+      "SQL converts the index to case-insensitive during the query",
+      "The query returns zero rows"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wrapping an indexed column in a function makes the predicate non-SARGable for a plain index on `email`; creating an expression index on `LOWER(email)` (or using a case-insensitive collation) restores index usage.",
+    "difficulty": "Easy",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "Which wildcard pattern can still leverage a standard ascending B-Tree index on a text column (assuming C/binary collation or appropriate operator class)?",
+    "options": [
+      "LIKE '%smith'",
+      "LIKE '%smi%'",
+      "LIKE '_mith'",
+      "LIKE 'smi%'"
+    ],
+    "correctIndex": 3,
+    "explanation": "A trailing wildcard (`'smi%'`) defines a contiguous range in sorted lexicographical order, allowing a B-Tree range scan; leading wildcards (`'%smith'`) cannot seek from the root.",
+    "difficulty": "Easy",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "What does a `UNIQUE` index enforce besides accelerating lookups?",
+    "options": [
+      "It prevents NULL values in every column of the table",
+      "It automatically clusters the table on disk",
+      "It guarantees that no two rows contain duplicate values for the indexed key",
+      "It prevents UPDATE statements on the table"
+    ],
+    "correctIndex": 2,
+    "explanation": "A UNIQUE index enforces uniqueness across rows for the indexed column(s), rejecting any INSERT or UPDATE that would introduce a duplicate key.",
+    "difficulty": "Easy",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "Why do most database engines (PostgreSQL, MySQL InnoDB, SQLite) actually implement 'B-Tree' indexes as B+Trees?",
+    "options": [
+      "B+Trees do not need node splitting during inserts",
+      "B+Trees keep all payload/row pointers in leaf nodes linked sequentially and pack more keys per internal node, boosting fan-out and range-scan speed",
+      "B+Trees store data in memory only",
+      "B+Trees only support integer keys"
+    ],
+    "correctIndex": 1,
+    "explanation": "In a B+Tree, internal nodes store only routing keys (maximizing branching factor and keeping tree height tiny), while leaf nodes hold all data pointers and form a doubly linked list for fast sequential range scans.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "What is a 'covering index' (and an Index-Only Scan)?",
+    "options": [
+      "An index that covers every table in a database",
+      "A backup copy of the primary key index",
+      "An index built only on nullable columns",
+      "An index containing all columns required by a query (via key columns or `INCLUDE` columns) so the engine answers the query without fetching table heap pages"
+    ],
+    "correctIndex": 3,
+    "explanation": "When every column referenced in SELECT and WHERE is present in the index (and visibility checks pass in MVCC engines), the database skips random heap lookups via an Index-Only Scan.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "In PostgreSQL, what is the advantage of `CREATE INDEX idx ON orders (customer_id) INCLUDE (total_amount)` over indexing `(customer_id, total_amount)`?",
+    "options": [
+      "It makes `total_amount` searchable in WHERE range clauses",
+      "It builds a hash index on `total_amount`",
+      "It stores `total_amount` only in leaf nodes to enable Index-Only Scans while keeping internal B-Tree nodes smaller and avoiding unnecessary uniqueness constraints on `total_amount`",
+      "It bypasses MVCC visibility checks"
+    ],
+    "correctIndex": 2,
+    "explanation": "The `INCLUDE` clause adds non-key payload columns solely to leaf pages, enabling covering scans without bloating internal B-Tree branch nodes (and works with UNIQUE indexes on `customer_id`).",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "When designing a composite index for `WHERE status = 'open' AND created_at >= '2026-01-01'`, which column order is generally optimal?",
+    "options": [
+      "`(created_at, status)` because range columns should come first",
+      "`(status, created_at)` because the equality predicate narrows the B-Tree to one slice where `created_at` is contiguously sorted",
+      "Column order never affects B-Tree performance",
+      "Two separate single-column indexes are always faster than a composite index"
+    ],
+    "correctIndex": 1,
+    "explanation": "Following the Equality-First (Equality, Sort, Range) rule: placing the equality column `status` first isolates matching entries so `created_at` can be range-scanned contiguously.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "What is a 'partial index' (or filtered index) in PostgreSQL / SQL Server?",
+    "options": [
+      "An index built only over rows satisfying a `WHERE` predicate (e.g., `WHERE deleted_at IS NULL`), making it much smaller and cheaper to maintain",
+      "An index that stores only the first 10 bytes of each string",
+      "An index that was interrupted mid-build",
+      "An index shared across two tables"
+    ],
+    "correctIndex": 0,
+    "explanation": "A partial index excludes irrelevant rows (like archived or soft-deleted rows), shrinking index size on disk/RAM and avoiding index writes for excluded rows.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "Why is an index on a low-cardinality boolean column like `is_active` (50% true, 50% false) rarely chosen by the query planner for a full-table filter?",
+    "options": [
+      "B-Trees cannot index boolean columns",
+      "Boolean indexes require locking the entire table on every read",
+      "Fetching 50% of a table via random index-to-heap I/O is typically slower than a sequential scan",
+      "PostgreSQL drops indexes on boolean columns automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "When selectivity is poor (a large fraction of pages match), sequential disk reads beat random scattered heap fetches; however, a partial index on a rare value (e.g., `WHERE is_active = false` if 1% are false) can be very effective.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "In PostgreSQL, which index type is specifically designed for indexing array containment (`@>`), JSONB fields, and full-text `tsvector` documents?",
+    "options": [
+      "BRIN",
+      "GIN (Generalized Inverted Index)",
+      "Hash",
+      "Clustered B-Tree"
+    ],
+    "correctIndex": 1,
+    "explanation": "GIN indexes map individual elements (tokens, array items, JSON keys/values) to lists of matching row IDs, excelling at multi-valued containment queries.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "What is a BRIN (Block Range Index) in PostgreSQL best used for?",
+    "options": [
+      "Very large append-only tables where a column like `created_at` correlates strongly with physical disk block order",
+      "Random UUID primary keys",
+      "Enforcing uniqueness on email columns",
+      "Full-text fuzzy matching"
+    ],
+    "correctIndex": 0,
+    "explanation": "BRIN stores only min/max summary values per contiguous range of disk blocks, yielding tiny index footprints (kilobytes instead of gigabytes) for naturally ordered time-series logs.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "Why can inserting random UUIDv4 values as a clustered primary key (e.g., in MySQL InnoDB) degrade write throughput and cause fragmentation?",
+    "options": [
+      "UUIDv4 strings cannot be compared in SQL",
+      "UUIDv4 forces a table-level lock on every SELECT",
+      "InnoDB converts UUIDv4 into sequential integers automatically",
+      "Random keys force inserts into arbitrary leaf pages throughout the B+Tree, causing frequent page splits, low page fill factors, and poor buffer-pool cache locality"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sequential keys (like auto-increment IDs or time-ordered UUIDv7/ULIDs) append to the rightmost leaf page, whereas random UUIDv4 inserts scatter writes across the tree and trigger page splits.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "In MySQL InnoDB, what does a secondary index leaf node store as the row locator?",
+    "options": [
+      "The physical byte offset on disk",
+      "The table's clustered primary key value",
+      "A hash of all columns in the row",
+      "The transaction ID only"
+    ],
+    "correctIndex": 1,
+    "explanation": "InnoDB secondary indexes store the primary key value rather than a physical page offset so secondary indexes don't need updating when page splits move rows—at the cost of a secondary lookup into the primary B+Tree.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "What is the purpose of PostgreSQL's `CREATE INDEX CONCURRENTLY` (or MySQL's online DDL) in production?",
+    "options": [
+      "It builds the index without holding a long-running write lock, allowing concurrent INSERT/UPDATE/DELETE traffic during index creation",
+      "It builds the index using 100% of all CPU cores while blocking all reads",
+      "It builds two identical indexes simultaneously",
+      "It skips validating uniqueness constraints"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standard `CREATE INDEX` locks out writes for the duration of the build; `CONCURRENTLY` performs multiple table passes to keep the table writable in production.",
+    "difficulty": "Medium",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "In PostgreSQL, why can an `Index-Only Scan` still occasionally touch the table heap?",
+    "options": [
+      "Because B-Tree indexes never store the indexed column values",
+      "Because VACUUM deletes the index after every query",
+      "Because Index-Only Scans only work for LIMIT 1 queries",
+      "Because MVCC tuple visibility metadata lives in the heap; if a page's bit in the Visibility Map is not set (all-visible), PostgreSQL must check the heap"
+    ],
+    "correctIndex": 3,
+    "explanation": "PostgreSQL relies on the Visibility Map to know if all tuples on a heap page are visible to all transactions; recently modified pages not yet vacuumed force heap visibility fetches.",
+    "difficulty": "Hard",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "How does a GiST (Generalized Search Tree) index differ from a GIN index in PostgreSQL for spatial or full-text workloads?",
+    "options": [
+      "GIN supports PostGIS bounding boxes whereas GiST cannot",
+      "GiST is strictly for exact equality on integers",
+      "GiST supports geometric/PostGIS bounding-box queries and k-NN distance ordering, is smaller and faster to update, but can be lossy (requiring rechecks)",
+      "GiST never needs heap rechecks"
+    ],
+    "correctIndex": 2,
+    "explanation": "GiST is a balanced tree supporting arbitrary predicates like 2D spatial overlap and nearest-neighbor sorting (`<->`), whereas GIN is an inverted index with faster full-text lookups but slower updates.",
+    "difficulty": "Hard",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "If a B+Tree has order/fan-out of 500 keys per internal node and 100 entries per leaf page, roughly how many rows can a 4-level B+Tree index?",
+    "options": [
+      "Around 12.5 billion rows",
+      "Around 2.5 million rows",
+      "Around 50,000 rows",
+      "Around 500,000 rows"
+    ],
+    "correctIndex": 0,
+    "explanation": "With 1 root -> 500 level-2 -> 250,000 level-3 -> 125,000,000 leaf pages x 100 entries = ~12.5 billion rows in just 4 tree levels (3–4 page reads).",
+    "difficulty": "Hard",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "What is 'index bloat' in MVCC databases like PostgreSQL, and how does it occur?",
+    "options": [
+      "Creating an index on a CHAR(1) column",
+      "Indexes automatically duplicating themselves across tablespaces",
+      "Storing BLOBs inside a B-Tree key",
+      "Indexes growing excessively when dead index entries from updates/deletes leave sparsely populated pages that VACUUM marks reusable rather than shrinking file size"
+    ],
+    "correctIndex": 3,
+    "explanation": "Frequent updates/deletes leave half-empty B-Tree pages; standard VACUUM frees space within pages for reuse without truncating internal bloat, requiring `REINDEX CONCURRENTLY` or `pg_repack` to reclaim disk space.",
+    "difficulty": "Hard",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "What is PostgreSQL's `HOT` (Heap-Only Tuple) update optimization, and when does it fail to apply?",
+    "options": [
+      "It automatically rebuilds B-Trees on every UPDATE",
+      "It keeps the entire table pinned in shared_buffers forever",
+      "It avoids inserting new index pointers when an UPDATE happens on the same heap page and modifies NO indexed columns; modifying any indexed column disables HOT",
+      "It only works when updating the primary key"
+    ],
+    "correctIndex": 2,
+    "explanation": "When an updated row version fits in the same heap page and none of its indexed columns changed, HOT chains tuples inside the heap page and skips updating every index.",
+    "difficulty": "Hard",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "How does a `Skip Scan` (or Loose Index Scan) allow a query like `WHERE b = 42` to still benefit from a composite index `(a, b)` when `a` has very few distinct values?",
+    "options": [
+      "It skips every second row in the table",
+      "It steps through each distinct value of `a` in the index and seeks `(a_i, 42)`, turning one scan into K small index seeks",
+      "It deletes column `a` temporarily from the index",
+      "It converts the B-Tree into a Hash index at runtime"
+    ],
+    "correctIndex": 1,
+    "explanation": "When the leading column `a` has low cardinality, an index skip scan jumps from one distinct `a` prefix to the next and seeks directly to `b = 42` within each slice.",
+    "difficulty": "Hard",
+    "topic": "Indexing & B-Trees"
+  },
+  {
+    "questionText": "What does the 'A' (Atomicity) property in ACID transactions guarantee?",
+    "options": [
+      "Multiple users can modify the same row simultaneously",
+      "Data is automatically replicated across regions",
+      "Every query executes in under one millisecond",
+      "A transaction executes as an all-or-nothing unit: either all operations commit or all are rolled back"
+    ],
+    "correctIndex": 3,
+    "explanation": "Atomicity ensures that if any statement within a transaction fails or the system crashes mid-transaction, all partial changes are undone so the database reflects none of them.",
+    "difficulty": "Easy",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What does 'Durability' (the 'D' in ACID) mean once a database returns a successful `COMMIT`?",
+    "options": [
+      "No other transaction can read those rows for 24 hours",
+      "The transaction can still be undone with ROLLBACK",
+      "The committed changes survive subsequent crashes or power loss because they are persisted to non-volatile storage (typically via a Write-Ahead Log)",
+      "The table cannot be dropped"
+    ],
+    "correctIndex": 2,
+    "explanation": "Durability guarantees committed state survives restarts and failures, typically achieved by flushing Write-Ahead Log (WAL) records to disk with `fsync` before acknowledging COMMIT.",
+    "difficulty": "Easy",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "Which transaction anomaly occurs when Transaction B reads uncommitted changes made by Transaction A, which later rolls back?",
+    "options": [
+      "Phantom read",
+      "Dirty read",
+      "Lost update",
+      "Write skew"
+    ],
+    "correctIndex": 1,
+    "explanation": "A dirty read happens when a transaction observes uncommitted data from another concurrent transaction that may subsequently abort.",
+    "difficulty": "Easy",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "Which SQL command cancels all changes made in the current transaction since `BEGIN` (or to a named `SAVEPOINT`)?",
+    "options": [
+      "ROLLBACK",
+      "ABORT TRANSACTION",
+      "CANCEL",
+      "UNDO"
+    ],
+    "correctIndex": 0,
+    "explanation": "ROLLBACK reverts all modifications performed within the active transaction (or back to a specified SAVEPOINT) and releases its locks.",
+    "difficulty": "Easy",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What is the purpose of a `SAVEPOINT` inside a SQL transaction?",
+    "options": [
+      "To permanently commit half of a transaction to disk",
+      "To disable foreign key constraints temporarily",
+      "To create a named rollback marker within a transaction so partial work can be undone without aborting the entire transaction",
+      "To take a full backup of the database"
+    ],
+    "correctIndex": 2,
+    "explanation": "`SAVEPOINT sp1` lets you issue `ROLLBACK TO SAVEPOINT sp1` to undo errors from a sub-step while keeping earlier changes in the same transaction intact.",
+    "difficulty": "Easy",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "Which SQL isolation level is the strictest in the ANSI SQL standard and prevents dirty reads, non-repeatable reads, and phantom reads?",
+    "options": [
+      "READ UNCOMMITTED",
+      "SERIALIZABLE",
+      "REPEATABLE READ",
+      "READ COMMITTED"
+    ],
+    "correctIndex": 1,
+    "explanation": "SERIALIZABLE guarantees that the outcome of concurrent transactions is equivalent to some serial (one-after-another) execution, preventing all concurrency anomalies.",
+    "difficulty": "Easy",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What is a 'non-repeatable read' anomaly?",
+    "options": [
+      "A transaction reads a row twice and observes different values because another committed transaction modified or deleted that row in between",
+      "A query returns a syntax error on the second run",
+      "A transaction reads data that was never committed",
+      "Two transactions deadlock on separate tables"
+    ],
+    "correctIndex": 0,
+    "explanation": "Non-repeatable reads occur under READ COMMITTED when Transaction A reads a row, Transaction B updates and commits that row, and Transaction A re-reads it seeing the new value.",
+    "difficulty": "Easy",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What is a 'database deadlock'?",
+    "options": [
+      "A query that takes longer than 30 seconds",
+      "A situation where a single transaction acquires too many locks",
+      "When the database runs out of disk space",
+      "A cycle in which two or more transactions each hold locks that the other needs to proceed, causing all involved transactions to wait indefinitely until one is aborted"
+    ],
+    "correctIndex": 3,
+    "explanation": "For example, T1 locks row A and waits for row B while T2 holds row B and waits for row A; the engine detects the wait-for cycle and aborts one victim transaction.",
+    "difficulty": "Easy",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What is the default transaction isolation level in PostgreSQL?",
+    "options": [
+      "READ UNCOMMITTED",
+      "READ COMMITTED",
+      "SERIALIZABLE",
+      "REPEATABLE READ"
+    ],
+    "correctIndex": 1,
+    "explanation": "PostgreSQL defaults to READ COMMITTED (whereas MySQL InnoDB defaults to REPEATABLE READ), giving each statement a fresh snapshot of committed data.",
+    "difficulty": "Easy",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "How does a 'phantom read' differ from a 'non-repeatable read'?",
+    "options": [
+      "A phantom read involves newly inserted (or deleted) rows matching a range `WHERE` condition appearing on a re-query within the same transaction",
+      "A phantom read happens only on DELETE, never INSERT",
+      "A phantom read only occurs in NoSQL databases",
+      "A non-repeatable read occurs only when tables lack primary keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "A non-repeatable read sees changes to a specific existing row, whereas a phantom read occurs when a range query (`WHERE age > 30`) returns an altered set of rows due to concurrent inserts/deletes.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "How does Multi-Version Concurrency Control (MVCC) allow readers and writers to run concurrently without blocking each other?",
+    "options": [
+      "By placing an exclusive lock on the entire table for every SELECT",
+      "By routing all reads to a separate NoSQL cache",
+      "By storing every transaction in memory only",
+      "By maintaining multiple physical versions of modified rows tagged with transaction IDs so each transaction reads a consistent snapshot"
+    ],
+    "correctIndex": 3,
+    "explanation": "Under MVCC, writers create new row versions rather than overwriting old ones in place, so readers see the version valid at their snapshot timestamp without waiting for write locks.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What does `SELECT ... FOR UPDATE` do inside a transaction?",
+    "options": [
+      "It updates all selected rows immediately without a WHERE clause",
+      "It skips locked rows automatically",
+      "It acquires row-level exclusive locks on the matched rows until commit/rollback, preventing concurrent transactions from updating or `FOR UPDATE` locking them",
+      "It upgrades the database isolation level to SERIALIZABLE"
+    ],
+    "correctIndex": 2,
+    "explanation": "`SELECT ... FOR UPDATE` implements pessimistic locking on the retrieved rows, ideal for read-modify-write workflows like decrementing inventory balances safely.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "Why is `SELECT ... FOR UPDATE SKIP LOCKED` ideal for implementing a database-backed job queue with multiple concurrent workers?",
+    "options": [
+      "Each worker locks and claims the next unlocked pending job without waiting on rows already claimed by other workers",
+      "It locks all rows in the queue table simultaneously",
+      "It deletes failed jobs automatically",
+      "It disables ACID durability for faster queue throughput"
+    ],
+    "correctIndex": 0,
+    "explanation": "`SKIP LOCKED` bypasses rows currently locked by sibling worker transactions, eliminating lock-wait contention while ensuring two workers never process the same job.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "In PostgreSQL, how does `REPEATABLE READ` (implemented via Snapshot Isolation) behave when two concurrent transactions try to `UPDATE` the same row?",
+    "options": [
+      "Both updates succeed and the last writer silently overwrites the first",
+      "The second transaction reads the old value and succeeds silently",
+      "Both transactions immediately deadlock",
+      "The second transaction waits for the first; if the first commits, the second fails with a serialization error (`could not serialize access due to concurrent update`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "PostgreSQL's First-Committer-Wins rule under REPEATABLE READ prevents lost updates: if a row changed since the transaction's snapshot began, the conflicting update is aborted and must be retried.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What is the 'lost update' anomaly when implementing a naive read-modify-write (`balance = old_balance + 100`) under READ COMMITTED?",
+    "options": [
+      "The transaction log fills up and deletes committed rows",
+      "The database drops the balance column",
+      "Two transactions both read `balance = 500`, compute `600`, and write `600`, losing one of the `$100` deposits",
+      "The client receives a NULL instead of 600"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without atomic updates (`SET balance = balance + 100`), pessimistic locking (`FOR UPDATE`), or optimistic version checks, concurrent read-modify-write cycles overwrite each other's increments.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "How does Optimistic Concurrency Control (OCC) detect conflicting edits without holding database locks during user think-time?",
+    "options": [
+      "By taking a full table lock during every HTTP GET request",
+      "By reading a `version` (or `etag`/`updated_at`) column and requiring `WHERE id = ? AND version = ?` on UPDATE, failing if `affected_rows == 0`",
+      "By running all queries at READ UNCOMMITTED",
+      "By queuing all application requests in a single thread"
+    ],
+    "correctIndex": 1,
+    "explanation": "OCC assumes conflicts are rare: it checks at commit/update time that the row's version counter hasn't changed since it was read, incrementing the version atomically on success.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What is the simplest application-level practice to prevent deadlocks when transactions need to lock multiple rows (e.g., transferring funds between two accounts)?",
+    "options": [
+      "Lock the largest account first and smallest second",
+      "Disable foreign key checks before every transfer",
+      "Use READ UNCOMMITTED isolation",
+      "Always acquire locks in a deterministic global order (such as ascending `account_id`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Acquiring locks in a consistent canonical order (e.g., `MIN(id)` then `MAX(id)`) eliminates circular wait dependencies, making deadlocks structurally impossible for that operation.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "Why does MySQL InnoDB use 'gap locks' and 'next-key locks' under its default `REPEATABLE READ` isolation level?",
+    "options": [
+      "To compress unused disk gaps between rows",
+      "To speed up COUNT(*) queries",
+      "To lock index ranges (gaps between keys) and prevent concurrent transactions from inserting phantom rows into a locked range",
+      "To allow dirty reads safely"
+    ],
+    "correctIndex": 2,
+    "explanation": "InnoDB combines a record lock and a gap lock (a next-key lock) on scanned index ranges under REPEATABLE READ to prevent phantom inserts within range predicates like `FOR UPDATE`.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What is the primary purpose of the Write-Ahead Log (WAL) in relational database engines?",
+    "options": [
+      "To store query execution plans permanently",
+      "To log every data page modification sequentially to disk before dirty heap/index pages are flushed, ensuring crash recovery and durability with fast sequential I/O",
+      "To cache SELECT results in memory",
+      "To prevent SQL injection attacks"
+    ],
+    "correctIndex": 1,
+    "explanation": "WAL turns random page writes into fast sequential appends: if a crash occurs before dirty buffer pages hit disk, the engine replays committed WAL records during recovery.",
+    "difficulty": "Medium",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What is the 'write skew' anomaly that can occur under Snapshot Isolation (`REPEATABLE READ` in PostgreSQL) even though lost updates are prevented?",
+    "options": [
+      "Two transactions read an overlapping premise set (e.g., 2 doctors on call), each modifies a *different* row based on that premise, and together they violate an invariant (0 doctors left on call)",
+      "One transaction reads uncommitted writes from another",
+      "A single transaction writes to two tables in the wrong order",
+      "A replica falls behind the primary by 5 seconds"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because Snapshot Isolation only checks for write-write conflicts on the exact same row, disjoint updates whose validity depends on a shared read predicate can still violate business invariants.",
+    "difficulty": "Hard",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "How does PostgreSQL's `SERIALIZABLE` isolation level (Serializable Snapshot Isolation, SSI) prevent write skew without taking heavy blocking range locks?",
+    "options": [
+      "By forcing every transaction to run single-threaded one at a time",
+      "By converting all SELECTs into `SELECT ... FOR UPDATE`",
+      "By tracking SIREAD predicate locks (rw-antidependencies) across snapshots and aborting a transaction if a dangerous structure of concurrent read-write conflicts forms",
+      "By disabling MVCC completely"
+    ],
+    "correctIndex": 2,
+    "explanation": "SSI monitors read-write dependencies across concurrent transactions without blocking reads or writes; when a serialization cycle could arise, one transaction is aborted with SQLSTATE 40001 for retry.",
+    "difficulty": "Hard",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "What is the fundamental drawback of the Two-Phase Commit (2PC) protocol across distributed databases?",
+    "options": [
+      "It cannot coordinate more than two tables",
+      "It is a blocking protocol: if the coordinator crashes after participants vote YES in the prepare phase, participants hold locks indefinitely until the coordinator recovers",
+      "It always violates Atomicity",
+      "It requires all nodes to run on the same physical CPU"
+    ],
+    "correctIndex": 1,
+    "explanation": "During the uncertainty window after voting YES in Phase 1, participants cannot unilaterally commit or abort, holding locks and blocking conflicting transactions until the coordinator decides.",
+    "difficulty": "Hard",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "In PostgreSQL, what critical failure occurs if `autovacuum` cannot keep up and transaction ID (`XID`) age reaches 2 billion transactions?",
+    "options": [
+      "PostgreSQL stops accepting new write commands to prevent XID wraparound data corruption until vacuum freezes old tuples",
+      "All indexes are automatically dropped",
+      "Old rows are silently deleted",
+      "The database converts all BIGINTs to INTs"
+    ],
+    "correctIndex": 0,
+    "explanation": "PostgreSQL uses 32-bit modular XIDs; to prevent old committed tuples from suddenly appearing 'in the future' after wraparound, VACUUM must freeze old XIDs or the server halts writes as a safeguard.",
+    "difficulty": "Hard",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "Why do long-running idle-in-transaction sessions (`BEGIN;` followed by hours of inactivity) severely degrade PostgreSQL database health?",
+    "options": [
+      "They consume 100% CPU while idle",
+      "They reset sequence counters",
+      "They delete WAL files prematurely",
+      "They hold back the global MVCC transaction horizon (`xmin`), preventing VACUUM/autovacuum from reclaiming dead tuples and causing table/index bloat across the database"
+    ],
+    "correctIndex": 3,
+    "explanation": "An open transaction or snapshot keeps its `xmin` pinned, forcing autovacuum to preserve dead row versions created after that snapshot in case the idle transaction eventually reads them.",
+    "difficulty": "Hard",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "When implementing cross-service distributed workflows without 2PC, what is the 'Transactional Outbox' pattern?",
+    "options": [
+      "Sending emails directly inside a database trigger",
+      "Writing domain state changes and an event record into an `outbox` table inside the same local ACID transaction, then asynchronously publishing outbox rows to a message broker",
+      "Storing Kafka offsets inside browser cookies",
+      "Running `BEGIN` across both Postgres and Kafka simultaneously"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Outbox pattern avoids dual-write inconsistencies between a database and message broker by committing the event atomically in the DB and relaying it reliably via polling or CDC (e.g., Debezium).",
+    "difficulty": "Hard",
+    "topic": "ACID & Transactions"
+  },
+  {
+    "questionText": "Which command in PostgreSQL shows the estimated query plan AND actually executes the query to report real row counts and execution timings?",
+    "options": [
+      "EXPLAIN ANALYZE",
+      "SHOW PLAN ONLY",
+      "DESCRIBE QUERY",
+      "PROFILE PLAN"
+    ],
+    "correctIndex": 0,
+    "explanation": "`EXPLAIN` alone only displays the planner's estimates; `EXPLAIN ANALYZE` runs the statement and prints actual execution times, loop counts, and actual rows alongside estimates.",
+    "difficulty": "Easy",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "Why is `SELECT *` generally considered an anti-pattern in production SQL queries?",
+    "options": [
+      "It always causes a syntax error when joining tables",
+      "It disables all WHERE filters",
+      "It forces the database to sort the results alphabetically",
+      "It fetches unnecessary columns, increases network/memory overhead, breaks covering Index-Only Scans, and can break apps if table schemas evolve"
+    ],
+    "correctIndex": 3,
+    "explanation": "Selecting only needed columns minimizes I/O, network transfer, and sort buffer memory, and allows queries to be satisfied directly by covering indexes.",
+    "difficulty": "Easy",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "What is the 'N+1 query problem' common in ORM-based applications?",
+    "options": [
+      "A table having one more index than columns",
+      "Returning N+1 rows when LIMIT N is specified",
+      "Executing 1 query to fetch N parent records followed by N separate queries inside a loop to fetch each parent's child records",
+      "Joining N+1 tables in a single SELECT"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fetching 100 orders and lazily loading each order's customer in a loop triggers 101 round-trips; eager loading via a JOIN or a single `WHERE order_id IN (...)` query collapses it to 1–2 queries.",
+    "difficulty": "Easy",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "Why is `WHERE YEAR(created_at) = 2026` slower than `WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01'` on an indexed `created_at` column?",
+    "options": [
+      "Wrapping `created_at` in `YEAR()` makes the predicate non-SARGable, preventing a standard B-Tree index range scan",
+      "YEAR() returns a string instead of a number",
+      "The `<` operator cannot be used on dates",
+      "Range predicates automatically cache results in Redis"
+    ],
+    "correctIndex": 0,
+    "explanation": "SARGable (Search ARGument-able) predicates keep the indexed column bare on one side of the comparison so the optimizer can seek directly into the B-Tree.",
+    "difficulty": "Easy",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "What does a `Seq Scan` (Sequential Scan) or `Full Table Scan` mean in a query execution plan?",
+    "options": [
+      "The engine scans the primary key B-Tree in reverse",
+      "The engine executes queries sequentially across clients",
+      "The engine reads only rows modified in the last second",
+      "The engine reads all pages of the table sequentially from start to finish"
+    ],
+    "correctIndex": 3,
+    "explanation": "A sequential scan reads every block of the table heap, which is optimal for tiny tables or queries returning a large percentage of rows, but problematic on large tables when selective filters lack indexes.",
+    "difficulty": "Easy",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "What happens in PostgreSQL if table statistics (`ANALYZE`) are severely outdated after loading millions of new rows?",
+    "options": [
+      "The database refuses to run SELECT queries",
+      "Rows are deleted automatically",
+      "The cost-based optimizer underestimates or overestimates cardinalities, potentially choosing poor join algorithms or sequential scans instead of index scans",
+      "All primary keys become invalid"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cost-based optimizers rely on histograms, MCV (Most Common Values) lists, and distinct counts collected by `ANALYZE` to estimate selectivity and pick efficient execution plans.",
+    "difficulty": "Easy",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "Why is `UNION ALL` faster than `UNION` when you already know the two result sets have no duplicates (or duplicates are acceptable)?",
+    "options": [
+      "UNION ALL runs only the first SELECT query",
+      "UNION ALL skips the expensive sort or hash deduplication step required by UNION",
+      "UNION locks both tables exclusively",
+      "UNION ALL ignores WHERE clauses"
+    ],
+    "correctIndex": 1,
+    "explanation": "UNION must detect and eliminate duplicate rows across both inputs via sorting or hashing, whereas UNION ALL simply streams rows from both queries consecutively.",
+    "difficulty": "Easy",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "What is the role of a connection pooler like PgBouncer or RDS Proxy in high-concurrency web applications?",
+    "options": [
+      "It compiles SQL queries into C++",
+      "It replaces database indexes",
+      "It compresses table rows on disk",
+      "It multiplexes many short-lived application connections onto a smaller pool of persistent backend database connections, avoiding per-connection process/memory overhead"
+    ],
+    "correctIndex": 3,
+    "explanation": "Opening thousands of direct database connections wastes RAM and causes context-switching contention (especially in process-per-connection engines like PostgreSQL); pooling reuses a bounded set of backend sessions.",
+    "difficulty": "Easy",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "Why does `SELECT EXISTS (SELECT 1 FROM orders WHERE customer_id = 42)` typically outperform `SELECT COUNT(*) FROM orders WHERE customer_id = 42` when checking whether any matching row exists?",
+    "options": [
+      "EXISTS does not check index visibility",
+      "COUNT(*) always triggers a full table scan",
+      "EXISTS short-circuits and stops scanning as soon as the very first matching row is found, whereas COUNT(*) must count every matching row",
+      "EXISTS caches the boolean result permanently"
+    ],
+    "correctIndex": 2,
+    "explanation": "An EXISTS subquery terminates immediately upon locating the first qualifying tuple, avoiding scanning thousands of remaining matches just to compute an exact count.",
+    "difficulty": "Easy",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "Why does deep `OFFSET` pagination (`LIMIT 20 OFFSET 100000`) degrade linearly with page number, and what technique solves it?",
+    "options": [
+      "OFFSET triggers a full database vacuum on each page",
+      "OFFSET skips rows by still scanning and discarding the first 100,000 sorted rows; keyset (cursor) pagination (`WHERE id > last_seen_id ORDER BY id LIMIT 20`) fixes it in O(log N)",
+      "LIMIT 20 forces a Hash Join",
+      "Replacing ORDER BY with GROUP BY fixes OFFSET performance"
+    ],
+    "correctIndex": 1,
+    "explanation": "With keyset/cursor pagination, an index seek jumps directly past the last seen key without scanning and throwing away thousands of preceding rows, while also preventing skipped/duplicated items during live inserts.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "When comparing the three main relational join algorithms—Nested Loop Join, Hash Join, and Merge Join—when does a Hash Join excel?",
+    "options": [
+      "When joining large unsorted datasets on an equality predicate (`=`) where neither input has a useful index and the smaller side's hash table fits in memory (`work_mem`)",
+      "When joining a 5-row table to an indexed 10-million-row table",
+      "When joining on inequality predicates (`<`, `BETWEEN`)",
+      "When both inputs are already pre-sorted on the join key"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hash Join builds an in-memory hash table on the smaller relation and probes it with the larger relation in O(M + N) time, making it fast for large equality joins without indexes.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "When is a Sort-Merge Join preferred over a Hash Join?",
+    "options": [
+      "Only when joining on JSONB columns",
+      "When one table has 1 row and the other has 100 million rows",
+      "When both inputs are already sorted by the join key (e.g., from B-Tree index scans) or when an equality join's output also needs to be ordered by the join key",
+      "Whenever `work_mem` is infinite"
+    ],
+    "correctIndex": 2,
+    "explanation": "If both inputs arrive pre-sorted (for example via primary key index scans), Merge Join streams through them in a single pass with minimal memory overhead and preserves sort order.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "In PostgreSQL's `EXPLAIN ANALYZE` output, what does `Sort Method: external merge Disk: 45200kB` indicate?",
+    "options": [
+      "The query used an index and needed no sorting",
+      "The sort exceeded `work_mem`, causing PostgreSQL to spill temporary sort runs to disk, which significantly slows sorting",
+      "The table is corrupted on disk",
+      "45 MB of rows were deleted"
+    ],
+    "correctIndex": 1,
+    "explanation": "When sort or hash operations exceed the session's `work_mem` budget, the engine falls back to slower disk-based external merge sorts or batched hash spills.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "What is a 'Bitmap Index Scan' paired with a 'Bitmap Heap Scan' in PostgreSQL?",
+    "options": [
+      "A two-step scan that collects matching row TIDs into a page-ordered bitmap (allowing AND/OR across multiple indexes) and then reads each heap page sequentially once",
+      "A scan that converts images stored in BYTEA columns",
+      "A scan used strictly for boolean columns",
+      "A scan that bypasses the shared buffer cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "When too many rows match for single-row random Index Scan I/O yet too few for a full Seq Scan, a Bitmap Scan sorts page references into physical disk order to avoid revisiting the same heap page repeatedly.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "How does a `Materialized View` differ from a standard SQL `View`?",
+    "options": [
+      "A standard View is stored only in RAM",
+      "A standard View cannot contain JOINs",
+      "A Materialized View automatically updates synchronously on every INSERT in all databases",
+      "A Materialized View physically stores the precomputed query result on disk (and can be indexed), whereas a standard View runs its underlying query dynamically on every read"
+    ],
+    "correctIndex": 3,
+    "explanation": "Materialized views trade data freshness (requiring `REFRESH MATERIALIZED VIEW`) for fast reads over expensive aggregations and joins, and support their own indexes.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "In PostgreSQL, why does `EXPLAIN (ANALYZE, BUFFERS)` provide crucial insight beyond `EXPLAIN ANALYZE` alone?",
+    "options": [
+      "It displays the exact SQL source code of views",
+      "It reveals `shared hit` (buffer cache hits) vs `read` (disk/OS reads) block counts and temp I/O, exposing hidden I/O bottlenecks even when runtime looks fast on a warm cache",
+      "It automatically creates missing indexes",
+      "It disables parallel workers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Timing alone fluctuates with cache warmth; `BUFFERS` reports exact 8KB page hits, disk reads, dirtied pages, and temp spills, giving a deterministic measure of query I/O work.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "What is 'predicate pushdown' in query optimization (especially with views, CTEs, or partitioned tables)?",
+    "options": [
+      "Moving WHERE filters down as close to the base table scan or storage layer as possible before joins or aggregations execute",
+      "Moving ORDER BY clauses into subqueries",
+      "Pushing SQL queries from the client to a message queue",
+      "Deleting rows that fail a CHECK constraint"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pushing selective filters below joins, views, or into Parquet/partitioned storage dramatically shrinks the number of rows flowing through expensive upstream operators.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "What is 'partition pruning' in declarative table partitioning (e.g., partitioning an `events` table by `created_at` month)?",
+    "options": [
+      "Automatically deleting partitions older than 30 days",
+      "Splitting indexes across multiple CPUs",
+      "Compressing each partition into a single row",
+      "The query planner skipping irrelevant child partitions at plan/execution time when the query filters on the partition key"
+    ],
+    "correctIndex": 3,
+    "explanation": "If `events` is range-partitioned by month and a query filters `WHERE created_at >= '2026-05-01' AND created_at < '2026-06-01'`, the planner only scans the May 2026 partition.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "Why should `EXPLAIN ANALYZE` be wrapped inside `BEGIN; EXPLAIN ANALYZE ...; ROLLBACK;` when profiling an `INSERT`, `UPDATE`, or `DELETE` query?",
+    "options": [
+      "EXPLAIN ANALYZE refuses to run on DML statements without BEGIN",
+      "ROLLBACK makes the query run twice as fast",
+      "Because `EXPLAIN ANALYZE` actually executes the statement and modifies table data unless rolled back",
+      "Without BEGIN, EXPLAIN ANALYZE skips all triggers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike plain `EXPLAIN`, `EXPLAIN ANALYZE` runs the full DML statement to measure actual execution; wrapping it in a rolled-back transaction inspects real timings without persisting test mutations.",
+    "difficulty": "Medium",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "What causes 'parameter sniffing' (or generic plan regression) in prepared statements when data distribution is heavily skewed?",
+    "options": [
+      "A cached plan optimized for the first bound parameter (e.g., a rare tenant returning 5 rows via Index Scan) is later reused for a huge tenant (returning 5 million rows), causing disastrous performance",
+      "Prepared statements ignoring WHERE clauses",
+      "Bind parameters converting integers to text",
+      "The database leaking SQL passwords into logs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because optimal join and scan choices depend heavily on parameter selectivity, reusing a single cached plan tuned for a skewed parameter value can perform far worse than re-planning or adaptive plans.",
+    "difficulty": "Hard",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "In PostgreSQL 12+, how did CTE (`WITH ...`) optimization behavior change compared to older PostgreSQL versions?",
+    "options": [
+      "CTEs are now always materialized to disk",
+      "Recursive CTEs run without an anchor query",
+      "CTEs can no longer be used in DELETE statements",
+      "Non-recursive, side-effect-free CTEs referenced once are inlined by default so outer `WHERE` predicates can be pushed down into the CTE (unless `AS MATERIALIZED` is specified)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Historically PostgreSQL treated every CTE as an optimization fence; since PG 12, single-use pure CTEs are inlined into the parent query for predicate pushdown and index usage unless explicitly marked `MATERIALIZED`.",
+    "difficulty": "Hard",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "Why do correlated columns (such as `country = 'US' AND state = 'CA'`) often fool a basic single-column query planner into severely underestimating row counts?",
+    "options": [
+      "The planner ignores AND clauses after the first predicate",
+      "B-Tree indexes cannot index string columns longer than 2 characters",
+      "The planner multiplies individual selectivities assuming independence (`P(US) * P(CA)`), yielding a tiny estimate even though 100% of `'CA'` rows are already in `'US'`",
+      "Correlated columns trigger a hash collision"
+    ],
+    "correctIndex": 2,
+    "explanation": "Standard histograms assume column independence; creating multi-column extended statistics (`CREATE STATISTICS ... (dependencies, mcv) ON country, state`) teaches PostgreSQL the joint distribution.",
+    "difficulty": "Hard",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "Why do column-oriented (columnar) databases like ClickHouse, DuckDB, or Snowflake vastly outperform row-oriented OLTP databases on analytical `SUM(revenue)` queries over 1 billion rows?",
+    "options": [
+      "They disable ACID transactions completely",
+      "They store each column contiguously, reading only the few needed columns from disk with high dictionary/RLE compression and SIMD vectorized execution",
+      "They convert all tables into JSON documents",
+      "They require B-Tree indexes on every column"
+    ],
+    "correctIndex": 1,
+    "explanation": "Columnar engines skip reading irrelevant columns, achieve dramatically higher compression ratios on homogeneous column values, and process batches of values in CPU L1/L2 cache using vectorized SIMD instructions.",
+    "difficulty": "Hard",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "When a query plan shows `actual rows=500000` versus `estimated rows=10` right below a Nested Loop Join, what is the likely root cause and symptom?",
+    "options": [
+      "The primary key index is corrupted",
+      "The database server has too much RAM",
+      "A Hash Join ran out of disk space",
+      "Outdated statistics or correlated predicates caused a severe cardinality underestimate, tricking the planner into choosing a Nested Loop Join that executes 500,000 inner probes instead of a single Hash Join"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nested Loop Joins are fast for tiny outer inputs (10 rows) but catastrophic at 500,000 rows; fixing cardinality estimates via `ANALYZE`, extended stats, or rewriting non-SARGable predicates steers the planner back to Hash/Merge Join.",
+    "difficulty": "Hard",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "In PostgreSQL, why can `SELECT COUNT(*) FROM huge_table` be noticeably slower than in MySQL MyISAM, and what is the common scalable alternative for approximate counts?",
+    "options": [
+      "PostgreSQL only allows COUNT(*) inside transactions with SERIALIZABLE isolation",
+      "PostgreSQL stores row counts in a separate SQLite file",
+      "PostgreSQL must scan heap or visibility-mapped index pages to verify MVCC tuple visibility; for huge tables, `pg_class.reltuples` or HyperLogLog/triggers provide fast approximate counts",
+      "MySQL MyISAM stores rows in columnar format"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because different concurrent MVCC snapshots may see different row counts, PostgreSQL cannot maintain a single global `COUNT(*)` counter; an Index-Only Scan helps, or `reltuples` gives instant estimates.",
+    "difficulty": "Hard",
+    "topic": "Query Optimization"
+  },
+  {
+    "questionText": "Which NoSQL database category stores self-describing JSON/BSON objects organized into collections rather than rigid tabular rows?",
+    "options": [
+      "Wide-column store",
+      "Document database (e.g., MongoDB, Couchbase)",
+      "Graph database",
+      "Time-series database"
+    ],
+    "correctIndex": 1,
+    "explanation": "Document databases persist nested hierarchical JSON/BSON documents in collections, allowing fields to vary per document and keeping related sub-entities embedded together.",
+    "difficulty": "Easy",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "Which NoSQL data model is best suited for traversing multi-hop social networks, fraud rings, or recommendation paths like 'friends of friends who bought X'?",
+    "options": [
+      "Graph database (e.g., Neo4j)",
+      "Document database",
+      "Key-value store",
+      "Column-family store"
+    ],
+    "correctIndex": 0,
+    "explanation": "Graph databases store nodes and first-class directed edges (index-free adjacency), traversing multi-hop relationships in time proportional to local neighborhood size rather than expensive recursive SQL joins.",
+    "difficulty": "Easy",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "What does 'schema-on-read' (schema flexibility) mean in document databases like MongoDB?",
+    "options": [
+      "Documents are encrypted until read",
+      "Queries cannot filter by nested fields",
+      "The database does not enforce a uniform fixed column schema on write; applications interpret document fields when reading, though optional validation rules can still be configured",
+      "No indexes can be created on document fields"
+    ],
+    "correctIndex": 2,
+    "explanation": "Schema-on-read lets documents in the same collection hold differing fields or structures without `ALTER TABLE` migrations, shifting schema interpretation (unless `$jsonSchema` validation is enabled) to read/application logic.",
+    "difficulty": "Easy",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "Which MongoDB aggregation pipeline stage filters documents matching specified criteria, analogous to SQL's `WHERE` clause?",
+    "options": [
+      "$project",
+      "$match",
+      "$group",
+      "$unwind"
+    ],
+    "correctIndex": 1,
+    "explanation": "`$match` filters documents in the aggregation pipeline; placing `$match` as early as possible allows MongoDB to leverage collection indexes before later stages.",
+    "difficulty": "Easy",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "What does the `$unwind` stage do in a MongoDB aggregation pipeline?",
+    "options": [
+      "Deconstructs an array field from each input document, outputting one document per array element",
+      "Reverses the sort order of documents",
+      "Deletes duplicate documents in a collection",
+      "Rolls back a multi-document transaction"
+    ],
+    "correctIndex": 0,
+    "explanation": "`$unwind: '$items'` flattens an embedded array so subsequent `$group` or `$match` stages can aggregate or filter individual array elements.",
+    "difficulty": "Easy",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "Which key-value store is predominantly used as an in-memory cache, session store, and rate limiter with sub-millisecond latency and rich data structures like Sorted Sets?",
+    "options": [
+      "Apache Cassandra",
+      "ClickHouse",
+      "Neo4j",
+      "Redis"
+    ],
+    "correctIndex": 3,
+    "explanation": "Redis keeps data primarily in RAM and offers atomic operations on strings, hashes, lists, sets, and sorted sets (`ZADD`/`ZRANGE`), ideal for caching, leaderboards, and rate limiting.",
+    "difficulty": "Easy",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In MongoDB, what is the default field name used as the unique primary key for every document in a collection?",
+    "options": [
+      "id",
+      "_id",
+      "pk",
+      "doc_key"
+    ],
+    "correctIndex": 1,
+    "explanation": "Every MongoDB document requires an immutable `_id` field (automatically populated with a 12-byte ObjectId if omitted) with a unique index on `_id`.",
+    "difficulty": "Easy",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "What is a TTL (Time-To-Live) index in MongoDB or DynamoDB?",
+    "options": [
+      "A special index/attribute that automatically expires and deletes documents after a configured duration or timestamp",
+      "An index that measures query latency in milliseconds",
+      "An index that locks documents permanently",
+      "An index only used for full-text search"
+    ],
+    "correctIndex": 0,
+    "explanation": "TTL indexes automatically purge aged documents (such as expired sessions, OTP tokens, or temporary logs) via background expiration without manual batch delete jobs.",
+    "difficulty": "Easy",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In document data modeling, when should you prefer embedding child data inside a parent document over referencing it in a separate collection?",
+    "options": [
+      "When child items grow unboundedly to millions of entries per parent",
+      "Never—embedding always causes data corruption",
+      "When child entities are shared across thousands of different parents and updated independently",
+      "When child data is small, bounded, has a 1:1 or 1:few relationship, and is routinely read and updated together with the parent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Embedding keeps cohesive data (e.g., an order and its line items) in a single document for atomic single-document writes and one-round-trip reads, provided it stays bounded well below the 16 MB BSON limit.",
+    "difficulty": "Easy",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In MongoDB, what is a 'multikey index'?",
+    "options": [
+      "An index covering multiple collections simultaneously",
+      "An index encrypted with multiple KMS keys",
+      "An index created on a field that holds an array, where MongoDB creates separate index entries for every element inside the array",
+      "An index that requires two primary keys"
+    ],
+    "correctIndex": 2,
+    "explanation": "When an indexed field contains an array, MongoDB automatically builds a multikey index indexing every array element so queries matching any element use the index efficiently.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In Amazon DynamoDB, what is the difference between a `Query` operation and a `Scan` operation?",
+    "options": [
+      "Query locates items directly using the Partition Key (and optional Sort Key condition), whereas Scan reads every item in the entire table or index",
+      "Scan is always faster and cheaper than Query",
+      "Query cannot return more than 1 item",
+      "Scan uses SQL syntax while Query uses JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "DynamoDB `Query` reads only the target partition key slice efficiently, whereas `Scan` reads every item across all partitions, consuming massive Read Capacity Units (RCUs) and adding latency at scale.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "What is a 'hot partition' problem in DynamoDB or Apache Cassandra?",
+    "options": [
+      "A server CPU overheating due to fan failure",
+      "A partition containing deleted tombstones only",
+      "An index stored in memory instead of SSD",
+      "A partition key with low cardinality or skewed traffic (e.g., `status = 'ACTIVE'`) routing disproportionate read/write volume to a single storage node, causing throttling"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because items with the same partition key land on the same logical partition, high-traffic skewed keys exceed single-partition throughput limits even while total cluster capacity remains idle.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "Why is an LSM-Tree (Log-Structured Merge-Tree) storage engine—used in RocksDB, Cassandra, and ScyllaDB—superior to a B-Tree for write-heavy workloads?",
+    "options": [
+      "LSM-Trees perform faster point reads than B-Trees in all cases without Bloom filters",
+      "LSM-Trees never touch disk",
+      "LSM-Trees convert random writes into sequential in-memory MemTable inserts plus append-only WAL writes and sequential SSTable flushes, avoiding random in-place page updates",
+      "LSM-Trees disallow deletions"
+    ],
+    "correctIndex": 2,
+    "explanation": "LSM-Trees buffer writes in an ordered MemTable and flush immutable sorted SSTables sequentially, yielding much higher write throughput on disk than updating scattered B-Tree pages.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "What role do Bloom filters play in LSM-Tree databases such as Cassandra and RocksDB?",
+    "options": [
+      "They encrypt SSTables at rest",
+      "They provide a compact probabilistic check to determine with zero false negatives whether a key definitely does NOT exist in an SSTable, skipping unnecessary disk reads",
+      "They sort documents during compaction",
+      "They balance partition keys across nodes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without Bloom filters, a lookup for a missing key might inspect every SSTable level on disk; a Bloom filter quickly rules out SSTables that don't contain the key.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In Apache Cassandra, why can frequent `DELETE` operations or `NULL` inserts degrade read performance?",
+    "options": [
+      "Deletes immediately compact the entire cluster synchronously",
+      "Deletes convert wide columns into documents",
+      "Tombstones disable Bloom filters permanently",
+      "Deletes write 'tombstone' marker records in SSTables that queries must read and filter out until `gc_grace_seconds` passes and compaction purges them"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because SSTables are immutable, deletes cannot erase old entries in place; instead Cassandra appends tombstones, and scanning tens of thousands of tombstones in a partition causes high read latency or query failures.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "When querying JSON data inside PostgreSQL, why is the `JSONB` type strongly preferred over `JSON` for most use cases?",
+    "options": [
+      "JSON preserves whitespace while JSONB stores plain text",
+      "JSONB supports up to 10 GB per cell whereas JSON is limited to 1 KB",
+      "JSONB stores a parsed binary representation that avoids re-parsing on every query, supports GIN indexing, and removes duplicate keys/insignificant whitespace",
+      "JSON cannot be returned over HTTP APIs"
+    ],
+    "correctIndex": 2,
+    "explanation": "PostgreSQL's `JSON` type stores raw text verbatim, forcing re-parsing on every access, whereas `JSONB` stores decomposed binary data enabling fast key lookups and GIN indexes.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In MongoDB, what does `writeConcern: { w: 'majority', j: true }` ensure?",
+    "options": [
+      "Writes are cached in memory on the primary only",
+      "The write is acknowledged only after a majority of replica set members have persisted the write to their on-disk journal, preventing rollback after primary failover",
+      "Every read will read from secondary nodes",
+      "The document is replicated to every shard simultaneously"
+    ],
+    "correctIndex": 1,
+    "explanation": "`w: 'majority'` paired with `j: true` (journaled) guarantees the write survives a primary crash without being rolled back when a new majority-elected primary takes over.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "What is the 'Bucket Pattern' in MongoDB time-series or IoT data modeling?",
+    "options": [
+      "Grouping a bounded batch of readings (e.g., 1 hour of sensor measurements) inside an array within a single bucket document to shrink index size and improve locality",
+      "Storing every single sensor reading as its own 100-byte document",
+      "Sharding data into S3 buckets manually",
+      "Using random partition keys for every measurement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bucketing collapses millions of tiny documents into fewer medium-sized documents (e.g., one document per device per hour), drastically reducing index overhead and working-set RAM usage.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "What is 'Single-Table Design' in Amazon DynamoDB?",
+    "options": [
+      "Putting an entire company's analytics data into a relational table",
+      "Disabling all secondary indexes to save cost",
+      "Storing heterogeneous entity types (e.g., Users, Orders, OrderItems) in one DynamoDB table using overloaded generic keys (`PK`, `SK`) and GSIs tailored to pre-known access patterns",
+      "Storing SQL JOIN statements inside DynamoDB attributes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because DynamoDB lacks server-side JOINs, Single-Table Design collocates related items under shared Partition Keys (`PK = 'USER#123'`, `SK = 'ORDER#99'`) so one `Query` fetches pre-joined entity hierarchies in single-digit milliseconds.",
+    "difficulty": "Hard",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In DynamoDB, how does a Global Secondary Index (GSI) differ from a Local Secondary Index (LSI) regarding consistency and partition keys?",
+    "options": [
+      "LSIs can use any partition key while GSIs cannot",
+      "GSIs can define a completely different partition key and are always eventually consistent, whereas LSIs share the base table's partition key, support strong consistency, and must be created at table creation",
+      "GSIs support strongly consistent reads while LSIs do not",
+      "LSIs have no 10 GB per-partition item collection size limit"
+    ],
+    "correctIndex": 1,
+    "explanation": "GSIs replicate asynchronously across different partition keys (so they only support eventual consistency and can be added anytime), while LSIs sit within the base table's 10 GB item collection alongside the same partition key.",
+    "difficulty": "Hard",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In MongoDB, what is a downside of using `$lookup` across large collections inside a sharded cluster?",
+    "options": [
+      "Cross-node `$lookup` joins incur scatter-gather network overhead and memory limits (and historically could not reference sharded foreign collections before newer versions), fighting MongoDB's document-locality strengths",
+      "`$lookup` cannot match string fields",
+      "`$lookup` permanently merges two collections into one",
+      "`$lookup` disables the `_id` index"
+    ],
+    "correctIndex": 0,
+    "explanation": "MongoDB is optimized for co-located embedded data or indexed single-collection queries; heavy relational `$lookup` joins across large sharded collections introduce significant network and CPU penalties.",
+    "difficulty": "Hard",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In LSM-Tree databases, what is the fundamental trade-off between Size-Tiered Compaction Strategy (STCS) and Leveled Compaction Strategy (LCS)?",
+    "options": [
+      "LCS only works for immutable append-only keys without updates",
+      "LCS eliminates all disk I/O during writes",
+      "STCS requires zero background compaction threads",
+      "STCS optimizes write throughput with lower write amplification but uses up to 50% extra temporary disk space and has slower reads; LCS keeps space amplification low (~10%) and bounds read amplification at the cost of higher write amplification"
+    ],
+    "correctIndex": 3,
+    "explanation": "Leveled compaction maintains non-overlapping key ranges per level (great for point reads and space efficiency, though rewriting levels increases write amplification), whereas size-tiered compaction merges similarly sized SSTables with fewer rewrites.",
+    "difficulty": "Hard",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In Redis, what risk does using `KEYS *` in production create, and which command should replace it?",
+    "options": [
+      "`KEYS *` deletes expired keys synchronously; replace with `FLUSHALL`",
+      "`KEYS *` blocks Redis's single-threaded event loop for O(N) time while scanning the entire keyspace; replace with cursor-based `SCAN`",
+      "`KEYS *` returns keys from replica nodes only; replace with `GET *`",
+      "`KEYS *` crashes Redis Cluster automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because Redis processes commands on a single main thread, an O(N) `KEYS *` over millions of keys freezes all client traffic for seconds; `SCAN` iterates incrementally in small batches.",
+    "difficulty": "Hard",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "Why is 'read-repair' combined with 'hinted handoff' insufficient alone in Dynamo-style eventually consistent databases if a node stays down longer than the hint window?",
+    "options": [
+      "Read-repair only fixes keys that are actively read; cold keys never read before the hint expires require periodic anti-entropy repair (e.g., Merkle trees) to converge",
+      "Hinted handoff deletes all replicas after 1 minute",
+      "Read-repair only works on primary keys of type UUID",
+      "Anti-entropy repair is only needed for single-node databases"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cassandra and Dynamo-style systems run scheduled anti-entropy repairs exchanging Merkle tree hashes between replicas so rarely accessed keys also converge even after prolonged node outages.",
+    "difficulty": "Hard",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "In Redis, how do the RDB snapshot and AOF (Append-Only File) persistence mechanisms differ?",
+    "options": [
+      "Neither RDB nor AOF can survive a Redis server restart",
+      "AOF stores data only in browser cookies while RDB uses SSDs",
+      "RDB logs every individual write command synchronously while AOF runs only once per week",
+      "RDB writes point-in-time binary snapshots at configured intervals, whereas AOF logs every write command sequentially for tighter durability (at most ~1 second loss with `everysec`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "RDB produces compact point-in-time backups for fast restarts, while AOF appends each mutation command for stronger durability; production Redis setups often enable both together.",
+    "difficulty": "Medium",
+    "topic": "NoSQL & Document DBs"
+  },
+  {
+    "questionText": "What is the primary purpose of adding 'read replicas' to a primary-replica relational database setup?",
+    "options": [
+      "To scale out write throughput linearly across all replicas",
+      "To eliminate the need for database backups",
+      "To offload read-heavy SELECT traffic (analytics, reporting, API reads) from the primary node and provide warm standbys for failover",
+      "To convert SQL into NoSQL automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "In single-leader replication, all writes still go through the primary, while read replicas replay the replication stream asynchronously to absorb read traffic.",
+    "difficulty": "Easy",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "According to the CAP theorem, during a network partition (`P`) between distributed database nodes, what trade-off must a system choose between?",
+    "options": [
+      "Consistency (`C` — linearizability) or Availability (`A` — every non-failing node responds)",
+      "Atomicity (`A`) or Durability (`D`)",
+      "Latency (`L`) or Throughput (`T`)",
+      "Normalization (`N`) or Indexing (`I`)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because network partitions are unavoidable in distributed systems, when nodes cannot communicate a system must either reject requests to preserve linearizable consistency (CP) or serve potentially stale data to stay available (AP).",
+    "difficulty": "Easy",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "How does horizontal sharding differ from vertical scaling (scaling up)?",
+    "options": [
+      "Horizontal sharding eliminates network latency completely",
+      "Horizontal sharding adds more columns to one table",
+      "Vertical scaling splits tables across continents",
+      "Vertical scaling adds CPU/RAM/disk to a single server, whereas horizontal sharding splits rows across multiple independent database nodes/shards"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vertical scaling hits hardware cost and ceiling limits on one machine; sharding distributes data partitions and write/storage load across many machines.",
+    "difficulty": "Easy",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What is 'replication lag' in asynchronous primary-replica replication?",
+    "options": [
+      "The time it takes to create a B-Tree index",
+      "The time required for a client to open a TCP socket",
+      "The delay between a write committing on the primary and that change being applied and visible on a read replica",
+      "The size of the WAL buffer in megabytes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because asynchronous replicas apply WAL/binlog events after the primary commits, replicas can temporarily serve stale data—causing anomalies like a user not immediately seeing their own newly created post.",
+    "difficulty": "Easy",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What is the main advantage of asynchronous replication over synchronous replication?",
+    "options": [
+      "Zero data loss if the primary explodes",
+      "Lower write latency and higher primary availability because the primary does not wait for replica network round-trips before acknowledging commits",
+      "Replicas are guaranteed to be 100% up-to-date on every read",
+      "It requires no Write-Ahead Log"
+    ],
+    "correctIndex": 1,
+    "explanation": "Asynchronous replication keeps write latency low and prevents a slow or unreachable replica from stalling the primary, at the risk of losing recent un-replicated transactions on sudden primary failure.",
+    "difficulty": "Easy",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "In database partitioning, what is the difference between horizontal partitioning (sharding) and vertical partitioning?",
+    "options": [
+      "Vertical partitioning requires multiple data centers",
+      "Vertical partitioning splits rows by date; horizontal partitioning splits columns by data type",
+      "They mean the exact same thing",
+      "Horizontal partitioning splits rows across partitions/shards; vertical partitioning splits columns of a wide table into separate tables (e.g., moving large BLOBs out of the hot table)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Horizontal partitioning distributes subsets of rows (same schema), whereas vertical partitioning splits columns (e.g., separating frequently queried metadata from heavy `profile_bio` or `thumbnail` columns).",
+    "difficulty": "Easy",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "Why is 'read-your-own-writes' consistency important in web apps using read replicas?",
+    "options": [
+      "To bypass authentication checks on replicas",
+      "To allow users to edit other users' passwords",
+      "To ensure users immediately see data they just submitted (e.g., profile update or comment) rather than thinking their save failed due to replica lag",
+      "To double the write throughput of the primary"
+    ],
+    "correctIndex": 2,
+    "explanation": "Routing a user's reads to the primary for a brief window after they perform a write (or tracking LSN/replication position) prevents confusing stale-read glitches after form submissions.",
+    "difficulty": "Easy",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What is a 'split-brain' scenario in a replicated database cluster?",
+    "options": [
+      "Splitting a query across two CPU cores",
+      "A network partition causes two nodes to both believe they are the active Primary simultaneously, accepting conflicting writes that diverge and risk data loss",
+      "Storing indexes on SSD and tables on HDD",
+      "Running PostgreSQL and MySQL on the same host"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without proper quorum/fencing (STONITH or Raft/Paxos consensus leases), an isolated old primary and newly promoted primary can both accept writes, causing split-brain divergence.",
+    "difficulty": "Easy",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What makes a good shard key in a multi-tenant SaaS database?",
+    "options": [
+      "High cardinality with even data/traffic distribution and alignment with common query predicates (such as `tenant_id` or `user_id`) to avoid cross-shard scatter-gather queries",
+      "A boolean `is_deleted` column",
+      "The current timestamp `created_at` when using range sharding",
+      "A mutable column like `user_email`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sharding by `tenant_id` (or `customer_id`) keeps each tenant's related records co-located on one shard so single-tenant queries, joins, and transactions stay local to one node.",
+    "difficulty": "Easy",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "Why does consistent hashing outperform simple `hash(key) % N` when adding or removing shards?",
+    "options": [
+      "Consistent hashing stores all data on node 0",
+      "Consistent hashing eliminates the need for network connections",
+      "Simple `hash(key) % N` remaps almost every key when `N` changes, whereas consistent hashing on a ring (especially with virtual nodes) only moves roughly `1/N` of keys",
+      "Simple modulo automatically duplicates data across shards"
+    ],
+    "correctIndex": 2,
+    "explanation": "Changing `N` in `hash(k) % N` invalidates almost all shard assignments; consistent hashing maps both shards (via vnodes) and keys onto a circular ring so resizing only shifts keys belonging to adjacent ranges.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "In Dynamo-style quorum replication with `N` replicas, write quorum `W`, and read quorum `R`, what inequality guarantees strong overlap between the latest write and a read?",
+    "options": [
+      "W + R <= N",
+      "W + R > N",
+      "W * R = N",
+      "W - R >= N"
+    ],
+    "correctIndex": 1,
+    "explanation": "By the pigeonhole principle, if `W + R > N` (e.g., N=3, W=2, R=2), any read quorum shares at least one replica with the latest write quorum, ensuring the newest version is seen.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What is the key difference between Statement-Based Replication (SBR) and Row-Based Replication (RBR) in MySQL?",
+    "options": [
+      "SBR logs the SQL statements executed (risking divergence on non-deterministic functions like `RAND()` or `NOW()`), whereas RBR logs the actual changed row images",
+      "RBR is slower because it never uses binary logs",
+      "SBR replicates schema changes only",
+      "RBR only works on tables without primary keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "RBR guarantees deterministic replica state even for non-deterministic functions or complex triggers, while SBR produces smaller logs for bulk `UPDATE` statements touching millions of rows.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "Why is range-based sharding on a monotonically increasing `created_at` timestamp often problematic for high-write ingestion workloads?",
+    "options": [
+      "Timestamps cannot be indexed in B-Trees",
+      "Range sharding requires consistent hashing",
+      "Range sharding prevents deleting old partitions",
+      "All new writes land in the newest time-range shard, creating a single hot-spot shard while older shards sit completely idle on writes"
+    ],
+    "correctIndex": 3,
+    "explanation": "While time-range sharding helps range scans and retention drops, funneling 100% of current writes into the latest shard defeats write scaling unless combined with hash sub-partitioning.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What challenge arises when an application queries by a non-shard-key attribute (e.g., sharded by `user_id`, querying `WHERE email = ?`)?",
+    "options": [
+      "The primary shard automatically returns all rows from other shards without network calls",
+      "The query becomes a scatter-gather operation hitting every shard unless a global secondary index or lookup mapping table is maintained",
+      "The query runs faster because every shard scans fewer rows",
+      "SQL automatically re-shards the table on `email`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without knowing which shard holds `email`, the router must broadcast the query to all `K` shards (amplifying tail latency and load), unless an external/global index maps `email -> user_id`.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "How does PostgreSQL logical replication differ from physical streaming replication?",
+    "options": [
+      "Logical replication decodes WAL into row-level insert/update/delete changes per publication/table, enabling selective table replication, cross-version upgrades, and independent indexes on subscribers",
+      "Logical replication streams byte-for-byte disk WAL blocks and requires identical major versions",
+      "Physical replication allows writes on standby replicas",
+      "Logical replication cannot replicate UPDATEs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Physical replication clones the entire cluster byte-for-byte (same major version and OS architecture), while logical replication publishes table-level change streams useful for zero-downtime major upgrades and CDC.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What is 'semi-synchronous replication' (e.g., in MySQL or PostgreSQL `synchronous_commit = on` with 1 standby)?",
+    "options": [
+      "Waiting until every single replica across the world commits to disk",
+      "Running replication only once per hour",
+      "Replicating only half of the columns in each table",
+      "Waiting for at least one standby replica to receive and acknowledge the log record before the primary returns success to the client, balancing durability with resilience"
+    ],
+    "correctIndex": 3,
+    "explanation": "By confirming at least one standby has received the transaction log (without waiting for every replica), semi-synchronous replication prevents data loss on single-node primary failure with bounded latency.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What is the PACELC theorem's extension over the classic CAP theorem?",
+    "options": [
+      "It proves CAP is wrong when using SSDs",
+      "It states that encryption always doubles latency",
+      "It states that if there is a Partition (P), trade off Availability vs Consistency (A/C); Else (E — normal operation), trade off Latency vs Consistency (L/C)",
+      "It adds Partition tolerance to ACID"
+    ],
+    "correctIndex": 2,
+    "explanation": "CAP only describes behavior during network partitions, whereas PACELC (by Daniel Abadi) captures the everyday trade-off during healthy operation between low latency and strong consistency.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What are 'virtual nodes' (vnodes) in consistent hashing systems like Cassandra or DynamoDB?",
+    "options": [
+      "Assigning each physical node multiple non-contiguous token ranges on the hash ring so data distributes evenly and rebalancing pulls slices from many peers",
+      "Docker containers running backup jobs",
+      "Fake nodes added to confuse attackers",
+      "Read-only replicas stored in browser localStorage"
+    ],
+    "correctIndex": 0,
+    "explanation": "With only one token per physical server, heterogeneous hardware or small clusters suffer severe skew; vnodes split each server into dozens of ring tokens for smooth load balancing and faster parallel recovery.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "Why is multi-leader (active-active) replication difficult to use safely for arbitrary SQL workloads compared to single-leader replication?",
+    "options": [
+      "Multi-leader databases cannot store integers",
+      "Multi-leader replication disables indexes",
+      "Multi-leader replication halves read throughput",
+      "Concurrent writes to the same record on different leaders cause write conflicts that require conflict resolution (LWW, CRDTs, or custom handlers) and break simple auto-increment IDs and unique constraints"
+    ],
+    "correctIndex": 3,
+    "explanation": "Accepting writes in multiple regions concurrently introduces update conflicts, out-of-order causal anomalies, and cross-leader uniqueness violations unless carefully designed around conflict-free schemas.",
+    "difficulty": "Medium",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "How does the Raft consensus algorithm (used in CockroachDB, TiKV, etcd, and YugabyteDB) ensure linearizable replication across a cluster?",
+    "options": [
+      "Any node can accept writes independently without talking to peers",
+      "Nodes broadcast UDP packets without acknowledgments",
+      "A single elected leader appends log entries and commits them only after a majority quorum acknowledges replication, using randomized election timeouts and term numbers to prevent split-brain",
+      "A manual operator promotes a leader after every query"
+    ],
+    "correctIndex": 2,
+    "explanation": "Raft guarantees a single authoritative leader per term via majority elections and requires majority log replication before commitment, surviving up to `(N-1)/2` node failures safely.",
+    "difficulty": "Hard",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "Why is Last-Write-Wins (LWW) using physical wall-clock timestamps dangerous for conflict resolution in distributed databases?",
+    "options": [
+      "Timestamps consume too much RAM",
+      "Physical clocks (`NTP`) experience clock skew and jumps across servers, causing a causally *later* write on a slower clock to be silently overwritten by an *earlier* write with a faster clock",
+      "Wall clocks cannot represent milliseconds",
+      "LWW always throws a deadlock exception"
+    ],
+    "correctIndex": 1,
+    "explanation": "Physical clocks are not strictly synchronized across machines; systems needing causal ordering use Logical Clocks (Lamport/Vector clocks) or Hybrid Logical Clocks (HLCs) rather than raw wall clocks.",
+    "difficulty": "Hard",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "How does Google Spanner (and CockroachDB) achieve global external consistency / distributed serializability across geo-distributed shards?",
+    "options": [
+      "By running all queries on a single server in Virginia",
+      "By replicating every table asynchronously once a day",
+      "By disabling multi-shard transactions completely",
+      "By combining Raft/Paxos consensus groups per shard, Two-Phase Commit across shard leaders, and bounded clock uncertainty (TrueTime GPS/atomic clocks or Hybrid Logical Clocks with commit-wait)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Spanner pairs Paxos+2PC with TrueTime's tight bounded uncertainty window (`commit-wait`), guaranteeing that if Transaction T2 starts after T1 commits in real time, T2 receives a strictly higher timestamp.",
+    "difficulty": "Hard",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "What is a 'cascading replication' topology, and why is it used in large read-heavy deployments?",
+    "options": [
+      "Writing to all replicas first before writing to the primary",
+      "Dropping tables in cascade across shards",
+      "Streaming WAL/binlog from the primary to an intermediate relay replica, which in turn feeds downstream read replicas so the primary's network bandwidth isn't saturated",
+      "Splitting one database into SQLite files"
+    ],
+    "correctIndex": 2,
+    "explanation": "If 20 read replicas all pull WAL directly from one primary (especially cross-region), primary network egress bottlenecks; cascading offloads replication fan-out to intermediate standbys.",
+    "difficulty": "Hard",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "In PostgreSQL streaming replication, what problem does `hot_standby_feedback = on` prevent—and what side effect can it introduce?",
+    "options": [
+      "It turns a read replica into a second writable primary",
+      "It prevents replication queries from cancelling long-running SELECTs on the replica (conflict with recovery), at the risk of holding back `xmin` and causing dead-tuple bloat on the primary",
+      "It disables WAL archiving on the primary",
+      "It compresses indexes during replication"
+    ],
+    "correctIndex": 1,
+    "explanation": "When a replica runs a long analytical query, the primary might vacuum tuples the replica still needs, causing query cancellation; `hot_standby_feedback` reports the replica's `xmin` to the primary so vacuum preserves those tuples.",
+    "difficulty": "Hard",
+    "topic": "Replication & Sharding"
+  },
+  {
+    "questionText": "When migrating a live high-traffic table from an unsharded database to a sharded cluster (or splitting a hot shard) with zero downtime, what is the standard migration pattern?",
+    "options": [
+      "Backfill historical data via snapshots/CDC into the target shards while dual-writing/streaming live changes, verify data parity via checksums, shift reads, then cut over writes atomically",
+      "Take the site offline for 48 hours and run `pg_dump`",
+      "Drop the primary key index and copy raw disk sectors",
+      "Run `ALTER TABLE SHARD BY` synchronously during peak traffic"
+    ],
+    "correctIndex": 0,
+    "explanation": "Online resharding (as implemented in Vitess VReplication or Citus) combines consistent snapshot copying with binlog/WAL CDC replay and shadow verification before an atomic brief-cutover switch.",
+    "difficulty": "Hard",
+    "topic": "Replication & Sharding"
+  }
+]

@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "What are the five sequential stages of the Stanford d.school Design Thinking framework?",
+    "options": [
+      "Research, Sketch, Code, Launch, Market",
+      "Empathize, Define, Ideate, Prototype, Test",
+      "Plan, Wireframe, Style, Build, Deploy",
+      "Observe, Survey, Mockup, Critique, Ship"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Stanford d.school model structures Design Thinking into five iterative phases: Empathize, Define, Ideate, Prototype, and Test.",
+    "difficulty": "Easy",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "Which phase of Design Thinking focuses on understanding users' needs, motivations, and pain points without jumping to solutions?",
+    "options": [
+      "Ideate",
+      "Prototype",
+      "Test",
+      "Empathize"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Empathize stage immerses designers in users' experiences through observation and interviews to uncover genuine needs before defining the problem.",
+    "difficulty": "Easy",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What is the primary output of the 'Define' stage in Design Thinking?",
+    "options": [
+      "A clear, human-centered Problem Statement (or Point of View)",
+      "A high-fidelity Figma prototype",
+      "A color palette and typography scale",
+      "A production-ready React component"
+    ],
+    "correctIndex": 0,
+    "explanation": "During the Define phase, research findings are synthesized into an actionable, user-centered problem statement that frames the rest of the project.",
+    "difficulty": "Easy",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "Why do designers use 'How Might We' (HMW) questions at the start of the Ideate phase?",
+    "options": [
+      "To assign blame for product bugs",
+      "To estimate engineering sprint velocity",
+      "To reframe problem statements into optimistic, open-ended prompts that spark broad creative solutions",
+      "To write final UI microcopy"
+    ],
+    "correctIndex": 2,
+    "explanation": "HMW questions turn rigid problems into constructive brainstorming prompts ('How might we help first-time buyers compare plans effortlessly?') without prescribing a single answer.",
+    "difficulty": "Easy",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "In the Double Diamond design process model, what do the two diamonds represent?",
+    "options": [
+      "Branding and Marketing",
+      "Desktop design and Mobile design",
+      "First exploring the problem space (Discover/Define), then exploring the solution space (Develop/Deliver)",
+      "Wireframing and Front-end coding"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Double Diamond alternates divergent and convergent thinking twice: first to define the right problem, and second to build the right solution.",
+    "difficulty": "Easy",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What is the main benefit of creating low-fidelity paper sketches or clickable wireframes before investing in polished visuals?",
+    "options": [
+      "They allow rapid, inexpensive experimentation and honest feedback on core flows before costly UI polish",
+      "They guarantee App Store approval",
+      "They automatically generate clean HTML/CSS",
+      "They eliminate the need for usability testing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Low-fidelity prototypes keep iteration fast and cheap, encouraging stakeholders and users to critique structure and flow rather than fonts or colors.",
+    "difficulty": "Easy",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What is 'divergent thinking' during an ideation workshop?",
+    "options": [
+      "Narrowing down ideas to a single budget-approved choice",
+      "Critiquing every idea immediately for technical feasibility",
+      "Copying a competitor's navigation bar",
+      "Generating a wide quantity of varied and unconventional ideas while deferring judgment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Divergent thinking expands the possibility space by encouraging quantity, wild ideas, and deferred criticism before convergent selection.",
+    "difficulty": "Easy",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "In Design Thinking, is the five-stage process strictly linear from start to finish?",
+    "options": [
+      "Yes, you may never revisit an earlier stage once completed",
+      "No, it is non-linear and iterative—insights from testing or prototyping often loop back to redefine the problem or spark new ideas",
+      "Only the Test stage can repeat",
+      "Only enterprise teams iterate"
+    ],
+    "correctIndex": 1,
+    "explanation": "Design Thinking is inherently iterative; testing failures routinely send teams back to refine prototypes, ideate alternatives, or re-examine empathy insights.",
+    "difficulty": "Easy",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What are the four quadrants commonly found on a classic Empathy Map?",
+    "options": [
+      "Says, Thinks, Does, Feels",
+      "Header, Body, Sidebar, Footer",
+      "Strengths, Weaknesses, Opportunities, Threats",
+      "Hue, Saturation, Brightness, Contrast"
+    ],
+    "correctIndex": 0,
+    "explanation": "An Empathy Map captures what a user Says, Thinks, Does, and Feels around a task to build shared team understanding and spot contradictions.",
+    "difficulty": "Easy",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "In the Crazy 8s sketching exercise, what is a team challenged to do?",
+    "options": [
+      "Write 8 pages of user documentation in 8 hours",
+      "Interview 8 users simultaneously",
+      "Sketch 8 distinct UI or concept variations in 8 minutes (one minute per sketch)",
+      "Test 8 color palettes for WCAG compliance"
+    ],
+    "correctIndex": 2,
+    "explanation": "Crazy 8s pushes participants past their first obvious idea by forcing eight rapid 60-second sketches.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "Why is a solution-biased problem statement (e.g., 'Users need a mobile app with push notifications') considered flawed in the Define phase?",
+    "options": [
+      "It is too short",
+      "It prescribes a specific technology before validating the underlying user need, prematurely shutting down better alternatives",
+      "Push notifications are inaccessible",
+      "It ignores visual hierarchy"
+    ],
+    "correctIndex": 1,
+    "explanation": "A strong problem statement describes the user, need, and insight—not the assumed feature—keeping the Ideate phase open to simpler or smarter solutions.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What distinguishes a 'Jobs-to-be-Done' (JTBD) framing from traditional demographic personas?",
+    "options": [
+      "JTBD focuses on the user's age and income bracket",
+      "JTBD only applies to B2B software",
+      "JTBD replaces usability testing",
+      "JTBD focuses on the functional, emotional, and social progress a person is trying to make in a specific circumstance"
+    ],
+    "correctIndex": 3,
+    "explanation": "JTBD examines the underlying goal and context ('hiring' a product to achieve an outcome), explaining why people of very different demographics share the same behavior.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "During a design critique, what is the purpose of an 'Impact vs. Effort' (or Feasibility vs. Value) prioritization matrix?",
+    "options": [
+      "To measure CSS bundle size",
+      "To calculate contrast ratios",
+      "To map database foreign keys",
+      "To plot candidate ideas by user value against implementation effort so teams can prioritize quick wins and strategic bets"
+    ],
+    "correctIndex": 3,
+    "explanation": "An Impact/Effort matrix turns divergent brainstorm outputs into an actionable roadmap by highlighting high-impact, low-effort opportunities first.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "A product team discovers during usability testing that users ignore their new AI recommendation sidebar because they don't understand why items are suggested. Which Design Thinking mindset should guide the next step?",
+    "options": [
+      "Ship it anyway and add an onboarding popup explaining the feature",
+      "Treat the failed assumption as learning, re-examine user mental models, and iterate on transparency or placement",
+      "Delete all prototypes and cancel the project",
+      "Switch from Figma to Sketch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Design Thinking treats failed tests as cheap early evidence, prompting teams to revisit user trust and mental models rather than forcing a misunderstood feature.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What is a 'Value Proposition Canvas' primarily used to verify?",
+    "options": [
+      "Whether typography scales harmoniously across breakpoints",
+      "Whether a screen reader announces modal dialogs",
+      "Whether a product's pain relievers and gain creators directly align with real customer pains, gains, and jobs",
+      "How fast an API endpoint responds"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Value Proposition Canvas maps product features (pain relievers, gain creators) against researched customer jobs, pains, and gains to verify problem-solution fit.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What is 'affinity diagramming' (affinity mapping) in a synthesis workshop?",
+    "options": [
+      "Clustering individual observations, quotes, and pain points onto sticky notes by natural similarity to reveal recurring themes",
+      "Color-coding Figma components by brand palette",
+      "Drawing flowcharts of SQL queries",
+      "Sorting fonts by serif vs. sans-serif"
+    ],
+    "correctIndex": 0,
+    "explanation": "Affinity mapping helps teams synthesize qualitative data from interviews or tests by grouping raw sticky notes bottom-up into actionable insight themes.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What is a 'Service Blueprint' compared to a standard Customer Journey Map?",
+    "options": [
+      "A Service Blueprint focuses exclusively on button states",
+      "A Service Blueprint extends the customer journey by mapping frontstage interactions, backstage employee actions, and supporting internal systems below a line of visibility",
+      "A Service Blueprint omits user emotions",
+      "They are identical artifacts"
+    ],
+    "correctIndex": 1,
+    "explanation": "While a Journey Map traces the user's experience, a Service Blueprint adds backstage processes, support systems, and policies needed to deliver that experience.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What does 'Wizard of Oz' prototyping mean in UX design?",
+    "options": [
+      "Adding whimsical fantasy illustrations to empty states",
+      "Building a full microservice architecture before testing",
+      "Using bright green buttons for primary CTAs",
+      "Simulating an automated or AI-driven experience behind the scenes with a human operator while the user interacts with a realistic front-end"
+    ],
+    "correctIndex": 3,
+    "explanation": "A Wizard of Oz prototype tests whether users value a complex capability (like a smart assistant) by having a human manually supply responses behind a realistic interface.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "Why is involving engineers and PMs early in Design Thinking ideation better than handing off finished mockups over a wall?",
+    "options": [
+      "Cross-functional collaboration surfaces technical constraints, edge cases, and shared ownership early before rework becomes expensive",
+      "Designers no longer need to create prototypes",
+      "It removes the need for user research",
+      "Engineers write better microcopy than UX writers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Early cross-functional participation builds shared context, reveals data/technical opportunities, and prevents late-stage feasibility surprises.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "Which phrase best describes a 'Wicked Problem' as originally discussed in design methodology?",
+    "options": [
+      "A CSS alignment bug in Safari",
+      "A dark-mode color contrast failure",
+      "An ill-defined, interconnected social or system problem with no single right answer and shifting constraints",
+      "A slow database migration"
+    ],
+    "correctIndex": 2,
+    "explanation": "Wicked problems (such as healthcare access or urban mobility) involve competing stakeholders and incomplete requirements, making iterative Design Thinking essential.",
+    "difficulty": "Medium",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What is the purpose of a 'Point of View' (POV) madlib formula: '[User] needs [Need] because [Surprising Insight]'?",
+    "options": [
+      "To write marketing taglines",
+      "To document REST API schemas",
+      "To anchor the team on a specific user segment, an actionable verb-based need, and the underlying research insight driving it",
+      "To configure Figma auto-layout rules"
+    ],
+    "correctIndex": 2,
+    "explanation": "The POV template prevents generic problem statements by tying a specific user and need directly to a non-obvious insight uncovered during Empathy work.",
+    "difficulty": "Hard",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "When running a 5-day Google Ventures Design Sprint, what happens on Day 4 and Day 5?",
+    "options": [
+      "Day 4 is building a realistic Goldilocks-quality facade prototype; Day 5 is testing it 1-on-1 with five target customers",
+      "Day 4 is stakeholder alignment; Day 5 is code deployment",
+      "Day 4 is card sorting; Day 5 is accessibility auditing",
+      "Day 4 is sketching; Day 5 is defining the persona"
+    ],
+    "correctIndex": 0,
+    "explanation": "In a GV Design Sprint, Thursday focuses on stitching together a realistic 'just enough' prototype, and Friday tests it with five representative users.",
+    "difficulty": "Hard",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What is 'anchoring bias' in a UX team's ideation session, and how can facilitators counter it?",
+    "options": [
+      "Using fixed-position CSS headers; countered by sticky positioning",
+      "Overusing blue buttons; countered by A/B testing",
+      "Testing too many users; countered by smaller samples",
+      "Relying too heavily on the first idea or loudest person's suggestion; countered by silent individual sketching before group sharing"
+    ],
+    "correctIndex": 3,
+    "explanation": "Group brainstorming often anchors prematurely on the first vocal idea; silent solo ideation (like brainwriting or Crazy 8s) preserves independent diversity of thought.",
+    "difficulty": "Hard",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "How does 'Speculative Design' differ from conventional user-centered product Design Thinking?",
+    "options": [
+      "Speculative Design skips prototyping",
+      "Speculative Design explores plausible or provocative future scenarios to spark ethical debate and challenge assumptions rather than solve immediate market needs",
+      "Speculative Design only creates mobile wireframes",
+      "Speculative Design relies purely on quantitative analytics"
+    ],
+    "correctIndex": 1,
+    "explanation": "While practical Design Thinking solves current user problems, Speculative Design uses fictional artifacts to question future social, ethical, and technological trajectories.",
+    "difficulty": "Hard",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "In Lean UX, what replaces heavy upfront requirement specifications?",
+    "options": [
+      "Explicit hypothesis statements ('We believe [outcome] will be achieved if [users] attain [benefit] with [feature]') tested through rapid MVPs",
+      "Multi-month waterfall approvals",
+      "Unlimited visual redesigns",
+      "Skipping research altogether"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lean UX frames features as testable hypotheses measured by behavioral outcomes rather than treating deliverables as guaranteed truths.",
+    "difficulty": "Hard",
+    "topic": "Design Thinking"
+  },
+  {
+    "questionText": "What is the key difference between Qualitative and Quantitative UX research?",
+    "options": [
+      "Qualitative is always cheaper than Quantitative",
+      "Quantitative requires watching users 1-on-1; Qualitative uses analytics",
+      "Qualitative explains the 'why' and 'how' through interviews and observation; Quantitative measures 'how many' and 'how much' through metrics and surveys",
+      "There is no meaningful difference"
+    ],
+    "correctIndex": 2,
+    "explanation": "Qualitative methods uncover rich motivations and friction reasons, while quantitative methods establish statistical magnitude, conversion rates, and trends.",
+    "difficulty": "Easy",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "Which research method involves observing users performing real work in their natural environment (home, office, hospital) while asking clarifying questions?",
+    "options": [
+      "A/B Testing",
+      "Contextual Inquiry",
+      "Card Sorting",
+      "First-Click Testing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Contextual Inquiry blends field observation with interviewing in the user's actual environment, revealing workarounds and physical constraints missed in labs.",
+    "difficulty": "Easy",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is the main difference between Attitudinal research (what users say) and Behavioral research (what users do)?",
+    "options": [
+      "Attitudinal only uses heatmaps; Behavioral only uses surveys",
+      "Behavioral research cannot be conducted remotely",
+      "Attitudinal research is always more accurate than behavioral observation",
+      "Attitudinal measures self-reported opinions/beliefs; Behavioral observes actual actions and task performance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because people often misremember or rationalize their habits, behavioral methods (usability tests, analytics) complement attitudinal methods (interviews, surveys).",
+    "difficulty": "Easy",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "In a usability test, why should a moderator avoid asking leading questions like 'Don't you think that checkout button is easy to find?'",
+    "options": [
+      "It violates WCAG guidelines",
+      "It increases prototype loading time",
+      "It makes the session too short",
+      "It biases participants toward agreeing with the moderator instead of expressing genuine confusion"
+    ],
+    "correctIndex": 3,
+    "explanation": "Leading questions trigger social desirability bias; neutral prompts ('Walk me through what you'd do next') yield honest reactions.",
+    "difficulty": "Easy",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is a User Persona in UX design?",
+    "options": [
+      "A fictional character invented solely by marketing without research",
+      "A research-backed archetype synthesizing shared goals, behaviors, pain points, and contexts of a key user segment",
+      "A user's login profile database record",
+      "A customer support ticket"
+    ],
+    "correctIndex": 1,
+    "explanation": "Effective personas are grounded in real user research data to help teams align around specific user needs and decision trade-offs.",
+    "difficulty": "Easy",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is the 'Think-Aloud' protocol during moderated usability testing?",
+    "options": [
+      "The designer explains every button to the user aloud",
+      "A group brainstorm with 10 users",
+      "The participant verbalizes their thoughts, expectations, and confusion continuously while attempting realistic tasks",
+      "An automated voiceover tool"
+    ],
+    "correctIndex": 2,
+    "explanation": "Asking participants to think aloud reveals their mental model and expectations in real time as they navigate an interface.",
+    "difficulty": "Easy",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "When is Generative (Discovery) research typically conducted compared to Evaluative research?",
+    "options": [
+      "Generative research happens early to explore unmet needs before designing; Evaluative research tests existing prototypes or live products",
+      "Evaluative research always precedes Generative research",
+      "Generative research only uses A/B tests",
+      "Evaluative research never involves real users"
+    ],
+    "correctIndex": 0,
+    "explanation": "Generative research helps decide what to build; evaluative research verifies how well a proposed design works.",
+    "difficulty": "Easy",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What does an A/B test measure on a live website or app?",
+    "options": [
+      "Whether users like the brand's mission statement",
+      "Which of two randomly served design variants (Control A vs. Treatment B) performs better on a specific metric like conversion or click-through rate",
+      "How accessible the page is to screen readers",
+      "How many sticky notes an affinity map has"
+    ],
+    "correctIndex": 1,
+    "explanation": "A/B testing splits live traffic randomly between two versions to establish statistically significant behavioral impact on a target KPI.",
+    "difficulty": "Easy",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is a 'Screener Survey' used for prior to conducting user interviews?",
+    "options": [
+      "To test monitor brightness",
+      "To measure Net Promoter Score after checkout",
+      "To ask users to rank visual mockups",
+      "To filter and recruit participants who accurately match the target user criteria"
+    ],
+    "correctIndex": 3,
+    "explanation": "A screener recruits qualified participants (and screens out professional survey-takers or non-target audiences) without revealing the exact desired answers.",
+    "difficulty": "Easy",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "Why is Jakob Nielsen's famous guideline of testing with '5 users' often misunderstood?",
+    "options": [
+      "Five users uncover roughly 85% of major usability issues for a single homogenous user segment and task flow, assuming iterative rounds rather than one final test",
+      "Five users find 100% of all possible bugs across every user group",
+      "Five users are only enough for B2B apps",
+      "You actually need 500 users for qualitative testing"
+    ],
+    "correctIndex": 0,
+    "explanation": "The 5-user rule applies per distinct persona/workflow within an iterative test-fix-retest cycle—not as a one-off validation across diverse roles.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "Why should interviewers ask 'Tell me about the last time you booked a flight' rather than 'How do you usually book flights?'",
+    "options": [
+      "General questions are illegal in UX research",
+      "Recent memories take longer to transcribe",
+      "Specific recent memories uncover concrete steps, emotions, and workarounds rather than idealized generalizations",
+      "It forces users to install an app"
+    ],
+    "correctIndex": 2,
+    "explanation": "Asking about a specific recent instance reduces recall bias and elicits authentic details rather than hypothetical 'ideal' behavior.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is a 'Diary Study' best suited to uncover?",
+    "options": [
+      "First-impression visual appeal in 5 seconds",
+      "Exact pixel click coordinates on a landing page",
+      "Longitudinal behaviors, habits, and multi-day context changes as participants log experiences over days or weeks",
+      "Button color preferences"
+    ],
+    "correctIndex": 2,
+    "explanation": "Diary studies capture longitudinal workflows (like onboarding over two weeks or managing a chronic illness) that cannot be observed in a 45-minute lab session.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What does the System Usability Scale (SUS) provide?",
+    "options": [
+      "A 10-item standardized questionnaire yielding a 0–100 benchmark score of perceived usability",
+      "A heatmap of mouse hover duration",
+      "A checklist of WCAG AA contrast ratios",
+      "A method for naming Figma tokens"
+    ],
+    "correctIndex": 0,
+    "explanation": "SUS is a reliable, quick 10-question Likert survey producing a standardized 0–100 usability score (where ~68 is average) for tracking progress across releases.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "In remote usability testing, when is 'Unmoderated' testing preferable to 'Moderated' testing?",
+    "options": [
+      "When testing complex, exploratory prototypes requiring dynamic follow-up probing",
+      "When observing enterprise hardware setups in a factory",
+      "When participants need live troubleshooting for broken prototypes",
+      "When validating straightforward, self-contained tasks quickly at larger scale or across time zones with minimal facilitator overhead"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unmoderated remote tests excel at fast quantitative task-completion metrics on clear prototypes, whereas moderated tests shine when deep follow-up probing is needed.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is 'Confirmation Bias' in user research synthesis, and how do teams prevent it?",
+    "options": [
+      "Asking users to confirm their email twice",
+      "Remembering only findings that support pre-existing beliefs; prevented by tagging all raw evidence, involving multiple observers, and looking specifically for disconfirming data",
+      "Testing only desktop users",
+      "Using two moderators in every interview"
+    ],
+    "correctIndex": 1,
+    "explanation": "Confirmation bias cherry-picks quotes that validate a team's favorite idea; structured note-taking and multi-reviewer synthesis counter it.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is 'First-Click Testing' primarily used to predict?",
+    "options": [
+      "Whether users instinctively choose the right starting path on an interface—strongly correlating with overall task success",
+      "Server response latency",
+      "Font readability on Retina screens",
+      "Keyboard tab-index order"
+    ],
+    "correctIndex": 0,
+    "explanation": "Research shows that when a user's very first click is down the right path, they are nearly twice as likely to complete the task successfully.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "When writing usability test tasks, why should you avoid using the exact label text from your navigation menu inside the task prompt?",
+    "options": [
+      "It creates copyright issues",
+      "It slows down screen readers",
+      "It turns the test into a word-matching game ('find the word Billing') rather than testing whether users understand your labels naturally",
+      "It breaks Figma links"
+    ],
+    "correctIndex": 2,
+    "explanation": "Giving away UI keywords in a task prompt artificially inflates success rates; realistic goal-oriented scenarios test true findability and terminology.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What does a 'Five-Second Test' evaluate?",
+    "options": [
+      "Database query speed",
+      "First impressions and immediate clarity of a page's purpose, key message, or brand feel",
+      "Full checkout completion rates",
+      "Long-term user retention"
+    ],
+    "correctIndex": 1,
+    "explanation": "Showing a screen for five seconds and then asking what participants remember measures immediate visual clarity and value proposition communication.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "Which metric best captures 'Effectiveness' according to the ISO 9241-11 usability standard?",
+    "options": [
+      "Time on task",
+      "Net Promoter Score",
+      "Click depth",
+      "Task completion rate and accuracy (whether users successfully achieve the goal)"
+    ],
+    "correctIndex": 3,
+    "explanation": "ISO 9241-11 defines usability across Effectiveness (accuracy and completeness/success rate), Efficiency (time/effort expended), and Satisfaction.",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "If analytics show a 70% drop-off on Step 2 of a signup funnel, what is the best next research step?",
+    "options": [
+      "Immediately redesign the entire brand logo",
+      "Run a broad market demographic survey",
+      "Remove Step 1",
+      "Combine session recordings/field analytics with targeted usability testing on Step 2 to diagnose *why* users abandon it"
+    ],
+    "correctIndex": 3,
+    "explanation": "Analytics reveal *where* drop-off happens; qualitative usability sessions or session replays explain *why* (e.g., an unexpected SSN field or broken validation).",
+    "difficulty": "Medium",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is the 'Hawthorne Effect' in usability studies?",
+    "options": [
+      "Users scroll faster on mobile devices",
+      "Participants alter their natural behavior simply because they know they are being observed",
+      "Users prefer warm colors over cool colors",
+      "Older users avoid keyboard shortcuts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Being watched by a researcher can make participants behave more patiently or carefully than they would alone at home.",
+    "difficulty": "Hard",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "When designing an A/B test, what is 'Peeking' (stopping a test early as soon as p < 0.05 appears)?",
+    "options": [
+      "An agile best practice to save time",
+      "Previewing a draft in Figma",
+      "A statistical error that dramatically inflates false-positive rates unless sequential testing corrections are used",
+      "Reviewing qualitative transcripts mid-study"
+    ],
+    "correctIndex": 2,
+    "explanation": "Checking significance repeatedly and stopping early exploits random variance, pushing false-positive rates far above 5%; sample size must be predetermined.",
+    "difficulty": "Hard",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is the key difference between a 'Double-Barreled' survey question and a clean survey question?",
+    "options": [
+      "Double-barreled questions ask about two separate topics in one item (e.g., 'Was the checkout fast and visually appealing?'), making answers ambiguous",
+      "Double-barreled questions have two submit buttons",
+      "Double-barreled questions are always open-ended",
+      "Clean questions use Likert scales from 1 to 100"
+    ],
+    "correctIndex": 0,
+    "explanation": "If checkout was fast but ugly, a respondent cannot answer a double-barreled question accurately; each survey item must measure one concept.",
+    "difficulty": "Hard",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "How does 'Counterbalancing' prevent 'Order Bias' when testing two design prototypes (Design A and Design B) with the same participants?",
+    "options": [
+      "Using the same color palette in both prototypes",
+      "Showing Design A first to half the participants and Design B first to the other half",
+      "Testing Design A in the morning and Design B next month",
+      "Asking participants which design they like better before testing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Within-subjects testing suffers from learning/fatigue effects; alternating presentation order (AB vs. BA) balances out order bias.",
+    "difficulty": "Hard",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "In Kano Model research, what defines a 'Must-Be' (Basic) attribute compared to a 'Delighter' (Attractive) attribute?",
+    "options": [
+      "Must-Be features boost satisfaction endlessly; Delighters cause outrage if missing",
+      "Delighters are legally required by WCAG",
+      "Must-Be features are always visual animations",
+      "Must-Be features cause severe dissatisfaction if missing or broken but rarely create excitement when present; Delighters surprise users positively without causing anger if absent"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Kano Model classifies baseline expectations (like secure login) as Must-Be attributes, whereas unexpected conveniences are Delighters (which gradually become Must-Bes over time).",
+    "difficulty": "Hard",
+    "topic": "User Research"
+  },
+  {
+    "questionText": "What is Information Architecture (IA) primarily concerned with?",
+    "options": [
+      "Organizing, structuring, and labeling content so users can understand where they are and find what they need",
+      "Choosing brand photography",
+      "Writing animations in CSS",
+      "Configuring cloud hosting servers"
+    ],
+    "correctIndex": 0,
+    "explanation": "IA designs the structural backbone of digital products—taxonomies, hierarchies, navigation, and labeling systems—to support findability and comprehension.",
+    "difficulty": "Easy",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What is the main difference between 'Open Card Sorting' and 'Closed Card Sorting'?",
+    "options": [
+      "Closed card sorting cannot be done online",
+      "Open card sorting uses real code; Closed uses paper",
+      "Open card sorting lets participants create and name their own groups; Closed card sorting asks participants to place cards into predefined categories",
+      "Closed card sorting has no cards"
+    ],
+    "correctIndex": 2,
+    "explanation": "Open card sorts uncover users' natural mental models and vocabulary for groupings, while closed card sorts validate an existing proposed category structure.",
+    "difficulty": "Easy",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What is 'Tree Testing' (sometimes called reverse card sorting) used to evaluate?",
+    "options": [
+      "Visual contrast of drop-down menus",
+      "Database indexing speed",
+      "The findability and labeling clarity of a site's text-only hierarchy without any visual design cues",
+      "Footer link font sizes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tree testing strips away layout and visual cues, asking users to click through a plain text hierarchy to verify whether labels and structure are genuinely intuitive.",
+    "difficulty": "Easy",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What are 'Breadcrumbs' in web and application navigation?",
+    "options": [
+      "A secondary navigation trail (e.g., Home > Electronics > Headphones) showing the user's current location in the site hierarchy",
+      "Tooltips explaining disabled buttons",
+      "Notification badges on profile icons",
+      "Error messages under form inputs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Breadcrumb trails provide orientation and one-click backtracking up parent levels of a hierarchical site.",
+    "difficulty": "Easy",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What is a 'Sitemap' in UX documentation?",
+    "options": [
+      "A geographic map on a Contact Us page",
+      "A color swatch grid",
+      "A list of typography weights",
+      "A visual diagram showing the hierarchical pages/screens and structural relationships of a website or app"
+    ],
+    "correctIndex": 3,
+    "explanation": "A UX sitemap outlines top-level and nested pages, establishing scope and structural hierarchy before detailed screen design.",
+    "difficulty": "Easy",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What distinguishes a 'User Flow' from a 'Sitemap'?",
+    "options": [
+      "A user flow only shows footer links",
+      "A sitemap shows static page hierarchy; a user flow maps the step-by-step paths, actions, and decision branches a user takes to complete a goal",
+      "A sitemap shows CSS animations",
+      "They are identical diagrams"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sitemaps represent structural inventory (boxes of pages), whereas user flows depict dynamic task progression across screens, conditions, and outcomes.",
+    "difficulty": "Easy",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "Why is 'Mystery Meat Navigation' (icons with no text labels on unfamiliar actions) considered bad IA?",
+    "options": [
+      "Users cannot reliably predict where an unlabeled ambiguous icon leads until they click or hover over it",
+      "Icons take up too much bandwidth",
+      "Icons cannot be styled in Figma",
+      "Screen readers read icons faster than text"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pairing icons with clear text labels eliminates guesswork, speeds up visual scanning, and improves accessibility.",
+    "difficulty": "Easy",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "In e-commerce IA, what is 'Faceted Navigation' (or Faceted Filtering)?",
+    "options": [
+      "A single alphabetical dropdown list",
+      "Paginating search results by 10 items",
+      "Combining multiple independent attributes (e.g., Brand, Price, Size, Rating) simultaneously so users can narrow large catalogs dynamically",
+      "A floating chat widget"
+    ],
+    "correctIndex": 2,
+    "explanation": "Faceted navigation lets users filter items across multiple orthogonal dimensions at once, matching how shoppers actually narrow down choices.",
+    "difficulty": "Easy",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What does 'Information Scent' refer to?",
+    "options": [
+      "How visually colorful a hero banner is",
+      "How strongly link labels, previews, and cues signal to users that clicking them will lead toward their desired information",
+      "Using subtle drop shadows on cards",
+      "The length of a URL slug"
+    ],
+    "correctIndex": 1,
+    "explanation": "Borrowed from Information Foraging Theory, strong information scent gives clear predictive cues so users feel confident they are on the right trail.",
+    "difficulty": "Easy",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "In Information Architecture, what is the trade-off between a 'Broad and Shallow' hierarchy versus a 'Narrow and Deep' hierarchy?",
+    "options": [
+      "Narrow/deep always loads faster",
+      "Broad/shallow cannot fit on desktop screens",
+      "Users prefer clicking through 7+ nested submenus",
+      "Broad/shallow shows many top-level options with fewer clicks to content; narrow/deep hides options under many nested clicks, increasing uncertainty"
+    ],
+    "correctIndex": 3,
+    "explanation": "Research generally favors broader, shallower structures (within scannable limits) because deep nesting buries content and forces users to guess repeatedly.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What is 'Progressive Disclosure' in interface design?",
+    "options": [
+      "Showing every advanced setting simultaneously on the main screen",
+      "Hiding error messages until form submission",
+      "Replacing text with tooltips",
+      "Revealing essential primary options upfront and deferring secondary or advanced details to subsequent steps or expandable sections"
+    ],
+    "correctIndex": 3,
+    "explanation": "Progressive disclosure reduces cognitive overload for novices while still keeping advanced controls accessible when needed.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What is the difference between a 'Mental Model' and a 'Conceptual Model' (System Model)?",
+    "options": [
+      "Mental models only exist in mobile apps",
+      "A mental model is what the user expects based on past experience; a conceptual model is the actual structure communicated by the designer's product",
+      "Conceptual models are written in SQL",
+      "They are always identical"
+    ],
+    "correctIndex": 1,
+    "explanation": "Usability problems spike when the designer's conceptual model clashes with users' mental models; alignment makes interfaces feel intuitive.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "According to Dan Brown's 8 Principles of Information Architecture, what does the 'Principle of Multiple Classification' recommend?",
+    "options": [
+      "Every item should appear in only one rigid folder",
+      "Use multiple fonts on navigation bars",
+      "Offer different ways for users to browse and reach the same content (e.g., by topic, by format, or by audience) without overwhelming them",
+      "Require users to log in before browsing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because different users look for the same item using different mental paths, multiple complementary access paths (like category + search + tags) improve findability.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What is a 'Hybrid Card Sort'?",
+    "options": [
+      "Providing predefined categories like a closed sort while allowing participants to rename them or create new categories if needed",
+      "Sorting cards on both paper and Figma",
+      "Sorting cards with both designers and developers",
+      "Combining tree testing with A/B testing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hybrid card sorting blends structure and discovery by testing existing category names while leaving room for participants to invent better ones.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "In navigation design, what is the distinction between 'Global Navigation', 'Local Navigation', and 'Contextual Navigation'?",
+    "options": [
+      "Global navigation is only for mobile; Local is only for desktop",
+      "Global links to top-level sections everywhere; Local navigates within the current section/sub-area; Contextual links directly to related content inline",
+      "Contextual navigation refers strictly to footer links",
+      "Local navigation replaces breadcrumbs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Global navigation anchors site-wide destinations, local navigation explores sibling pages in a section, and contextual navigation connects related items within body content.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "Why does an IA 'Content Inventory and Audit' matter before redesigning a large website?",
+    "options": [
+      "It generates placeholder Lorem Ipsum text",
+      "It compresses PNG images automatically",
+      "It replaces user interviews",
+      "It catalogs every existing page, identifies redundant/outdated/trivial (ROT) content, and reveals structural gaps before reorganization"
+    ],
+    "correctIndex": 3,
+    "explanation": "Auditing existing content prevents simply pouring outdated or duplicate pages into a prettier navigation shell.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "When designing search UX on a content-heavy site, why are 'Zero Results' pages an important IA touchpoint?",
+    "options": [
+      "Good zero-results pages offer spelling corrections, relaxed filters, or popular categories instead of leaving users at a dead end",
+      "They save server CPU",
+      "They allow ads to appear larger",
+      "They encourage users to leave the site"
+    ],
+    "correctIndex": 0,
+    "explanation": "Recoverable zero-results states preserve search momentum by suggesting query adjustments, partial matches, or related browse paths.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "In mobile navigation IA, why are Tab Bars (bottom navigation) generally limited to 3–5 top-level destinations?",
+    "options": [
+      "iOS prohibits more than 5 icons in Swift",
+      "Bottom bars cannot scroll",
+      "More than 5 tabs shrink tap targets below comfortable ergonomic sizes and dilute clear top-level prioritization",
+      "Tab bars do not support text labels"
+    ],
+    "correctIndex": 2,
+    "explanation": "3–5 bottom tabs keep thumb targets generous (~48dp+), fit clear labels cleanly, and force disciplined top-level IA.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What is 'Controlled Vocabulary' (or Preferred Terms) in large enterprise IA?",
+    "options": [
+      "Banning technical jargon completely",
+      "Writing all labels in Title Case",
+      "A standardized list of approved terms and synonym mappings so search and navigation don't fragment under inconsistent labels (e.g., 'Invoice' vs 'Bill' vs 'Statement')",
+      "Restricting copy length to 10 characters"
+    ],
+    "correctIndex": 2,
+    "explanation": "A controlled vocabulary ensures consistent naming across menus and maps common user synonyms behind the scenes to the canonical term.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "When should a designer choose a 'Hub-and-Spoke' IA pattern instead of a persistent global navigation bar?",
+    "options": [
+      "In focused multi-step workflows or mobile tools (like banking tasks or onboarding) where returning to a central dashboard between distinct tasks reduces distraction",
+      "On news portals where users jump constantly across unrelated articles",
+      "On e-commerce category pages",
+      "On documentation wikis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hub-and-spoke works best when users complete one self-contained task at a time and return to a central hub rather than cross-hopping freely.",
+    "difficulty": "Medium",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "In card sort analysis, what does a 'Dendrogram' (similarity matrix tree) visualize?",
+    "options": [
+      "Click coordinates on a hero image",
+      "Page load speed by geographic region",
+      "The typography scale of headings",
+      "How frequently pairs of cards were grouped together by participants across different levels of agreement"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dendrograms cluster cards hierarchically according to participant agreement percentages, helping IA practitioners spot strong groupings versus ambiguous outliers.",
+    "difficulty": "Hard",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What is the 'Pogo-Sticking' behavior pattern in navigation, and what IA flaw does it typically indicate?",
+    "options": [
+      "Scrolling rapidly to the footer",
+      "Bouncing repeatedly back and forth between a category/search list and detail pages because previews lack enough information scent to evaluate options upfront",
+      "Toggling dark mode repeatedly",
+      "Opening links in new tabs intentionally"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pogo-sticking signals weak list-item summaries or poor filtering, forcing users to open and back out of multiple pages to compare basic attributes.",
+    "difficulty": "Hard",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "How does a 'Polyhierarchy' differ from a strict 'Taxonomy'?",
+    "options": [
+      "A strict taxonomy assigns each item to exactly one parent node; a polyhierarchy allows an item to live legitimately under multiple parent categories (e.g., 'Tomato' under Fruits and Cooking Ingredients)",
+      "A polyhierarchy bans search bars",
+      "A strict taxonomy has no depth",
+      "They are identical terms"
+    ],
+    "correctIndex": 0,
+    "explanation": "Polyhierarchies reflect real-world ambiguity by letting key items surface in more than one logical category without duplicating the underlying page.",
+    "difficulty": "Hard",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "Why is 'Polysemy' and 'Synonymy' a major challenge in enterprise search IA?",
+    "options": [
+      "They slow down browser CSS rendering",
+      "They prevent responsive grids from wrapping",
+      "One word can have multiple meanings depending on context (polysemy), while multiple different words can mean the same thing across departments (synonymy)",
+      "They break SVG icons"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without synonym rings and contextual disambiguation, users searching for 'client' vs 'account' or 'discharge' (medical vs battery) miss critical results.",
+    "difficulty": "Hard",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What is the 'Principle of Front Doors' in Dan Brown's IA principles?",
+    "options": [
+      "Every user enters through the homepage first",
+      "Assume at least half of users land directly on deep pages via search or shared links, so every page must communicate where they are and what else is available",
+      "Place the login button at the top right",
+      "Use hero banners on every page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because search engines and deep links drop users directly onto internal pages, every page must provide clear orientation, context, and navigation.",
+    "difficulty": "Hard",
+    "topic": "Information Architecture"
+  },
+  {
+    "questionText": "What does 'Visual Hierarchy' mean in UI design?",
+    "options": [
+      "Listing all UI components in alphabetical order",
+      "Using as many bright colors as possible",
+      "Making every element the exact same font size",
+      "Arranging elements so their visual weight clearly communicates order of importance and guides the eye naturally"
+    ],
+    "correctIndex": 3,
+    "explanation": "Visual hierarchy leverages size, contrast, spacing, color, and position to signal what users should notice first, second, and third.",
+    "difficulty": "Easy",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "Which Gestalt principle states that objects placed close together are perceived as belonging to the same related group?",
+    "options": [
+      "Closure",
+      "Continuity",
+      "Symmetry",
+      "Proximity"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Law of Proximity states that spatial closeness creates stronger perceived grouping than even shared color or borders alone.",
+    "difficulty": "Easy",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What is the primary role of 'Whitespace' (Negative Space) in interface layout?",
+    "options": [
+      "Wasted empty pixels that should be filled with ads",
+      "Breathing room that improves scannability, defines relationships via proximity, and reduces cognitive clutter",
+      "Space strictly reserved for white backgrounds",
+      "Margin only at the bottom of a page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Whitespace (regardless of background color) separates unrelated groups, frames focal points, and makes dense content effortless to scan.",
+    "difficulty": "Easy",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "When users scan text-heavy web pages like search results or articles, which eye-tracking pattern is most commonly observed?",
+    "options": [
+      "Circular pattern",
+      "Diagonal bottom-up pattern",
+      "F-shaped pattern",
+      "Spiral pattern"
+    ],
+    "correctIndex": 2,
+    "explanation": "On dense text pages, users typically read across the top, scan partway down, read a shorter second horizontal pass, and scan vertically down the left edge (F-pattern).",
+    "difficulty": "Easy",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "On minimalist landing pages with scattered visual elements (logo, top nav, central hero, bottom-right CTA), which scanning pattern often emerges?",
+    "options": [
+      "Z-shaped pattern",
+      "H-shaped pattern",
+      "W-shaped pattern",
+      "Grid-lock pattern"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Z-pattern sweeps top-left to top-right, diagonally down to bottom-left, and across to the bottom-right call to action.",
+    "difficulty": "Easy",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "In a modal dialog with 'Save Changes' (primary action) and 'Cancel' (secondary action), how should visual hierarchy distinguish them?",
+    "options": [
+      "Make both buttons identical solid bright red",
+      "Style 'Save Changes' with high visual weight (solid filled primary button) and 'Cancel' with lower weight (ghost/outline or subtle text button)",
+      "Put 'Cancel' in a larger bold font",
+      "Hide 'Cancel' behind a tooltip"
+    ],
+    "correctIndex": 1,
+    "explanation": "Differentiating primary, secondary, and tertiary button weights prevents accidental clicks and guides users toward the intended action.",
+    "difficulty": "Easy",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "Which Gestalt principle explains why users perceive items sharing the same color, shape, or icon style as having similar function?",
+    "options": [
+      "Proximity",
+      "Figure-Ground",
+      "Prägnanz",
+      "Similarity"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Law of Similarity causes visually alike elements (such as blue underlined links or pill tags) to be interpreted as functionally related.",
+    "difficulty": "Easy",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What does the 'Squint Test' help a UI designer evaluate quickly?",
+    "options": [
+      "Whether the main focal points, grouping, and contrast hierarchy still stand out clearly when fine details blur",
+      "Whether fonts are licensed properly",
+      "Whether dark mode CSS variables compile",
+      "How fast images download on 3G"
+    ],
+    "correctIndex": 0,
+    "explanation": "Squinting (or blurring a mockup) strips away crisp text details to reveal whether size, weight, and contrast actually create clear focal hierarchy.",
+    "difficulty": "Easy",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What is 'Figure-Ground' perception in UI design?",
+    "options": [
+      "Drawing 3D charts on dashboards",
+      "Aligning icons to a baseline grid",
+      "The brain's ability to clearly separate a foreground subject (like a modal or card) from the background canvas",
+      "Converting raster photos to SVG"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strong figure-ground contrast (using elevation, scrim overlays, or background contrast) keeps active dialogs and cards unmistakable from underlying content.",
+    "difficulty": "Easy",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "In a 12-column responsive grid, why are 'Gutters' important?",
+    "options": [
+      "They hold navigation links",
+      "They set the maximum font size",
+      "Consistent spacing between columns visually separates content blocks and maintains rhythm across breakpoints",
+      "They replace margins on mobile"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gutters provide predictable breathing space between column tracks so adjacent cards or text columns don't bleed visually together.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What is the Gestalt principle of 'Common Region'?",
+    "options": [
+      "Elements enclosed within a shared visible boundary (such as a card border or tinted background box) are perceived as a unified group",
+      "Elements moving in the same direction belong together",
+      "Users read from left to right in every language",
+      "Broken shapes are mentally completed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Common Region uses containers, cards, or subtle background fills to group heterogeneous elements (like a title, photo, price, and button) into a single unit.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What is the danger of placing heavy 1px dark borders around every single card, section, and input inside a dashboard?",
+    "options": [
+      "Browsers render borders slowly",
+      "Screen readers read borders aloud",
+      "Cards become unclickable",
+      "Excessive hard borders create visual noise ('boxitis') and flatten hierarchy; whitespace and subtle background tone shifts often group elements more cleanly"
+    ],
+    "correctIndex": 3,
+    "explanation": "Overusing heavy boxes competes for attention with actual data; relying first on spacing, alignment, and subtle surface shifts keeps UIs calm and scannable.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What does the 'Von Restorff Effect' (Isolation Effect) state, and how does it apply to pricing tables?",
+    "options": [
+      "Users always pick the cheapest tier",
+      "An item that visually differs from surrounding similar items (e.g., a highlighted 'Most Popular' plan card) is more memorable and draws attention",
+      "Users remember the first and last items only",
+      "Longer descriptions convert better"
+    ],
+    "correctIndex": 1,
+    "explanation": "Making one target option visually distinct (badge, elevated scale, accent border) leverages the Von Restorff effect—though overusing emphasis on multiple items cancels it out.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What is 'Internal vs. External Spacing' (often called the Law of Proximity in forms)?",
+    "options": [
+      "The gap between a field label and its input box must be noticeably smaller than the gap between one form field and the next",
+      "All form margins must be exactly 16px",
+      "Submit buttons must sit inside input boxes",
+      "Labels should always be right-aligned"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tighter spacing within a label+input pair (internal) than between separate fields (external) makes it instantly obvious which label belongs to which input.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "How does 'Focal Point Overload' happen on e-commerce product pages?",
+    "options": [
+      "Using only one Add to Cart button",
+      "Using high-resolution product photos",
+      "Giving equal shouting emphasis—flashing badges, huge red discounts, sticky banners, and multiple bright CTAs—so nothing stands out as primary",
+      "Showing customer star ratings"
+    ],
+    "correctIndex": 2,
+    "explanation": "When everything screams for attention, hierarchy collapses into visual noise and user decision paralysis increases.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "Why is an '8px (or 4px) Spatial Grid System' widely adopted in modern UI design?",
+    "options": [
+      "Screens only have resolutions divisible by 8",
+      "Using multiples of 4/8px (4, 8, 16, 24, 32, 48...) creates consistent visual rhythm, simplifies developer handoff, and scales cleanly across common DPRs (1x, 1.5x, 2x, 3x)",
+      "It forces all fonts to be 8px",
+      "CSS Flexbox requires multiples of 8"
+    ],
+    "correctIndex": 1,
+    "explanation": "An 8pt grid removes arbitrary spacing decisions (e.g., 13px vs 15px), creates harmonious visual cadence, and divides cleanly across common device pixel ratios.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "In data dashboards, why should secondary metadata (like timestamps or subtle units) use lower contrast/weight—while still meeting accessibility minimums—compared to the primary KPI number?",
+    "options": [
+      "To hide inaccurate numbers",
+      "Because smaller text uses less memory",
+      "To force users to hover over every metric",
+      "To create clear typographic hierarchy so users read the key metric instantaneously and inspect supporting labels secondarily"
+    ],
+    "correctIndex": 3,
+    "explanation": "Separating KPI values (large, bold, high contrast) from labels/units (smaller, muted yet >= 4.5:1 accessible) speeds comprehension across dense dashboards.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What is the Gestalt principle of 'Continuity' in carousel or horizontal scroll UI?",
+    "options": [
+      "Making carousels auto-rotate every 2 seconds",
+      "Hiding scrollbars permanently",
+      "Putting dots only at the top",
+      "Showing a partially clipped next card at the right edge signals that more content continues horizontally"
+    ],
+    "correctIndex": 3,
+    "explanation": "Peeking the edge of the next card exploits Continuity, giving users an unmistakable visual affordance that the row scrolls horizontally.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "How does 'Visual Affordance' work in interactive UI controls?",
+    "options": [
+      "Pricing discounts shown on checkout",
+      "Visual properties (elevation, cursor, button fill, input border, underline) that signal how an element can be interacted with",
+      "Animations played after an action completes",
+      "Legal terms in the footer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Perceived affordances (or signifiers like raised buttons, caret chevrons, and text underlines) tell users what is clickable, draggable, or editable without instructions.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "When designing a destructive confirmation dialog ('Delete Project Permanently?'), what visual hierarchy choice reduces catastrophic errors?",
+    "options": [
+      "Placing Delete right where the user just clicked and auto-focusing it",
+      "Making both buttons identical gray pills",
+      "Making Cancel visually prominent or default-focused, clearly labeling the destructive button ('Delete Project' rather than 'OK'), and separating the buttons cleanly",
+      "Skipping the dialog completely"
+    ],
+    "correctIndex": 2,
+    "explanation": "Clear destructive labeling, distinct warning styling, and avoiding accidental double-click alignment protect users from irreversible mistakes.",
+    "difficulty": "Medium",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What is the difference between 'Optical Alignment' and 'Mathematical Alignment' in UI icons (such as centering a Play triangle inside a circle button)?",
+    "options": [
+      "Mathematical centering aligns bounding boxes, which makes a triangle look shifted left; optical alignment nudges it slightly right so its visual center of mass feels balanced",
+      "Optical alignment disables grid snapping in Figma",
+      "Mathematical alignment is always visually superior",
+      "Optical alignment only applies to serif fonts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Asymmetric shapes like play triangles have more visual weight on their flat left edge; nudging them slightly right achieves true optical balance.",
+    "difficulty": "Hard",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What is 'Serial Position Effect' in navigation and toolbar hierarchy?",
+    "options": [
+      "Users remember items best when listed alphabetically",
+      "Users recall and locate items positioned at the very beginning (primacy) and very end (recency) of a list or nav bar better than items buried in the middle",
+      "Users always click the middle tab",
+      "Horizontal bars outperform vertical bars"
+    ],
+    "correctIndex": 1,
+    "explanation": "Placing highest-priority navigation items at the far left/start and far right/end (like Home and Profile/Checkout) leverages primacy and recency memory.",
+    "difficulty": "Hard",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "In Edward Tufte's data-ink philosophy applied to UI charts and tables, what does maximizing the 'Data-Ink Ratio' mean?",
+    "options": [
+      "Printing charts with darker black ink",
+      "Using neon gradients on every bar",
+      "Adding background photos behind line charts",
+      "Removing non-informative decoration (heavy 3D effects, redundant gridlines, thick chart borders) so ink emphasizes actual data trends"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trimming 'chartjunk'—like heavy grids, unnecessary shadows, and 3D pie tilts—sharpens hierarchy so users read real patterns effortlessly.",
+    "difficulty": "Hard",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "Why does 'Layer-Cake Scanning' occur on structured landing pages or comparison articles?",
+    "options": [
+      "Users skip straight down through prominent headings and subheadings, only dipping into body paragraphs under headings relevant to their goal",
+      "Users read every single word from top to bottom",
+      "Users read the bottom footer first",
+      "Users only view images"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eye-tracking shows that clear, front-loaded headings create horizontal 'layers' users jump between to locate relevant sections rapidly.",
+    "difficulty": "Hard",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What is 'False Floor' (Illusion of Completeness) in web layout, and how do designers avoid it?",
+    "options": [
+      "Using a fake loading spinner",
+      "Aligning text to a baseline grid",
+      "When a 100vh hero image fills the screen cleanly with zero visual cue that content exists below, tricking users into thinking the page ends; avoided by peeking next-section elements or clear scroll cues",
+      "Using sticky headers"
+    ],
+    "correctIndex": 2,
+    "explanation": "If content stops neatly right at the viewport edge, users may not scroll; showing a partial card or heading above the fold signals continuation below.",
+    "difficulty": "Hard",
+    "topic": "Visual Hierarchy"
+  },
+  {
+    "questionText": "What does the '60-30-10' color rule recommend for balanced UI color distribution?",
+    "options": [
+      "60% saturated red, 30% yellow, 10% blue",
+      "60% text, 30% borders, 10% whitespace",
+      "60% dominant neutral/surface color, 30% secondary structural color, and 10% accent color for key CTAs and highlights",
+      "60% opacity on all backgrounds"
+    ],
+    "correctIndex": 2,
+    "explanation": "Allocating ~60% neutral canvas, ~30% secondary surfaces/components, and ~10% high-impact accent preserves visual calm and makes primary actions pop.",
+    "difficulty": "Easy",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is the key visual difference between a Serif typeface and a Sans-Serif typeface?",
+    "options": [
+      "Serif fonts have small decorative strokes (feet) at the ends of letterforms; Sans-Serif fonts lack those strokes",
+      "Sans-Serif fonts cannot be bolded",
+      "Serif fonts are always monospace",
+      "Sans-Serif fonts only work in print"
+    ],
+    "correctIndex": 0,
+    "explanation": "Serifs feature finishing strokes on letter terminals (often conveying editorial warmth or tradition), whereas sans-serifs offer clean geometric or humanist terminals common in UI.",
+    "difficulty": "Easy",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "In typography, what is 'Line Height' (Leading)?",
+    "options": [
+      "The thickness of an underline",
+      "The horizontal gap between individual characters",
+      "The maximum width of a paragraph",
+      "The vertical distance between baselines of consecutive lines of text"
+    ],
+    "correctIndex": 3,
+    "explanation": "Proper line-height (commonly 1.4–1.6x font size for body copy) prevents lines from colliding visually and helps the eye track back to the next line cleanly.",
+    "difficulty": "Easy",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is the difference between 'Kerning' and 'Tracking' (Letter-Spacing)?",
+    "options": [
+      "Tracking only applies to numbers; Kerning applies to headings",
+      "Kerning adjusts spacing between specific individual pairs of letters (like 'AV'); Tracking adjusts spacing uniformly across an entire block or line of text",
+      "Kerning adjusts vertical spacing; Tracking adjusts horizontal spacing",
+      "They are identical"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kerning fine-tunes awkward character pairs (such as 'To' or 'WA'), whereas tracking (CSS letter-spacing) opens or tightens spacing across whole strings (often slightly positive for uppercase labels).",
+    "difficulty": "Easy",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "In HSL color representation, what do the letters H, S, and L stand for?",
+    "options": [
+      "Hue, Saturation, Lightness",
+      "Highlight, Shadow, Luminance",
+      "Hex, Scale, Layer",
+      "Harmony, Shade, Level"
+    ],
+    "correctIndex": 0,
+    "explanation": "HSL defines colors intuitively by Hue (angle 0–360° on the color wheel), Saturation (intensity 0–100%), and Lightness (black-to-white 0–100%).",
+    "difficulty": "Easy",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is the recommended ideal line length ('Measure') for comfortable reading of long-form body text on desktop?",
+    "options": [
+      "15–25 characters per line",
+      "120–160 characters per line",
+      "45–75 characters per line",
+      "Full 1920px viewport width"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lines around 45–75 characters (approx. 60–70ch) prevent eye fatigue from tracking across overly wide paragraphs or bouncing constantly on overly narrow columns.",
+    "difficulty": "Easy",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is a 'Monospaced' typeface most useful for in UI design?",
+    "options": [
+      "Marketing hero headlines",
+      "Code snippets, terminal output, and fixed-width tabular/numerical columns where characters must align vertically",
+      "Long romantic novels",
+      "Decorative wedding invitations"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because every character in a monospace font occupies identical horizontal width, code blocks and aligned IDs line up cleanly.",
+    "difficulty": "Easy",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is a 'Complementary' color scheme on the color wheel?",
+    "options": [
+      "Three colors sitting adjacent to each other",
+      "Shades and tints of a single hue",
+      "Only black, white, and gray",
+      "Two colors positioned directly opposite each other on the color wheel (e.g., blue and orange)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Complementary hues sit 180° apart on the color wheel, delivering maximum contrast—best balanced with neutrals so they don't vibrate visually.",
+    "difficulty": "Easy",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "Why is setting ALL CAPS across long multi-sentence paragraphs discouraged?",
+    "options": [
+      "Uppercase letters require larger font files",
+      "Screen readers cannot read uppercase letters",
+      "Browsers convert uppercase back to lowercase",
+      "Uniform rectangular word shapes reduce word-shape recognition and slow reading speed compared to mixed-case text"
+    ],
+    "correctIndex": 3,
+    "explanation": "All-caps works well for brief 1–3 word labels or badges (with slight positive tracking), but hurts readability and feels like shouting in full sentences.",
+    "difficulty": "Easy",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is a 'Modular Type Scale' (such as Major Third 1.250 or Perfect Fourth 1.333)?",
+    "options": [
+      "Using random font sizes on every page",
+      "Multiplying a base body size (e.g., 16px) by a consistent ratio to derive harmonious heading and caption sizes",
+      "Scaling font size only on mobile",
+      "Limiting a website to 1 font weight"
+    ],
+    "correctIndex": 1,
+    "explanation": "A modular scale applies a mathematical ratio (e.g., 16, 20, 25, 31.25, 39px) so typographic steps feel visually cohesive rather than arbitrary.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "Why are 'Tabular Lining Numerals' (font-variant-numeric: tabular-nums) essential in financial tables, timers, and dashboards?",
+    "options": [
+      "They make digits cursive",
+      "They double the contrast ratio",
+      "Every digit (0–9) gets equal width so columns of prices align vertically and live countdown timers don't jitter horizontally",
+      "They automatically format currency symbols"
+    ],
+    "correctIndex": 2,
+    "explanation": "Proportional numbers make '1' narrower than '8', misaligning decimal columns and causing ticking timers to wobble; tabular numerals keep every digit fixed-width.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "When designing a Dark Mode color palette, why is pure #000000 black background paired with pure #FFFFFF white text often avoided?",
+    "options": [
+      "Extreme 21:1 contrast can cause visual halation (glowing blur) for people with astigmatism, and pure black leaves no room for darker shadows/elevation tiers",
+      "Pure #000000 causes OLED screens to overheat",
+      "CSS does not support #000000 in dark mode",
+      "Pure white text fails WCAG AAA"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dark charcoal surfaces (e.g., #121212) with off-white text (e.g., #EAEAEA) reduce halation glare and allow lighter surface shades to express elevation clearly.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is the 'x-height' of a typeface, and why does a larger x-height improve UI legibility at small sizes?",
+    "options": [
+      "The width of the capital X; wider X means tighter paragraphs",
+      "The height of lowercase letters like 'x' relative to cap height; a taller x-height makes small 12–14px UI labels look clearer and more open",
+      "The total height including ascenders and descenders",
+      "The file size of the font"
+    ],
+    "correctIndex": 1,
+    "explanation": "Typefaces with generous x-heights (like Inter or Roboto) keep lowercase counters open and crisp in compact buttons, tables, and mobile interfaces.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is the difference between a 'Tint', a 'Shade', and a 'Tone' in color theory?",
+    "options": [
+      "Tint adds black, Shade adds white, and Tone changes saturation only",
+      "All three mean adjusting opacity",
+      "Tone applies only to RGB monitors",
+      "Tint adds white, Shade adds black, and Tone adds gray to a pure hue"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adding white lightens a hue into a tint, adding black darkens it into a shade, and adding gray mutes its saturation into a tone.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "Why does placing saturated pure red text directly on a saturated pure blue background fail both aesthetically and ergonomically?",
+    "options": [
+      "Chromostereopsis causes the eye to focus red and blue at slightly different depths, making the edges appear to vibrate or shimmer painfully",
+      "Red and blue cannot exist in RGB",
+      "The colors automatically turn brown on Safari",
+      "It exceeds 100% file compression"
+    ],
+    "correctIndex": 0,
+    "explanation": "High-saturation opposing colors with similar luminance create optical vibration (chromostereopsis) and miserable contrast legibility.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "In UI design, what are 'Semantic Colors' (Feedback Colors) vs. 'Brand Colors'?",
+    "options": [
+      "Semantic colors are only used in marketing illustrations",
+      "Brand colors can never be used on buttons",
+      "Semantic colors convey system states like Success (green), Warning (amber), Error (red), and Info (blue) consistently regardless of brand palette",
+      "Semantic colors always use pastel gradients"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reserving semantic colors for status feedback prevents confusion—for example, avoiding bright red brand buttons if red also signals destructive or error states.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is a 'Variable Font' and what practical advantage does it offer digital products?",
+    "options": [
+      "A font that randomly changes style per page load",
+      "A font usable only inside Figma",
+      "A single font file containing continuous axes (weight, width, slant, optical size), reducing HTTP requests while enabling smooth typographic tuning",
+      "A bitmap pixel font"
+    ],
+    "correctIndex": 2,
+    "explanation": "One variable font file replaces 6–12 static weight files, cutting network overhead and allowing fine-tuned weights (like 450) or optical-size adaptation.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "Why is 'Justified' text (text-align: justify) generally avoided in responsive web UI?",
+    "options": [
+      "Stretching spaces between words to force flush left and right edges creates uneven 'rivers of whitespace', especially on narrow mobile columns",
+      "Browsers do not support it",
+      "It breaks screen readers",
+      "It forces bold weights"
+    ],
+    "correctIndex": 0,
+    "explanation": "Left-aligned (ragged right) text maintains uniform word spacing and predictable eye tracking on variable-width digital screens.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "Why do designers often shift shadows and dark grays slightly cool (toward blue/slate) or warm rather than using dead-flat neutral gray (#808080)?",
+    "options": [
+      "Neutral grays cannot pass WCAG",
+      "Neutral grays double CSS bundle size",
+      "Monitors cannot display true gray",
+      "Subtly tinted neutrals harmonize with the brand's primary hue and mimic natural ambient light, making surfaces feel richer and more cohesive"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adding a 2–8% tint of brand hue to neutral grays removes sterile flatness and ties surfaces and typography together effortlessly.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "How should line-height adjust as font size increases from body copy (16px) to a large display headline (56px)?",
+    "options": [
+      "Line-height ratio should stay locked at 1.6x or increase to 2.0x",
+      "Line-height ratio should tighten (e.g., from ~1.5 on 16px body text down to ~1.1–1.2 on 56px headings) so multi-line headlines feel unified",
+      "Headings must never wrap onto two lines",
+      "Line-height should equal letter-spacing"
+    ],
+    "correctIndex": 1,
+    "explanation": "At large display sizes, 1.5 line-height creates huge awkward gaps between wrapped headline lines; tightening to 1.05–1.2 keeps headings cohesive.",
+    "difficulty": "Hard",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "Why is the OKLCH (or LCH) color space increasingly preferred over HSL when generating programmatic UI color ramps?",
+    "options": [
+      "HSL's 'Lightness' is not perceptually uniform (yellow at 50% L looks far brighter than blue at 50% L), whereas OKLCH keeps perceived lightness consistent across hues",
+      "OKLCH uses fewer hex characters",
+      "OKLCH only works in Safari",
+      "HSL cannot represent green"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because human vision perceives yellow/green as much brighter than blue/violet at identical HSL Lightness, perceptually uniform OKLCH produces predictable contrast across color scales.",
+    "difficulty": "Hard",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What happens when a designer applies negative letter-spacing (e.g., -0.02em) to large headings vs. small body captions?",
+    "options": [
+      "Small text always needs negative tracking",
+      "Negative tracking increases word wrap width",
+      "Large display headings look tighter and more cohesive with slight negative tracking, whereas small 12px body/caption text becomes cramped and unreadable",
+      "It converts serif fonts to sans-serif"
+    ],
+    "correctIndex": 2,
+    "explanation": "Optical tracking narrows slightly on huge display sizes for cohesion, while small UI sizes need neutral or slightly open tracking to keep letters distinct.",
+    "difficulty": "Hard",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is a 'System Font Stack' in web UI, and when is it chosen over custom web fonts?",
+    "options": [
+      "Loading 10 Google Fonts sequentially",
+      "Using the user's native OS UI font (SF Pro on macOS/iOS, Segoe UI on Windows, Roboto on Android) for zero font download latency and native OS familiarity",
+      "Falling back to Comic Sans",
+      "Converting all text to SVG paths"
+    ],
+    "correctIndex": 1,
+    "explanation": "System font stacks eliminate FOIT/FOUT flash, reduce page weight, and feel native in productivity tools and dashboards.",
+    "difficulty": "Hard",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What is 'Optical Size' (opsz) in typography?",
+    "options": [
+      "Zooming the browser to 125%",
+      "The physical width of a monitor in inches",
+      "Measuring line length in em units",
+      "Subtle stroke-contrast and spacing adjustments built into a typeface specifically for caption/body vs. poster/display sizes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fonts with optical sizing adapt stroke thickness, aperture openness, and tracking automatically between tiny footnotes (wider, sturdier) and huge headlines (refined, tighter).",
+    "difficulty": "Hard",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "When pairing two different typefaces for headings and body text, what principle generally yields the strongest visual harmony?",
+    "options": [
+      "Pick two nearly identical sans-serifs so they almost look the same",
+      "Use four or five decorative display fonts on the same page",
+      "Always pair Comic Sans with Times New Roman",
+      "Pair two typefaces with clear contrast in classification or mood (e.g., an expressive serif display with a clean neutral sans-serif) while sharing compatible x-heights or proportions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Typefaces that are too similar create awkward 'uncanny valley' tension; deliberate contrast paired with shared underlying proportions creates clear hierarchy.",
+    "difficulty": "Medium",
+    "topic": "Color & Typography"
+  },
+  {
+    "questionText": "What does the WCAG 2.1 acronym POUR stand for—the four foundational principles of digital accessibility?",
+    "options": [
+      "Pretty, Organized, Usable, Responsive",
+      "Perceivable, Operable, Understandable, Robust",
+      "Public, Open, Universal, Reliable",
+      "Plan, Observe, Understand, Refine"
+    ],
+    "correctIndex": 1,
+    "explanation": "WCAG structures all guidelines under POUR: users must be able to Perceive content, Operate controls, Understand information/UI, and rely on Robust compatibility with assistive tech.",
+    "difficulty": "Easy",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Under WCAG 2.1 Level AA, what is the minimum contrast ratio required for normal-sized body text against its background?",
+    "options": [
+      "2.5:1",
+      "3:1",
+      "4.5:1",
+      "7:1"
+    ],
+    "correctIndex": 2,
+    "explanation": "WCAG AA requires at least 4.5:1 contrast for normal text (and 3:1 for large text); Level AAA raises normal text to 7:1.",
+    "difficulty": "Easy",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Under WCAG 2.1 Level AA, what constitutes 'Large Text' that qualifies for the relaxed 3:1 contrast minimum?",
+    "options": [
+      "At least 18pt (24px) regular, or 14pt (~18.67px) bold",
+      "At least 12px regular",
+      "Any heading tag regardless of pixel size",
+      "Only text over 48px"
+    ],
+    "correctIndex": 0,
+    "explanation": "WCAG defines large text as 18pt (24px) or larger, or bold text at 14pt (~18.67px) or larger, allowing a 3:1 contrast threshold at Level AA.",
+    "difficulty": "Easy",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Why should color NEVER be used as the sole visual means of conveying information (e.g., marking required fields or chart series only in red vs. green)?",
+    "options": [
+      "Red ink costs more to print",
+      "Users with color vision deficiency (color blindness) or monochrome displays cannot distinguish color-only cues without pairing text, icons, or patterns",
+      "Browsers render red and green identically in dark mode",
+      "It slows CSS rendering"
+    ],
+    "correctIndex": 1,
+    "explanation": "WCAG 1.4.1 (Use of Color) requires pairing color with another indicator—like an error icon, text message, asterisk, or pattern fill.",
+    "difficulty": "Easy",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "What is the purpose of 'Alt Text' (alternative text) on informative images?",
+    "options": [
+      "To boost image download speed",
+      "To add decorative tooltips for mouse users",
+      "To compress JPEG files",
+      "To describe the image's meaning and content for blind/low-vision screen reader users and when images fail to load"
+    ],
+    "correctIndex": 3,
+    "explanation": "Concise, meaningful alt text conveys the same information an image provides visually; purely decorative images should receive empty alt=\"\" so screen readers skip them.",
+    "difficulty": "Easy",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "What should a designer never remove with CSS (`outline: none`) without providing a clear replacement?",
+    "options": [
+      "Keyboard focus indicators (:focus-visible outlines) on interactive elements",
+      "Drop shadows on cards",
+      "Background gradients",
+      "Scrollbar arrows"
+    ],
+    "correctIndex": 0,
+    "explanation": "Removing focus rings leaves keyboard-only and switch-device users completely blind to which button or link is currently selected.",
+    "difficulty": "Easy",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Why is using placeholder text inside an input box *instead* of a persistent `<label>` an accessibility and usability failure?",
+    "options": [
+      "Placeholders cannot be styled in CSS",
+      "Placeholders block form submission",
+      "Placeholders vanish as soon as typing begins (straining short-term memory), often have low gray contrast, and aren't consistently announced like proper `<label>` elements",
+      "Screen readers read placeholders twice"
+    ],
+    "correctIndex": 2,
+    "explanation": "Visible, persistent labels stay readable before, during, and after typing and provide larger click targets via programmatic `<label for=...>` association.",
+    "difficulty": "Easy",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "What is a 'Skip to Main Content' link?",
+    "options": [
+      "A button that deletes the navigation bar",
+      "A link to jump to the footer",
+      "A keyboard-focusable link at the top of a page allowing keyboard and screen reader users to bypass repetitive header navigation",
+      "An ad-blocker script"
+    ],
+    "correctIndex": 2,
+    "explanation": "Skip links (WCAG 2.4.1 Bypass Blocks) save keyboard users from tabbing through dozens of header links on every page load.",
+    "difficulty": "Easy",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Why must videos containing spoken narration include synchronized closed captions?",
+    "options": [
+      "To make audio content accessible to Deaf and hard-of-hearing users (as well as users in noisy or muted environments)",
+      "Only for SEO rankings",
+      "Because browsers mute all videos permanently",
+      "Captions replace video thumbnails"
+    ],
+    "correctIndex": 0,
+    "explanation": "WCAG 1.2.2 (Captions - Prerecorded) ensures auditory speech and key sound effects are perceivable visually, benefiting both accessibility and situational contexts.",
+    "difficulty": "Easy",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Under WCAG 2.1 Level AA (1.4.11 Non-text Contrast), what minimum contrast ratio applies to UI component boundaries (like input borders, focus rings, toggle states) and meaningful chart graphics?",
+    "options": [
+      "1.5:1",
+      "4.5:1",
+      "7:1",
+      "3:1"
+    ],
+    "correctIndex": 3,
+    "explanation": "WCAG 1.4.11 requires at least 3:1 contrast against adjacent colors for active UI component indicators, states, and essential graphical objects.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "What is the minimum touch/pointer target size introduced in WCAG 2.2 Level AA (2.5.8 Target Size Minimum) vs. Level AAA?",
+    "options": [
+      "12x12 CSS pixels for AA; 24x24 for AAA",
+      "24x24 CSS pixels (with spacing exceptions) for AA; 44x44 CSS pixels for AAA",
+      "48x48 CSS pixels for AA; 64x64 for AAA",
+      "WCAG has no target size criteria"
+    ],
+    "correctIndex": 1,
+    "explanation": "WCAG 2.2 AA sets a 24x24px minimum target size (or sufficient spacing), while AAA (and mobile platform guidelines like 44pt/48dp) targets 44x44px+.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Why is proper semantic heading hierarchy (`<h1>`, `<h2>`, `<h3>`) critical for screen reader navigation?",
+    "options": [
+      "Screen reader users frequently navigate pages by jumping directly between headings; skipping levels or styling `<p>` tags to look bold breaks that outline",
+      "It automatically increases font weight",
+      "Google ignores CSS styles without `<h3>`",
+      "Browsers refuse to render two `<h2>` tags"
+    ],
+    "correctIndex": 0,
+    "explanation": "Screen readers expose a heading outline tree; logical sequential heading tags let non-visual users scan and jump to sections just like sighted users scan visually.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "What does the CSS media query `@media (prefers-reduced-motion: reduce)` enable designers to respect?",
+    "options": [
+      "Low battery power mode only",
+      "Slow internet connections",
+      "Users who experience vestibular motion sickness or distraction from parallax, zooming, and rapid UI animations",
+      "Dark mode preference"
+    ],
+    "correctIndex": 2,
+    "explanation": "Respecting `prefers-reduced-motion` replaces sweeping animations and parallax with gentle opacity fades or instant transitions for motion-sensitive users.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "What is the 'First Rule of ARIA' in accessible front-end and design specification?",
+    "options": [
+      "Add `role=` attributes to every `<div>`",
+      "Use native semantic HTML elements (like `<button>`, `<a href>`, `<select>`) whenever available instead of recreating them with ARIA on generic divs",
+      "Always override native button behaviors with JavaScript",
+      "Avoid ARIA completely on custom widgets"
+    ],
+    "correctIndex": 1,
+    "explanation": "Native HTML elements provide built-in keyboard focus, activation, and screen reader semantics automatically, whereas `div` + ARIA requires manually re-implementing every behavior.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Which keyboard behaviors must a properly accessible Modal Dialog implement?",
+    "options": [
+      "Allow Tab to escape into the dimmed background page",
+      "Require mouse click on the 'X' icon only",
+      "Auto-close after 3 seconds",
+      "Move focus inside the modal on open, trap Tab cycling inside the modal while open, close on Escape, and return focus to the trigger button on close"
+    ],
+    "correctIndex": 3,
+    "explanation": "Focus management and trapping prevent keyboard users from getting lost behind a dimmed backdrop and ensure seamless recovery when the modal closes.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Under WCAG 1.4.4 (Resize Text) and 1.4.10 (Reflow), what must happen when a user zooms their browser to 200% or views at 320 CSS pixels wide?",
+    "options": [
+      "Horizontal scrolling across lines of text is acceptable",
+      "Zooming must be disabled via meta viewport tags",
+      "Images must be hidden",
+      "Content must reflow cleanly without loss of information/functionality and without requiring two-dimensional (horizontal) scrolling for text"
+    ],
+    "correctIndex": 3,
+    "explanation": "Users with low vision rely on 200–400% zoom; responsive reflow keeps text readable in a single scroll axis without clipped buttons or overlapping labels.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "What does an `aria-live=\"polite\"` region accomplish in dynamic web applications (such as toast notifications or search result counts)?",
+    "options": [
+      "It translates text politely",
+      "It prompts screen readers to announce dynamic content updates at the next natural pause without interrupting what the user is currently hearing",
+      "It turns off all alerts",
+      "It forces immediate focus hijacking"
+    ],
+    "correctIndex": 1,
+    "explanation": "ARIA live regions alert screen reader users to asynchronous status updates (like 'Item added to cart') without stealing keyboard focus.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Why is disabling pinch-to-zoom (`user-scalable=no`) in a mobile web `<meta name=\"viewport\">` tag a WCAG violation?",
+    "options": [
+      "It breaks iOS Safari CSS grid",
+      "It disables dark mode",
+      "It prevents people with low vision from magnifying small text or interface details on mobile screens",
+      "It slows down scrolling"
+    ],
+    "correctIndex": 2,
+    "explanation": "Blocking browser zoom violates WCAG 1.4.4 by stripping away a vital assistive capability on mobile devices.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Why is generic link text like 'Click Here' or 'Read More' repeated across a page problematic for screen reader users?",
+    "options": [
+      "Users navigating via a pulled list of all page links hear 'Read More, Read More, Read More' stripped of surrounding card context",
+      "Screen readers cannot click links",
+      "Generic links fail contrast checks",
+      "It increases HTML size"
+    ],
+    "correctIndex": 0,
+    "explanation": "Descriptive link text (e.g., 'Read 2025 Accessibility Report' or `aria-label` supplementation) ensures links make sense out of context.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "What does WCAG 2.2's 'Accessible Authentication' criterion (3.3.8) aim to prevent during login?",
+    "options": [
+      "Requiring passwords longer than 8 characters",
+      "Cognitive function tests (like memorizing complex passwords without allowing paste/password managers, or solving visual puzzles) unless an accessible alternative is provided",
+      "Two-factor authentication via authenticator apps",
+      "Email verification links"
+    ],
+    "correctIndex": 1,
+    "explanation": "Blocking password paste or forcing puzzle CAPTCHAs locks out users with cognitive disabilities; supporting password managers, passkeys, or email links passes 3.3.8.",
+    "difficulty": "Medium",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Why do disabled buttons (`disabled` attribute) often create unexpected accessibility issues, and what is a common inclusive alternative?",
+    "options": [
+      "Disabled buttons crash screen readers",
+      "Disabled buttons cannot have text",
+      "Browsers automatically hide disabled buttons",
+      "Disabled buttons are skipped in the keyboard Tab order and often have unreadable low contrast; keeping the button focusable (`aria-disabled=\"true\"`) with helpful feedback on click/focus clarifies why it cannot proceed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Native `disabled` removes elements from Tab navigation and often triggers confusion ('Why isn't Submit working?'); allowing validation feedback or `aria-disabled` preserves discoverability.",
+    "difficulty": "Hard",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "What is the key difference between `aria-label` and `aria-labelledby`?",
+    "options": [
+      "`aria-label` supplies an invisible string directly on the element; `aria-labelledby` references the `id` of another visible element in the DOM to serve as its accessible name",
+      "`aria-labelledby` only works on images",
+      "`aria-label` displays a visible tooltip on hover",
+      "They cannot be used on `<button>` tags"
+    ],
+    "correctIndex": 0,
+    "explanation": "`aria-labelledby` is preferred whenever a visible heading or label already exists on screen (such as a modal title), keeping visual and accessible names synchronized.",
+    "difficulty": "Hard",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Under WCAG 2.4.11 (Focus Not Obscured - Minimum, AA in WCAG 2.2), what common modern layout bug violates this criterion?",
+    "options": [
+      "Using a 12-column grid",
+      "Using custom web fonts",
+      "Sticky headers, floating cookie banners, or chat widgets completely covering a focused button or link as a keyboard user Tabs down the page",
+      "Centering modal dialogs"
+    ],
+    "correctIndex": 2,
+    "explanation": "If sticky toolbars or floating banners completely hide the currently focused element, keyboard users lose track of where they are; CSS `scroll-padding-top` helps prevent this.",
+    "difficulty": "Hard",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "How does WCAG 2.1 Criterion 1.4.12 (Text Spacing) test layout resilience?",
+    "options": [
+      "By requiring 16px body text on every site",
+      "By banning serif fonts",
+      "By checking if layouts break or clip text when users override line-height to 1.5x, paragraph spacing to 2x, letter spacing to 0.12x, and word spacing to 0.16x",
+      "By enforcing uppercase navigation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fixed-height buttons or rigid containers clip expanded text when dyslexic or low-vision users apply custom reading stylesheets; flexible padding prevents text cutoff.",
+    "difficulty": "Hard",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "When designing a custom interactive Tablist (`role=\"tablist\"`), what keyboard interaction pattern does the WAI-ARIA Authoring Practices Guide expect?",
+    "options": [
+      "Tab enters the active tab, Arrow Left/Right moves between tabs, and Tab again moves straight into the active tabpanel content",
+      "Tab key steps through every single tab button one by one",
+      "Only mouse clicks should switch tabs",
+      "Escape key deletes the tab"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using roving tabindex with Arrow keys for tab switching prevents keyboard users from having to Tab past dozens of inactive tab buttons to reach panel content.",
+    "difficulty": "Hard",
+    "topic": "Accessibility (WCAG)"
+  },
+  {
+    "questionText": "Which Jakob Nielsen heuristic states that 'The design should always keep users informed about what is going on, through appropriate feedback within a reasonable amount of time'?",
+    "options": [
+      "Aesthetic and Minimalist Design",
+      "Flexibility and Efficiency of Use",
+      "Consistency and Standards",
+      "Visibility of System Status"
+    ],
+    "correctIndex": 3,
+    "explanation": "Visibility of System Status builds trust through timely feedback—such as upload progress bars, active navigation indicators, and 'Saved' confirmations.",
+    "difficulty": "Easy",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What does Nielsen's heuristic 'Match Between System and the Real World' encourage?",
+    "options": [
+      "Using database column names like `usr_acct_flg` in UI labels",
+      "Speaking the user's familiar language, concepts, and real-world conventions rather than internal engineering jargon",
+      "Making every button look 3D and metallic",
+      "Requiring users to read a manual first"
+    ],
+    "correctIndex": 1,
+    "explanation": "Interfaces feel natural when terminology, icons, and workflows mirror the user's domain vocabulary and logical expectations.",
+    "difficulty": "Easy",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "Providing an 'Undo' toast after archiving an email is a classic example of which usability heuristic?",
+    "options": [
+      "User Control and Freedom",
+      "Help and Documentation",
+      "Match Between System and Real World",
+      "Aesthetic Design"
+    ],
+    "correctIndex": 0,
+    "explanation": "User Control and Freedom gives users clear 'emergency exits' (Undo, Redo, Cancel, Back) so accidental clicks don't trap them or cause anxiety.",
+    "difficulty": "Easy",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What does 'Recognition Rather Than Recall' advise designers to do?",
+    "options": [
+      "Force users to memorize syntax commands across screens",
+      "Hide menu labels behind tooltips",
+      "Make objects, actions, recent items, and options visible or easily retrievable so users don't have to rely on memory from previous screens",
+      "Remove search history"
+    ],
+    "correctIndex": 2,
+    "explanation": "Autocomplete suggestions, visible formatting toolbars, and keeping cart summaries visible during checkout reduce cognitive memory load.",
+    "difficulty": "Easy",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "Disabling the 'Submit' button until valid dates are selected—or showing a calendar picker instead of a blank text box for dates—illustrates which heuristic?",
+    "options": [
+      "Aesthetic and Minimalist Design",
+      "Error Prevention",
+      "Help Users Recognize Errors",
+      "Consistency and Standards"
+    ],
+    "correctIndex": 1,
+    "explanation": "Error Prevention designs constraints and smart defaults so common slips (like invalid date formats or impossible return dates before departure) cannot happen in the first place.",
+    "difficulty": "Easy",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "Why does 'Jakob's Law' state that users spend most of their time on *other* sites?",
+    "options": [
+      "Because your site is too slow",
+      "Designers should copy competitors' brand colors",
+      "Users hate all visual innovation",
+      "Users prefer your site to work similarly to the familiar patterns they already know (like shopping carts in the top-right or standard form conventions)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Following established conventions (Consistency and Standards) lets users transfer existing mental models effortlessly instead of relearning basic mechanics.",
+    "difficulty": "Easy",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What does 'Flexibility and Efficiency of Use' mean in practice?",
+    "options": [
+      "Making interfaces usable only by programmers",
+      "Putting every setting on the home screen",
+      "Removing all animations",
+      "Providing accelerators (like keyboard shortcuts, bulk actions, or saved templates) that speed up expert users without cluttering the interface for beginners"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shortcuts like Cmd+K command palettes, multi-select checkboxes, and customizable defaults empower power users while keeping core workflows simple for novices.",
+    "difficulty": "Easy",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What makes a good error message under Nielsen's 'Help Users Recognize, Diagnose, and Recover from Errors' heuristic?",
+    "options": [
+      "A red popup saying 'Error 500: NullPointerException'",
+      "Plain-language explanation of what went wrong, clear visual highlighting of the affected field, and a constructive suggestion on how to fix it",
+      "Wiping all form fields clean and asking the user to start over",
+      "Hiding the error in the browser console"
+    ],
+    "correctIndex": 1,
+    "explanation": "Helpful error messages avoid cryptic codes, preserve user input, pinpoint the problem, and offer an actionable recovery path.",
+    "difficulty": "Easy",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "In Fitts's Law, what makes a target faster and easier to click or tap?",
+    "options": [
+      "Making the target smaller and farther from the cursor",
+      "Using bright yellow backgrounds",
+      "Making the target larger and placing it closer to the user's current pointer/thumb position",
+      "Animating the target across the screen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fitts's Law models movement time as a function of distance and target width: larger, closer targets (and infinitely tall screen corners/edges) are quickest to acquire.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What does 'Hick's Law' (Hick-Hyman Law) predict about user decision-making?",
+    "options": [
+      "The time it takes a person to make a decision increases logarithmically with the number and complexity of choices available",
+      "Users always pick the topmost option",
+      "Adding more menu items speeds up navigation",
+      "Decision time depends only on font size"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hick's Law guides designers to simplify choices, group related options, and highlight recommended defaults rather than confronting users with 30 undifferentiated buttons.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What does 'Miller's Law' (the magical number 7 ± 2) highlight for UX designers?",
+    "options": [
+      "Menus must never contain more than 7 links anywhere",
+      "Human working memory holds roughly 5–9 chunks at a time, so grouping/chunking information (like formatting phone numbers 555-019-2834) aids processing",
+      "Every page needs 7 sections",
+      "Users abandon sites after 7 seconds"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rather than a rigid menu cap, Miller's Law demonstrates the power of 'chunking' long strings or lists into digestible, scannable groups.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What is 'Aesthetic-Usability Effect'?",
+    "options": [
+      "Ugly interfaces always perform better",
+      "Adding decorative gradients fixes broken flows",
+      "Users ignore aesthetics completely in enterprise software",
+      "Users perceive visually attractive designs as easier to use and are initially more forgiving of minor usability hiccups—though severe bugs still break trust"
+    ],
+    "correctIndex": 3,
+    "explanation": "Positive aesthetic impressions create goodwill and patience, making polish valuable—yet designers must ensure beauty never masks real usability flaws during testing.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "In Don Norman's framework, what is the difference between a 'Slip' and a 'Mistake'?",
+    "options": [
+      "A Slip happens when the user's intention is right but execution goes awry (e.g., hitting Send before attaching a file); a Mistake happens when the user forms the wrong goal/mental model entirely",
+      "A Mistake is always a software crash",
+      "Slips only occur on touchscreens",
+      "There is no distinction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Slips are prevented with Undo, confirmation friction, and spacious targets; Mistakes require clearer conceptual models, explanations, and helpful onboarding.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "According to the 'Doherty Threshold', within roughly what response time does a computer feel instantaneous and keep users deeply engaged in flow?",
+    "options": [
+      "Under 5 seconds",
+      "Exactly 10 seconds",
+      "Under 400 milliseconds (0.4s)",
+      "Under 1 microsecond"
+    ],
+    "correctIndex": 2,
+    "explanation": "When system feedback arrives within ~400ms (or uses optimistic UI/skeletons to bridge brief waits), productivity and user satisfaction soar.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "Why is 'Optimistic UI' (immediately showing a liked heart or sent comment while syncing in the background) effective?",
+    "options": [
+      "It skips server validation forever",
+      "It removes the need for databases",
+      "It provides immediate perceived responsiveness under the Doherty Threshold, falling back gracefully with an error retry only if the network fails",
+      "It hides error messages permanently"
+    ],
+    "correctIndex": 2,
+    "explanation": "Optimistic updates eliminate sluggish spinner delays on high-probability actions while safely rolling back if an error actually occurs.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What is 'Postel's Law' (Robustness Principle) when applied to UX form inputs?",
+    "options": [
+      "Be liberal in what input formats you accept from users (e.g., phone numbers with spaces, dashes, or parentheses) and clean/standardize it consistently behind the scenes",
+      "Reject any input that isn't strictly formatted",
+      "Make all fields optional",
+      "Show errors on every keystroke immediately"
+    ],
+    "correctIndex": 0,
+    "explanation": "Accepting natural variations in spaces, hyphens, or casing in phone numbers, credit cards, and postal codes removes needless user frustration.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "When is 'Inline Validation' on a form field helpful vs. annoying ('premature validation')?",
+    "options": [
+      "Validating only after pressing Submit is always best",
+      "Flashing red on every keystroke is best",
+      "Never show green checkmarks",
+      "Validating 'on blur' (after the user finishes leaving the field) is helpful; flashing red errors on the very first keystroke while the user is still typing their email is annoying"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reward early (show valid state once met) and punish late (wait until blur before flagging incomplete input) to respect user flow.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What does 'Aesthetic and Minimalist Design' (Heuristic #8) actually mean?",
+    "options": [
+      "Every app must use a monochrome white background",
+      "Interfaces should not contain irrelevant or rarely needed information that competes with and diminishes the visibility of essential units",
+      "Remove all icons and photos",
+      "Limit pages to 3 words"
+    ],
+    "correctIndex": 1,
+    "explanation": "Minimalism in heuristics means high signal-to-noise ratio—removing clutter so primary content and actions shine.",
+    "difficulty": "Medium",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "In a 'Heuristic Evaluation' conducted by UX specialists, why is it recommended to have 3 to 5 independent evaluators inspect the UI separately before comparing notes?",
+    "options": [
+      "A single evaluator typically catches only ~35% of usability issues; multiple independent reviewers surface far broader problems without groupthink bias",
+      "To inflate consulting hours",
+      "Because heuristics require 5 people to vote",
+      "Evaluators aren't allowed to use prototypes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aggregating independent heuristic audits dramatically boosts issue coverage while preventing one loud reviewer from biasing the group.",
+    "difficulty": "Hard",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What is the 'Peak-End Rule' in UX memory and satisfaction?",
+    "options": [
+      "Users always quit at the end of a form",
+      "Peak traffic determines satisfaction",
+      "Users judge an entire experience largely by how they felt at its most intense emotional moment (peak) and at its final moment (end), rather than the average of every second",
+      "Onboarding screens matter more than checkout completion"
+    ],
+    "correctIndex": 2,
+    "explanation": "Polishing moments of high emotion (error recovery, complex steps) and the completion state (thoughtful confirmation/celebration) disproportionately shapes lasting product perception.",
+    "difficulty": "Hard",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What is 'Tesler's Law' (Law of Conservation of Complexity)?",
+    "options": [
+      "Every app can be simplified to one button",
+      "Every application has an inherent irreducible amount of complexity; if the system/designer doesn't absorb it through smart defaults and automation, the user is forced to bear it",
+      "Complex apps always win the market",
+      "Simplicity means removing features"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tesler's Law teaches that shifting complexity into smart engineering (auto-detecting timezones, pre-filling shipping from billing) spares users manual effort.",
+    "difficulty": "Hard",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "Why can 'Confirmshaming' (e.g., a popup dismiss link reading 'No thanks, I hate saving money') backfire even if short-term newsletter opt-ins rise?",
+    "options": [
+      "It slows down page rendering",
+      "It violates HTML5 syntax",
+      "It breaks browser cookies",
+      "As a manipulative dark pattern, it erodes brand trust, frustrates users, and increases unsubscribes and negative sentiment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deceptive or guilt-tripping UX patterns trade long-term customer goodwill and regulatory compliance for brittle short-term metrics.",
+    "difficulty": "Hard",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What is 'Zeigarnik Effect' and how is it ethically applied in onboarding checklists?",
+    "options": [
+      "Users forget tasks immediately after closing a tab",
+      "Infinite scroll increases reading speed",
+      "Users prefer blank empty states",
+      "People remember interrupted or incomplete tasks better than completed ones; showing '3 of 5 profile steps complete' motivates completion cleanly"
+    ],
+    "correctIndex": 3,
+    "explanation": "Progress trackers and partially completed checklists create gentle closure motivation—provided users can skip optional steps without coercion.",
+    "difficulty": "Hard",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What does 'Gulf of Execution' vs. 'Gulf of Evaluation' describe in Don Norman's action cycle?",
+    "options": [
+      "Both refer to server latency",
+      "Gulf of Execution is how hard it is for the user to figure out *how* to perform an intended action; Gulf of Evaluation is how hard it is to perceive *what happened* afterward",
+      "Gulf of Execution only applies to mobile apps",
+      "Gulf of Evaluation measures visual polish"
+    ],
+    "correctIndex": 1,
+    "explanation": "Clear signifiers bridge the Gulf of Execution (making actions obvious), while clear feedback bridges the Gulf of Evaluation (confirming the system's new state).",
+    "difficulty": "Hard",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What is 'Change Blindness' in UI design, and how does it affect banner notifications or subtle table updates?",
+    "options": [
+      "Color blindness caused by monitors",
+      "Forgetting a password after changing it",
+      "Users failing to notice a sudden visual update if it happens outside their focal gaze or during a page transition without motion/prominent proximity cues",
+      "A CSS animation bug"
+    ],
+    "correctIndex": 2,
+    "explanation": "Placing feedback far from where the user clicked (e.g., silently updating a tiny footer badge when clicking Save at the top) risks users missing the update completely.",
+    "difficulty": "Hard",
+    "topic": "Usability Heuristics"
+  },
+  {
+    "questionText": "What is a 'Design System' compared to a simple static UI Style Guide?",
+    "options": [
+      "A living ecosystem of reusable design tokens, UI components, code implementations, and usage guidelines shared by design and engineering",
+      "A PDF showing only a company's logo and colors",
+      "A single Figma wireframe page",
+      "A folder of stock icons"
+    ],
+    "correctIndex": 0,
+    "explanation": "While a style guide documents visual rules statically, a Design System pairs Figma libraries with production code, tokens, accessibility specs, and governance.",
+    "difficulty": "Easy",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What are the five hierarchical levels of Brad Frost's 'Atomic Design' methodology?",
+    "options": [
+      "Pixels, Vectors, Grids, Frames, Prototypes",
+      "Atoms, Molecules, Organisms, Templates, Pages",
+      "Tokens, Styles, Components, Layouts, Flows",
+      "Dots, Lines, Shapes, Cards, Screens"
+    ],
+    "correctIndex": 1,
+    "explanation": "Atomic Design builds interfaces bottom-up from basic elements (Atoms like labels/inputs) into Molecules (search bar), Organisms (header), Templates, and real-content Pages.",
+    "difficulty": "Easy",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "In Figma, what is the primary difference between a 'Main Component' (Master) and an 'Instance'?",
+    "options": [
+      "Instances cannot change text labels",
+      "Main Components cannot be placed inside Frames",
+      "Instances delete themselves when detached",
+      "Changes made to a Main Component automatically propagate to all connected Instances, whereas Instance overrides only affect that specific copy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Components create a single source of truth; editing the Main Component updates every Instance globally while preserving local text/visibility overrides.",
+    "difficulty": "Easy",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "In Figma, why should UI designers generally use 'Frames' instead of 'Groups' for screens, cards, and responsive containers?",
+    "options": [
+      "Frames support independent Constraints, Auto Layout, clipping, background fills, and layout grids, whereas Groups merely wrap bounding boxes around children",
+      "Groups cannot contain rectangles",
+      "Frames use less RAM",
+      "Groups cannot be exported as PNG"
+    ],
+    "correctIndex": 0,
+    "explanation": "Frames behave like HTML `<div>` containers with layout rules, padding, grids, and scroll behavior, making them essential for responsive UI construction.",
+    "difficulty": "Easy",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What does 'Auto Layout' (Shift + A) do in Figma?",
+    "options": [
+      "Automatically generates random color themes",
+      "Converts designs into WordPress themes",
+      "Creates dynamic containers whose dimensions, padding, gaps, and alignment adapt automatically as child text or elements resize or reorder",
+      "Locks layers so teammates cannot edit them"
+    ],
+    "correctIndex": 2,
+    "explanation": "Auto Layout mirrors CSS Flexbox behavior—letting buttons grow with longer labels and lists reflow seamlessly when items are added or hidden.",
+    "difficulty": "Easy",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What is a 'Design Token'?",
+    "options": [
+      "A Figma subscription license key",
+      "A cryptocurrency for designers",
+      "A platform-agnostic named variable storing visual values (e.g., `color.bg.primary` or `spacing.md`) used across Figma, Web CSS, iOS, and Android",
+      "A placeholder avatar icon"
+    ],
+    "correctIndex": 2,
+    "explanation": "Design tokens abstract raw values like `#2563EB` or `16px` into semantic names so updates propagate consistently across design tools and multi-platform codebases.",
+    "difficulty": "Easy",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "In Figma, what are 'Variants' inside a Component Set?",
+    "options": [
+      "Related variations of the same component (such as Button Type=Primary/Secondary, Size=Sm/Md/Lg, State=Default/Hover/Disabled) grouped into one switchable component",
+      "Deleted drafts in version history",
+      "External plugin icons",
+      "Different monitor resolutions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Component Sets and Variants organize related component permutations cleanly under structured property dropdowns and toggles in the right sidebar.",
+    "difficulty": "Easy",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "Which Figma keyboard shortcut creates a Component from the selected frame or layers?",
+    "options": [
+      "Ctrl/Cmd + G",
+      "Shift + A",
+      "Ctrl/Cmd + D",
+      "Ctrl/Cmd + Alt + K (Option+Cmd+K on Mac)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ctrl+Alt+K (Windows) or Option+Cmd+K (Mac) converts a selection into a reusable Main Component (Ctrl/Cmd+G groups layers, Shift+A adds Auto Layout).",
+    "difficulty": "Easy",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What is the purpose of 'Constraints' (Left, Right, Scale, Center, Left & Right) on a layer inside a standard Figma Frame?",
+    "options": [
+      "They prevent text editing",
+      "They define how a child layer repositions or stretches when its parent Frame is resized across screen widths",
+      "They lock color contrast",
+      "They restrict font weights"
+    ],
+    "correctIndex": 1,
+    "explanation": "Constraints make non-Auto-Layout frames responsive—for example, pinning a close icon to Top + Right while stretching a header divider Left & Right.",
+    "difficulty": "Medium",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "In Figma Auto Layout, what is the difference between 'Hug Contents', 'Fill Container', and 'Fixed' resizing?",
+    "options": [
+      "Hug shrinks/grows the frame tightly around its children; Fill stretches a child to occupy available space in its parent; Fixed locks an explicit pixel dimension",
+      "Fill wraps text onto new lines; Hug deletes padding",
+      "Fixed makes elements invisible on mobile",
+      "They all produce identical behavior"
+    ],
+    "correctIndex": 0,
+    "explanation": "Combining Hug (e.g., buttons fitting text), Fill (e.g., full-width inputs inside a card), and Fixed (e.g., a 40px avatar) builds truly responsive components.",
+    "difficulty": "Medium",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "How do Figma 'Variables' (introduced for Tokens & Modes) enhance theming compared to older Color Styles alone?",
+    "options": [
+      "Styles cannot store hex codes",
+      "Variables automatically write backend APIs",
+      "Variables allow storing multiple Modes (such as Light Mode vs. Dark Mode, or Compact vs. Cozy density) and switching an entire frame's theme in one click",
+      "Variables only work on strokes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Figma Variables support multi-mode collections (Light/Dark, Brand A/B, Mobile/Desktop spacing) plus prototyping logic, replacing duplicate dark-mode component sets.",
+    "difficulty": "Medium",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What is the difference between 'Primitive (Core) Tokens' and 'Semantic (Alias) Tokens' in a Design System?",
+    "options": [
+      "Semantic tokens only apply to typography",
+      "Primitive tokens name raw values (`blue-600: #2563EB`); Semantic tokens describe contextual intent (`color-action-primary: {blue-600}`)",
+      "Primitive tokens change automatically in Dark Mode; Semantic tokens stay fixed",
+      "They are two names for the same layer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Separating primitives from semantic aliases lets Dark Mode or rebrands remap `color-action-primary` or `surface-elevated` without changing component markup.",
+    "difficulty": "Medium",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "In Figma Component Properties, when should you use a 'Text Property' or 'Boolean Property' instead of creating extra Variants?",
+    "options": [
+      "Never; always create every permutation as a separate Variant",
+      "Only for color changes",
+      "Only when detaching instances",
+      "Use Boolean (e.g., `hasIcon`) and Text (`label`) properties to toggle elements or edit copy directly from the panel without multiplying variant combinations exponentially"
+    ],
+    "correctIndex": 3,
+    "explanation": "Component Properties (Boolean, Text, Instance Swap) drastically shrink component bloat by eliminating hundreds of near-identical variant cards.",
+    "difficulty": "Medium",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What is a 'Slot Component' pattern (using Instance Swap properties) in Figma design systems?",
+    "options": [
+      "A gambling game widget",
+      "An empty layer named DeleteMe",
+      "A fixed-size rectangle",
+      "Placing a generic replaceable placeholder sub-component inside a Modal, Card, or Table cell so teams can swap custom body content without detaching the parent instance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Slot patterns preserve component updates on outer chrome (modal headers, borders, footers) while letting designers inject bespoke interior content cleanly.",
+    "difficulty": "Medium",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "Why is 'Detaching an Instance' (Ctrl+Alt+B) generally discouraged for standard components in a product team?",
+    "options": [
+      "Detached frames cannot be exported to SVG",
+      "Detaching severs the link to the Design System library, preventing future accessibility, token, or visual updates from propagating to that screen",
+      "Detaching deletes all child text",
+      "Figma limits detached frames to 10 per file"
+    ],
+    "correctIndex": 1,
+    "explanation": "Detached components create design debt and drift; instead, teams should use overrides, slots, or propose valid enhancements back to the system.",
+    "difficulty": "Medium",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "In Figma, what does 'Absolute Position' inside an Auto Layout frame let you do?",
+    "options": [
+      "Lock the entire frame to (0,0) on the canvas",
+      "Convert Auto Layout back into a Group",
+      "Pin a specific child (such as a notification badge or close 'X' icon) freely at a corner using Constraints without disrupting the Auto Layout flow of sibling items",
+      "Center all text vertically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Absolute positioning removes one child from the stack flow (like CSS `position: absolute`) so overlays or badges sit cleanly over an Auto Layout card.",
+    "difficulty": "Medium",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What is the purpose of 'Interactive Components' in Figma prototyping?",
+    "options": [
+      "To define state transitions (such as hover, pressed, or checkbox toggle) once inside the Component Set so every instance behaves interactively across all prototypes automatically",
+      "To export live React hooks",
+      "To sync data from Google Sheets",
+      "To validate contrast ratios"
+    ],
+    "correctIndex": 0,
+    "explanation": "Interactive Components eliminate spaghetti prototype wiring by embedding reusable micro-interactions (hover, focus, toggle) directly inside the component.",
+    "difficulty": "Medium",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What does 'Smart Animate' do between two Figma prototype frames?",
+    "options": [
+      "Generates AI illustrations",
+      "Automatically interpolates matching layer names' position, size, opacity, rotation, and fill smoothly between start and end frames",
+      "Compresses prototype URLs",
+      "Checks spelling in real time"
+    ],
+    "correctIndex": 1,
+    "explanation": "By matching layer names and hierarchy across frames, Smart Animate creates fluid micro-animations (like expanding cards or sliding tabs) automatically.",
+    "difficulty": "Hard",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "Why is 'Strict Governance + Contribution Model' vital for a mature enterprise Design System?",
+    "options": [
+      "To ban product designers from proposing any new components",
+      "To force everyone to use the exact same prototype tool forever",
+      "To keep documentation secret from engineers",
+      "To balance consistency (preventing duplicate 'Snowflake' components) with evolution through clear RFC/contribution workflows, deprecation notices, and versioning"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without governance, systems either ossify and get bypassed or fragment into inconsistent duplicates; a clear contribution model keeps the library trusted and alive.",
+    "difficulty": "Hard",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "When designing a component library for developer handoff in Figma Dev Mode, why should layer names and prop names match code conventions (e.g., `variant=\"primary\"`, `disabled=true`)?",
+    "options": [
+      "1:1 parity in component names, props, and semantic token names bridges design-to-code translation and reduces implementation bugs",
+      "Figma refuses spaces in layer names",
+      "It makes SVG files smaller",
+      "Developers cannot inspect styles otherwise"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shared naming across Figma properties, tokens, and React/Swift/Kotlin APIs turns handoff into clear shared vocabulary rather than guesswork.",
+    "difficulty": "Hard",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "How does Figma's 'Scoping' feature on Variables prevent messy token misuse by designers?",
+    "options": [
+      "It zooms the viewport to 100%",
+      "It locks files to view-only",
+      "It restricts where a variable appears (e.g., allowing spacing tokens only on Gap/Padding fields and text-color variables only on Text fills)",
+      "It exports JSON automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Variable scoping hides irrelevant tokens from unrelated property pickers so designers don't accidentally apply a border color token to a page background.",
+    "difficulty": "Hard",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What problem does 'Branching and Merging' solve in large multi-designer Figma Design System libraries?",
+    "options": [
+      "It splits components into separate software apps",
+      "It automatically converts variants into CSS Grid",
+      "It allows designers to experiment with breaking component changes in an isolated branch, get design review, and resolve conflicts before merging into the main published library",
+      "It deletes unused styles"
+    ],
+    "correctIndex": 2,
+    "explanation": "Just like Git branches, Figma Branching prevents work-in-progress edits from accidentally breaking dozens of live product files before review.",
+    "difficulty": "Hard",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "In a Design System token architecture, what is a 'Component-Specific Token' (Tier 3) and when is it worth adding?",
+    "options": [
+      "A token like `button-primary-bg` referencing a semantic token, used when a specific component needs independent theming overrides without altering global semantic tokens",
+      "A token that stores user passwords",
+      "A primitive hex color",
+      "A mandatory layer name in Auto Layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tier-3 component tokens isolate high-leverage components (e.g., `input-border-focus`) so white-label or theme tweaks stay surgical without unintended side effects.",
+    "difficulty": "Hard",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "What happens in Figma if you rename a layer inside a Main Component Variant *differently* from its counterpart in another Variant (e.g., `Icon` vs `Vector 12`)?",
+    "options": [
+      "Nothing happens",
+      "Figma deletes the component",
+      "Auto Layout converts to Fixed",
+      "Text, icon-swap, or Smart Animate overrides may fail to preserve cleanly when switching between those variants because Figma matches overrides by layer name and structure"
+    ],
+    "correctIndex": 3,
+    "explanation": "Consistent layer names and hierarchy across every variant in a Component Set are essential so custom labels and swapped icons survive variant switching.",
+    "difficulty": "Hard",
+    "topic": "Design Systems & Figma"
+  },
+  {
+    "questionText": "Why does 'Storybook' commonly pair alongside Figma in mature Design System workflows?",
+    "options": [
+      "Storybook is a wireframe sketching app",
+      "Storybook acts as an interactive living workshop/catalog of the *actual coded* UI components, letting designers and QA verify states, accessibility, and token parity against Figma",
+      "Storybook replaces CSS completely",
+      "Storybook exports Figma files to PDF"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pairing Figma (design truth) with Storybook (coded truth) keeps designers and engineers aligned on interactive edge cases, keyboard behavior, and visual parity.",
+    "difficulty": "Hard",
+    "topic": "Design Systems & Figma"
+  }
+]

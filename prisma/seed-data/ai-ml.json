@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "In linear regression, what does the Ordinary Least Squares (OLS) method minimize?",
+    "options": [
+      "The sum of absolute residuals",
+      "The maximum residual across all samples",
+      "The cross-entropy between predicted and actual values",
+      "The sum of squared residuals"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ordinary Least Squares finds regression coefficients by minimizing the sum of squared differences between observed target values and predicted values. Squaring penalizes larger errors more heavily and yields a convex, closed-form objective.",
+    "difficulty": "Easy",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "Which supervised learning algorithm classifies a new data point based on the majority label among its closest training instances in feature space?",
+    "options": [
+      "Naive Bayes",
+      "Linear Discriminant Analysis",
+      "k-Nearest Neighbors (k-NN)",
+      "Logistic Regression"
+    ],
+    "correctIndex": 2,
+    "explanation": "k-Nearest Neighbors is a non-parametric, instance-based algorithm that computes distances to training points and predicts the majority class among the k closest neighbors. It defers computation until prediction time.",
+    "difficulty": "Easy",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "In logistic regression, what function maps the linear combination of features z = w^T x + b into a probability between 0 and 1?",
+    "options": [
+      "Sigmoid function",
+      "ReLU function",
+      "Hyperbolic tangent (tanh)",
+      "Step function"
+    ],
+    "correctIndex": 0,
+    "explanation": "The sigmoid function, 1 / (1 + e^-z), smoothly maps any real-valued linear score into the open interval (0, 1). This output is interpreted as the estimated probability of the positive class.",
+    "difficulty": "Easy",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "What is the primary goal of a Support Vector Machine (SVM) when fitting a separating hyperplane for linearly separable classes?",
+    "options": [
+      "Minimize the number of features used",
+      "Maximize the margin between the hyperplane and the nearest data points",
+      "Minimize the variance of class centroids",
+      "Equalize the number of samples on each side of the plane"
+    ],
+    "correctIndex": 1,
+    "explanation": "A linear SVM seeks the decision boundary that maximizes the geometric margin to the closest training examples of each class, known as support vectors. Maximizing this margin improves generalization to unseen data.",
+    "difficulty": "Easy",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "Which impurity metric in CART decision trees is defined as 1 - sum(p_i^2), where p_i is the fraction of class i items in a node?",
+    "options": [
+      "Shannon Entropy",
+      "Chi-square statistic",
+      "Variance reduction",
+      "Gini impurity"
+    ],
+    "correctIndex": 3,
+    "explanation": "Gini impurity measures how often a randomly chosen element from a node would be mislabeled if assigned a random label according to the node's class distribution. It equals 0 when a node is completely pure.",
+    "difficulty": "Easy",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "Why is the Naive Bayes classifier called 'naive'?",
+    "options": [
+      "It only works on binary classification problems",
+      "It ignores prior class probabilities during inference",
+      "It assumes all features are conditionally independent given the class label",
+      "It cannot handle continuous numerical inputs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Naive Bayes simplifies Bayes' theorem by assuming every feature is conditionally independent of all other features given the target class. Although often violated in practice, this assumption makes parameter estimation fast and effective in high dimensions.",
+    "difficulty": "Easy",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "How does a Random Forest reduce the high variance typical of a single deep decision tree?",
+    "options": [
+      "By averaging predictions over trees trained on bootstrap samples with random feature subsets",
+      "By training trees sequentially on the residuals of previous trees",
+      "By pruning every tree to depth 1",
+      "By replacing Gini impurity with L2 loss for classification"
+    ],
+    "correctIndex": 0,
+    "explanation": "Random Forest combines bagging (bootstrap aggregating) with random feature selection at each split to decorrelate individual trees. Averaging or voting across decorrelated trees lowers overall variance without substantially increasing bias.",
+    "difficulty": "Easy",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "In gradient boosting, what does each newly added weak learner typically fit?",
+    "options": [
+      "A random subsample of the original target labels",
+      "The principal components of the input matrix",
+      "The negative gradient (pseudo-residuals) of the loss function with respect to current predictions",
+      "The inverse weights of misclassified features"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gradient boosting builds an additive ensemble sequentially where each new tree predicts the negative gradient of the loss evaluated at the previous ensemble's predictions. For squared error loss, this negative gradient equals the raw residual y - y_hat.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "Which scikit-learn snippet correctly prevents data leakage when scaling features before training a linear SVM?",
+    "options": [
+      "scaler.fit_transform(X); train_test_split(X, y)",
+      "Pipe = Pipeline([('scaler', StandardScaler()), ('svm', LinearSVC())]); Pipe.fit(X_train, y_train)",
+      "scaler.fit(X_test); X_train = scaler.transform(X_train)",
+      "StandardScaler().fit(np.vstack([X_train, X_test]))"
+    ],
+    "correctIndex": 1,
+    "explanation": "Wrapping StandardScaler and LinearSVC inside a scikit-learn Pipeline ensures scaling statistics (mean and standard deviation) are computed strictly on training folds during fit and applied cleanly to validation or test data during transform/predict.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "You notice that increasing k from 1 to 25 in a k-NN classifier decreases training accuracy from 100% to 84% while validation accuracy rises from 72% to 83%. What occurred?",
+    "options": [
+      "Model variance decreased as the decision boundary became smoother",
+      "Model bias decreased and variance increased",
+      "The curse of dimensionality was eliminated",
+      "Feature scaling was automatically applied"
+    ],
+    "correctIndex": 0,
+    "explanation": "With k=1, k-NN memorizes training points and produces a jagged, high-variance boundary that overfits. Larger k averages over more neighbors, smoothing the boundary, reducing variance, and improving generalization.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "In a soft-margin SVM, what happens when the regularization parameter C is set to a very large value?",
+    "options": [
+      "The margin becomes wider and more margin violations are tolerated",
+      "All support vectors are discarded",
+      "The kernel automatically switches from linear to RBF",
+      "The model enforces fewer margin violations, risking overfitting to outliers"
+    ],
+    "correctIndex": 3,
+    "explanation": "In standard SVM formulation, C scales the penalty on slack variables representing margin violations or misclassifications. A very large C heavily penalizes training errors, producing a narrower margin that can overfit noisy data.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "Why is feature scaling critical for k-NN and RBF-kernel SVMs, yet largely unnecessary for standard decision trees?",
+    "options": [
+      "Trees normalize every column internally using z-scores",
+      "Trees use cosine similarity instead of Euclidean distance",
+      "k-NN and RBF kernels depend on Euclidean distances, whereas tree splits only compare single-feature thresholds",
+      "k-NN requires zero-centered labels to converge"
+    ],
+    "correctIndex": 2,
+    "explanation": "Euclidean distances are dominated by features with larger numerical ranges, skewing k-NN and RBF kernel similarities unless scaled. Decision trees split one feature at a time using monotonic rank orderings, which are invariant to monotonic feature scaling.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "What is the role of the kernel trick in Support Vector Machines?",
+    "options": [
+      "It compresses training data using singular value decomposition",
+      "It computes inner products in a high-dimensional feature space without explicitly transforming the input vectors",
+      "It replaces hinge loss with binary cross-entropy",
+      "It initializes tree splits randomly to accelerate training"
+    ],
+    "correctIndex": 1,
+    "explanation": "A kernel function K(x_i, x_j) evaluates the dot product phi(x_i)^T phi(x_j) directly in the original input space. This allows SVMs to learn nonlinear decision boundaries efficiently, even in infinite-dimensional spaces like the RBF kernel.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "In XGBoost, what distinguishes its tree-building objective from standard gradient boosting?",
+    "options": [
+      "It uses a second-order Taylor expansion (gradients and Hessians) along with explicit tree complexity regularization",
+      "It trains all trees independently in parallel without residual updates",
+      "It restricts splits to categorical variables only",
+      "It replaces leaf weights with k-means centroids"
+    ],
+    "correctIndex": 0,
+    "explanation": "XGBoost approximates the loss at each step using both first-order gradients and second-order Hessians, enabling Newton-like optimal leaf weights. It also penalizes the number of leaves and L2 magnitude of leaf weights directly in the split gain formula.",
+    "difficulty": "Hard",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "What is the primary difference between AdaBoost and Gradient Boosting?",
+    "options": [
+      "AdaBoost can only use neural networks as base learners",
+      "Gradient Boosting requires equal weights on all predictions forever",
+      "AdaBoost solves a closed-form linear system instead of iterative boosting",
+      "AdaBoost updates sample weights to emphasize misclassified points, while Gradient Boosting fits new learners to loss gradients"
+    ],
+    "correctIndex": 3,
+    "explanation": "AdaBoost reweights training instances after each weak learner so subsequent learners focus on previously misclassified samples, implicitly minimizing exponential loss. Gradient Boosting generalizes boosting to arbitrary differentiable loss functions by fitting pseudo-residuals.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "When fitting a linear regression model with collinear features (nearly linearly dependent columns in X), what issue arises in the normal equation (X^T X)^-1 X^T y?",
+    "options": [
+      "X^T X becomes ill-conditioned or singular, causing large coefficient variance and numerical instability",
+      "The intercept term always becomes zero",
+      "The predictions y_hat become biased toward the mean",
+      "Training time grows exponentially with the number of rows"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multicollinearity makes X^T X nearly singular with very small eigenvalues, so its inverse amplifies small noise perturbations in y into huge, unstable coefficient estimates. Ridge regularization or removing redundant features mitigates this.",
+    "difficulty": "Hard",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "In LightGBM, how does Exclusive Feature Bundling (EFB) speed up training on high-dimensional sparse datasets?",
+    "options": [
+      "It drops all features with variance below 0.5",
+      "It combines mutually exclusive sparse features (rarely nonzero simultaneously) into a single dense feature",
+      "It hashes rows into 8-bit integers",
+      "It trains trees strictly on GPU tensor cores"
+    ],
+    "correctIndex": 1,
+    "explanation": "In sparse data such as one-hot encoded categories, many features are rarely nonzero at the same time. EFB safely bundles such mutually exclusive features into one feature without losing information, reducing histogram construction complexity.",
+    "difficulty": "Hard",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "Which statement accurately compares out-of-bag (OOB) error in Random Forests to k-fold cross-validation?",
+    "options": [
+      "OOB error requires splitting off an extra 20% holdout set prior to training",
+      "OOB error can only be computed for regression tasks",
+      "OOB error evaluates each tree on the roughly 36.8% of training samples omitted from its bootstrap draw",
+      "OOB error always overestimates generalization accuracy relative to test data"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each bootstrap sample of size N draws roughly 63.2% of unique training rows, leaving ~36.8% out-of-bag. Aggregating predictions for each training sample using only the trees where it was OOB provides an internal validation estimate.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "In multinomial logistic regression (softmax regression) with K classes, why is the cross-entropy loss convex with respect to the weight matrix?",
+    "options": [
+      "Because softmax probabilities sum to zero",
+      "Because K is always greater than two",
+      "Because gradient descent uses a fixed learning rate",
+      "Because the log-sum-exp function is convex and adding a linear term preserves convexity"
+    ],
+    "correctIndex": 3,
+    "explanation": "The negative log-likelihood of softmax regression reduces to a linear term minus a log-sum-exp of linear functions of the weights. Since log-sum-exp is convex, the overall objective is convex with no non-global local minima.",
+    "difficulty": "Hard",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "You have a tabular dataset with 500,000 rows and a high-cardinality categorical column 'merchant_id' containing 8,000 unique values. Which encoding strategy best prevents target leakage in gradient boosted trees?",
+    "options": [
+      "Use ordered target encoding (like CatBoost) or out-of-fold regularized target encoding",
+      "Compute mean target per merchant across the entire dataset before splitting",
+      "One-hot encode all 8,000 categories into dense arrays for k-NN",
+      "Assign arbitrary alphabetical integers and treat them as continuous linear features"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ordered target encoding computes each row's category statistic using only preceding rows in a random permutation, and out-of-fold encoding uses only other folds. Both avoid encoding a row's own label into its feature value.",
+    "difficulty": "Hard",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "What does Laplace (add-one) smoothing accomplish in a Multinomial Naive Bayes text classifier?",
+    "options": [
+      "It removes stop words automatically",
+      "It prevents zero probabilities for words present in a test document but absent from a class in the training set",
+      "It converts word counts into TF-IDF vectors",
+      "It forces all classes to have identical prior probabilities"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without smoothing, a single unseen word yields P(word | class) = 0, which zeroes out the entire product of likelihoods for that class. Adding alpha (commonly 1) to every word count guarantees strictly positive likelihood estimates.",
+    "difficulty": "Easy",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "In regression trees, what value does a leaf node normally output to minimize Mean Squared Error?",
+    "options": [
+      "The median of target values in that leaf",
+      "The mode of target values in that leaf",
+      "The arithmetic mean of target values in that leaf",
+      "The standard deviation of target values in that leaf"
+    ],
+    "correctIndex": 2,
+    "explanation": "The constant c that minimizes the sum of squared errors sum((y_i - c)^2) over samples in a region is the sample mean. By contrast, minimizing Mean Absolute Error (L1 loss) leads to predicting the sample median.",
+    "difficulty": "Easy",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "Which condition would most strongly favor choosing a linear model over a deep gradient boosted tree ensemble?",
+    "options": [
+      "Large dataset (n = 2,000,000) with complex nonlinear interactions among 15 numeric columns",
+      "Presence of missing values across 30 tabular sensors",
+      "Non-monotonic threshold rules governing customer churn",
+      "Very small sample size (n = 80) with high-dimensional sparse text features (d = 20,000)"
+    ],
+    "correctIndex": 3,
+    "explanation": "When features far outnumber samples (d >> n) and signals are largely additive like bag-of-words text, regularized linear models generalize well with low variance, whereas trees struggle with sparse high-dimensional splits.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "What is the time complexity of exact brute-force k-NN inference for a single query point given N training samples in D dimensions?",
+    "options": [
+      "O(N * D)",
+      "O(1)",
+      "O(log N)",
+      "O(N^2 * D)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Computing the distance between one query vector and N training vectors of dimension D takes O(N * D) operations, before selecting the top k smallest distances. Approximate nearest neighbor indexes (HNSW, IVF) are used to accelerate large-scale search.",
+    "difficulty": "Medium",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "In Gaussian Discriminant Analysis (QDA vs LDA), what assumption distinguishes Linear Discriminant Analysis from Quadratic Discriminant Analysis?",
+    "options": [
+      "LDA assumes features follow Poisson distributions",
+      "LDA assumes all classes share a single common covariance matrix, whereas QDA estimates a separate covariance matrix per class",
+      "QDA cannot classify more than two classes",
+      "LDA uses L1 penalties whereas QDA uses L2 penalties"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sharing a common covariance matrix across classes causes quadratic terms in the log-posterior ratio to cancel out, yielding linear decision boundaries in LDA. Allowing class-specific covariance matrices in QDA retains quadratic boundaries at the cost of more parameters.",
+    "difficulty": "Hard",
+    "topic": "Supervised Learning"
+  },
+  {
+    "questionText": "In k-Means clustering, what does the Expectation (assignment) step do during each iteration?",
+    "options": [
+      "Updates each centroid to the median of all points",
+      "Merges the two closest clusters into one",
+      "Assigns each data point to the cluster whose current centroid is closest",
+      "Splits the largest cluster into two using PCA"
+    ],
+    "correctIndex": 2,
+    "explanation": "k-Means alternates between assigning every data point to its nearest centroid (minimizing within-cluster squared distance for fixed centroids) and recomputing each centroid as the mean of its assigned points.",
+    "difficulty": "Easy",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "Why is the k-Means++ initialization algorithm preferred over choosing k initial centroids uniformly at random?",
+    "options": [
+      "It guarantees finding the global optimum in one iteration",
+      "It automatically determines the optimal value of k",
+      "It eliminates the need for distance calculations",
+      "It spreads initial centroids far apart probabilistically, reducing poor local minima and speeding convergence"
+    ],
+    "correctIndex": 3,
+    "explanation": "k-Means++ selects the first centroid randomly and chooses each subsequent centroid with probability proportional to its squared distance from the nearest existing centroid. This avoids clustering initial centers together and yields O(log k)-competitive initializations.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "Which clustering algorithm can discover clusters of arbitrary non-convex shapes and automatically label outliers as noise without specifying the number of clusters upfront?",
+    "options": [
+      "DBSCAN",
+      "k-Means",
+      "Gaussian Mixture Model with spherical covariances",
+      "Divisive hierarchical clustering with fixed k=3"
+    ],
+    "correctIndex": 0,
+    "explanation": "DBSCAN groups points that are densely packed together (within radius eps having at least minPts neighbors) and marks points in sparse regions as noise (-1). Because it expands density-connected regions, it handles crescent or ring-shaped clusters well.",
+    "difficulty": "Easy",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "What do the principal components computed by Principal Component Analysis (PCA) represent geometrically?",
+    "options": [
+      "Class-separating hyperplanes maximizing Fisher's ratio",
+      "Orthogonal directions in feature space that sequentially maximize explained variance",
+      "Sparse linear combinations constrained to positive weights",
+      "Cluster centroids minimizing Manhattan distance"
+    ],
+    "correctIndex": 1,
+    "explanation": "PCA finds orthogonal eigenvectors of the centered data covariance matrix ordered by decreasing eigenvalues. Projecting onto the top k eigenvectors retains the maximum possible total variance among all k-dimensional linear subspaces.",
+    "difficulty": "Easy",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "Why should features typically be standardized (zero mean, unit variance) before running PCA on columns measured in different units (e.g., age in years vs. income in dollars)?",
+    "options": [
+      "PCA fails mathematically if any feature is negative",
+      "Standardization makes all eigenvalues equal to 1",
+      "Without scaling, high-magnitude features dominate total variance and skew the principal axes",
+      "PCA requires features to be uniformly distributed between 0 and 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because PCA maximizes variance, a variable measured on a numerically large scale (like income in dollars) will overpower variables on smaller scales (like age) regardless of informativeness. Scaling ensures PCA operates on the correlation structure.",
+    "difficulty": "Easy",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "What does a Silhouette Score close to +1 indicate for a clustered data point?",
+    "options": [
+      "The point lies midway between two clusters",
+      "The point has been misassigned to the wrong cluster",
+      "The dataset has only one dimension",
+      "The point is much closer to its own cluster members than to the nearest neighboring cluster"
+    ],
+    "correctIndex": 3,
+    "explanation": "The silhouette coefficient for a sample is (b - a) / max(a, b), where a is mean intra-cluster distance and b is mean distance to the nearest other cluster. Values near +1 indicate well-separated, cohesive clustering.",
+    "difficulty": "Easy",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "In agglomerative hierarchical clustering, what characterizes 'complete linkage' when measuring distance between two clusters A and B?",
+    "options": [
+      "The maximum pairwise distance between any point in A and any point in B",
+      "The distance between the centroids of A and B",
+      "The minimum pairwise distance between any point in A and any point in B",
+      "The sum of squared distances from each point to the global mean"
+    ],
+    "correctIndex": 0,
+    "explanation": "Complete linkage defines inter-cluster distance as max_{x in A, y in B} d(x, y). Unlike single linkage, which can cause long chaining effects, complete linkage favors compact clusters of roughly similar diameters.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "Which limitation of t-SNE makes it unsuitable as a direct quantitative feature extractor for downstream clustering or distance measurements?",
+    "options": [
+      "t-SNE is strictly linear and cannot unfold curved manifolds",
+      "t-SNE prioritizes preserving local neighborhoods over global distances and cluster sizes, and lacks an out-of-sample parametric mapping",
+      "t-SNE only operates on binary matrices",
+      "t-SNE always collapses all data onto a single line"
+    ],
+    "correctIndex": 1,
+    "explanation": "t-SNE optimizes KL divergence between neighborhood probability distributions, so apparent gaps between clusters and cluster diameters in 2D plots do not reliably reflect true global geometry. Moreover, standard t-SNE does not learn a transform function for new points.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "How does a Gaussian Mixture Model (GMM) fitted via Expectation-Maximization differ from k-Means?",
+    "options": [
+      "GMM can only form circular clusters of equal radius",
+      "GMM does not iterate and finds parameters in one matrix inversion",
+      "GMM assigns soft probabilistic cluster responsibilities and models elliptical cluster covariances",
+      "GMM requires labeled target classes during the M-step"
+    ],
+    "correctIndex": 2,
+    "explanation": "In a GMM, each point has a posterior probability of belonging to each Gaussian component (soft assignment), and each component has its own mean and covariance matrix. k-Means can be viewed as a hard-assignment limit of isotropic equal-variance GMMs.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "What happens to the within-cluster sum of squares (inertia) in k-Means as the number of clusters k increases from 1 up to N (the number of points)?",
+    "options": [
+      "It forms a U-shape with a minimum at the true cluster count",
+      "It monotonically increases with k",
+      "It stays constant once k exceeds the number of features",
+      "It monotonically decreases until reaching 0 at k = N"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adding more centroids can only decrease or maintain the distance from each point to its nearest center, reaching zero when every point is its own centroid. This is why the elbow method looks for diminishing returns rather than the absolute minimum inertia.",
+    "difficulty": "Easy",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "What is the key idea behind an Isolation Forest for unsupervised anomaly detection?",
+    "options": [
+      "Anomalies lie in sparse regions and therefore require shorter average path lengths in random binary trees to isolate",
+      "Anomalies require more random splits to isolate than normal points",
+      "Normal points are clustered using k-Means and anomalies are points with positive silhouette scores",
+      "It reconstructs inputs through a deep convolutional autoencoder"
+    ],
+    "correctIndex": 0,
+    "explanation": "Isolation Forest recursively partitions data using randomly selected features and split thresholds. Because anomalies are few and different, they are separated near the root of random trees, yielding noticeably shorter average path lengths.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "In UMAP (Uniform Manifold Approximation and Projection), how does increasing the `n_neighbors` hyperparameter typically change the resulting 2D embedding?",
+    "options": [
+      "It focuses strictly on tiny local details, fragmenting global structure",
+      "It shifts focus from very local neighborhoods toward preserving broader global manifold structure",
+      "It converts UMAP into exact linear PCA",
+      "It prevents UMAP from using stochastic gradient descent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Small n_neighbors makes UMAP construct neighborhood graphs from very local connections, emphasizing fine cluster detail. Larger n_neighbors captures wider neighborhood topology, preserving more global relationships across the dataset.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "Why is an undercomplete autoencoder with purely linear activations (no nonlinearities) and MSE loss mathematically equivalent to PCA?",
+    "options": [
+      "Because MSE loss forces the encoder weights to be orthogonal and sparse",
+      "Because linear autoencoders compute DBSCAN density thresholds",
+      "Because linear layers span the same subspace as the top k eigenvectors of the data covariance matrix",
+      "Because backpropagation automatically applies Varimax rotation"
+    ],
+    "correctIndex": 2,
+    "explanation": "A linear encoder-decoder minimizing reconstruction MSE finds the k-dimensional subspace maximizing captured variance, which matches the span of the top k principal components (though individual basis vectors may be rotated unless constrained).",
+    "difficulty": "Hard",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "In a Variational Autoencoder (VAE), what are the two terms combined in the Evidence Lower Bound (ELBO) loss?",
+    "options": [
+      "Hinge loss and L1 weight decay",
+      "Discriminator adversarial loss and spectral norm",
+      "Silhouette loss and cosine similarity",
+      "Reconstruction log-likelihood (or error) and KL divergence between the approximate posterior and the latent prior"
+    ],
+    "correctIndex": 3,
+    "explanation": "Training a VAE maximizes the ELBO by minimizing reconstruction error while also minimizing D_KL(q(z|x) || p(z)), typically toward a standard normal prior N(0, I). This regularizes the latent space so new samples can be generated smoothly.",
+    "difficulty": "Hard",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "Which clustering method is especially sensitive to differing cluster densities when using fixed global parameters?",
+    "options": [
+      "DBSCAN, because a single eps and minPts pair may merge dense clusters or label sparse clusters as noise",
+      "Agglomerative clustering with Ward linkage",
+      "Gaussian Mixture Models with full per-component covariances",
+      "Spectral clustering with normalized cuts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standard DBSCAN uses a uniform density threshold defined by eps and minPts across the entire space. HDBSCAN addresses this limitation by extracting stable clusters across varying density levels.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "In scikit-learn, after fitting `pca = PCA(n_components=0.95).fit(X_scaled)`, what does `n_components=0.95` instruct PCA to do?",
+    "options": [
+      "Drop 95% of the input samples",
+      "Select the minimum number of principal components needed to retain at least 95% of the total variance",
+      "Scale all component scores to the range [0, 0.95]",
+      "Perform randomized SVD with 95 iterations"
+    ],
+    "correctIndex": 1,
+    "explanation": "When `n_components` is a float strictly between 0 and 1 (and svd_solver='full'), scikit-learn's PCA retains just enough components so the cumulative explained variance ratio reaches or exceeds that threshold.",
+    "difficulty": "Easy",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "What is the main advantage of Independent Component Analysis (ICA) over PCA when separating mixed audio signals (the cocktail party problem)?",
+    "options": [
+      "ICA runs in O(1) time regardless of channel count",
+      "ICA guarantees components are ordered by eigenvalue magnitude",
+      "ICA finds components that are statistically independent, not merely uncorrelated",
+      "ICA requires Gaussian-distributed source signals"
+    ],
+    "correctIndex": 2,
+    "explanation": "PCA only removes second-order linear correlations, leaving mixed non-Gaussian sources entangled. ICA maximizes non-Gaussianity (or minimizes mutual information) to recover statistically independent source signals.",
+    "difficulty": "Hard",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "In a Variational Autoencoder, why is the reparameterization trick z = mu + sigma * epsilon (with epsilon ~ N(0, I)) necessary?",
+    "options": [
+      "To convert discrete latent tokens into one-hot vectors",
+      "To enforce zero correlation between decoder outputs",
+      "To avoid computing KL divergence analytically",
+      "To allow gradients to backpropagate through the stochastic sampling step into mu and sigma"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sampling directly from N(mu, sigma^2) is non-differentiable with respect to mu and sigma. Moving the randomness into an external auxiliary variable epsilon makes z a deterministic, differentiable function of the encoder parameters.",
+    "difficulty": "Hard",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "When applying k-Means to documents represented as TF-IDF vectors, why do practitioners often normalize vectors to unit L2 norm first (spherical k-Means)?",
+    "options": [
+      "Unit-normalized Euclidean distance ordering becomes equivalent to cosine distance ordering",
+      "TF-IDF values cannot be negative without L2 normalization",
+      "Unit normalization removes all stop words",
+      "k-Means fails on sparse matrices unless norms equal 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "For unit vectors u and v, ||u - v||^2 = 2 - 2(u^T v), which is monotonically related to cosine similarity. Thus L2-normalizing document vectors aligns Euclidean k-Means with angular similarity regardless of document length.",
+    "difficulty": "Hard",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "Which dimensionality reduction technique constructs a similarity graph between points and uses the eigenvectors of the graph Laplacian to embed points before clustering?",
+    "options": [
+      "Factor Analysis",
+      "Spectral Clustering",
+      "Non-negative Matrix Factorization (NMF)",
+      "Linear Discriminant Analysis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Spectral clustering computes the eigenvectors corresponding to the smallest eigenvalues of the graph Laplacian, mapping non-convex manifolds into a space where k-Means can cleanly separate clusters.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "What constraint distinguishes Non-negative Matrix Factorization (NMF) from SVD/PCA when decomposing a matrix V into W * H?",
+    "options": [
+      "W and H must be orthogonal matrices",
+      "H must be diagonal",
+      "All entries in V, W, and H are constrained to be greater than or equal to zero",
+      "V must be square and symmetric"
+    ],
+    "correctIndex": 2,
+    "explanation": "By requiring non-negative factors W >= 0 and H >= 0, NMF produces purely additive, parts-based representations (such as topic word distributions or facial parts) rather than canceling positive and negative components.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "In a Gaussian Mixture Model fitted by EM, what mathematical issue can occur if a single Gaussian component collapses onto a single data point?",
+    "options": [
+      "All cluster priors become negative",
+      "The EM algorithm enters an infinite loop of identical responsibilities",
+      "The covariance matrix becomes strictly identity",
+      "The log-likelihood diverges toward +infinity as that component's variance approaches zero"
+    ],
+    "correctIndex": 3,
+    "explanation": "If a Gaussian component centers on one point and shrinks its variance toward 0, the density at that point blows up to infinity, creating degenerate singularities in maximum likelihood estimation. Adding small variance floors (reg_covar) prevents this.",
+    "difficulty": "Hard",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "What does the 'perplexity' hyperparameter roughly control in t-SNE?",
+    "options": [
+      "The effective number of local nearest neighbors balanced when matching high- and low-dimensional similarities",
+      "The learning rate decay schedule",
+      "The maximum number of output dimensions",
+      "The variance of initial PCA coordinates"
+    ],
+    "correctIndex": 0,
+    "explanation": "Perplexity sets the entropy target for the conditional Gaussian distributions around each point, effectively tuning how many neighbors influence each point's local neighborhood scale (commonly chosen between 5 and 50).",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "In contrastive self-supervised learning (such as SimCLR), what are positive pairs during training without human labels?",
+    "options": [
+      "Two randomly chosen images from different files",
+      "Two differently augmented views (e.g., crop + color jitter) of the same source image",
+      "An image and its nearest k-Means neighbor in pixel space",
+      "An original image and a completely black mask"
+    ],
+    "correctIndex": 1,
+    "explanation": "SimCLR generates two stochastic augmentations of each image in a batch and trains the encoder with InfoNCE loss to pull their representations together while pushing away representations of all other images in the batch.",
+    "difficulty": "Medium",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "In a dendrogram produced by agglomerative clustering, how do you obtain a specific flat partition of k clusters?",
+    "options": [
+      "Select the first k leaves from left to right",
+      "Remove the root node and keep only leaf heights equal to zero",
+      "Cut the dendrogram horizontally at a height that intersects exactly k vertical branches",
+      "Invert the linkage matrix"
+    ],
+    "correctIndex": 2,
+    "explanation": "A horizontal cut across a dendrogram at a chosen distance threshold defines a partition where each vertical line crossed corresponds to one merged cluster.",
+    "difficulty": "Easy",
+    "topic": "Unsupervised Learning"
+  },
+  {
+    "questionText": "Why is the ReLU activation function f(x) = max(0, x) generally preferred over sigmoid in deep hidden layers?",
+    "options": [
+      "ReLU outputs strictly negative values for large inputs",
+      "ReLU guarantees bounded outputs between 0 and 1",
+      "ReLU is twice differentiable everywhere including at zero",
+      "ReLU avoids gradient saturation for positive inputs, mitigating the vanishing gradient problem"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sigmoid's derivative peaks at 0.25 and approaches 0 for large positive or negative inputs, shrinking gradients exponentially across many layers. ReLU has a constant gradient of 1 for x > 0, enabling much deeper networks to train effectively.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "What happens during the 'dying ReLU' problem?",
+    "options": [
+      "A neuron's pre-activation stays <= 0 for all training inputs, causing its gradient to remain 0 forever",
+      "Weights grow infinitely large during inference",
+      "Dropout removes 100% of neurons in the final layer",
+      "Batch normalization sets all biases to zero"
+    ],
+    "correctIndex": 0,
+    "explanation": "If a large gradient step pushes a ReLU unit's bias or weights so its pre-activation is negative across the entire dataset, the unit outputs 0 and its derivative is 0, preventing gradient-based recovery. Leaky ReLU or GELU helps avoid this.",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "If a neural network consists of 10 fully connected layers with no activation functions (purely linear layers), what class of functions can it represent?",
+    "options": [
+      "Any continuous function on a compact domain",
+      "Only a single linear transformation of the inputs",
+      "Polynomial functions up to degree 10",
+      "Piecewise constant step functions"
+    ],
+    "correctIndex": 1,
+    "explanation": "A composition of linear transformations W_10(...(W_1 x)) collapses into a single matrix multiplication W_eff x. Nonlinear activation functions are essential for neural networks to act as universal function approximators.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "What mathematical theorem underpins the backpropagation algorithm in neural networks?",
+    "options": [
+      "Bayes' theorem",
+      "The Central Limit Theorem",
+      "The multivariate chain rule of calculus",
+      "Parseval's identity"
+    ],
+    "correctIndex": 2,
+    "explanation": "Backpropagation applies the chain rule systematically from the scalar loss backward through the computation graph, reusing upstream gradients (reverse-mode automatic differentiation) to compute parameter gradients efficiently.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "What is the primary purpose of residual (skip) connections y = F(x) + x introduced in ResNet?",
+    "options": [
+      "To double the number of parameters per block",
+      "To eliminate the need for convolutional filters",
+      "To convert classification networks into autoencoders",
+      "To provide an unobstructed gradient highway and make learning identity mappings easy in very deep networks"
+    ],
+    "correctIndex": 3,
+    "explanation": "Skip connections allow gradients to flow directly through the identity branch during backpropagation, preventing degradation and vanishing gradients as depth grows to hundreds of layers.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "How does Batch Normalization behave differently during `model.eval()` compared to `model.train()` in PyTorch?",
+    "options": [
+      "During train, it normalizes using current mini-batch statistics and updates running estimates; during eval, it normalizes using the frozen running mean and variance",
+      "During eval, it turns off all linear biases",
+      "During eval, it computes statistics over the entire test set at once",
+      "During eval, it randomly drops 50% of channels"
+    ],
+    "correctIndex": 0,
+    "explanation": "At inference time, predictions for a single sample must be deterministic and independent of other samples in a batch, so BatchNorm uses the exponential moving average of mean and variance accumulated during training.",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "In a PyTorch training loop, why must you call `optimizer.zero_grad()` before `loss.backward()` on each iteration?",
+    "options": [
+      "To reset the model's weights to zero",
+      "Because PyTorch accumulates new gradients into existing `.grad` buffers by default",
+      "To clear GPU cache memory immediately",
+      "To switch BatchNorm layers into training mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "PyTorch sums computed gradients into `param.grad` on each `.backward()` call (useful for gradient accumulation across micro-batches). Failing to zero them between normal steps causes gradients from past batches to corrupt the current update.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "Why is Xavier/Glorot initialization better suited for tanh/sigmoid layers while He (Kaiming) initialization is designed for ReLU layers?",
+    "options": [
+      "Xavier initialization sets all weights to +1",
+      "He initialization only works on bias terms",
+      "He initialization accounts for ReLU zeroing out roughly half the activations by doubling variance (2/n_in)",
+      "Xavier initialization prevents weights from ever becoming negative"
+    ],
+    "correctIndex": 2,
+    "explanation": "ReLU kills negative pre-activations, halving activation variance per layer if weights have variance 1/n_in. Kaiming initialization scales variance to 2/n_in to preserve signal variance across deep ReLU layers.",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "Given an input tensor of shape (32, 3, 64, 64) passed into `nn.Conv2d(in_channels=3, out_channels=16, kernel_size=3, stride=1, padding=1)`, what is the output shape?",
+    "options": [
+      "(32, 16, 62, 62)",
+      "(32, 3, 64, 64)",
+      "(16, 32, 64, 64)",
+      "(32, 16, 64, 64)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Output spatial dimension is floor((H + 2*padding - kernel_size) / stride) + 1 = (64 + 2 - 3)/1 + 1 = 64. The channel dimension changes from 3 to out_channels=16.",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "How many learnable parameters (weights + biases) are in a single `nn.Linear(128, 64)` layer?",
+    "options": [
+      "8,256",
+      "8,192",
+      "192",
+      "4,096"
+    ],
+    "correctIndex": 0,
+    "explanation": "The weight matrix has 128 * 64 = 8,192 parameters and the bias vector has 64 parameters, totaling 8,192 + 64 = 8,256 learnable parameters.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "Why do Gated Recurrent Units (GRUs) and LSTMs handle long sequences much better than vanilla RNNs?",
+    "options": [
+      "They replace recurrence with global 2D convolutions",
+      "They use multiplicative gating and additive cell/hidden state pathways to preserve gradients across many time steps",
+      "They process all tokens in O(1) depth without sequential dependencies",
+      "They eliminate nonlinearities inside hidden states"
+    ],
+    "correctIndex": 1,
+    "explanation": "Repeated multiplication by the same recurrent weight matrix in vanilla RNNs causes exponential gradient vanishing or explosion. LSTM's cell state highway regulated by forget and input gates lets error signals persist over longer horizons.",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "What is the key computational advantage of depthwise separable convolutions (used in MobileNet) over standard 2D convolutions?",
+    "options": [
+      "They increase parameter count to boost capacity",
+      "They remove the need for padding",
+      "They factorize spatial filtering and cross-channel mixing into two smaller steps, drastically reducing FLOPs and parameters",
+      "They replace floating-point arithmetic with binary XORs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Depthwise separable convolution applies one spatial KxK filter per input channel independently, followed by 1x1 pointwise convolutions to combine channels. This cuts computation roughly by a factor of 1/C_out + 1/K^2.",
+    "difficulty": "Hard",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "Why does Layer Normalization work better than Batch Normalization for sequence models like Transformers and small-batch training?",
+    "options": [
+      "LayerNorm does not require any learnable scale or shift parameters",
+      "LayerNorm skips computing variance",
+      "LayerNorm normalizes across the time dimension only",
+      "LayerNorm normalizes across the feature dimension for each token independently, avoiding batch-size dependence and variable-length padding issues"
+    ],
+    "correctIndex": 3,
+    "explanation": "BatchNorm relies on batch statistics that become noisy at tiny batch sizes and awkward across variable-length sequences. LayerNorm computes mean and variance across features per individual sample/token, making train and inference behavior identical.",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "When using `nn.CrossEntropyLoss()` in PyTorch for multi-class classification, what input should the model's final layer output?",
+    "options": [
+      "Raw unnormalized scores (logits)",
+      "Probabilities already passed through `F.softmax()`",
+      "One-hot encoded integer predictions",
+      "Log-probabilities passed through `F.sigmoid()`"
+    ],
+    "correctIndex": 0,
+    "explanation": "PyTorch's `nn.CrossEntropyLoss` internally combines `LogSoftmax` and `NLLLoss` using the log-sum-exp trick for numerical stability. Passing softmax outputs into it would apply softmax twice and degrade optimization.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "Why is Global Average Pooling (GAP) often used instead of large Fully Connected layers at the end of modern CNN classifiers?",
+    "options": [
+      "It forces spatial resolution to double",
+      "It averages each feature map to a single scalar, drastically reducing parameters and overfitting while accepting variable input sizes",
+      "It computes the maximum pixel value across RGB channels only",
+      "It removes the need for a softmax layer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Flattening a 7x7x512 tensor into dense layers adds tens of millions of parameters prone to overfitting. Averaging each 7x7 map down to 1x1x512 preserves channel semantics with zero extra parameters.",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "What problem does gradient clipping (`torch.nn.utils.clip_grad_norm_`) directly address?",
+    "options": [
+      "Dying ReLU neurons",
+      "Vanishing gradients in sigmoid networks",
+      "Exploding gradients that cause sudden NaN weights or unstable loss spikes",
+      "Underfitting caused by too much weight decay"
+    ],
+    "correctIndex": 2,
+    "explanation": "When the L2 norm of the gradient vector exceeds a threshold, gradient norm clipping rescales the entire gradient vector proportionally back down to that maximum norm, preventing destabilizing parameter leaps.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "In a 1x1 convolution applied to a tensor of shape (B, 256, 32, 32) with 64 output channels, what operation is being performed?",
+    "options": [
+      "Downsampling spatial dimensions by 4x",
+      "Blurring adjacent pixels using Gaussian weights",
+      "Transposing height and width",
+      "A shared linear projection across the 256 channels at every (h, w) spatial location, reducing channels to 64"
+    ],
+    "correctIndex": 3,
+    "explanation": "A 1x1 convolution takes a dot product across all input channels at each spatial coordinate independently, acting as a bottleneck or channel-mixing layer (widely used in ResNet bottlenecks and Inception modules).",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "What does the GELU (Gaussian Error Linear Unit) activation function compute conceptually compared to ReLU?",
+    "options": [
+      "It smoothly gates inputs by the standard Gaussian cumulative distribution function Phi(x), allowing slight negative curvature near zero",
+      "It clamps all outputs between -1 and +1",
+      "It multiplies inputs by sin(x)",
+      "It zeroes out the top 50% of positive activations"
+    ],
+    "correctIndex": 0,
+    "explanation": "GELU weights inputs by their percentile under a standard normal distribution, x * Phi(x). Unlike ReLU's sharp corner at zero, GELU is smooth everywhere and permits small negative values near zero, aiding Transformer training.",
+    "difficulty": "Hard",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "In PyTorch, what is the effect of wrapping an inference block inside `with torch.no_grad():`?",
+    "options": [
+      "It freezes BatchNorm running statistics",
+      "It disables autograd graph construction for operations inside the block, saving memory and compute",
+      "It automatically moves tensors onto the GPU",
+      "It converts float32 weights into int8"
+    ],
+    "correctIndex": 1,
+    "explanation": "`torch.no_grad()` tells PyTorch not to track intermediate activations for backpropagation, significantly reducing GPU/CPU memory usage during validation or inference. Note that dropout and BatchNorm behavior are controlled separately by `model.eval()`.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "What is 'activation checkpointing' (gradient checkpointing) used for when training very large neural networks?",
+    "options": [
+      "Saving model weights to disk every epoch",
+      "Skipping the backward pass on frozen layers",
+      "Trading extra forward compute during backward pass in exchange for drastically lower activation memory",
+      "Quantizing gradients to 4-bit integers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Instead of storing every layer's intermediate activations for backpropagation, activation checkpointing keeps only select segment boundaries and recomputes intermediate activations on the fly during the backward pass.",
+    "difficulty": "Hard",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "In a Bidirectional RNN (Bi-RNN) processing a sequence of length T, how is the representation at step t formed?",
+    "options": [
+      "By running the forward RNN twice on the same order",
+      "By averaging all T input embeddings before the first step",
+      "By reversing the output labels",
+      "By combining (typically concatenating) the hidden state of a left-to-right RNN and a right-to-left RNN at step t"
+    ],
+    "correctIndex": 3,
+    "explanation": "A Bi-RNN processes the sequence both forward and backward, allowing the output at position t to summarize both past and future context. Consequently, it cannot be used directly for causal autoregressive generation.",
+    "difficulty": "Easy",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "Why are dilated (atrous) convolutions useful in architectures like WaveNet and semantic segmentation models?",
+    "options": [
+      "They exponentially expand the receptive field without losing spatial resolution or increasing parameter count",
+      "They eliminate the need for activation functions",
+      "They automatically balance class labels",
+      "They convert 3D volumes into 1D vectors"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inserting spaces (dilation factor d) between kernel weights lets a small 3x3 kernel cover a much wider spatial or temporal span without downsampling via pooling or adding extra weights.",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "During backpropagation through a `MaxPool2d(kernel_size=2, stride=2)` layer, how do gradients flow backward from the output to the 2x2 input window?",
+    "options": [
+      "Split equally (25% each) across all four elements",
+      "Routed entirely to whichever element achieved the maximum value in the forward pass, and 0 to the others",
+      "Multiplied by the average of the four elements",
+      "Dropped completely since max is non-differentiable"
+    ],
+    "correctIndex": 1,
+    "explanation": "Max pooling acts as a subgradient router: the winning (maximum) element in each window receives 100% of the upstream gradient, while non-maximum elements receive zero gradient.",
+    "difficulty": "Medium",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "What causes 'internal covariate shift' motivation vs modern understanding of why BatchNorm speeds up training?",
+    "options": [
+      "BatchNorm actually guarantees zero training loss in one epoch",
+      "BatchNorm sorts mini-batches by class label before each step",
+      "Empirical studies show BatchNorm primarily smooths the optimization landscape (making gradients more Lipschitz/predictable), enabling higher learning rates",
+      "BatchNorm removes all nonlinearities from hidden layers"
+    ],
+    "correctIndex": 2,
+    "explanation": "While originally motivated as reducing internal covariate shift, later research (Santurkar et al.) demonstrated that BatchNorm makes the loss surface significantly smoother and better-conditioned, stabilizing larger step sizes.",
+    "difficulty": "Hard",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "In a mixture-of-experts (MoE) neural network layer, how is computation saved relative to a dense feed-forward layer of the same total capacity?",
+    "options": [
+      "All experts share identical weight matrices",
+      "Experts are only evaluated during validation",
+      "The gating network prunes 90% of input tokens permanently",
+      "A learned gating network routes each token to only the top-k (e.g., 1 or 2) expert sub-networks rather than activating all experts"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sparse MoE architectures scale total parameter count using many parallel expert MLPs while keeping per-token FLOPs bounded by activating only the top-k experts selected by the router for each token.",
+    "difficulty": "Hard",
+    "topic": "Neural Networks"
+  },
+  {
+    "questionText": "In Scaled Dot-Product Attention, Attention(Q, K, V) = softmax((Q K^T) / sqrt(d_k)) V, why do we divide by sqrt(d_k)?",
+    "options": [
+      "To counteract large dot-product magnitudes when d_k is large, preventing softmax from saturating into near-zero gradients",
+      "To make the attention matrix symmetric",
+      "To normalize the value vectors V to unit length",
+      "To reduce memory complexity from quadratic to linear"
+    ],
+    "correctIndex": 0,
+    "explanation": "If elements of Q and K have zero mean and unit variance, their dot product has variance d_k. Dividing by sqrt(d_k) restores unit variance so softmax does not peak sharply and suffer vanishing gradients.",
+    "difficulty": "Easy",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "Why do Transformer architectures require Positional Encodings or Rotary Position Embeddings (RoPE)?",
+    "options": [
+      "Because feed-forward layers cannot process vectors without sine waves",
+      "Because self-attention without positional information is permutation-equivariant and has no inherent notion of token order",
+      "Because causal masking only works on positive integers",
+      "Because LayerNorm deletes token indices"
+    ],
+    "correctIndex": 1,
+    "explanation": "Self-attention computes pairwise similarities across all tokens simultaneously without recurrence or convolution. Without positional signals added or rotated into representations, shuffling tokens would produce identically shuffled outputs.",
+    "difficulty": "Easy",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What is the purpose of the causal (look-ahead) attention mask in decoder-only LLMs like GPT?",
+    "options": [
+      "To mask out punctuation tokens during tokenization",
+      "To randomly drop 15% of tokens as in BERT",
+      "To prevent token t from attending to future tokens > t during training so autoregressive next-token prediction cannot cheat",
+      "To force all attention heads to attend to the [CLS] token"
+    ],
+    "correctIndex": 2,
+    "explanation": "Setting upper-triangular attention logits (where key index > query index) to -infinity before softmax ensures zero attention weight on future positions, preserving causal autoregressive structure while allowing parallel training across all positions.",
+    "difficulty": "Easy",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What is the time and memory complexity of standard full self-attention with respect to sequence length N?",
+    "options": [
+      "O(N)",
+      "O(N log N)",
+      "O(2^N)",
+      "O(N^2)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Every token attends to every other token in Q K^T, producing an N x N attention score matrix. Both compute and naive memory scale quadratically as O(N^2) with sequence length.",
+    "difficulty": "Easy",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "Why do Transformers use Multi-Head Attention instead of a single large attention head of dimension d_model?",
+    "options": [
+      "Multiple heads allow the model to jointly attend to information from different representation subspaces and positions (e.g., syntax vs coreference)",
+      "Multiple heads remove the need for Value matrices",
+      "Multiple heads run sequentially rather than in parallel",
+      "A single head cannot multiply matrices of size > 64"
+    ],
+    "correctIndex": 0,
+    "explanation": "With a single head, softmax averaging blends all relationships together. Splitting into h heads of dimension d_k = d_model / h lets each head specialize in distinct positional or semantic dependencies in parallel.",
+    "difficulty": "Easy",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What is the KV cache used for during autoregressive LLM inference?",
+    "options": [
+      "Caching gradient updates during LoRA fine-tuning",
+      "Storing previously computed Key and Value tensors for past tokens so generating each new token avoids recomputing them",
+      "Compressing model weights from FP16 to BF16",
+      "Storing tokenized documents in a vector database"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because causal attention for earlier tokens does not depend on newly generated tokens, caching past K and V matrices turns per-step generation from O(N^2) recomputation into O(N) vector-matrix products.",
+    "difficulty": "Medium",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "How does FlashAttention speed up exact self-attention and shrink memory usage without approximating attention scores?",
+    "options": [
+      "By dropping attention weights smaller than 0.01",
+      "By replacing softmax with linear ReLU attention",
+      "By tiling Q, K, V blocks into fast GPU SRAM and using online softmax rescaling so the full N x N matrix is never written to slow HBM",
+      "By sharing one Key matrix across all Transformer layers"
+    ],
+    "correctIndex": 2,
+    "explanation": "FlashAttention is IO-aware: it computes softmax incrementally across tiles inside on-chip SRAM and tracks running max/normalization statistics, eliminating O(N^2) HBM reads/writes while producing exact mathematical outputs.",
+    "difficulty": "Hard",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What distinguishes Grouped-Query Attention (GQA) from standard Multi-Head Attention (MHA) and Multi-Query Attention (MQA)?",
+    "options": [
+      "GQA eliminates Query projections completely",
+      "GQA only attends to tokens within a fixed window of 4",
+      "GQA runs attention strictly across layers instead of tokens",
+      "GQA shares Key/Value heads among groups of Query heads, trading off between MHA quality and MQA's tiny KV cache"
+    ],
+    "correctIndex": 3,
+    "explanation": "MHA gives every query head its own K/V head (large KV cache), whereas MQA uses a single K/V head for all query heads. GQA partitions query heads into G groups sharing K/V heads, substantially cutting KV cache memory with minimal quality loss.",
+    "difficulty": "Hard",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "In LoRA (Low-Rank Adaptation) for fine-tuning large language models, what is updated during training?",
+    "options": [
+      "Small trainable low-rank matrices A and B added alongside frozen pretrained weight matrices (W + B*A)",
+      "Only the bias vectors of LayerNorm",
+      "The entire pretrained weight matrix W using SGD",
+      "Only the token embedding vocabulary table"
+    ],
+    "correctIndex": 0,
+    "explanation": "LoRA freezes the original weight W (d x k) and injects a trainable low-rank update B*A where B is (d x r) and A is (r x k) with r << min(d, k). After training, B*A can be merged into W with zero inference latency overhead.",
+    "difficulty": "Medium",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "How does lowering the sampling `temperature` T toward 0 (e.g., T = 0.1) affect LLM next-token generation?",
+    "options": [
+      "It flattens the probability distribution, making rare tokens much more likely",
+      "It sharpens the softmax distribution toward the highest-logit tokens, making output more deterministic and conservative",
+      "It doubles the model's context window length",
+      "It forces the model to repeat the prompt verbatim"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dividing logits by T < 1 amplifies differences between top logits and lower logits before softmax, concentrating probability mass on the most likely tokens (approaching greedy decoding as T -> 0).",
+    "difficulty": "Easy",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What does Nucleus (top-p) sampling with p = 0.9 do at each decoding step?",
+    "options": [
+      "Always picks the 9th most likely token",
+      "Keeps a fixed count of 90 candidate tokens regardless of distribution entropy",
+      "Samples from the smallest set of top-ranked tokens whose cumulative probability meets or exceeds 0.9",
+      "Caps output generation at 90% of max_tokens"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike fixed top-k, nucleus sampling adapts candidate set size dynamically: when the model is confident, only a few tokens exceed cumulative probability p; when uncertain, more candidates are included.",
+    "difficulty": "Medium",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "Why does Pre-LayerNorm (applying LayerNorm before attention/MLP sublayers) train more stably in deep Transformers than the original Post-LayerNorm?",
+    "options": [
+      "Pre-LN removes all residual connections",
+      "Post-LN cannot run in FP16 precision",
+      "Pre-LN doubles the effective hidden dimension",
+      "Pre-LN leaves the residual stream completely unscaled by norm projections, preserving clean gradient flow straight from output to early layers"
+    ],
+    "correctIndex": 3,
+    "explanation": "In Post-LN, gradients along the main residual path pass through LayerNorm blocks at every layer, often requiring careful learning rate warmup to avoid instability. Pre-LN keeps an unimpeded additive residual path.",
+    "difficulty": "Hard",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "In Retrieval-Augmented Generation (RAG), what is the primary problem it solves compared to relying purely on an LLM's parametric weights?",
+    "options": [
+      "It grounds responses in up-to-date, private, or domain-specific external documents, reducing hallucinations without retraining",
+      "It eliminates tokenization completely",
+      "It converts a decoder-only model into a convolutional classifier",
+      "It reduces the KV cache size to zero"
+    ],
+    "correctIndex": 0,
+    "explanation": "RAG retrieves relevant passages from an external knowledge base (e.g., via dense embeddings or hybrid search) and injects them into the prompt context, giving the LLM verifiable, current facts at inference time.",
+    "difficulty": "Easy",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What is the key mechanism behind Rotary Position Embeddings (RoPE) used in Llama and Qwen models?",
+    "options": [
+      "Adding learned absolute vectors to the input token embeddings only once",
+      "Rotating pairs of features in Query and Key vectors by angles proportional to token position so Q_m^T K_n depends naturally on relative offset (m - n)",
+      "Appending sinusoidal values to the output vocabulary logits",
+      "Sorting tokens alphabetically before attention"
+    ],
+    "correctIndex": 1,
+    "explanation": "RoPE applies position-dependent 2D rotation matrices to Q and K subspaces. Because R_m^T R_n = R_{n-m}, the resulting attention dot product encodes exact relative distance directly in inner products.",
+    "difficulty": "Hard",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What distinguishes BERT's pretraining objective (Masked Language Modeling) from GPT's objective (Causal Language Modeling)?",
+    "options": [
+      "BERT uses reinforcement learning from human feedback during pretraining",
+      "GPT masks 50% of tokens symmetrically",
+      "BERT predicts randomly masked tokens using bidirectional context; GPT predicts the next token autoregressively using only left context",
+      "BERT cannot generate embeddings for sentences"
+    ],
+    "correctIndex": 2,
+    "explanation": "BERT is an encoder-only Transformer trained to reconstruct [MASK] tokens from both left and right context, making it strong for understanding/classification, whereas GPT's left-to-right objective suits open-ended generation.",
+    "difficulty": "Easy",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "In RLHF (Reinforcement Learning from Human Feedback) alignment of LLMs using PPO, why is a KL-divergence penalty against the reference SFT policy included in the reward?",
+    "options": [
+      "To force the model to forget everything learned during SFT",
+      "To reduce the model's parameter count by 50%",
+      "To increase generation temperature automatically",
+      "To prevent reward hacking and keep the policy from drifting too far into incoherent or degenerate outputs that exploit the reward model"
+    ],
+    "correctIndex": 3,
+    "explanation": "A learned reward model is an imperfect proxy for human preference; unconstrained optimization can exploit quirks in the reward model. The KL penalty anchors the updated LLM close to the coherent supervised baseline.",
+    "difficulty": "Hard",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "How does Direct Preference Optimization (DPO) simplify LLM preference alignment compared to PPO-based RLHF?",
+    "options": [
+      "DPO optimizes a closed-form binary cross-entropy objective directly on chosen vs. rejected response pairs without fitting an explicit reward model or running RL sampling",
+      "DPO requires training two separate reward models and a value critic",
+      "DPO works without any preference pairs",
+      "DPO only updates bias terms in the final softmax head"
+    ],
+    "correctIndex": 0,
+    "explanation": "DPO reparameterizes the optimal RLHF reward function analytically in terms of the policy and reference policy probabilities, turning alignment into a stable supervised classification-like loss over preference pairs.",
+    "difficulty": "Hard",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What is Speculative Decoding in LLM serving?",
+    "options": [
+      "Training an LLM to guess prompts before the user finishes typing",
+      "Using a small fast draft model to propose several candidate tokens, which the large target model verifies in parallel in a single forward pass",
+      "Pruning 80% of attention heads at random during inference",
+      "Caching every possible prompt-response pair in RAM"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because LLM decoding is memory-bandwidth bound when generating one token at a time, verifying k drafted tokens in parallel takes nearly the same latency as one target step while mathematically preserving the target model's exact output distribution.",
+    "difficulty": "Hard",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "Why do modern LLMs like Llama and Mistral use Byte-Pair Encoding (BPE) or SentencePiece subword tokenization instead of word-level tokenization?",
+    "options": [
+      "Word-level tokenization cannot represent English spaces",
+      "BPE guarantees every word maps to exactly one token",
+      "Subword tokenization handles rare/unseen words without <UNK> tokens while keeping vocabulary size compact and sequence lengths reasonable",
+      "Subword tokenizers eliminate the need for an embedding matrix"
+    ],
+    "correctIndex": 2,
+    "explanation": "Word vocabularies explode in size and suffer out-of-vocabulary errors, while character tokenization creates overly long sequences. Subword tokenization keeps frequent words whole and breaks rare words into meaningful pieces.",
+    "difficulty": "Easy",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "In QLoRA, how can a 65B-parameter model be fine-tuned on a single 48GB GPU?",
+    "options": [
+      "By deleting 90% of the Transformer layers during training",
+      "By running backpropagation purely on CPU swap space without adapters",
+      "By reducing the sequence length to 1 token",
+      "By storing the frozen base weights in 4-bit NormalFloat (NF4) precision with double quantization while training 16-bit LoRA adapters"
+    ],
+    "correctIndex": 3,
+    "explanation": "QLoRA quantizes the frozen pretrained model to 4-bit NF4 (saving ~4x memory over FP16), dequantizes blocks on the fly during forward/backward passes into BF16, and restricts optimizer states to the tiny LoRA parameters.",
+    "difficulty": "Medium",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What is 'SwiGLU', commonly used in modern LLM feed-forward blocks instead of a standard two-layer ReLU MLP?",
+    "options": [
+      "A gated linear unit combining a Swish/SiLU activation branch multiplied elementwise with a linear projection branch",
+      "A type of positional encoding applied to attention scores",
+      "A quantization scheme for 8-bit activations",
+      "A sparse dropout layer applied after softmax"
+    ],
+    "correctIndex": 0,
+    "explanation": "SwiGLU computes (Swish(x W_1) * (x V)) W_2, using three linear projections (typically with slightly narrower hidden width to match parameter count). It consistently improves perplexity over standard ReLU or GELU FFNs.",
+    "difficulty": "Hard",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "In an encoder-decoder Transformer (like T5 or the original Vaswani architecture), what connects the encoder and decoder in cross-attention layers?",
+    "options": [
+      "Queries, Keys, and Values all come exclusively from the decoder",
+      "Queries come from the decoder, while Keys and Values come from the encoder's output representations",
+      "Keys come from the decoder, while Queries come from the encoder",
+      "Only the [CLS] token is copied into the decoder's embedding table"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cross-attention lets each decoder position query the entire encoded source sequence (via encoder Keys and Values) to retrieve relevant source context while generating target tokens.",
+    "difficulty": "Medium",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "If you double the context length of a standard Transformer from 4k to 8k tokens, by what factor does the memory required for the KV cache grow (assuming batch size 1 and same architecture)?",
+    "options": [
+      "4x (quadratic in sequence length)",
+      "8x (cubic in sequence length)",
+      "2x (linear in sequence length)",
+      "1x (constant)"
+    ],
+    "correctIndex": 2,
+    "explanation": "While full attention score computation scales as O(N^2), storing cached Key and Value tensors per token scales linearly as O(N * layers * kv_heads * head_dim). Doubling sequence length doubles KV cache size.",
+    "difficulty": "Medium",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "What does 'perplexity' measure when evaluating an autoregressive language model?",
+    "options": [
+      "The average wall-clock latency per generated token",
+      "The percentage of factual hallucinations on QA benchmarks",
+      "The cosine similarity between embeddings of synonyms",
+      "The exponentiated average negative log-likelihood (exp(cross-entropy)), reflecting the model's effective branching uncertainty over next tokens"
+    ],
+    "correctIndex": 3,
+    "explanation": "Perplexity = exp(-1/N sum log P(w_i | w_{<i})). Lower perplexity indicates the model assigns higher probability to the true continuation tokens; a perplexity of k means the model is roughly as uncertain as choosing uniformly among k tokens.",
+    "difficulty": "Medium",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "Which phenomenon described by Chinchilla scaling laws guides compute-optimal LLM pretraining?",
+    "options": [
+      "Model parameter count and number of training tokens should scale roughly in proportion (~20 tokens per parameter) for a fixed FLOP budget",
+      "Always train the largest possible model on as few tokens as possible",
+      "Only learning rate matters once models exceed 1B parameters",
+      "Larger batch sizes always outperform more training tokens"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hoffmann et al. (Chinchilla) showed many earlier LLMs were undertrained relative to their size; for optimal loss at a fixed pretraining compute budget, parameters and training tokens should scale roughly equally.",
+    "difficulty": "Medium",
+    "topic": "Transformers & LLMs"
+  },
+  {
+    "questionText": "In gradient descent, what happens if the learning rate eta is set significantly too large?",
+    "options": [
+      "Convergence slows down linearly while remaining monotonic",
+      "Updates overshoot the minimum, causing loss to oscillate wildly or diverge to infinity",
+      "The optimizer switches automatically to Newton's method",
+      "Gradients vanish to zero immediately"
+    ],
+    "correctIndex": 1,
+    "explanation": "When the step size exceeds 2 / L (where L is the gradient Lipschitz constant of a quadratic bowl), each step lands further up the opposite side of the valley, causing divergence.",
+    "difficulty": "Easy",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "How does Stochastic Gradient Descent (SGD) differ from Batch Gradient Descent?",
+    "options": [
+      "SGD computes second-order Hessians on every step",
+      "SGD only updates bias parameters",
+      "SGD updates parameters using noisy gradient estimates from one sample or a small mini-batch rather than the entire dataset",
+      "Batch Gradient Descent cannot minimize convex functions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Evaluating gradients on the full dataset is expensive for large data. Mini-batch SGD performs frequent, fast updates on small batches, and the inherent gradient noise often helps escape sharp local minima or saddle points.",
+    "difficulty": "Easy",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What problem does adding Momentum to SGD help overcome?",
+    "options": [
+      "Non-differentiable activation functions at x = 0",
+      "Out-of-memory errors caused by large batch sizes",
+      "Label noise in classification datasets",
+      "Oscillations across steep narrow ravines while accelerating progress along shallow consistent directions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Momentum maintains an exponentially decaying moving average of past gradients. Perpendicular oscillations cancel out across steps while consistent gradient directions accumulate velocity, speeding traversal through ill-conditioned valleys.",
+    "difficulty": "Easy",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What two statistics does the Adam optimizer track for each trainable parameter?",
+    "options": [
+      "Exponentially decaying moving averages of the first moment (mean of gradients) and second raw moment (uncentered variance of squared gradients)",
+      "Minimum and maximum parameter values seen so far",
+      "Exact Hessian diagonal and trace",
+      "Training loss and validation accuracy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adam combines momentum (first moment m_t) with RMSProp-style adaptive per-parameter learning rates (second moment v_t), along with bias-correction terms for early steps when m_0 and v_0 start at zero.",
+    "difficulty": "Easy",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "Why is bias correction (dividing m_t by 1 - beta_1^t and v_t by 1 - beta_2^t) included in Adam?",
+    "options": [
+      "To ensure weights remain strictly positive",
+      "Because m_t and v_t are initialized at 0 and would otherwise be biased toward 0 during early training steps",
+      "To replace weight decay regularization",
+      "To convert Adam into L-BFGS after 100 steps"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since running averages start at 0 with large decay factors like beta_2 = 0.999, early estimates of the moments are shrunk heavily toward zero. Bias correction rescales them to unbiased estimates at small t.",
+    "difficulty": "Medium",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "Why is AdamW usually preferred over standard Adam with L2 regularization in deep learning?",
+    "options": [
+      "AdamW eliminates the first moment estimate",
+      "AdamW requires zero extra memory for optimizer states",
+      "In standard Adam, adding L2 penalty to the loss gets scaled by the adaptive gradient variance denominator; AdamW decouples weight decay directly from the adaptive gradient step",
+      "AdamW guarantees global convexity for deep neural networks"
+    ],
+    "correctIndex": 2,
+    "explanation": "When L2 penalty is folded into the gradient in standard Adam, parameters with historically large gradients receive weaker relative decay. Decoupling weight decay in AdamW applies uniform decay proportional to the parameter magnitude.",
+    "difficulty": "Hard",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What characterizes a saddle point in a high-dimensional non-convex loss landscape?",
+    "options": [
+      "The gradient is infinite in all directions",
+      "All eigenvalues of the Hessian are strictly positive",
+      "Every direction leads upward from that point",
+      "The gradient is zero, and the Hessian has both positive and negative eigenvalues (curving up in some directions and down in others)"
+    ],
+    "correctIndex": 3,
+    "explanation": "In high dimensions, critical points where grad L = 0 are overwhelmingly saddle points rather than strict local minima, because requiring all Hessian eigenvalues to be positive simultaneously is rare.",
+    "difficulty": "Medium",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "Why is a learning rate warmup (gradually increasing LR from near 0 to peak LR over early steps) commonly used when training Transformers with AdamW?",
+    "options": [
+      "To avoid huge initial updates before adaptive second-moment estimates stabilize and before early LayerNorm/attention gradients settle",
+      "To save GPU electricity during the first epoch",
+      "Because PyTorch optimizers start with negative learning rates",
+      "To delay backpropagation until epoch 2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Early in training, weights are random and Adam's variance estimate v_t has high sample noise (especially in deep Post-LN or large-batch setups). A warmup phase prevents destabilizing early steps.",
+    "difficulty": "Medium",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What does a Cosine Annealing learning rate schedule do after warmup?",
+    "options": [
+      "Increases learning rate exponentially until divergence",
+      "Smoothly decreases the learning rate following half a cosine curve from peak LR down toward a small minimum LR",
+      "Randomly samples learning rates from a uniform distribution",
+      "Switches between SGD and Adam every epoch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cosine decay keeps the learning rate fairly high during the middle of training for broad exploration, then smoothly tapers it down near the end so weights settle into flatter, lower-loss basins.",
+    "difficulty": "Easy",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "Why does AdaGrad often stop making progress late in deep neural network training?",
+    "options": [
+      "It forgets all past gradients after 10 steps",
+      "It cannot compute gradients for bias terms",
+      "Its accumulated sum of squared gradients in the denominator grows monotonically forever, shrinking the effective learning rate toward zero",
+      "It doubles the learning rate every epoch"
+    ],
+    "correctIndex": 2,
+    "explanation": "AdaGrad accumulates all squared gradients since step 0, which is great for convex sparse problems but causes premature learning rate decay in long non-convex deep learning runs. RMSProp and Adam fix this with an exponential moving average.",
+    "difficulty": "Medium",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "When scaling mini-batch size up by 4x (e.g., from 64 to 256) with SGD, what adjustment is classically recommended under the Linear Scaling Rule?",
+    "options": [
+      "Divide the learning rate by 4",
+      "Set momentum to 0",
+      "Multiply weight decay by 16",
+      "Increase the learning rate by roughly 4x (often paired with warmup)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Larger batches average gradients with lower variance, allowing larger steps for the same wall-clock data seen (Goyal et al.). For Adam/AdamW, square-root scaling or tuned warmup is often used instead.",
+    "difficulty": "Medium",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "How does gradient accumulation let you train with an effective batch size of 128 when GPU memory only fits a micro-batch of 16?",
+    "options": [
+      "Run 8 forward/backward passes of size 16 without calling `optimizer.step()`, then call `optimizer.step()` and `optimizer.zero_grad()` once",
+      "Run 8 separate GPUs without synchronization",
+      "Store weights on disk between batches",
+      "Average 8 validation accuracies after each epoch"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because loss gradients sum linearly across samples (after scaling each micro-batch loss by 1/8), accumulating gradients over 8 micro-batches produces mathematically identical gradients to a single batch of 128 (aside from BatchNorm statistics).",
+    "difficulty": "Medium",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What is the key difference between Nesterov Accelerated Gradient (NAG) and standard Polyak momentum?",
+    "options": [
+      "NAG ignores past gradients completely",
+      "NAG evaluates the gradient at the 'lookahead' position after applying the current momentum step, correcting overshoots earlier",
+      "NAG computes an exact inverse Hessian at every iteration",
+      "NAG uses L1 norms instead of L2 norms"
+    ],
+    "correctIndex": 1,
+    "explanation": "By computing grad L(theta + beta * v_t) rather than grad L(theta), Nesterov momentum anticipates where the momentum vector is taking the parameters and slows down ahead of steep upward slopes.",
+    "difficulty": "Hard",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "Why is mixed-precision training (FP16 + FP32 master weights) paired with Loss Scaling when using float16?",
+    "options": [
+      "To convert cross-entropy into MSE",
+      "To double the memory footprint on GPU",
+      "Because small float16 gradients underflow to zero without temporarily multiplying the loss by a large scale factor before backward()",
+      "Because matrix multiplications in FP16 are slower than FP32"
+    ],
+    "correctIndex": 2,
+    "explanation": "IEEE FP16 has a narrow exponent range (~5.96e-8 min subnormal), causing tiny gradients to flush to 0. Dynamic loss scaling multiplies the loss before backpropagation and divides gradients back down in FP32 before the optimizer update (BF16 largely avoids this via FP32-like exponent range).",
+    "difficulty": "Hard",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "How much extra GPU memory do standard Adam optimizer states (m and v in FP32) require for a model with P parameters?",
+    "options": [
+      "0 bytes (stateless)",
+      "4P bytes total",
+      "2P bytes total",
+      "8P bytes (two FP32 tensors of size P, each 4 bytes per parameter)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adam stores both first moment m and second moment v in 32-bit floats (4 bytes each), requiring 8 bytes per parameter just for optimizer states—often exceeding the memory of the model weights themselves in mixed precision.",
+    "difficulty": "Hard",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "Why is Newton's method rarely used directly to train deep neural networks with millions of parameters?",
+    "options": [
+      "Forming and inverting the P x P Hessian matrix requires O(P^2) memory and O(P^3) compute per step",
+      "Newton's method only works for classification, not regression",
+      "Newton's method cannot find zeros of convex functions",
+      "Newton's method converges slower than gradient descent near quadratic minima"
+    ],
+    "correctIndex": 0,
+    "explanation": "For P = 100 million parameters, storing the full Hessian is completely intractable. First-order adaptive methods or memory-limited approximations (like L-BFGS or Shampoo) are used instead.",
+    "difficulty": "Easy",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What is the purpose of a 'gradient check' using finite differences (L(theta + eps) - L(theta - eps)) / (2 * eps)?",
+    "options": [
+      "To speed up production training by 10x",
+      "To verify that a custom backward pass / analytical gradient implementation matches numerical differentiation",
+      "To prune unnecessary weights after training",
+      "To select the best hyperparameter grid"
+    ],
+    "correctIndex": 1,
+    "explanation": "Comparing analytical backpropagation gradients against central finite differences on a tiny network quickly catches sign errors, missing chain-rule factors, or indexing bugs in custom layers.",
+    "difficulty": "Medium",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "In constrained optimization, what does Projected Gradient Descent do after taking a gradient step?",
+    "options": [
+      "Resets the step size to 1.0",
+      "Multiplies the parameter vector by a random orthogonal matrix",
+      "Projects the updated parameter vector onto the nearest point within the feasible set",
+      "Discards parameters that became negative without computing gradients"
+    ],
+    "correctIndex": 2,
+    "explanation": "When parameters must satisfy constraints (e.g., non-negativity, simplex sum-to-1, or L2 norm ball), Projected Gradient Descent alternates an unconstrained step with the Euclidean projection back into the valid constraint set.",
+    "difficulty": "Hard",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What makes a function f(x) convex?",
+    "options": [
+      "Its second derivative is strictly negative everywhere",
+      "It has at least three distinct local maxima",
+      "It is periodic with period 2*pi",
+      "Every local minimum is a global minimum, because the line segment between any two points on its graph lies on or above the graph"
+    ],
+    "correctIndex": 3,
+    "explanation": "By definition, f(t*x + (1-t)*y) <= t*f(x) + (1-t)*f(y) for t in [0, 1]. Convexity guarantees that any stationary point with zero gradient is a global minimum, making optimization reliable.",
+    "difficulty": "Easy",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What does Sharpness-Aware Minimization (SAM) optimize for compared to standard ERM?",
+    "options": [
+      "It seeks parameters lying in flat, wide low-loss neighborhoods rather than sharp narrow minima by minimizing worst-case loss within a small epsilon-ball",
+      "It maximizes the Lipschitz constant of the loss",
+      "It skips computing gradients on validation batches",
+      "It forces all weights to integer values"
+    ],
+    "correctIndex": 0,
+    "explanation": "SAM performs a two-step update: first perturbing weights in the ascent direction to find the worst point within radius rho, then taking a descent step using the gradient evaluated at that perturbed point, favoring flat minima associated with better generalization.",
+    "difficulty": "Hard",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "Why is random search generally superior to uniform grid search for tuning 6 continuous hyperparameters?",
+    "options": [
+      "Grid search cannot evaluate cross-validation folds",
+      "Random search explores 6 distinct values along every single axis instead of repeating identical projections on a grid, covering important dimensions much more densely",
+      "Random search guarantees finding the global optimum in 5 trials",
+      "Grid search only supports integer hyperparameters"
+    ],
+    "correctIndex": 1,
+    "explanation": "As Bergstra and Bengio showed, when only a subset of hyperparameters strongly affects validation loss, a 5x5 grid only tests 5 unique values of an important parameter, whereas 25 random trials test 25 distinct values.",
+    "difficulty": "Medium",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "In Bayesian hyperparameter optimization (e.g., Optuna/TPE), what is the role of the acquisition function (such as Expected Improvement)?",
+    "options": [
+      "To compute training gradients with respect to network depth",
+      "To shuffle the training dataset before each epoch",
+      "To balance exploration of uncertain regions and exploitation near previously high-performing hyperparameter configurations",
+      "To prune neurons during inference"
+    ],
+    "correctIndex": 2,
+    "explanation": "Using a probabilistic surrogate model of past validation scores, the acquisition function decides which next hyperparameter trial offers the best trade-off between high predicted performance and high uncertainty.",
+    "difficulty": "Medium",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What does an ill-conditioned Hessian (large condition number lambda_max / lambda_min) indicate about a loss surface?",
+    "options": [
+      "The surface is perfectly spherical and isotropic",
+      "Every point on the surface has zero curvature",
+      "The loss function has no lower bound",
+      "The surface curves steeply in some directions and is nearly flat in others, slowing plain gradient descent"
+    ],
+    "correctIndex": 3,
+    "explanation": "A high condition number creates elongated valleys where the learning rate must stay small enough not to diverge along the steepest axis, making progress along flat axes painfully slow without momentum or preconditioning.",
+    "difficulty": "Hard",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What is Stochastic Weight Averaging (SWA)?",
+    "options": [
+      "Averaging weights across multiple checkpoints traversed along an SGD trajectory late in training to land in a wider, better-generalizing optimum",
+      "Replacing all biases with random Gaussian noise",
+      "Averaging input features across the mini-batch",
+      "Sharing weights between encoder and decoder randomly"
+    ],
+    "correctIndex": 0,
+    "explanation": "When SGD with a cyclical or constant learning rate orbits around a broad flat minimum, averaging those traversed weight points moves toward the center of the flat region, improving test accuracy at virtually zero extra cost.",
+    "difficulty": "Hard",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "If your training loss decreases smoothly but fluctuates up and down slightly every few steps with mini-batch SGD, what is the most likely cause?",
+    "options": [
+      "An implementation bug in backpropagation",
+      "Normal stochastic gradient variance across different mini-batches",
+      "Data leakage from the test set",
+      "Underfitting due to too many layers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each mini-batch provides an unbiased but noisy estimate of the full dataset gradient, so individual step losses naturally jitter slightly even when the overall expected loss trends downward.",
+    "difficulty": "Easy",
+    "topic": "Optimization"
+  },
+  {
+    "questionText": "What is the primary goal of regularization techniques in machine learning?",
+    "options": [
+      "To maximize training set accuracy to 100%",
+      "To speed up disk loading of CSV files",
+      "To reduce overfitting and improve generalization on unseen data by constraining model complexity",
+      "To increase the variance of model predictions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Regularization introduces an inductive bias or penalty that discourages models from memorizing noise in the training set, trading a small increase in bias for a larger reduction in variance.",
+    "difficulty": "Easy",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "How does L1 regularization (Lasso) differ from L2 regularization (Ridge) in linear models?",
+    "options": [
+      "L2 produces exact zero coefficients while L1 never sets any weight to zero",
+      "L1 can only be used for classification",
+      "L2 has no effect on multicollinearity",
+      "L1 adds lambda * sum(|w_i|), promoting exact sparsity (many zero weights), while L2 adds lambda * sum(w_i^2), shrinking weights smoothly toward zero"
+    ],
+    "correctIndex": 3,
+    "explanation": "Geometrically, the L1 diamond constraint ball has sharp corners lying on the coordinate axes, where loss contours often intersect, driving irrelevant coefficients to exact zero. The circular L2 ball shrinks weights smoothly without zeroing them.",
+    "difficulty": "Easy",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "What does Elastic Net regularization combine?",
+    "options": [
+      "Both L1 and L2 weight penalties",
+      "Dropout and Batch Normalization",
+      "Early stopping and bagging",
+      "Gini impurity and Shannon entropy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Elastic Net adds alpha * (rho * ||w||_1 + (1 - rho)/2 * ||w||_2^2). This retains Lasso's sparse feature selection while fixing Lasso's limitation when features are strongly correlated or p > n.",
+    "difficulty": "Easy",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "During training with Inverted Dropout (drop probability p = 0.2), why are the remaining active neuron outputs divided by (1 - p) = 0.8?",
+    "options": [
+      "To increase the learning rate by 25%",
+      "So that expected activation magnitudes stay consistent between training and test time without rescaling at inference",
+      "To guarantee that weights stay orthogonal",
+      "To prevent BatchNorm from computing variance"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zeroing each neuron with probability p multiplies its expected value by (1 - p). Scaling by 1 / (1 - p) during training preserves the expected activation scale, allowing the dropout layer to act as a pure identity pass during `eval()`.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "How does Early Stopping act as a form of regularization?",
+    "options": [
+      "It randomly deletes layers after epoch 10",
+      "It forces all weights to take values in {-1, 0, +1}",
+      "It halts training when validation loss begins rising (or stops improving), limiting effective parameter excursion from initialization",
+      "It shrinks the training dataset by 10% every epoch"
+    ],
+    "correctIndex": 2,
+    "explanation": "Early in training, gradient descent learns broad, generalizable patterns; later iterations increasingly fit training noise. Stopping at the validation minimum restricts effective model capacity similarly to L2 regularization.",
+    "difficulty": "Easy",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "What is Label Smoothing in multi-class classification?",
+    "options": [
+      "Averaging predictions across multiple training epochs",
+      "Sorting training labels alphabetically",
+      "Dropping rare classes from the loss function",
+      "Replacing hard one-hot targets (0 and 1) with soft targets (e.g., eps/K and 1 - eps + eps/K) to discourage overconfident logits"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hard 0/1 targets push softmax logits toward +infinity and -infinity, hurting calibration and promoting overfitting. Label smoothing caps the target probability below 1, keeping logit margins bounded and improving calibration.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "How does Data Augmentation (e.g., random horizontal flips, crops, color jitter on images) regularize a vision model?",
+    "options": [
+      "It effectively expands the training distribution and encodes label-preserving invariances into the learned features",
+      "It removes all noise from the original camera sensor",
+      "It halves the memory required for model weights",
+      "It converts supervised learning into k-Means clustering"
+    ],
+    "correctIndex": 0,
+    "explanation": "Presenting transformed versions of training images prevents the network from memorizing exact pixel coordinates or lighting artifacts, teaching it representations invariant to nuisance transformations.",
+    "difficulty": "Easy",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "What does the Mixup augmentation technique do when creating a synthetic training example from two samples (x_i, y_i) and (x_j, y_j)?",
+    "options": [
+      "Concatenates x_i and x_j side by side horizontally",
+      "Forms convex linear combinations x_tilde = lambda*x_i + (1 - lambda)*x_j and y_tilde = lambda*y_i + (1 - lambda)*y_j",
+      "Trains only on x_i while swapping its label to y_j",
+      "Replaces pixel blocks in x_i with Gaussian blur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mixup interpolates both inputs and one-hot labels using lambda ~ Beta(alpha, alpha). This encourages linear, smooth behavior between training classes, improving calibration, robustness, and generalization.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "In the Bias-Variance tradeoff, what characterizes a model with high variance and low bias?",
+    "options": [
+      "Underfitting: poor training performance and poor test performance",
+      "Optimal generalization across all sample sizes",
+      "Overfitting: near-perfect training performance but high error and sensitivity on unseen test sets",
+      "Constant predictions equal to the target mean"
+    ],
+    "correctIndex": 2,
+    "explanation": "A high-variance model has excessive flexibility, allowing it to fit noise specific to whichever training sample it sees. Consequently, training error is very low while test error spikes.",
+    "difficulty": "Easy",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "In Ridge Regression, why does adding lambda * I to X^T X in (X^T X + lambda * I)^-1 X^T y always make the matrix invertible for lambda > 0?",
+    "options": [
+      "It makes X^T X diagonal",
+      "It drops correlated columns automatically",
+      "It forces the determinant of X^T X to equal 1",
+      "Adding lambda > 0 shifts every eigenvalue of the positive semi-definite matrix X^T X up by lambda, guaranteeing all eigenvalues are strictly positive"
+    ],
+    "correctIndex": 3,
+    "explanation": "X^T X has eigenvalues >= 0. Adding lambda * I increases every eigenvalue to lambda_i + lambda >= lambda > 0, eliminating zero eigenvalues and stabilizing the inverse.",
+    "difficulty": "Hard",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "What is 'Stochastic Depth' (DropPath) used in deep Residual Networks and Vision Transformers?",
+    "options": [
+      "Randomly bypassing entire residual blocks during training forward passes while keeping skip connections active",
+      "Randomly varying the mini-batch size each epoch",
+      "Halving the image resolution randomly at test time",
+      "Stopping gradient flow after layer 5"
+    ],
+    "correctIndex": 0,
+    "explanation": "DropPath drops the residual branch F(x) for individual samples with some survival probability during training, shortening effective depth dynamically and creating an implicit ensemble of sub-networks of varying depths.",
+    "difficulty": "Hard",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "Why is standard elementwise Dropout often ineffective or harmful when placed directly inside convolutional feature maps, motivating SpatialDropout (Dropout2D)?",
+    "options": [
+      "Convolutional layers cannot use ReLU after dropout",
+      "Adjacent pixels in feature maps are highly correlated, so dropping isolated pixels still leaks nearly identical information to the next layer; SpatialDropout drops entire feature channels instead",
+      "Elementwise dropout increases parameter count",
+      "SpatialDropout only drops boundary pixels"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because nearby spatial pixels carry strongly correlated activations, neighboring pixels easily compensate for single dropped pixels. Dropping whole 2D feature maps prevents co-adaptation across channels.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "What phenomenon is known as 'Double Descent' in modern overparameterized machine learning?",
+    "options": [
+      "Running gradient descent twice with different random seeds",
+      "Training loss rising after 100 epochs and then dropping",
+      "Test error first follows the classic U-curve, peaks at the interpolation threshold (where model capacity matches sample count), and then decreases again as capacity grows far beyond it",
+      "Using two separate learning rate warmups"
+    ],
+    "correctIndex": 2,
+    "explanation": "At the interpolation threshold, the model barely fits training noise with extreme weight norms, hurting test error. Further increasing parameters lets gradient descent find smoother, minimum-norm interpolating solutions that generalize well.",
+    "difficulty": "Hard",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "How does CutMix improve upon Cutout when regularizing image classifiers?",
+    "options": [
+      "CutMix only removes background pixels using segmentation masks",
+      "CutMix reduces image resolution by half",
+      "CutMix trains a GAN to synthesize patches",
+      "Cutout zeros out a patch (wasting pixels), whereas CutMix pastes a patch from another training image and mixes the target labels proportionally to patch area"
+    ],
+    "correctIndex": 3,
+    "explanation": "CutMix retains full pixel informativeness by filling the occluded rectangle with another image's region and weighting the cross-entropy loss proportionally, improving both localization and classification accuracy.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "What happens to a Ridge Regression model's coefficients as the regularization strength lambda approaches +infinity?",
+    "options": [
+      "All slope coefficients shrink asymptotically toward 0, leaving essentially only the intercept (mean prediction)",
+      "All coefficients converge toward the OLS solution",
+      "Half of the coefficients grow to +infinity",
+      "The model overfits every single outlier"
+    ],
+    "correctIndex": 0,
+    "explanation": "Note that the intercept is normally unpenalized; as lambda -> infinity, minimizing ||y - Xw||^2 + lambda ||w||^2 forces all penalized slopes w -> 0, yielding constant baseline predictions.",
+    "difficulty": "Easy",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "In Decision Trees, what is 'cost-complexity pruning' (minimal alpha pruning / ccp_alpha)?",
+    "options": [
+      "Deleting features with missing values before splitting",
+      "Adding a penalty alpha * |T| proportional to the number of terminal leaf nodes to prune subtrees whose error reduction does not justify their complexity",
+      "Limiting random forest tree count to 10",
+      "Replacing Gini impurity with linear regression"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cost-complexity pruning minimizes R_alpha(T) = R(T) + alpha * |T|, creating a sequence of nested subtrees as alpha increases. Cross-validation selects the alpha achieving the best bias-variance balance.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "Why is weight decay / L2 regularization normally NOT applied to bias parameters and LayerNorm/BatchNorm gain parameters?",
+    "options": [
+      "PyTorch throws a runtime error if biases are decayed",
+      "Biases have zero gradients during backpropagation",
+      "Biases and normalization scales only shift or rescale outputs without adding directional complexity/overfitting in the same way weight matrices do, and decaying them can hurt signal scaling",
+      "Normalization parameters are always integers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Decaying biases pushes predictions artificially away from data means, and decaying norm gammas collapses normalized layer amplitudes. Excluding 1D norm/bias parameters from weight decay is standard best practice.",
+    "difficulty": "Hard",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "How does adding small Gaussian noise to input features during training relate mathematically to L2 weight regularization in linear regression?",
+    "options": [
+      "It turns linear regression into Lasso regression",
+      "It has no mathematical relationship to regularization",
+      "It sets all weights equal to sigma^2",
+      "For small input noise variance sigma^2, expected squared error with noisy inputs equals standard MSE plus a Tikhonov (L2) penalty sigma^2 * ||w||^2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Expanding E[(y - w^T (x + eps))^2] with zero-mean uncorrelated noise eps yields E[(y - w^T x)^2] + sigma^2 ||w||^2, showing input noise injection acts directly as L2 shrinkage.",
+    "difficulty": "Hard",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "What is 'Weight Tying' in neural language models?",
+    "options": [
+      "Sharing the same weight matrix between the input token embedding layer and the final output softmax projection layer",
+      "Constraining all attention heads to use identical matrices",
+      "Averaging weights across different GPU workers",
+      "Freezing early layers during fine-tuning"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because both input embeddings and the output vocabulary head map between token IDs and semantic hidden space, tying their weights cuts millions of parameters and acts as an effective regularizer.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "You observe training accuracy = 99.5% and validation accuracy = 71.0% on a tabular classifier. Which change would directly target this gap?",
+    "options": [
+      "Increase model depth and remove all regularization",
+      "Increase regularization (e.g., stronger L2/dropout, shallower trees, or gather more training data)",
+      "Train for 500 additional epochs without early stopping",
+      "Decrease validation set size to 10 samples"
+    ],
+    "correctIndex": 1,
+    "explanation": "A huge gap between near-perfect training score and poor validation score is a textbook symptom of overfitting (high variance). Stronger regularization, simpler capacity, or more training data helps close this gap.",
+    "difficulty": "Easy",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "What is Multi-Task Learning's regularizing effect on shared representation layers?",
+    "options": [
+      "It doubles overfitting by doubling the number of labels",
+      "It removes the need for loss functions",
+      "Requiring shared layers to support multiple related objectives filters out task-specific noise and encourages representations capturing general underlying factors",
+      "It forces every task to share the exact same output head"
+    ],
+    "correctIndex": 2,
+    "explanation": "When a shared backbone must predict multiple auxiliary targets simultaneously, features useful only for memorizing noise in one task are penalized if they harm other tasks, acting as an inductive regularizer.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "What does Spectral Normalization enforce on weight matrices in GAN discriminators?",
+    "options": [
+      "It sets all negative eigenvalues to zero",
+      "It converts spatial convolutions into Fourier transforms",
+      "It makes every column sum to 1",
+      "It constrains the largest singular value (spectral norm) of each weight matrix to 1, bounding the discriminator's Lipschitz constant"
+    ],
+    "correctIndex": 3,
+    "explanation": "Controlling the Lipschitz constant of the discriminator prevents vanishing or exploding gradients for the generator and stabilizes Wasserstein/hinge GAN training without heavy gradient penalties.",
+    "difficulty": "Hard",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "If you increase the dropout rate in a neural network from 0.1 to 0.7 and notice both training accuracy and validation accuracy drop sharply from 85% to 62%, what occurred?",
+    "options": [
+      "The model became heavily underfit because excessive dropout crippled its effective capacity",
+      "The model overfit the validation set",
+      "Gradient explosion occurred",
+      "Data leakage inflated the validation score"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dropping 70% of activations in every hidden layer leaves too little signal for the network to fit even the training distribution, pushing the model into high-bias underfitting.",
+    "difficulty": "Easy",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "In XGBoost, what does the `min_child_weight` hyperparameter control?",
+    "options": [
+      "The minimum number of trees in the ensemble",
+      "The minimum sum of instance Hessians (weights) needed in a child node to allow a further split, preventing overly specific leaf splits",
+      "The minimum learning rate allowed after decay",
+      "The minimum feature value accepted by the parser"
+    ],
+    "correctIndex": 1,
+    "explanation": "For squared error loss (where Hessian = 1), `min_child_weight` corresponds to the minimum sample count in a leaf. Higher values act conservatively against overfitting small noisy subsets.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "Why is L1 regularization harder to optimize with exact gradient descent than L2 regularization?",
+    "options": [
+      "L1 regularization is non-convex",
+      "L1 regularization requires third-order derivatives",
+      "The absolute value function |w| is non-differentiable at w = 0, requiring subgradients or proximal operators",
+      "L1 regularization always produces infinite gradients"
+    ],
+    "correctIndex": 2,
+    "explanation": "Although L1 penalty is convex, its sharp kink at 0 lacks a classical derivative. Coordinate descent or proximal gradient (soft-thresholding) cleanly produces exact zeros where naive SGD often hovers near zero.",
+    "difficulty": "Medium",
+    "topic": "Regularization"
+  },
+  {
+    "questionText": "Why is overall Accuracy a misleading evaluation metric on a fraud detection dataset where 99.8% of transactions are legitimate?",
+    "options": [
+      "Accuracy requires probability outputs instead of class labels",
+      "Accuracy cannot be computed for binary classification",
+      "Accuracy always equals Precision on imbalanced datasets",
+      "A trivial dummy classifier predicting 'legitimate' for every transaction achieves 99.8% accuracy while catching zero fraud"
+    ],
+    "correctIndex": 3,
+    "explanation": "On heavily skewed datasets, high accuracy mostly reflects the majority class prevalence. Metrics focusing on the minority positive class—such as Precision, Recall, F1, or PR-AUC—are far more informative.",
+    "difficulty": "Easy",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What is the mathematical formula for Recall (Sensitivity / True Positive Rate)?",
+    "options": [
+      "TP / (TP + FN)",
+      "TP / (TP + FP)",
+      "TN / (TN + FP)",
+      "(TP + TN) / (TP + TN + FP + FN)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Recall measures the fraction of all actual positive cases (TP + FN) that the classifier successfully identified (TP). By contrast, Precision is TP / (TP + FP).",
+    "difficulty": "Easy",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "In medical cancer screening where missing a true malignant tumor is far costlier than flagging a benign scan for follow-up biopsy, which metric should be prioritized?",
+    "options": [
+      "High Specificity (minimizing False Positives)",
+      "High Recall (minimizing False Negatives)",
+      "Zero training loss",
+      "Maximum ROC threshold of 0.99"
+    ],
+    "correctIndex": 1,
+    "explanation": "A False Negative in cancer screening misses a patient who needs treatment, whereas a False Positive is caught by follow-up testing. Optimizing for high Recall (often by lowering the decision threshold) minimizes missed cases.",
+    "difficulty": "Easy",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "Why is the F1 score defined as the harmonic mean of Precision and Recall rather than the arithmetic mean?",
+    "options": [
+      "The arithmetic mean can exceed 1.0",
+      "The harmonic mean ignores False Positives",
+      "The harmonic mean requires both Precision and Recall to be high; if either is near zero, F1 stays near zero",
+      "F1 is only valid when Precision equals Recall"
+    ],
+    "correctIndex": 2,
+    "explanation": "A trivial model predicting all-positive gets Recall = 1.0 and tiny Precision (~0.01), giving an arithmetic mean > 0.50, whereas harmonic mean 2*P*R/(P+R) stays near 0.02, properly penalizing extreme imbalances.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What are the axes of a Receiver Operating Characteristic (ROC) curve as the classification threshold varies?",
+    "options": [
+      "Precision (y-axis) vs. Recall (x-axis)",
+      "Training Loss (y-axis) vs. Epoch (x-axis)",
+      "F1 Score (y-axis) vs. Threshold (x-axis)",
+      "True Positive Rate (y-axis) vs. False Positive Rate (x-axis)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each threshold yields a pair (FPR, TPR) = (FP/(FP+TN), TP/(TP+FN)). A random classifier traces the diagonal y = x with ROC-AUC = 0.5, while a perfect ranker reaches (0, 1) with ROC-AUC = 1.0.",
+    "difficulty": "Easy",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What is the probabilistic ranking interpretation of ROC-AUC?",
+    "options": [
+      "The probability that a randomly chosen positive instance receives a higher predicted score than a randomly chosen negative instance",
+      "The percentage of test samples classified correctly at threshold 0.5",
+      "The average calibration error across 10 probability bins",
+      "The correlation between predicted probabilities and ground truth"
+    ],
+    "correctIndex": 0,
+    "explanation": "ROC-AUC depends purely on the rank ordering of predicted probabilities (invariant to monotonic score transformations) and equals P(score(X+) > score(X-)).",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "Why is Precision-Recall AUC (PR-AUC) often more informative than ROC-AUC on datasets with extreme class imbalance (e.g., 0.1% positives)?",
+    "options": [
+      "Because PR-AUC always equals 0.5 for a random classifier",
+      "Because False Positive Rate (FP / (FP + TN)) stays tiny when True Negatives dominate, making ROC curves look overly optimistic even when Precision is poor",
+      "Because ROC-AUC cannot handle continuous probability scores",
+      "Because PR-AUC ignores True Positives"
+    ],
+    "correctIndex": 1,
+    "explanation": "When negatives vastly outnumber positives, even thousands of False Positives barely move FPR, keeping ROC-AUC artificially high. Precision (TP / (TP + FP)) does not use TN and immediately exposes false alarm rates.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "When evaluating multi-class classification across imbalanced classes, what is the difference between Macro-F1 and Micro-F1?",
+    "options": [
+      "Micro-F1 ignores False Negatives",
+      "Macro-F1 only computes F1 on the largest class",
+      "Macro-F1 averages F1 equally across every class (giving rare classes equal weight), while Micro-F1 pools all TP/FP/FN counts globally (weighting by class frequency)",
+      "Micro-F1 is always lower than Macro-F1"
+    ],
+    "correctIndex": 2,
+    "explanation": "In single-label multi-class classification, Micro-F1 actually equals overall Accuracy because every FP for one class is an FN for another. Macro-F1 treats small and large classes equally.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "When should you use Stratified K-Fold Cross-Validation instead of standard K-Fold Cross-Validation?",
+    "options": [
+      "For time-series forecasting where future cannot predict past",
+      "For clustering unlabeled images",
+      "Whenever all samples belong to the same patient or user",
+      "For classification datasets—especially imbalanced ones—to ensure each fold preserves roughly the same class proportions as the full dataset"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standard K-Fold splits randomly, which on small or imbalanced datasets can leave some folds with few or zero minority-class instances. StratifiedKFold preserves class ratios in every fold.",
+    "difficulty": "Easy",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "You are building a pneumonia detector from chest X-rays where each patient has 5–10 X-ray scans. How must you split train and test sets to avoid data leakage?",
+    "options": [
+      "Use `GroupKFold` or group-based splitting so all scans from any single patient stay strictly in either train or test",
+      "Shuffle all images uniformly and take an 80/20 split",
+      "Use StratifiedKFold on the image labels only",
+      "Put odd-numbered scans in train and even-numbered scans of the same patient in test"
+    ],
+    "correctIndex": 0,
+    "explanation": "If images from the same patient appear in both train and test, the model can memorize patient-specific anatomy or background artifacts rather than disease pathology, artificially inflating test accuracy.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "Why is standard shuffled K-Fold Cross-Validation invalid for temporal forecasting tasks (e.g., predicting next month's sales)?",
+    "options": [
+      "Regression metrics cannot be averaged across folds",
+      "It allows future observations to sit in training folds while predicting earlier timestamps, causing lookahead leakage",
+      "Time-series models always require 100 folds",
+      "Shuffling changes the mean of the target variable"
+    ],
+    "correctIndex": 1,
+    "explanation": "Time-series validation requires walk-forward / expanding-window splits (`TimeSeriesSplit`) so every validation window strictly follows the training window chronologically.",
+    "difficulty": "Easy",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What is the purpose of Nested Cross-Validation?",
+    "options": [
+      "To speed up grid search by 10x",
+      "To train an ensemble of deep neural networks simultaneously",
+      "To obtain an unbiased estimate of generalization performance when hyperparameter tuning is performed inside the validation loop",
+      "To normalize features inside each mini-batch"
+    ],
+    "correctIndex": 2,
+    "explanation": "Selecting hyperparameters using a single K-Fold CV score introduces slight optimistic selection bias. Nested CV uses an inner loop for tuning and an outer loop strictly for evaluating the tuned modeling pipeline.",
+    "difficulty": "Hard",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What does a Reliability Diagram (Calibration Curve) and Expected Calibration Error (ECE) evaluate?",
+    "options": [
+      "Whether a model's inference speed meets SLA latency targets",
+      "Whether the model's ROC-AUC exceeds 0.90",
+      "Whether residuals in linear regression are homoscedastic",
+      "Whether predicted probabilities match true empirical frequencies (e.g., among predictions of 0.8, roughly 80% are actually positive)"
+    ],
+    "correctIndex": 3,
+    "explanation": "A model can have high ROC-AUC (good ranking) yet poor calibration (overconfident probabilities like 0.99 when accuracy is 75%). Calibration curves and ECE measure probability trustworthiness.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What does Temperature Scaling do to calibrate a trained multi-class neural network without changing its argmax predictions?",
+    "options": [
+      "Learns a single scalar T > 0 on a validation set to rescale logits (z / T) before softmax, minimizing NLL while preserving logit rank order",
+      "Retrains all convolutional layers with L1 decay",
+      "Replaces softmax with sigmoid per class",
+      "Rounds probabilities to the nearest 0.1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dividing all logits by a positive scalar T preserves the relative ordering of classes (leaving accuracy unchanged) while softening or sharpening predicted confidence to better match empirical accuracy.",
+    "difficulty": "Hard",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "Which regression metric is most sensitive to a single huge outlier in the target predictions?",
+    "options": [
+      "Mean Absolute Error (MAE)",
+      "Root Mean Squared Error (RMSE)",
+      "Median Absolute Error",
+      "Mean Percentage Error with Huber clipping"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because RMSE squares each residual before averaging, an error of 100 contributes 10,000 to the sum of squares, dominating smaller errors much more heavily than linear MAE.",
+    "difficulty": "Easy",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What does the Coefficient of Determination R^2 measure in regression, and can it ever be negative on a test set?",
+    "options": [
+      "Correlation squared; no, R^2 is mathematically bounded in [0, 1] on all datasets",
+      "Mean squared residual divided by sample size; no, it is always positive",
+      "Proportion of target variance explained by the model; yes, R^2 < 0 occurs if the model performs worse than simply predicting the constant mean y_bar",
+      "Number of significant features; yes, when p > n"
+    ],
+    "correctIndex": 2,
+    "explanation": "R^2 = 1 - SS_res / SS_tot. While OLS on training data with an intercept guarantees R^2 >= 0, on an out-of-sample test set a poorly generalizing model can yield SS_res > SS_tot, producing negative R^2.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What does Brier Score compute for binary probabilistic predictions?",
+    "options": [
+      "The maximum log-loss across all test points",
+      "The area under the Precision-Recall curve",
+      "The proportion of samples whose probability falls between 0.4 and 0.6",
+      "The mean squared difference between predicted probabilities p_i and binary outcomes y_i in {0, 1}"
+    ],
+    "correctIndex": 3,
+    "explanation": "Brier Score = (1/N) sum((p_i - y_i)^2). It is a strictly proper scoring rule simultaneously reflecting both discrimination (ranking) and calibration, where 0 is perfect.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What is the purpose of McNemar's test when comparing two classifiers A and B on the same test set?",
+    "options": [
+      "To test whether there is a statistically significant difference in error rates by analyzing the discordant pairs (where A is right and B is wrong vs. B is right and A is wrong)",
+      "To compare their training runtimes",
+      "To compute exact feature importance for tree ensembles",
+      "To check whether class labels are balanced"
+    ],
+    "correctIndex": 0,
+    "explanation": "McNemar's test uses a 2x2 contingency table of paired predictions on the exact same test instances, focusing on disagreements (b vs. c) rather than treating correlated accuracy scores as independent.",
+    "difficulty": "Hard",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "When checking learning curves (plotting training vs. validation score as training dataset size increases), what indicates a high-bias (underfitting) regime?",
+    "options": [
+      "Training score stays near 100% while validation score lags far behind with a wide gap",
+      "Both training and validation scores converge quickly to a similarly poor plateau, and adding more data barely helps",
+      "Validation score exceeds training score at every sample size",
+      "Both curves climb steadily toward 99% without plateauing"
+    ],
+    "correctIndex": 1,
+    "explanation": "When both training and validation errors remain high and close together even with increasing sample counts, the model lacks capacity or informative features; gathering more data alone won't fix underfitting.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "Why is the Huber loss frequently chosen over pure MSE or pure MAE in robust regression?",
+    "options": [
+      "It ignores all residuals larger than delta",
+      "It always produces sparse model weights",
+      "It behaves quadratically (smooth and differentiable at 0) for small residuals <= delta, and linearly for large residuals > delta (limiting outlier influence)",
+      "It requires no threshold hyperparameter"
+    ],
+    "correctIndex": 2,
+    "explanation": "Huber loss combines MSE's smooth curvature near zero (stabilizing gradient descent) with MAE's linear growth for large errors, preventing extreme outliers from hijacking regression fits.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What is SHAP (SHapley Additive exPlanations) based on mathematically?",
+    "options": [
+      "Eigenvalues of the Hessian matrix",
+      "Permutation of target labels before training",
+      "Cosine similarity between weight vectors",
+      "Cooperative game theory's Shapley values, allocating a prediction's deviation from the baseline fairly across features by averaging marginal contributions over feature coalitions"
+    ],
+    "correctIndex": 3,
+    "explanation": "SHAP guarantees desirable axiomatic properties—local accuracy, missingness, and consistency—making it a principled method for both local instance explanations and global feature importance.",
+    "difficulty": "Medium",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What caveat must you watch out for when interpreting Permutation Feature Importance on a dataset with two strongly correlated features (e.g., height_cm and height_inches)?",
+    "options": [
+      "Both features can appear deceptively unimportant because shuffling one leaves the correlated twin intact to carry the signal",
+      "Permutation importance becomes negative for all features",
+      "It always ranks the first column highest",
+      "It requires retraining the model for every permutation"
+    ],
+    "correctIndex": 0,
+    "explanation": "When two features hold duplicate information, permuting only one column barely degrades model performance since the model leans on the unperturbed twin, splitting or hiding their true combined importance.",
+    "difficulty": "Hard",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "What does 'Covariate Shift' refer to in a deployed production ML system?",
+    "options": [
+      "The label definitions change while inputs P(X) stay identical",
+      "The conditional distribution P(Y | X) remains unchanged, while the input feature distribution P(X) shifts between training and production",
+      "The model weights are quantized from FP32 to INT8",
+      "The training pipeline drops missing columns"
+    ],
+    "correctIndex": 1,
+    "explanation": "For instance, training a loan model on younger applicants and deploying it on retirees alters P(X) even if risk given full features P(Y|X) hasn't changed, potentially degrading uncalibrated or misspecified models.",
+    "difficulty": "Hard",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "In ranking and information retrieval evaluation, why is NDCG@k (Normalized Discounted Cumulative Gain) preferred over Precision@k when relevance has graded levels (0, 1, 2, 3)?",
+    "options": [
+      "Precision@k cannot evaluate top-10 lists",
+      "NDCG@k ignores document ordering completely",
+      "NDCG@k accounts for both graded relevance scores and logarithmic position discounting, rewarding placing highly relevant items near the very top",
+      "Precision@k requires continuous probabilities"
+    ],
+    "correctIndex": 2,
+    "explanation": "Precision@k treats relevance as binary and ignores whether a great match sits at rank 1 or rank 10. NDCG discounts lower ranks by 1/log2(rank+1) and normalizes against the ideal sorted ranking.",
+    "difficulty": "Hard",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "Why should a final held-out test set NEVER be used to choose between candidate model architectures or tune thresholds?",
+    "options": [
+      "Test sets must contain unlabeled data only",
+      "Scikit-learn raises an exception if `.score()` is called twice on the same array",
+      "Threshold tuning changes the underlying model weights",
+      "Doing so leaks test information into modeling decisions, turning the test score into an optimistic validation score rather than an unbiased generalization estimate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Every decision informed by test-set feedback adapts the pipeline to idiosyncrasies of that sample. Only a strictly untouched test set evaluated once at the end yields an honest estimate of real-world performance.",
+    "difficulty": "Easy",
+    "topic": "Model Evaluation"
+  },
+  {
+    "questionText": "In TF-IDF weighting for document representation, what does the Inverse Document Frequency (IDF) factor accomplish?",
+    "options": [
+      "It downweights common words appearing across many documents while emphasizing rarer, more discriminative terms",
+      "It boosts words that appear frequently in every single document (like 'the' and 'and')",
+      "It preserves exact word order in a sentence",
+      "It maps every word to a 300-dimensional dense vector"
+    ],
+    "correctIndex": 0,
+    "explanation": "IDF scales roughly as log(N / df(t)), so terms present in almost all N documents receive near-zero weight, while terms concentrated in specific documents receive high discriminative weight.",
+    "difficulty": "Easy",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What is the key conceptual difference between Word2Vec's Skip-gram architecture and CBOW (Continuous Bag-of-Words)?",
+    "options": [
+      "CBOW uses Transformers while Skip-gram uses LSTMs",
+      "Skip-gram predicts surrounding context words from a center word, whereas CBOW predicts a center word from its surrounding context words",
+      "Skip-gram generates contextualized embeddings that change per sentence",
+      "CBOW operates strictly at the character level"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both learn static dense word embeddings from local context windows. Skip-gram often produces stronger representations for infrequent words, while CBOW trains faster by averaging context vectors.",
+    "difficulty": "Easy",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "Why do static word embeddings (like Word2Vec or GloVe) struggle with polysemous words such as 'bank' (river bank vs. financial bank)?",
+    "options": [
+      "They cannot represent words shorter than 5 characters",
+      "They lack cosine similarity metrics",
+      "They assign a single fixed vector per word type regardless of the surrounding sentence context",
+      "They ignore capitalization"
+    ],
+    "correctIndex": 2,
+    "explanation": "Static lookup tables collapse all senses of a word into one averaged vector. Contextual models like BERT and GPT compute dynamic hidden representations conditioned on the full surrounding sequence.",
+    "difficulty": "Easy",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "In object detection, what does Intersection over Union (IoU) measure?",
+    "options": [
+      "The number of classes detected per image",
+      "The Euclidean distance between box centers only",
+      "The confidence score multiplied by image width",
+      "The ratio of overlapping area to total combined union area between a predicted bounding box and the ground-truth bounding box"
+    ],
+    "correctIndex": 3,
+    "explanation": "IoU = Area(B_pred intersect B_gt) / Area(B_pred union B_gt), ranging from 0 (no overlap) to 1 (exact match). Standard detection benchmarks count a prediction as a True Positive if class matches and IoU exceeds a threshold (e.g., 0.5).",
+    "difficulty": "Easy",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What is the purpose of Non-Maximum Suppression (NMS) at the end of an object detector's inference pipeline?",
+    "options": [
+      "To filter out redundant overlapping bounding boxes predicting the same object, keeping only the highest-confidence detections",
+      "To increase bounding box resolution",
+      "To convert RGB images into grayscale",
+      "To augment training boxes with random jitter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Grid- or anchor-based detectors routinely emit dozens of overlapping candidate boxes around one object. NMS iteratively selects the highest-scoring box and suppresses overlapping same-class boxes exceeding an IoU threshold.",
+    "difficulty": "Easy",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What distinguishes Semantic Segmentation from Instance Segmentation in computer vision?",
+    "options": [
+      "Semantic segmentation only outputs bounding boxes",
+      "Semantic segmentation assigns a class label to every pixel without separating distinct objects of the same class, whereas instance segmentation distinguishes individual object instances",
+      "Instance segmentation labels background sky pixels individually while ignoring foreground objects",
+      "Semantic segmentation works only on grayscale videos"
+    ],
+    "correctIndex": 1,
+    "explanation": "If three cars overlap in an image, semantic segmentation colors all car pixels with the single 'car' class, whereas instance segmentation (e.g., Mask R-CNN) outputs separate masks for car #1, car #2, and car #3.",
+    "difficulty": "Easy",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "Why does the U-Net architecture include long skip connections concatenating encoder feature maps directly to decoder feature maps at matching resolutions?",
+    "options": [
+      "To convert 2D images into 1D token streams",
+      "To eliminate the need for upsampling layers",
+      "To fuse fine-grained spatial localization details from early layers with high-level semantic context from deeper bottleneck layers",
+      "To replace cross-entropy with triplet loss"
+    ],
+    "correctIndex": 2,
+    "explanation": "Downsampling in the encoder captures semantic 'what' at the cost of spatial 'where'. Concatenating high-resolution encoder activations across skip paths allows the decoder to trace crisp pixel-level segmentation boundaries.",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "How does a Vision Transformer (ViT) prepare an input image (e.g., 224x224x3) for a standard Transformer encoder?",
+    "options": [
+      "It flattens all 150,528 pixels individually into a sequence of length 50,176",
+      "It passes the image through 50 ResNet layers before applying self-attention",
+      "It converts pixels into BPE text subwords",
+      "It splits the image into fixed-size patches (e.g., 16x16), linearly projects each flattened patch into a token embedding, and adds positional embeddings"
+    ],
+    "correctIndex": 3,
+    "explanation": "Splitting a 224x224 image into 16x16 patches produces a manageable sequence of 196 patch tokens, making global quadratic self-attention practical while treating image patches analogously to text tokens.",
+    "difficulty": "Easy",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "Why do Vision Transformers typically require stronger data augmentation or larger pretraining datasets than CNNs like ResNet?",
+    "options": [
+      "ViTs lack CNNs' built-in inductive biases of spatial locality and translation equivariance, so they must learn spatial structure from data",
+      "ViTs cannot process color channels",
+      "ViTs have zero learnable parameters in attention layers",
+      "CNNs cannot use cross-entropy loss"
+    ],
+    "correctIndex": 0,
+    "explanation": "Convolutions hardcode local receptive fields and weight sharing across positions. Pure ViTs begin with global all-to-all attention, giving them greater flexibility at large scale but higher data/regularization demands at small scale.",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "How does CLIP (Contrastive Language-Image Pretraining) enable zero-shot image classification on unseen label sets?",
+    "options": [
+      "It runs OCR on images to read filenames",
+      "It trains an image encoder and a text encoder jointly to align matching (image, caption) pairs in a shared embedding space, then compares a test image against embedded text prompts like 'a photo of a {class}'",
+      "It fine-tunes a linear head on 1,000 ImageNet classes during inference",
+      "It generates pixel masks using U-Net"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because CLIP embeds arbitrary natural-language class descriptions into the same cosine-similarity space as images, any new set of candidate class names can be scored against an image with zero task-specific training.",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "In Denoising Diffusion Probabilistic Models (DDPMs) used for image generation, what is the neural network (typically a U-Net or DiT) directly trained to predict?",
+    "options": [
+      "The exact classification label of the clean image",
+      "A 2D Fourier transform of the dataset",
+      "The Gaussian noise (or velocity/clean image) added at a sampled forward diffusion timestep t so the model can iteratively denoise pure noise",
+      "Bounding boxes around foreground subjects"
+    ],
+    "correctIndex": 2,
+    "explanation": "Diffusion models corrupt training data gradually with Gaussian noise over T steps and train a denoiser conditioned on timestep t to predict the added noise epsilon, enabling generation by reversing the chain from pure noise.",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "How do Latent Diffusion Models (like Stable Diffusion) achieve much faster high-resolution synthesis than pixel-space diffusion models?",
+    "options": [
+      "They skip the denoising network and sample directly from ImageNet",
+      "They generate only 32x32 thumbnails",
+      "They remove cross-attention conditioning",
+      "They run the iterative diffusion denoising process inside the compressed latent space of a pretrained perceptual VAE rather than raw high-res pixels"
+    ],
+    "correctIndex": 3,
+    "explanation": "Encoding a 512x512x3 image into a 64x64x4 latent grid shrinks spatial dimensions by 8x (64x fewer pixels per step), drastically reducing diffusion compute while preserving perceptual fidelity through the VAE decoder.",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What does BLEU score primarily evaluate in machine translation?",
+    "options": [
+      "Modified n-gram precision overlap between a candidate translation and reference translations, multiplied by a brevity penalty",
+      "Semantic entailment using a pretrained NLI cross-encoder",
+      "Grammatical fluency rated by human linguists",
+      "Perplexity of the target language decoder"
+    ],
+    "correctIndex": 0,
+    "explanation": "BLEU computes clipped n-gram precisions (typically 1- to 4-grams) to avoid repeating words endlessly and applies a brevity penalty against overly short outputs, though it misses synonyms and deep semantic equivalence.",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "How do ROUGE metrics (e.g., ROUGE-1, ROUGE-L) differ in emphasis from BLEU when evaluating automatic text summarization?",
+    "options": [
+      "ROUGE operates purely on image patches",
+      "ROUGE emphasizes recall of overlapping n-grams or longest common subsequences against reference summaries rather than precision",
+      "ROUGE requires human evaluators at runtime",
+      "ROUGE ignores word matches completely"
+    ],
+    "correctIndex": 1,
+    "explanation": "In summarization, capturing the key points present in reference summaries is crucial, so ROUGE measures recall (and F1) of unigrams, bigrams (ROUGE-2), and longest common subsequences (ROUGE-L).",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What is Focal Loss, introduced in RetinaNet for dense object detection?",
+    "options": [
+      "An L1 loss applied strictly to camera focal lengths",
+      "A contrastive loss for stereo depth estimation",
+      "A modification to cross-entropy that multiplies loss by (1 - p_t)^gamma to downweight well-classified easy background examples and focus training on hard negatives",
+      "An unsupervised clustering loss for image patches"
+    ],
+    "correctIndex": 2,
+    "explanation": "Single-stage detectors evaluate tens of thousands of candidate boxes, mostly easy background. When gamma > 0, easy examples with p_t -> 1 contribute negligible gradient, letting the network concentrate on hard foreground/borderline cases.",
+    "difficulty": "Hard",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "In DETR (DEtection TRansformer), how are predicted bounding boxes matched to ground-truth boxes during training without anchors or NMS?",
+    "options": [
+      "By sorting boxes from left to right by x-coordinate",
+      "Using k-Means clustering on anchor ratios",
+      "By comparing only the center pixel of the image",
+      "Using bipartite matching via the Hungarian algorithm to find an optimal one-to-one assignment minimizing combined class and box loss"
+    ],
+    "correctIndex": 3,
+    "explanation": "DETR outputs a fixed set of N object queries and uses Hungarian matching to pair each ground-truth object with one unique prediction (and others with 'no object'), eliminating hand-tuned anchors and post-hoc NMS.",
+    "difficulty": "Hard",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "Why is Dice Loss often combined with Cross-Entropy when training medical image segmentation models (e.g., tumor segmentation)?",
+    "options": [
+      "Dice Loss directly optimizes spatial overlap (2*|A intersect B| / (|A| + |B|)), handling severe foreground-background pixel imbalance much better than raw pixel accuracy",
+      "Dice Loss removes the need for ground-truth masks",
+      "Dice Loss forces every output mask to be convex",
+      "Cross-Entropy cannot handle binary masks"
+    ],
+    "correctIndex": 0,
+    "explanation": "If a tumor occupies only 0.5% of a 3D MRI scan, standard cross-entropy is dominated by background pixels. Soft Dice Loss directly targets region overlap regardless of background size.",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What is Beam Search in sequence-to-sequence text generation (such as machine translation or ASR)?",
+    "options": [
+      "Evaluating all V^T possible sentences exhaustively",
+      "A heuristic breadth-first decoding strategy that keeps the top-B highest-probability partial hypotheses at each step instead of only the single greedy best token",
+      "Sampling tokens uniformly at random from the vocabulary",
+      "Computing attention strictly over the first B tokens"
+    ],
+    "correctIndex": 1,
+    "explanation": "Greedy decoding can pick a locally high-probability word that leads to a dead-end sentence. Maintaining a beam width B explores multiple promising paths simultaneously to find higher-scoring complete sequences.",
+    "difficulty": "Easy",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What problem does Classifier-Free Guidance (CFG) solve in conditional text-to-image diffusion models?",
+    "options": [
+      "It removes the need for a VAE decoder",
+      "It trains an external ImageNet classifier at every diffusion timestep",
+      "It strengthens alignment between the generated image and the text prompt by extrapolating away from the unconditional prediction toward the text-conditioned prediction",
+      "It quantizes U-Net weights to 2 bits"
+    ],
+    "correctIndex": 2,
+    "explanation": "By randomly dropping the text condition during training, one model produces both conditional and unconditional noise estimates; scaling their difference by guidance weight w > 1 yields sharper, more prompt-faithful images without a separate noisy-image classifier.",
+    "difficulty": "Hard",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "How does a Bi-Encoder (e.g., Sentence-BERT) differ from a Cross-Encoder for semantic search and reranking?",
+    "options": [
+      "Cross-Encoders are faster at searching 10 million documents",
+      "Bi-Encoders cannot output vector embeddings",
+      "Cross-Encoders use static Word2Vec lookups only",
+      "Bi-Encoders embed queries and documents separately so document vectors can be pre-indexed for fast ANN retrieval, while Cross-Encoders concatenate query+document together for slower but higher-accuracy full cross-attention"
+    ],
+    "correctIndex": 3,
+    "explanation": "Production retrieval pipelines routinely pair both: a Bi-Encoder retrieves top-100 candidates in milliseconds via precomputed embeddings, and a Cross-Encoder reranks those top-100 pairs with rich token-level cross-attention.",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "In Automatic Speech Recognition (ASR) and OCR, what does Connectionist Temporal Classification (CTC) loss enable?",
+    "options": [
+      "Training sequence models without requiring frame-by-frame alignment labels between input audio frames and output characters via a special 'blank' token",
+      "Translating text without tokenization",
+      "Generating high-resolution spectrograms from text",
+      "Compressing audio files using MP3 encoding"
+    ],
+    "correctIndex": 0,
+    "explanation": "Audio frames far outnumber transcript characters and vary with speaking speed. CTC sums probabilities across all valid frame-to-character alignments (collapsing repeats separated by blanks) so models learn alignment automatically.",
+    "difficulty": "Hard",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What does a Feature Pyramid Network (FPN) add to a standard CNN backbone for object detection?",
+    "options": [
+      "A recurrent LSTM layer after every pooling step",
+      "A top-down pathway with lateral connections combining high-resolution shallow maps and semantically rich deep maps to detect objects accurately across multiple scales",
+      "A 3D voxel grid for text tokenization",
+      "A k-Means clustering step on RGB histograms"
+    ],
+    "correctIndex": 1,
+    "explanation": "Small objects vanish in deep low-resolution feature maps, while shallow maps lack semantic discriminative power. FPN fuses semantics downward into fine-resolution levels so small and large objects are detected cleanly.",
+    "difficulty": "Medium",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "In Swin Transformer for computer vision, how is self-attention's quadratic complexity reduced to linear scaling with image pixel count?",
+    "options": [
+      "By pooling the entire image to 1x1 before attention",
+      "By deleting Value matrices",
+      "By restricting self-attention to local non-overlapping windows and shifting window partitions across alternating blocks for cross-window connections",
+      "By applying attention only along horizontal rows"
+    ],
+    "correctIndex": 2,
+    "explanation": "Local window attention scales linearly with total image area while hierarchical patch merging creates multi-scale pyramids; alternating shifted windows bridge neighboring windows to restore global receptive fields.",
+    "difficulty": "Hard",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What is 'Named Entity Recognition' (NER) typically formulated as in classical and neural NLP?",
+    "options": [
+      "An unsupervised clustering task over document lengths",
+      "A regression problem predicting sentence length",
+      "A machine translation task between English and SQL",
+      "A sequence tagging (token classification) task using BIO/BILOU tags to identify spans like Person, Organization, or Location"
+    ],
+    "correctIndex": 3,
+    "explanation": "BIO tagging (Begin, Inside, Outside) labels each token with whether it starts, continues, or sits outside an entity span, cleanly resolving multi-word entities such as 'New York Times'.",
+    "difficulty": "Easy",
+    "topic": "NLP & Vision"
+  },
+  {
+    "questionText": "What is Fréchet Inception Distance (FID) used to evaluate in generative image modeling?",
+    "options": [
+      "The distance between two bounding boxes in an image",
+      "The Wasserstein-2 distance between multivariate Gaussians fitted to Inception-v3 features of real images vs. generated images (lower is better)",
+      "The compression ratio of JPEG images",
+      "The exact pixel-wise MSE between a prompt and an image"
+    ],
+    "correctIndex": 1,
+    "explanation": "FID compares both mean and covariance of deep perceptual feature distributions across thousands of real and synthetic images, capturing both visual fidelity and sample diversity.",
+    "difficulty": "Hard",
+    "topic": "NLP & Vision"
+  }
+]

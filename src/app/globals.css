@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 33% 99%;
+    --foreground: 228 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 228 45% 12%;
+    --primary: 248 84% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 244 100% 96%;
+    --secondary-foreground: 248 70% 42%;
+    --muted: 240 20% 95%;
+    --muted-foreground: 228 18% 45%;
+    --accent: 264 85% 95%;
+    --accent-foreground: 264 72% 45%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 22% 90%;
+    --input: 240 22% 88%;
+    --ring: 248 84% 58%;
+    --radius: 0.9rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-indigo-100 selection:text-indigo-900;
+  }
+}
+
+.korlance-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 48%, #7c3aed 100%);
+}
+
+.korlance-gradient-soft {
+  background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.14), transparent 55%),
+    radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 50%),
+    linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+}
+
+.korlance-text-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #6366f1 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

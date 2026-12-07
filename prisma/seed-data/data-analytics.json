@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "In Excel, what key advantage does `XLOOKUP` have over the classic `VLOOKUP` function?",
+    "options": [
+      "XLOOKUP only works on unsorted numeric columns",
+      "XLOOKUP requires specifying a column index number manually",
+      "XLOOKUP can search to the left of the return column and defaults to an exact match",
+      "XLOOKUP automatically deletes duplicate rows in the lookup array"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike VLOOKUP, which restricts lookup to the leftmost column and defaults to approximate match, XLOOKUP separates lookup and return arrays, searches in any direction, and defaults to exact match.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "What does the Excel reference `$B2` signify when copied across both rows and columns?",
+    "options": [
+      "Both column B and row 2 stay completely locked",
+      "Both column B and row 2 adjust freely",
+      "Row 2 remains locked, while column B shifts relative to the destination column",
+      "Column B remains locked, while row 2 adjusts relative to the destination row"
+    ],
+    "correctIndex": 3,
+    "explanation": "The dollar sign freezes only the component immediately following it; `$B2` makes the column absolute and the row relative.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "Which Excel formula returns the total revenue in `C2:C100` where `A2:A100` equals `\"West\"` and `B2:B100` is greater than `500`?",
+    "options": [
+      "=COUNTIFS(C2:C100, A2:A100, \"West\", B2:B100, \">500\")",
+      "=SUMIF(C2:C100, A2:A100=\"West\", B2:B100>500)",
+      "=SUM(IF(A2:A100=\"West\", C2:C100))",
+      "=SUMIFS(C2:C100, A2:A100, \"West\", B2:B100, \">500\")"
+    ],
+    "correctIndex": 3,
+    "explanation": "`SUMIFS` takes the sum range as its first argument followed by alternating criteria_range and criteria pairs.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "In Excel, why do analysts frequently pair `INDEX` and `MATCH` instead of `VLOOKUP` in large financial models?",
+    "options": [
+      "INDEX/MATCH runs faster on large lookup tables when combined with exact match and does not break if columns are inserted in the middle",
+      "INDEX/MATCH works without parentheses",
+      "VLOOKUP only works on PivotTable outputs",
+      "VLOOKUP cannot return text strings"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because `VLOOKUP` relies on a hardcoded column offset integer, inserting a column shifts the target column; `INDEX/MATCH` references the return range directly.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "What error does Excel display when a `VLOOKUP` or `MATCH` formula cannot find the requested lookup value?",
+    "options": [
+      "#REF!",
+      "#N/A",
+      "#VALUE!",
+      "#NAME?"
+    ],
+    "correctIndex": 1,
+    "explanation": "`#N/A` stands for 'not available' and indicates a lookup mismatch, whereas `#REF!` signals an invalid cell reference and `#NAME?` signals an unrecognized function or name.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "Which dynamic array formula in modern Excel 365 extracts all rows from `A2:D100` where column `B2:B100` equals `\"Enterprise\"`?",
+    "options": [
+      "=SORTBY(A2:D100, \"Enterprise\")",
+      "=OFFSET(A2:D100, B2:B100)",
+      "=FILTER(A2:D100, B2:B100=\"Enterprise\")",
+      "=UNIQUE(A2:D100, B2:B100=\"Enterprise\")"
+    ],
+    "correctIndex": 2,
+    "explanation": "The dynamic `FILTER` function takes an array and a boolean include condition, spilling all matching rows automatically.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "What does `=SUMPRODUCT(B2:B10, C2:C10) / SUM(C2:C10)` compute when `B2:B10` holds unit prices and `C2:C10` holds quantities sold?",
+    "options": [
+      "Quantity-weighted average price",
+      "Cumulative revenue variance",
+      "Median unit price",
+      "Simple arithmetic average of unit prices"
+    ],
+    "correctIndex": 0,
+    "explanation": "`SUMPRODUCT` multiplies corresponding prices and quantities to compute total revenue, and dividing by total quantity yields the weighted average price.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "In an Excel PivotTable, when should you use a Calculated Field versus adding a new column in the source data table?",
+    "options": [
+      "Use a Calculated Field whenever you need `VLOOKUP` inside the calculation",
+      "Use a Calculated Field for ratios of aggregated sums (like Profit / Revenue), because Excel evaluates it on summarized totals rather than summing row-level percentages",
+      "Use a Calculated Field for row-level string concatenation",
+      "PivotTable Calculated Fields work only on text fields"
+    ],
+    "correctIndex": 1,
+    "explanation": "Calculated Fields compute `SUM(Profit)/SUM(Revenue)` at the PivotTable's current aggregation level, avoiding the mistake of summing individual row profit margins.",
+    "difficulty": "Hard",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "What happens in Excel when you wrap a formula in `=IFERROR(A2/B2, 0)` and `B2` contains `0`?",
+    "options": [
+      "Excel still displays `#DIV/0!`",
+      "Excel returns `0` instead of the `#DIV/0!` error",
+      "Excel converts `B2` to 1",
+      "Excel deletes row 2"
+    ],
+    "correctIndex": 1,
+    "explanation": "`IFERROR` intercepts any formula error (`#DIV/0!`, `#N/A`, `#VALUE!`, etc.) and returns the fallback expression specified in its second argument.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "Which Excel feature lets you import, clean, unpivot, and merge multi-file CSV datasets via repeatable steps before loading into a sheet or Data Model?",
+    "options": [
+      "Power Query (Get & Transform)",
+      "Solver",
+      "Conditional Formatting",
+      "Goal Seek"
+    ],
+    "correctIndex": 0,
+    "explanation": "Power Query records M-language transformation steps (filtering, splitting, unpivoting, merging) that can be refreshed cleanly on new data.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "In Excel, why is `=COUNTIF(A1:A100, \"*error*\")` useful when auditing log messages?",
+    "options": [
+      "The `*` multiplies every cell by itself",
+      "It counts only cells that equal literally `\"*error*\"`",
+      "The `*` wildcards match any characters before or after `error`, counting all cells containing the substring `error`",
+      "It removes the word `error` from the cells"
+    ],
+    "correctIndex": 2,
+    "explanation": "In `COUNTIF` and `SUMIF`, `*` matches any sequence of zero or more characters (case-insensitively), enabling substring pattern matching.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "What is a major risk of using volatile functions like `OFFSET` or `INDIRECT` extensively across thousands of Excel rows?",
+    "options": [
+      "They convert numbers into text strings",
+      "They recalculate on every single workbook change even when their inputs didn't change, severely slowing large workbooks",
+      "They cannot reference another worksheet",
+      "They round decimals to integers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Volatile functions trigger full recalculation cascades on any edit in Excel, degrading performance compared to non-volatile `INDEX` ranges.",
+    "difficulty": "Hard",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "Which Excel formula returns the date representing the last day of the month for a date stored in cell `A2`?",
+    "options": [
+      "=EDATE(A2, 1)",
+      "=DAY(A2)",
+      "=MONTH(A2)+30",
+      "=EOMONTH(A2, 0)"
+    ],
+    "correctIndex": 3,
+    "explanation": "`EOMONTH(start_date, 0)` moves 0 months ahead and returns the exact month-end date, handling 28/29/30/31-day months automatically.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "In Excel, what does `=TEXT(A2, \"yyyy-mm\")` output when `A2` contains the date `2025-03-19`?",
+    "options": [
+      "An Excel date serial number formatted as 2025",
+      "A `#VALUE!` error because hyphens are invalid",
+      "The text string `\"2025-03\"`",
+      "The integer `2022`"
+    ],
+    "correctIndex": 2,
+    "explanation": "`TEXT` formats a numeric or date value according to a format code and returns it as a text string, handy for grouping labels.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "When converting an ordinary cell range into a structured Excel Table (`Ctrl+T`), what practical benefit do you gain?",
+    "options": [
+      "File size doubles automatically",
+      "Sorting is disabled for safety",
+      "All formulas are converted into static values",
+      "Formulas can use readable column names like `Sales[Revenue]` and automatically expand as new rows are added"
+    ],
+    "correctIndex": 3,
+    "explanation": "Structured references auto-expand with appended rows and keep PivotTables and charts synchronized upon refresh.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "In Excel's `LET` function—e.g. `=LET(x, SUM(A1:A10), IF(x>100, x*0.9, x))`—what is its primary purpose?",
+    "options": [
+      "To export tables to CSV",
+      "To declare macro variables in VBA",
+      "To lock cells from editing",
+      "To assign names to intermediate calculation results inside a formula, improving readability and avoiding redundant evaluation"
+    ],
+    "correctIndex": 3,
+    "explanation": "`LET` evaluates named intermediate expressions once and reuses them cleanly within the formula.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "What does `=AGGREGATE(9, 6, B2:B100)` achieve that `=SUM(B2:B100)` cannot?",
+    "options": [
+      "It converts text numbers into dates",
+      "It sorts `B2:B100` in place",
+      "Function 9 (SUM) with option 6 ignores error values like `#N/A` or `#DIV/0!` inside `B2:B100` while summing valid numbers",
+      "It computes a geometric mean instead of a sum"
+    ],
+    "correctIndex": 2,
+    "explanation": "`AGGREGATE` supports ignoring hidden rows and/or error values (option 6) when computing sums, averages, medians, or percentiles.",
+    "difficulty": "Hard",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "Which Excel tool finds the exact input value needed in one cell (e.g., unit price) for a formula cell (e.g., net profit) to reach a specific target like `$0` break-even?",
+    "options": [
+      "Goal Seek",
+      "Consolidate",
+      "Data Validation",
+      "Flash Fill"
+    ],
+    "correctIndex": 0,
+    "explanation": "Goal Seek iterates a single input cell until the dependent target formula achieves the desired value; multi-variable constraints require Solver.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "In Excel, why can `=A2=B2` return `FALSE` even when both cells visually display `\"Apple\"`?",
+    "options": [
+      "Excel equality checks are always case-sensitive",
+      "Strings longer than 4 characters require `EXACT`",
+      "Excel cannot compare two text cells with `=`",
+      "One cell has trailing whitespace or non-breaking spaces, or differs in hidden characters"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standard `=` is case-insensitive in Excel, so visually identical text returning `FALSE` almost always stems from trailing spaces (`TRIM`) or non-printable characters (`CLEAN`).",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "What does `=UNIQUE(FILTER(A2:A500, C2:C500=\"Paid\"))` return in Excel 365?",
+    "options": [
+      "The count of paid orders",
+      "A deduplicated spilled list of values from column A whose corresponding row in column C is `\"Paid\"`",
+      "A sorted PivotTable",
+      "A `#SPILL!` error unless wrapped in `SUM`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`FILTER` extracts column A entries matching `\"Paid\"`, and `UNIQUE` removes duplicates before spilling the distinct list.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "Why might an Excel `=VLOOKUP(105, A2:D50, 3, FALSE)` return `#N/A` when `105` clearly exists in `A12`?",
+    "options": [
+      "`FALSE` requires column A to be sorted alphabetically",
+      "The 3rd column cannot contain numbers",
+      "Row 12 exceeds the 10-row limit",
+      "One `105` is stored as text while the lookup key `105` is stored as a number (or vice versa)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Data type mismatches between text-formatted IDs (`\"105\"`) and numeric IDs (`105`) are a classic cause of lookup failures in Excel.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "What causes a `#SPILL!` error in modern dynamic-array Excel?",
+    "options": [
+      "The destination range where a dynamic array formula needs to output results contains existing text, values, or merged cells",
+      "Dividing by zero inside a `SUM` formula",
+      "Using more than 255 characters in a sheet name",
+      "Referencing a closed workbook"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dynamic array formulas like `FILTER`, `UNIQUE`, or `XLOOKUP` spill across adjacent cells and raise `#SPILL!` if any cell in the spill area is non-empty or inside an Excel Table.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "Which Excel formula calculates the number of working days (excluding weekends and a holiday list `H2:H10`) between `Start` (`A2`) and `End` (`B2`)?",
+    "options": [
+      "=WORKDAY(A2, B2)",
+      "=NETWORKDAYS(A2, B2, H2:H10)",
+      "=DAYS(B2, A2)",
+      "=DATEDIF(A2, B2, \"D\")"
+    ],
+    "correctIndex": 1,
+    "explanation": "`NETWORKDAYS(start_date, end_date, [holidays])` counts Monday–Friday business days minus any specified holiday dates.",
+    "difficulty": "Medium",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "In Power Query, what does the 'Unpivot Other Columns' command do to a monthly budget table with columns `Department, Jan, Feb, Mar`?",
+    "options": [
+      "Sorts rows by `Department`",
+      "Sums `Jan, Feb, Mar` into one total column",
+      "Deletes the `Department` column",
+      "Keeps `Department` fixed and transforms `Jan, Feb, Mar` into two columns (`Attribute` for month and `Value` for amount)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unpivoting converts cross-tabulated wide spreadsheets into normalized tall tables suitable for PivotTables, Power BI, and SQL.",
+    "difficulty": "Hard",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "What does `=SEQUENCE(12, 1, 1, 1)` generate in Excel 365?",
+    "options": [
+      "A vertical column of integers from 1 to 12",
+      "A 12x12 multiplication matrix",
+      "A single cell containing `12`",
+      "12 random decimals between 0 and 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "`SEQUENCE(rows, columns, start, step)` produces a spilled numeric sequence—here 12 rows, 1 column, starting at 1 and stepping by 1.",
+    "difficulty": "Easy",
+    "topic": "Excel & Formulas"
+  },
+  {
+    "questionText": "In SQL, what is the critical difference between the `WHERE` clause and the `HAVING` clause?",
+    "options": [
+      "`HAVING` runs before `FROM`",
+      "`WHERE` can filter on `SUM(amount)` while `HAVING` cannot",
+      "There is no difference; they are aliases",
+      "`WHERE` filters individual rows before grouping, whereas `HAVING` filters grouped aggregates after `GROUP BY`"
+    ],
+    "correctIndex": 3,
+    "explanation": "In SQL logical query execution, `WHERE` filters raw rows prior to `GROUP BY`, while `HAVING` filters groups formed by `GROUP BY` using aggregate expressions.",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "How do `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` behave on tied values `[100, 100, 90]` ordered descending?",
+    "options": [
+      "ROW_NUMBER: 1,2,3; RANK: 1,1,2; DENSE_RANK: 1,1,3",
+      "ROW_NUMBER: 1,1,2; RANK: 1,2,3; DENSE_RANK: 1,1,3",
+      "ROW_NUMBER: 1,2,3; RANK: 1,1,3; DENSE_RANK: 1,1,2",
+      "All three return 1,1,2"
+    ],
+    "correctIndex": 2,
+    "explanation": "`ROW_NUMBER()` assigns unique sequential integers; `RANK()` repeats ties and skips the next number (1,1,3); `DENSE_RANK()` repeats ties without gaps (1,1,2).",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "What happens if you filter a right-joined table column in the `WHERE` clause of a `LEFT JOIN` query (e.g., `LEFT JOIN orders o ON u.id = o.user_id WHERE o.status = 'paid'`)?",
+    "options": [
+      "It keeps all users with no orders and shows NULL for status",
+      "It causes a syntax error in PostgreSQL",
+      "It duplicates unmatched users",
+      "It silently turns the `LEFT JOIN` into an `INNER JOIN` by discarding rows where `o.status` is NULL"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because `NULL = 'paid'` evaluates to UNKNOWN (false), placing right-table predicates in `WHERE` eliminates unmatched left rows; put such conditions in the `ON` clause to preserve unmatched rows.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "Which SQL window clause computes a 7-day rolling sum of daily revenue assuming one row per consecutive day ordered by `dt`?",
+    "options": [
+      "LAG(rev, 7) OVER (ORDER BY dt)",
+      "SUM(rev) GROUP BY dt LIMIT 7",
+      "SUM(rev) OVER (ORDER BY dt ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)",
+      "SUM(rev) OVER (PARTITION BY dt)"
+    ],
+    "correctIndex": 2,
+    "explanation": "`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` includes the current day plus the 6 prior rows, forming a 7-day sliding window.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "In SQL, what is the difference between `COUNT(*)` and `COUNT(email)`?",
+    "options": [
+      "Both return identical counts on every table",
+      "`COUNT(*)` counts all rows including NULLs; `COUNT(email)` counts only rows where `email` is NOT NULL",
+      "`COUNT(*)` ignores duplicate rows",
+      "`COUNT(email)` counts distinct emails only"
+    ],
+    "correctIndex": 1,
+    "explanation": "`COUNT(*)` counts rows regardless of NULL values in columns, whereas `COUNT(column)` skips rows where that column is NULL.",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "Why is `UNION ALL` generally much faster than `UNION` when stacking two query results in SQL?",
+    "options": [
+      "`UNION` converts all strings to lowercase",
+      "`UNION ALL` runs in parallel across two databases",
+      "`UNION ALL` concatenates rows directly without sorting/hashing to deduplicate across the combined set",
+      "`UNION ALL` skips index checks"
+    ],
+    "correctIndex": 2,
+    "explanation": "`UNION` performs an expensive distinct/sort pass to remove duplicate rows; when duplicates are impossible or desired, `UNION ALL` avoids that overhead.",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "Which SQL window function retrieves a column's value from the previous row within the same partition without a self-join?",
+    "options": [
+      "NTILE()",
+      "LEAD()",
+      "FIRST_VALUE()",
+      "LAG()"
+    ],
+    "correctIndex": 3,
+    "explanation": "`LAG(expr, offset, default)` accesses preceding rows in the window ordering (e.g., yesterday's metric for day-over-day comparison), while `LEAD()` looks forward.",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "In SQL, why does `WHERE col != 'Active'` fail to return rows where `col` is `NULL`?",
+    "options": [
+      "`!=` is invalid syntax in ANSI SQL",
+      "Any comparison with `NULL` using `=` or `!=` evaluates to `UNKNOWN` in three-valued logic, which `WHERE` filters out",
+      "SQL treats `NULL` as an empty string `''`",
+      "`NULL` matches only numeric columns"
+    ],
+    "correctIndex": 1,
+    "explanation": "In SQL three-valued logic (TRUE, FALSE, UNKNOWN), `NULL != 'Active'` yields UNKNOWN; use `IS DISTINCT FROM 'Active'` or `(col != 'Active' OR col IS NULL)`.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "What is the standard SQL pattern for writing conditional aggregation (pivoting counts by status in a single table scan)?",
+    "options": [
+      "SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END)",
+      "GROUP BY CASE status",
+      "IF(status = 'completed', COUNT(*))",
+      "COUNT(*) WHERE status = 'completed'"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wrapping `CASE WHEN ... THEN 1 ELSE 0 END` inside `SUM` (or `COUNT(CASE WHEN ... THEN 1 END)`, or PostgreSQL `FILTER (WHERE ...)`) computes subgroup metrics cleanly in one pass.",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "In PostgreSQL or Snowflake, what does `DATE_TRUNC('month', order_timestamp)` return?",
+    "options": [
+      "A timestamp truncated down to the first day of that month at 00:00:00",
+      "The number of days in the month",
+      "The integer month number (1–12)",
+      "The last day of that month"
+    ],
+    "correctIndex": 0,
+    "explanation": "`DATE_TRUNC('month', ts)` resets day/time components to the start of the month while keeping year context intact, preventing Jan 2024 and Jan 2025 from merging together.",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "What subtle bug occurs when computing `SUM(rev) OVER (ORDER BY dt)` in SQL without specifying `ROWS BETWEEN ...` if multiple rows share the same `dt`?",
+    "options": [
+      "The window sums only the last row per day",
+      "The default frame `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` includes all peer rows with the same `dt` at once, causing jumps rather than row-by-row running totals",
+      "SQL raises a duplicate key error",
+      "`ORDER BY` is ignored inside `OVER()`"
+    ],
+    "correctIndex": 1,
+    "explanation": "When `ORDER BY` is present without an explicit frame, SQL defaults to `RANGE` up to the current peer group; using `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` gives row-level cumulative sums.",
+    "difficulty": "Hard",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "How can you use a Common Table Expression (CTE) with `QUALIFY` (in Snowflake/BigQuery/DuckDB) or a subquery to keep only the single most recent order per customer?",
+    "options": [
+      "Rank orders with `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC)` and filter `rn = 1`",
+      "Use `ORDER BY order_date DESC LIMIT 1` without partitioning",
+      "Use `GROUP BY customer_id` and select `order_id` without aggregation",
+      "Use `DISTINCT customer_id, order_date`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Partitioning by `customer_id` ordered by `order_date DESC` assigns `rn = 1` to each customer's latest record, enabling clean deduplication.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "In SQL, what does `COALESCE(a, b, 0)` return?",
+    "options": [
+      "The minimum numeric value among `a`, `b`, and `0`",
+      "The first non-NULL expression among `a`, `b`, and `0`",
+      "The sum of `a`, `b`, and `0`",
+      "NULL if either `a` or `b` is NULL"
+    ],
+    "correctIndex": 1,
+    "explanation": "`COALESCE` evaluates arguments left-to-right and returns the first non-NULL value, commonly used for NULL fallback defaults.",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "Why is `SELECT 1` inside an `EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id)` subquery preferred over `IN (SELECT user_id FROM orders)` when `orders.user_id` could contain NULLs?",
+    "options": [
+      "`EXISTS` automatically sorts the output table",
+      "`IN` cannot query indexed columns",
+      "`EXISTS` counts total matching orders",
+      "`NOT IN` returns zero rows if the subquery contains any NULL value, whereas `NOT EXISTS` handles NULLs safely and short-circuits on the first match"
+    ],
+    "correctIndex": 3,
+    "explanation": "`x NOT IN (1, 2, NULL)` becomes `x != 1 AND x != 2 AND x != NULL`, which evaluates to UNKNOWN and returns empty results; `NOT EXISTS` avoids this three-valued logic trap.",
+    "difficulty": "Hard",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "What is the exact logical execution order of key SQL clauses in a query?",
+    "options": [
+      "WHERE -> FROM -> SELECT -> GROUP BY -> ORDER BY",
+      "FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT",
+      "FROM -> SELECT -> WHERE -> GROUP BY -> LIMIT -> HAVING",
+      "SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY"
+    ],
+    "correctIndex": 1,
+    "explanation": "Understanding this order explains why column aliases defined in `SELECT` cannot be referenced in `WHERE` or `GROUP BY` in standard SQL, yet work in `ORDER BY`.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "Which SQL expression safely prevents division-by-zero errors when computing `conversions / clicks`?",
+    "options": [
+      "conversions / NULLIF(clicks, 0)",
+      "IFNULL(conversions / clicks)",
+      "conversions / COALESCE(clicks, 0)",
+      "ZEROIFNULL(clicks)"
+    ],
+    "correctIndex": 0,
+    "explanation": "`NULLIF(clicks, 0)` returns `NULL` when `clicks = 0`, and dividing by `NULL` evaluates cleanly to `NULL` instead of throwing an error.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "In SQL, what does `NTILE(4) OVER (ORDER BY spend DESC)` do?",
+    "options": [
+      "Computes the 4th power of `spend`",
+      "Selects every 4th row",
+      "Returns the top 4 customers only",
+      "Splits the ordered result set into 4 roughly equal-sized quartile buckets numbered 1 through 4"
+    ],
+    "correctIndex": 3,
+    "explanation": "`NTILE(n)` assigns bucket numbers `1..n` across ordered rows, making it standard for RFM scoring and decile/quartile segmentation.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "When writing a SQL query to identify consecutive active days (gaps-and-islands problem) per user, what classic trick maps consecutive dates to a constant group key?",
+    "options": [
+      "Take `LAG(active_date, 2)`",
+      "Subtract `ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY active_date)` (as days) from `active_date`",
+      "Group by `MONTH(active_date)`",
+      "Multiply `active_date` by `COUNT(*)`"
+    ],
+    "correctIndex": 1,
+    "explanation": "When dates increment by 1 day and `ROW_NUMBER()` increments by 1 simultaneously, `active_date - row_number` stays identical across every streak of consecutive days.",
+    "difficulty": "Hard",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "What causes an unintended row explosion ('fan-out') when joining `orders` to `order_items` and then summing `orders.total_amount`?",
+    "options": [
+      "Null `order_id`s generate infinite rows",
+      "SQL automatically divides `total_amount` by k",
+      "Each order with k items gets duplicated k times in the joined result, causing `SUM(orders.total_amount)` to overcount by factor k",
+      "The `INNER JOIN` drops orders with more than 1 item"
+    ],
+    "correctIndex": 2,
+    "explanation": "Joining a 1-to-many table duplicates parent-level metrics; pre-aggregating child tables in a CTE before joining prevents double-counting.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "In PostgreSQL or DuckDB, what does `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY latency_ms)` compute?",
+    "options": [
+      "The count of rows below 0.5 ms",
+      "The continuous interpolated median (50th percentile) of `latency_ms`",
+      "The mode of `latency_ms`",
+      "The arithmetic mean latency"
+    ],
+    "correctIndex": 1,
+    "explanation": "`PERCENTILE_CONT` is an ordered-set aggregate that interpolates between middle values to compute exact quantiles like the median or P95.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "What happens in PostgreSQL/MySQL when dividing two integer columns `5 / 2` in a SQL expression?",
+    "options": [
+      "Integer division truncates the decimal and returns `2` in databases like PostgreSQL and SQL Server",
+      "It rounds up to `3`",
+      "All SQL engines always return `2.5`",
+      "It raises a type error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Many SQL dialects perform integer division on integer operands (`5 / 2 = 2`); casting one operand (`5 * 1.0 / 2` or `CAST(a AS FLOAT)`) ensures floating-point conversion rates.",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "In a dimensional data warehouse, what is the purpose of a Type 2 Slowly Changing Dimension (SCD Type 2)?",
+    "options": [
+      "Tracking full historical attribute changes over time by inserting a new row with `effective_from`, `effective_to`, and `is_current` flags",
+      "Storing only deleted rows",
+      "Encrypting customer PII columns",
+      "Overwriting old attribute values with no history"
+    ],
+    "correctIndex": 0,
+    "explanation": "SCD Type 2 preserves point-in-time accuracy (e.g., which sales territory or tier a customer belonged to when an order occurred) via versioned rows.",
+    "difficulty": "Hard",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "Which window frame specification computes the total across the entire partition regardless of the current row?",
+    "options": [
+      "ROWS BETWEEN CURRENT ROW AND CURRENT ROW",
+      "RANGE BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING",
+      "ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING",
+      "ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING"
+    ],
+    "correctIndex": 2,
+    "explanation": "`UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING` spans every row in the partition, useful when computing `LAST_VALUE` or partition share percentages.",
+    "difficulty": "Hard",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "Why does `SELECT user_id, COUNT(*) FROM events GROUP BY 1` work in PostgreSQL, BigQuery, and Snowflake?",
+    "options": [
+      "`GROUP BY 1` creates 1 group total",
+      "`1` refers to the first column/expression in the `SELECT` list (`user_id`)",
+      "`GROUP BY 1` sorts ascending automatically",
+      "`1` filters for `user_id = 1`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Positional `GROUP BY` references column position in the `SELECT` clause (1-indexed), though naming columns explicitly is clearer in production pipelines.",
+    "difficulty": "Easy",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "In SQL, what does a `CROSS JOIN` between a table of 30 calendar dates and a table of 50 stores produce?",
+    "options": [
+      "80 rows stacked vertically",
+      "A 1,500-row Cartesian product containing every date-store combination",
+      "Only matching dates and stores",
+      "An error because no `ON` key is provided"
+    ],
+    "correctIndex": 1,
+    "explanation": "`CROSS JOIN` creates all (M * N) pairs, commonly used in analytics to build a dense date-store spine before left-joining sparse sales data so zero-sale days appear as 0.",
+    "difficulty": "Medium",
+    "topic": "SQL Analytics"
+  },
+  {
+    "questionText": "In Power BI, why is a Star Schema (central Fact table surrounded by 1-to-many Dimension tables) strongly preferred over a single flat denormalized table?",
+    "options": [
+      "Flat tables cannot contain dates",
+      "Power BI cannot import single flat tables",
+      "Star schemas optimize VertiPaq columnar compression, simplify DAX filter propagation, and avoid ambiguous bidirectional relationships",
+      "Star schemas remove the need for any DAX measures"
+    ],
+    "correctIndex": 2,
+    "explanation": "VertiPaq compresses low-cardinality dimension tables efficiently and propagates single-direction filters cleanly from dimensions down to fact tables.",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Power BI DAX, what is the fundamental difference between a Calculated Column and a Measure?",
+    "options": [
+      "A Calculated Column is computed at data refresh time and stored per row in RAM; a Measure is evaluated dynamically at query time based on current filter context",
+      "Calculated Columns cannot reference other columns in the same table",
+      "Measures cannot use `SUM` or `DIVIDE`",
+      "A Measure is stored permanently on disk for each row"
+    ],
+    "correctIndex": 0,
+    "explanation": "Calculated Columns consume memory and operate in row context, whereas Measures compute on the fly under report filter context (ideal for ratios, YTD totals, and dynamic KPIs).",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "What does the `CALCULATE` function do in Power BI DAX?",
+    "options": [
+      "Imports data from SQL Server",
+      "Creates a new physical table in Power Query",
+      "Evaluates an expression in a modified filter context (adding, replacing, or removing filters) and performs context transition",
+      "Formats numbers as currency"
+    ],
+    "correctIndex": 2,
+    "explanation": "`CALCULATE(<expression>, <filter1>, ...)` is the core engine of DAX, allowing measures to override visual filters (e.g., `ALL(Date)` for % of total or `SAMEPERIODLASTYEAR`).",
+    "difficulty": "Medium",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Tableau, what distinguishes a Dimension (blue pill by default) from a Measure (green pill by default) in terms of discrete vs. continuous behavior?",
+    "options": [
+      "Blue pills are always strings; green pills are always dates",
+      "Blue pills represent discrete values that create headers/labels; green pills represent continuous values that draw numeric axes",
+      "Green pills cannot be aggregated",
+      "Blue pills cannot be placed on Filters"
+    ],
+    "correctIndex": 1,
+    "explanation": "In Tableau, blue = Discrete (individual finite headers) and green = Continuous (unbroken quantitative axis), independent of whether the field is a Dimension or Measure.",
+    "difficulty": "Medium",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Tableau, what does a `{ FIXED [Customer ID] : MIN([Order Date]) }` Level of Detail (LOD) expression calculate?",
+    "options": [
+      "The minimum order date among only filtered rows in the view",
+      "Each customer's very first order date (acquisition cohort date), regardless of dimensions displayed in the view",
+      "The average number of orders per customer",
+      "The latest order date across the entire workbook"
+    ],
+    "correctIndex": 1,
+    "explanation": "`FIXED` LOD expressions compute aggregations at the specified dimension granularity (`[Customer ID]`) before regular dimension filters in Tableau's order of operations.",
+    "difficulty": "Medium",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Power BI, why should you use `DIVIDE(SUM(Sales[Profit]), SUM(Sales[Revenue]), 0)` instead of `SUM(Sales[Profit]) / SUM(Sales[Revenue])`?",
+    "options": [
+      "`DIVIDE` automatically multiplies by 100",
+      "The `/` operator rounds to integers in DAX",
+      "`DIVIDE` handles zero denominators safely without throwing errors or `Infinity` and performs faster in VertiPaq",
+      "The `/` operator only works on Calculated Columns"
+    ],
+    "correctIndex": 2,
+    "explanation": "`DIVIDE(numerator, denominator, alternate_result)` gracefully returns BLANK() or the specified fallback (like 0) on zero division.",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Tableau's Order of Operations, which filter executes *before* a `FIXED` Level of Detail (LOD) expression?",
+    "options": [
+      "Table Calculation Filter",
+      "Measure Filter",
+      "Dimension Filter",
+      "Context Filter"
+    ],
+    "correctIndex": 3,
+    "explanation": "Context Filters (and Extract/Data Source Filters) run prior to `FIXED` LODs, whereas regular Dimension Filters run after `FIXED` LODs.",
+    "difficulty": "Hard",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "When connecting Power BI to a 5-billion-row cloud warehouse where near-real-time freshness is required without loading all rows into RAM, which storage mode is designed for this?",
+    "options": [
+      "Excel Live Link",
+      "DirectQuery (or Hybrid/Direct Lake)",
+      "Import mode",
+      "CSV static snapshot"
+    ],
+    "correctIndex": 1,
+    "explanation": "DirectQuery sends live SQL queries to the underlying database on visual interaction rather than importing all rows into in-memory VertiPaq cache.",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Power BI DAX, what happens when you wrap a table in `ALL(Sales)` inside `CALCULATE(SUM(Sales[Amount]), ALL(Sales))`?",
+    "options": [
+      "It removes all filters on the `Sales` table so the measure computes the grand total across all rows, enabling `% of Grand Total` denominators",
+      "It selects only the top 1 row",
+      "It deletes rows with BLANK values",
+      "It converts all slicers to multi-select"
+    ],
+    "correctIndex": 0,
+    "explanation": "`ALL()` clears active visual/slicer filters on the specified table or column, returning an unfiltered denominator for share-of-total calculations.",
+    "difficulty": "Medium",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Tableau, how do `INCLUDE` and `EXCLUDE` LOD expressions differ from `FIXED` LOD expressions?",
+    "options": [
+      "`EXCLUDE` deletes columns from the data source",
+      "`INCLUDE` and `EXCLUDE` depend on the dimensions currently placed in the worksheet view, whereas `FIXED` ignores view dimensions",
+      "They are identical in Tableau's Order of Operations",
+      "`INCLUDE` runs before Context Filters"
+    ],
+    "correctIndex": 1,
+    "explanation": "`INCLUDE` adds finer dimensions to the view's level of detail, `EXCLUDE` removes dimensions present in the view, and `FIXED` specifies an exact granularity independent of the view.",
+    "difficulty": "Hard",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "Why is enabling bidirectional cross-filtering (`Both`) across relationships in a Power BI data model generally discouraged unless specifically required?",
+    "options": [
+      "It prevents slicers from filtering visuals",
+      "It causes ambiguous filter paths, circular dependency errors, and significant query performance degradation",
+      "It disables all DAX Time Intelligence functions",
+      "It limits tables to 100 rows"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bidirectional filtering can create conflicting propagation loops in multi-fact models; `CROSSFILTER` inside a specific DAX measure is safer.",
+    "difficulty": "Hard",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Power BI, what is required for Time Intelligence functions like `TOTALYTD` or `SAMEPERIODLASTYEAR` to work reliably?",
+    "options": [
+      "DirectQuery mode only",
+      "A many-to-many relationship on Customer ID",
+      "Dates stored as text strings like `\"Jan-25\"`",
+      "A dedicated continuous Calendar/Date dimension table marked as a Date Table with no missing dates"
+    ],
+    "correctIndex": 3,
+    "explanation": "DAX Time Intelligence functions assume an unbroken, contiguous date column covering complete years, marked as the model's official Date Table.",
+    "difficulty": "Medium",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Tableau, what is a Table Calculation (such as `RUNNING_SUM` or `INDEX()`) evaluated on?",
+    "options": [
+      "Only the aggregated query result table already returned to the visualization (determined by Compute Using addressing/partitioning)",
+      "The Data Source extract file on disk",
+      "The raw database rows before any filtering",
+      "Only string fields"
+    ],
+    "correctIndex": 0,
+    "explanation": "Table Calculations run last in Tableau's pipeline—locally on the aggregated marks in the view—making them fast and dependent on Table Across/Down or specific dimensions.",
+    "difficulty": "Medium",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Power BI, what is Row-Level Security (RLS) used for?",
+    "options": [
+      "Preventing users from exporting PNG screenshots",
+      "Restricting which rows of data a logged-in user can view using DAX filter rules mapped to user roles (e.g., `USERPRINCIPALNAME()`)",
+      "Encrypting the `.pbix` file with a zip password",
+      "Hiding report pages from executives"
+    ],
+    "correctIndex": 1,
+    "explanation": "RLS filters the underlying semantic model dynamically per user role (e.g., regional managers see only their own region's rows) across all visuals.",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "What is the key difference between Tableau's Live Connection and Extract (`.hyper`)?",
+    "options": [
+      "Live supports Parameters while Extracts do not",
+      "Extracts cannot compute LOD expressions",
+      "Live works offline without network access",
+      "Live queries the source database in real time; Extract snapshots compressed columnar data into Tableau's fast local Hyper engine on a refresh schedule"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hyper extracts offload slow databases by storing high-speed compressed snapshots refreshed periodically, whereas Live relies on database speed for real-time freshness.",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Power BI DAX, what is the difference between `SUM` and `SUMX`?",
+    "options": [
+      "`SUMX` works only on text strings",
+      "`SUMX` exports data to Excel",
+      "`SUM` ignores filter context while `SUMX` ignores row context",
+      "`SUM` aggregates a single column directly; `SUMX` is an iterator that evaluates an expression row-by-row over a table (e.g., `Quantity * Price`) and sums the results"
+    ],
+    "correctIndex": 3,
+    "explanation": "Iterator functions ending in `X` (`SUMX`, `AVERAGEX`, `MINX`) evaluate multi-column row expressions without needing to materialize a Calculated Column in RAM.",
+    "difficulty": "Medium",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Tableau, how do Parameters differ from Filters?",
+    "options": [
+      "Filters dynamically select subset values from a data field; Parameters are single workbook-wide user-controlled constants (like a growth % slider or metric switcher) usable inside calculated fields",
+      "Filters can accept arbitrary typed numeric thresholds not in the dataset",
+      "Parameters automatically filter multiple sheets without calculated fields",
+      "Parameters only accept boolean True/False"
+    ],
+    "correctIndex": 0,
+    "explanation": "Parameters act as dynamic input variables for what-if modeling, Top-N sliders, or swapping dimensions/measures in a chart via calculated fields.",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Power BI, what does a Tooltip Report Page allow you to build?",
+    "options": [
+      "A PDF export button",
+      "A hidden backup of Power Query steps",
+      "A custom mini-dashboard of charts and KPIs that pops up dynamically filtered to whatever bar or point the user hovers over",
+      "An automated SQL trigger"
+    ],
+    "correctIndex": 2,
+    "explanation": "Report page tooltips display rich contextual breakdowns (trends, top products) on hover without cluttering the main canvas.",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "When blending two data sources in Tableau vs. using Relationships ('noodle') in the Data Model, why are Relationships generally preferred?",
+    "options": [
+      "Data blending cannot combine two Excel files",
+      "Data blending relies on slow left-only post-aggregation joins at the sheet level and limits non-additive aggregates like `COUNTD`",
+      "Relationships force all tables into a single flat inner-joined table immediately",
+      "Blending only works on live SQL Server"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tableau Relationships maintain native table granularity and generate context-aware joins per visual, preserving `COUNTD` and multi-fact analysis cleanly.",
+    "difficulty": "Hard",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Power BI DAX, what does `USERELATIONSHIP(Sales[ShipDate], 'Date'[Date])` enable inside `CALCULATE`?",
+    "options": [
+      "Joining two Power BI workspaces",
+      "Temporarily activating an inactive relationship (e.g., Ship Date instead of the default active Order Date) for that specific measure",
+      "Enabling bidirectional filtering globally",
+      "Deleting an existing model relationship permanently"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because only one active relationship can exist between a fact table and a Date dimension, `USERELATIONSHIP` lets measures switch cleanly to secondary role-playing dates.",
+    "difficulty": "Hard",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Tableau, if you apply a Table Calculation filter such as `LOOKUP(MIN([Order Date]), 0)` to hide earlier months in a moving-average chart, why does it preserve the moving average for the remaining months?",
+    "options": [
+      "It disables all axis formatting",
+      "It runs before Extract filters",
+      "It converts the moving average into a `FIXED` LOD",
+      "Table calculation filters run *after* table calculations are computed, hiding marks from display without removing underlying rows from the window calculation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Placing a table calc on Filters filters the rendered view last, keeping prior months intact while `WINDOW_AVG` computes accurately.",
+    "difficulty": "Hard",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "Which Power BI feature lets users click a summary bar (e.g., 'Electronics') and navigate directly to a dedicated detail page already filtered to 'Electronics'?",
+    "options": [
+      "Bookmark",
+      "Sync Slicers",
+      "Q&A Visual",
+      "Drillthrough"
+    ],
+    "correctIndex": 3,
+    "explanation": "Drillthrough passes the clicked entity's filter context to a focused detail page while adding a convenient Back button.",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Power BI, why can a `VALUES()` or `SELECTEDVALUE()` check inside a DAX measure prevent misleading totals on a card or matrix total row?",
+    "options": [
+      "`SELECTEDVALUE` sorts rows alphabetically",
+      "`VALUES()` doubles the total automatically",
+      "`SELECTEDVALUE` returns BLANK (or an alternate value) when multiple values are in scope—such as on a Grand Total row—allowing custom total logic",
+      "Card visuals cannot display measures without `SELECTEDVALUE`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Checking `HASONEVALUE` or `SELECTEDVALUE` lets a measure behave accurately on single-category rows while handling multi-item totals cleanly.",
+    "difficulty": "Medium",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "In Tableau, what is a 'Dual-Axis' chart with 'Synchronize Axis' used for?",
+    "options": [
+      "Plotting two unrelated datasets side by side on separate dashboards",
+      "Splitting a pie chart into two halves",
+      "Running SQL queries across two servers",
+      "Overlaying two different marks (e.g., a bar chart of actuals and a Gantt/line of targets) on the exact same quantitative scale"
+    ],
+    "correctIndex": 3,
+    "explanation": "Synchronized dual axes keep both measures on an identical scale so visual comparisons between actuals and targets (or lollipop/bullet charts) remain undistorted.",
+    "difficulty": "Easy",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "What happens in Power BI if you use `ALLSELECTED(Product[Category])` instead of `ALL(Product[Category])` in a `% of Total` measure?",
+    "options": [
+      "`ALLSELECTED` ignores every filter in the report",
+      "`ALLSELECTED` respects outer page/report slicer selections (e.g., showing % of the *selected* categories totaling 100%), whereas `ALL` ignores the slicers",
+      "Both produce identical results when a slicer is active",
+      "`ALL` respects slicers while `ALLSELECTED` removes them"
+    ],
+    "correctIndex": 1,
+    "explanation": "`ALLSELECTED` clears the current visual's internal row/column context while honoring external slicer filters, making filtered `% of visible total` intuitive.",
+    "difficulty": "Hard",
+    "topic": "Power BI & Tableau"
+  },
+  {
+    "questionText": "What defines a strong 'North Star Metric' for a product organization?",
+    "options": [
+      "A quarterly accounting metric reported only once a year",
+      "A technical server metric like CPU utilization",
+      "A single core metric that captures the value customers receive and correlates directly with long-term sustainable business growth",
+      "A vanity metric like cumulative signups that always goes up"
+    ],
+    "correctIndex": 2,
+    "explanation": "A North Star Metric aligns teams around real user value delivery (e.g., Weekly Active Listening Time or Completed Bookings) rather than superficial traffic.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "Why is 'Total Cumulative Registered Users' considered a vanity metric?",
+    "options": [
+      "It fluctuates too wildly day to day",
+      "It monotonically increases over time even if all users churn immediately after signing up, masking product health",
+      "It cannot be plotted on a line chart",
+      "It requires SQL window functions to compute"
+    ],
+    "correctIndex": 1,
+    "explanation": "Monotonically rising cumulative totals never reflect retention decline or active engagement, creating an illusion of growth.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "In SaaS analytics, what does Net Revenue Retention (NRR) above 100% indicate?",
+    "options": [
+      "Expansion revenue (upsells/cross-sells) from existing cohorts exceeded revenue lost from churn and downgrades, so the existing base grows even without new sales",
+      "Zero customers canceled during the period",
+      "Customer Acquisition Cost is zero",
+      "Gross margin exceeds 100%"
+    ],
+    "correctIndex": 0,
+    "explanation": "NRR = (Starting ARR + Expansion - Contraction - Churn) / Starting ARR; NRR > 100% signals compounding organic growth inside existing accounts.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "What is the purpose of pairing a primary optimization KPI (e.g., Click-Through Rate) with a 'Guardrail Metric' (e.g., Bounce Rate or Unsubscribe Rate)?",
+    "options": [
+      "To double the number of charts on the dashboard",
+      "To replace financial accounting metrics",
+      "To lower statistical power in A/B tests",
+      "To ensure teams don't game or optimize the primary KPI at the expense of user experience, quality, or long-term trust"
+    ],
+    "correctIndex": 3,
+    "explanation": "Guardrail metrics enforce healthy constraints—for instance, clickbait raises CTR while harming bounce rate or retention.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "What is Goodhart's Law in metrics design?",
+    "options": [
+      "80% of revenue comes from 20% of customers",
+      "Customer lifetime value must always exceed 3x CAC",
+      "When a measure becomes a target, people optimize for the metric itself and it ceases to be a reliable measure of the underlying goal",
+      "Larger sample sizes always reduce variance"
+    ],
+    "correctIndex": 2,
+    "explanation": "Incentivizing raw metric targets (e.g., support tickets closed per hour) encourages gaming behavior (closing tickets prematurely without solving issues).",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "How is Customer Acquisition Cost (CAC) Payback Period calculated for a subscription business?",
+    "options": [
+      "CAC / (ARPU * Gross Margin %)",
+      "Total Revenue / Total Marketing Spend",
+      "LTV / CAC",
+      "Monthly Churn Rate * ARPU"
+    ],
+    "correctIndex": 0,
+    "explanation": "Payback period measures how many months of gross-margin-adjusted subscription revenue (`ARPU * Gross Margin %`) are needed to recover upfront CAC.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "What is the key distinction between a Leading Indicator and a Lagging Indicator?",
+    "options": [
+      "Lagging indicators are always operational; leading indicators are always financial",
+      "Leading indicators can never be measured daily",
+      "Lagging indicators are easier to game than leading indicators",
+      "Leading indicators change early and predict future outcomes (e.g., trial activation rate); lagging indicators confirm past results (e.g., quarterly net profit)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Leading indicators give teams actionable early signals to steer decisions before lagging financial outcomes materialize weeks or quarters later.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "Why is the 'DAU / MAU' ratio (Daily Active Users divided by Monthly Active Users) used by consumer apps?",
+    "options": [
+      "It estimates server bandwidth cost",
+      "It measures app crash frequency",
+      "It measures product stickiness—how frequently monthly users return on an average day",
+      "It calculates monthly revenue per employee"
+    ],
+    "correctIndex": 2,
+    "explanation": "A DAU/MAU ratio of 0.5 implies the average monthly active user engages roughly 15 days out of 30, quantifying habitual engagement.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "An e-commerce company reports an Average Order Value (AOV) of `$85`, while most customers actually spend around `$42`. Why can AOV be misleading here, and what complements it?",
+    "options": [
+      "AOV counts returned items twice",
+      "Median is always higher than mean for order values",
+      "AOV excludes shipping costs",
+      "A few huge bulk orders skew the mean upward; pairing mean AOV with Median Order Value (and 90th percentile) reveals typical basket size"
+    ],
+    "correctIndex": 3,
+    "explanation": "Order values are heavily right-skewed; reporting median alongside mean prevents extreme whale orders from misrepresenting typical customer behavior.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "Why does calculating a 'ratio of averages' (e.g., `AVG(daily_conversion_rate)`) over 30 days differ from the true overall 30-day conversion rate?",
+    "options": [
+      "Unweighted averages of daily rates treat a low-traffic Tuesday identically to a massive Black Friday; true overall rate must sum numerators and denominators (`SUM(conversions) / SUM(visits)`)",
+      "Excel cannot average percentages",
+      "Sum of conversions exceeds visits",
+      "Daily rates always overestimate by 10%"
+    ],
+    "correctIndex": 0,
+    "explanation": "Averaging pre-computed ratios distorts results when denominators (traffic) vary; always aggregate totals before dividing.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "In B2B SaaS, what is a common flaw in the textbook formula `LTV = ARPU / Monthly_Churn_Rate`?",
+    "options": [
+      "It ignores Gross Margin and assumes constant exponential churn forever across heterogeneous cohorts, often severely overestimating true LTV",
+      "It requires knowing Customer Support salaries",
+      "It underestimates LTV when churn is zero",
+      "It uses Gross Margin twice"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiplying by Gross Margin % and accounting for empirical cohort survival curves (plus discounting/expansion) avoids wildly inflated naive LTV estimates.",
+    "difficulty": "Hard",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "When designing KPIs for an asymmetric two-sided marketplace (e.g., rideshare or food delivery), why shouldn't you look solely at buyer conversion rate?",
+    "options": [
+      "Buyers never repeat orders",
+      "Supply-side metrics have no impact on revenue",
+      "A marketplace requires liquidity on both sides—metrics must balance demand (match rate, ETA) with supply health (driver utilization, fulfillment rate, earnings/hr)",
+      "Buyer conversion cannot be tracked in SQL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Marketplace health depends on matching efficiency and dual-sided retention; oversubsidizing buyers without sufficient supply degrades fulfillment and wait times.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "What is 'Metric Drift' or 'Semantic Layer Inconsistency' across business teams?",
+    "options": [
+      "Server clocks drifting by 1 millisecond",
+      "Pie chart colors changing across slides",
+      "Finance defines 'Active Customer' as paying in the last 30 days while Marketing counts anyone who opened an email, causing conflicting dashboard numbers",
+      "Database indexes becoming fragmented"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without a centralized semantic metric definition, different departments query slightly different filters and erode executive trust in analytics.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "Which framework structures product health metrics across Acquisition, Activation, Retention, Referral, and Revenue?",
+    "options": [
+      "AARRR (Pirate Metrics)",
+      "HEART Framework",
+      "MECE Framework",
+      "SMART Criteria"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dave McClure's AARRR funnel maps the end-to-end customer lifecycle from top-of-funnel acquisition through monetization.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "What does Google's HEART framework stand for when measuring UX and product quality?",
+    "options": [
+      "Happiness, Engagement, Adoption, Retention, Task Success",
+      "Hits, Errors, Availability, Revenue, Traffic",
+      "Habit, Efficiency, Acquisition, Reach, Time",
+      "Health, Equity, Accuracy, Responsiveness, Trust"
+    ],
+    "correctIndex": 0,
+    "explanation": "HEART pairs attitudinal metrics (Happiness) with behavioral product metrics (Engagement, Adoption, Retention, Task Success) via Goals-Signals-Metrics.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "Why is defining an explicit 'Active' action (e.g., 'sent at least 1 message' vs. 'opened app') critical when defining DAU for a messaging platform?",
+    "options": [
+      "App opens cannot be counted in SQL",
+      "Passive app opens or background push-triggered launches inflate DAU without representing genuine core product value",
+      "Sending messages is easier to log than app opens",
+      "Background launches reduce server load"
+    ],
+    "correctIndex": 1,
+    "explanation": "An active user definition should reflect meaningful intent/value exchange; accidental opens or notification dismissals create noisy metrics.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "When measuring a B2B SaaS onboarding funnel, why should 'Time-to-Value (TTV)' be tracked alongside Activation Rate?",
+    "options": [
+      "TTV removes the need to track churn",
+      "Users who experience the core 'Aha!' value within hours or days retain far better than users who take weeks, even if both eventually activate",
+      "TTV measures server CPU response time",
+      "Activation Rate alone measures annual contract value"
+    ],
+    "correctIndex": 1,
+    "explanation": "Faster Time-to-Value reduces early drop-off and predicts higher conversion from trial to paid.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "In retail analytics, why is 'Same-Store Sales' (Comparable Store Sales) tracked separately from 'Total Revenue Growth'?",
+    "options": [
+      "It excludes online transactions by law",
+      "It divides revenue by employee headcount",
+      "It measures inventory shrinkage",
+      "It isolates organic demand performance at existing locations from artificial revenue growth driven purely by opening new stores"
+    ],
+    "correctIndex": 3,
+    "explanation": "Comparable-store metrics strip out store-count expansion effects so analysts can evaluate true unit-level health.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "What is a 'KPI Tree' (Driver Tree) used for in business analytics?",
+    "options": [
+      "Selecting chart colors hierarchically",
+      "Decomposing a top-line metric (e.g., Revenue = Traffic * Conversion * AOV) algebraically into actionable operational levers owned by specific teams",
+      "Organizing database folders alphabetically",
+      "Training a decision tree classifier on customer churn"
+    ],
+    "correctIndex": 1,
+    "explanation": "Driver trees show exact mathematical linkages between lower-level team inputs and executive outcomes, aiding root-cause diagnosis and sensitivity analysis.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "Why can 'Blended CAC' (Total Marketing Spend / All New Customers including Organic) mislead budget allocation decisions?",
+    "options": [
+      "Blended CAC ignores fixed office rent",
+      "Strong organic/word-of-mouth signups mask rising Marginal Paid CAC, hiding diminishing returns on paid ad channels",
+      "Paid CAC is always lower than Blended CAC",
+      "Organic customers always have lower LTV"
+    ],
+    "correctIndex": 1,
+    "explanation": "Channel-level Marginal CAC reveals when incremental ad spend stops paying back, whereas Blended CAC averages in free organic growth.",
+    "difficulty": "Hard",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "In customer support analytics, what happens if agents are evaluated solely on lowering 'Average Handle Time (AHT)'?",
+    "options": [
+      "Ticket volume drops permanently",
+      "CSAT and AHT are always positively correlated",
+      "First Contact Resolution automatically reaches 100%",
+      "Agents may rush or prematurely close calls, spiking 'Repeat Contact Rate' and hurting Customer Satisfaction (CSAT)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Speed metrics without quality guardrails (First Contact Resolution, CSAT) incentivize rushing rather than resolving root problems.",
+    "difficulty": "Easy",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "How should 'Gross Merchandise Value (GMV)' vs. 'Net Revenue (Take Rate Revenue)' be presented for a marketplace like Airbnb or Etsy?",
+    "options": [
+      "GMV tracks total transaction volume flowing through the platform, while Net Revenue reflects only the marketplace's commission/fee take—never conflate GMV with company revenue",
+      "GMV and Net Revenue are identical accounting terms",
+      "Net Revenue includes seller payouts",
+      "GMV is always smaller than Net Revenue"
+    ],
+    "correctIndex": 0,
+    "explanation": "GMV indicates platform scale and liquidity, whereas Net Revenue (= GMV * Take Rate minus refunds/discounts) measures actual top-line economics.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "What is 'Quick Ratio' in SaaS growth accounting?",
+    "options": [
+      "Current Assets / Current Liabilities",
+      "(New MRR + Expansion MRR) / (Churned MRR + Contraction MRR)",
+      "DAU / WAU",
+      "Gross Profit / Operating Expenses"
+    ],
+    "correctIndex": 1,
+    "explanation": "SaaS Quick Ratio measures growth efficiency—how many dollars of recurring revenue are added for every dollar lost to churn and contraction.",
+    "difficulty": "Hard",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "Why is defining a fixed 'attribution window' (e.g., 7-day click-through conversion) important before launching a marketing metric dashboard?",
+    "options": [
+      "SQL cannot join tables over more than 7 days",
+      "Without a consistent lookback window, conversions shift retroactively over time and channel ROI comparisons become apples-to-oranges",
+      "Short attribution windows double total revenue",
+      "Attribution windows remove the need for UTM parameters"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fixed attribution windows prevent mature older campaigns from looking artificially stronger than recent campaigns still accruing late conversions.",
+    "difficulty": "Hard",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "When tracking 'Daily Active Users' in an international app, why must event timestamps be normalized carefully to UTC or user-local calendar dates consistently?",
+    "options": [
+      "SQL `COUNT(DISTINCT)` fails on timezone-naive strings",
+      "Mixing server local timezones or shifting daylight saving boundaries shifts midnight cutoffs and causes artificial spikes/dips in daily counts",
+      "Timezones only affect monthly metrics",
+      "UTC timestamps occupy half as much disk space"
+    ],
+    "correctIndex": 1,
+    "explanation": "Consistent timestamp normalization prevents boundary artifacts where 23-hour or 25-hour days or mixed client clocks distort day-over-day comparisons.",
+    "difficulty": "Medium",
+    "topic": "KPI & Metrics Design"
+  },
+  {
+    "questionText": "Why must Minimum Detectable Effect (MDE), baseline conversion rate, significance level (alpha), and statistical power (1 - beta) be determined *before* launching an A/B test?",
+    "options": [
+      "They determine the required sample size and test duration upfront, preventing underpowered experiments and arbitrary stopping",
+      "They automatically double traffic to the website",
+      "They eliminate the need for randomization",
+      "They guarantee the treatment variant will win"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pre-experiment power analysis fixes the sample size needed to reliably detect a practically meaningful lift without falling prey to early peeking.",
+    "difficulty": "Easy",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What goes wrong when a product manager checks an A/B test dashboard every morning and stops the test immediately once `p < 0.05` appears ('peeking problem')?",
+    "options": [
+      "The baseline conversion rate becomes negative",
+      "The effective Type I error (false positive rate) inflates dramatically above the nominal 5% threshold",
+      "Statistical power increases to 100%",
+      "Sample Ratio Mismatch automatically vanishes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Repeatedly testing cumulative data under standard fixed-horizon p-values creates multiple opportunities for random fluctuations to cross `p < 0.05`, inflating false positives unless sequential testing or always-valid p-values are used.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What is Sample Ratio Mismatch (SRM) in an A/B test configured for a 50/50 split that logs 51,800 control users and 48,200 treatment users (chi-square p < 0.0001)?",
+    "options": [
+      "A strong indicator that the treatment is winning",
+      "Normal random variation that should be ignored",
+      "A serious instrumentation, routing, bot-filtering, or logging bug invalidating the experiment's randomization",
+      "Evidence of a Novelty Effect"
+    ],
+    "correctIndex": 2,
+    "explanation": "An extreme deviation from the intended traffic allocation ratio indicates broken randomization or differential drop-off (e.g., crashes/redirects in one variant), invalidating causal conclusions.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "Why is an A/A test (splitting users 50/50 into two identical experiences) often run before trusting a new experimentation platform?",
+    "options": [
+      "To increase user conversion rates",
+      "To avoid needing any control group in future tests",
+      "To estimate the lifetime value of new features",
+      "To verify that randomization is unbiased, logging pipelines match, and false positive rates hover near the expected alpha (e.g., 5%)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because both groups receive identical treatments, any systematic metric divergence or SRM in an A/A test exposes platform, caching, or telemetry flaws.",
+    "difficulty": "Easy",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "Why should an e-commerce checkout experiment typically randomize at the *user* level rather than the *page-view* or *session* level?",
+    "options": [
+      "User-level randomization reduces required sample size by 90%",
+      "Session-level randomization cannot log clicks",
+      "Page-view randomization is illegal under GDPR",
+      "User-level randomization ensures a returning shopper sees a consistent experience across visits and avoids violating independence across sessions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Flipping UI layouts mid-journey confuses users and breaks SUTVA (independence between units), whereas consistent user-ID hashing maintains clean attribution.",
+    "difficulty": "Easy",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What is the 'Novelty Effect' in online A/B testing?",
+    "options": [
+      "New users converting lower than returning users",
+      "A temporary spike in engagement driven by existing users' curiosity toward a redesigned feature that fades once users habituate",
+      "When two variants show identical conversion rates",
+      "A statistical bug caused by small sample sizes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Running tests too briefly risks mistaking short-lived curiosity (or change-aversion) for permanent lift; segmenting new vs. returning users and tracking effect stability over 2+ weeks helps detect it.",
+    "difficulty": "Easy",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "How does CUPED (Controlled-experiment Using Pre-Experiment Data) improve A/B test sensitivity?",
+    "options": [
+      "It doubles alpha from 0.05 to 0.10",
+      "It drops the bottom 20% of users",
+      "It uses correlated pre-experiment user behavior as a covariate to reduce outcome variance, shrinking confidence intervals without adding traffic",
+      "It replaces randomization with propensity score matching"
+    ],
+    "correctIndex": 2,
+    "explanation": "CUPED subtracts `theta * (X_pre - E[X_pre])` from the post-experiment metric `Y`, removing pre-existing user variance while preserving unbiased treatment effect estimates.",
+    "difficulty": "Hard",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What happens to the required sample size in an A/B test if you halve the Minimum Detectable Effect (MDE) from 2% absolute lift to 1% absolute lift?",
+    "options": [
+      "Required sample size roughly quadruples (4x)",
+      "Required sample size doubles (2x)",
+      "Required sample size decreases by half",
+      "Required sample size stays unchanged"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sample size scales inversely with the square of the MDE (`n proportional to 1 / MDE^2`), so halving MDE requires ~4 times as many observations.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "In a two-sided marketplace (e.g., Uber drivers competing for riders in the same city), why does standard user-level randomization cause 'network interference' (SUTVA violation)?",
+    "options": [
+      "Control riders always pay higher fares",
+      "Mobile networks drop 50% of experiment events",
+      "Drivers cannot use smartphones during tests",
+      "Treatment riders grabbing more rides reduce available drivers for control riders, contaminating the control group's baseline"
+    ],
+    "correctIndex": 3,
+    "explanation": "When control and treatment share finite supply or interact socially, treatment effects spill over into control; geo/cluster randomization or switchback experiments mitigate interference.",
+    "difficulty": "Hard",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "Why should an A/B test almost always span at least one or two full calendar weeks rather than stopping after 3 days once sample size is reached?",
+    "options": [
+      "P-values only become valid on Mondays",
+      "Statistical power drops on weekends",
+      "User behavior and intent differ sharply between weekdays and weekends; full weekly cycles capture day-of-week seasonality",
+      "SQL warehouses only refresh once a week"
+    ],
+    "correctIndex": 2,
+    "explanation": "Stopping mid-week overweights weekday or weekend cohorts and risks misestimating the steady-state weekly average lift.",
+    "difficulty": "Easy",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What is 'triggering' (or counterfactual logging) in A/B test analysis, such as testing a change on Step 3 of checkout?",
+    "options": [
+      "Triggering an email campaign to non-converters",
+      "Excluding control users who converted quickly",
+      "Changing treatment assignment mid-session",
+      "Analyzing only users who actually reached Step 3 (where treatment could take effect) rather than diluting the effect across all homepage visitors"
+    ],
+    "correctIndex": 3,
+    "explanation": "Diluting an effect across unexposed users adds pure noise without signal; logging the trigger point symmetrically in both Control and Treatment boosts statistical power cleanly.",
+    "difficulty": "Hard",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "When testing a new recommendation algorithm against 4 competing variants simultaneously (Control + 4 Treatments), what issue arises if you inspect each variant vs. Control at unadjusted `p < 0.05`?",
+    "options": [
+      "Control becomes biased upward",
+      "Sample size per variant drops to zero",
+      "Variance becomes negative",
+      "Multiple comparisons inflate the probability of at least one false winner to ~18.5%"
+    ],
+    "correctIndex": 3,
+    "explanation": "Testing 4 treatments against Control raises family-wise false-positive risk (`1 - 0.95^4` assuming independence), calling for Dunnett/Bonferroni/FDR adjustments.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "How does a Multi-Armed Bandit (MAB) differ from a classic fixed-split A/B test?",
+    "options": [
+      "MAB requires no outcome metric",
+      "MAB only works with 2 variants",
+      "MAB dynamically shifts more traffic toward better-performing variants during the test to minimize regret, rather than holding a rigid 50/50 split",
+      "MAB always guarantees unbiased post-hoc p-values without adjustment"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bandits balance exploration and exploitation to maximize conversions during short-lived campaigns (like headlines or promos), though adaptive allocation complicates classical hypothesis testing.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "If you randomize an experiment by *user* (`user_id`) but compute a conversion rate per *session* (where one user has multiple sessions), what goes wrong with a naive proportion z-test?",
+    "options": [
+      "Control gets fewer sessions automatically",
+      "Sessions from the same user are correlated, violating independence and artificially shrinking standard errors (inflating false positives)",
+      "The z-test converts into a chi-square test",
+      "Conversion rate always exceeds 100%"
+    ],
+    "correctIndex": 1,
+    "explanation": "When randomization unit (user) is coarser than analysis unit (session), cluster-robust standard errors or the Delta Method are required instead of naive binomial formulas.",
+    "difficulty": "Hard",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What is a 'Switchback Experiment' commonly used for in delivery or pricing platforms?",
+    "options": [
+      "Switching users from Treatment to Control if they complain",
+      "Alternating an entire city/region between Control and Treatment across discrete time windows (e.g., 2-hour blocks) to avoid marketplace spillover",
+      "Reverting database migrations",
+      "Testing two colors on a toggle switch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Switchbacks isolate temporal network effects within a shared market by toggling the whole region on and off over randomized time blocks.",
+    "difficulty": "Hard",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "In an A/B test measuring Average Revenue Per User (ARPU), why do extreme outlier purchases (e.g., one `$25,000` B2B bulk order) threaten test sensitivity?",
+    "options": [
+      "Outliers cause Sample Ratio Mismatch",
+      "Outliers always make the p-value equal 0",
+      "Heavy right-tail outliers inflate sample variance, widening confidence intervals and masking real shifts in typical user spend",
+      "ARPU cannot be computed if any user spends $0"
+    ],
+    "correctIndex": 2,
+    "explanation": "Capping/Winsorizing extreme revenue values (with careful sensitivity checks) or testing log-transformed/non-parametric metrics improves statistical power.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What is the difference between Intent-to-Treat (ITT) analysis and Per-Protocol analysis in an A/B test where some Treatment users never saw or used the new feature?",
+    "options": [
+      "ITT discards non-converting users",
+      "Both produce identical estimates whenever compliance is below 100%",
+      "ITT analyzes all randomized users in their assigned group regardless of actual exposure, preserving randomization balance; Per-Protocol subsets to compliers and risks selection bias",
+      "Per-Protocol always has higher internal validity than ITT"
+    ],
+    "correctIndex": 2,
+    "explanation": "Subsetting solely to users who opted in breaks randomization; ITT gives the unbiased policy effect of offering the treatment.",
+    "difficulty": "Hard",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "Why is an 'orthogonal' (mutually independent) hashing layer with unique experiment salts important when running 20 concurrent A/B tests on the same website?",
+    "options": [
+      "It ensures assignment in Experiment A is uncorrelated with Experiment B, preventing users from landing consistently in all treatments or all controls",
+      "It doubles the click-through rate of both experiments",
+      "It forces every user into only one experiment per year",
+      "It disables caching in CDN edge nodes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hashing `hash(user_id + experiment_salt)` distributes users independently across concurrent tests unless mutually exclusive swimlanes are needed for conflicting UI areas.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "When two A/B tests touch the exact same checkout button simultaneously, how should an experimentation platform prevent interaction bias?",
+    "options": [
+      "Run both on the same users and average the p-values",
+      "Increase alpha to 0.20",
+      "Place both experiments inside the same mutually exclusive domain/layer so no user is enrolled in both concurrently",
+      "Disable logging for Control"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mutual exclusion domains partition traffic cleanly between directly conflicting changes so effects don't collide or break UI rendering.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What does a Bayesian A/B test report instead of a classical p-value?",
+    "options": [
+      "The variance inflation factor",
+      "The Bonferroni-adjusted t-statistic",
+      "Only a binary Accept/Reject flag",
+      "The posterior probability that Variant B outperforms Variant A (e.g., `P(B > A) = 96%`) and the Expected Loss of choosing either variant"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bayesian A/B testing combines prior beliefs with observed likelihoods to give intuitive decision probabilities and quantify downside risk (expected loss).",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "If an A/B test ends with `p = 0.24` (statistically insignificant) on a high-risk architectural rewrite, what is the accurate interpretation?",
+    "options": [
+      "Control was definitely better than Treatment",
+      "The rewrite is proven to have zero effect",
+      "There is a 24% lift in conversion",
+      "There is insufficient evidence to reject the null hypothesis of no difference—possibly due to small true effect or insufficient power"
+    ],
+    "correctIndex": 3,
+    "explanation": "Absence of evidence is not evidence of absence; checking the 95% confidence interval width shows whether a meaningful negative or positive impact is still plausible.",
+    "difficulty": "Easy",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What is 'Twyman's Law' in online experimentation?",
+    "options": [
+      "Any figure or A/B lift that looks surprisingly extraordinary or too good to be true (e.g., +40% revenue overnight) is almost certainly caused by a bug or measurement error",
+      "Experiment duration doubles every quarter",
+      "Two-tailed tests always beat one-tailed tests",
+      "Every test needs at least 10,000 users"
+    ],
+    "correctIndex": 0,
+    "explanation": "Real product improvements rarely move core macro metrics by massive margins; extreme lifts warrant immediate SRM, telemetry, and edge-case audits.",
+    "difficulty": "Easy",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "Why is 'Carryover Effect' a concern in within-subject or switchback A/B designs?",
+    "options": [
+      "Control users always convert more on weekends",
+      "Users exposed to Treatment in period 1 may retain habits, cached state, or altered inventory into period 2 when switched back to Control",
+      "Traffic drops permanently after the test ends",
+      "SQL tables carry over null values"
+    ],
+    "correctIndex": 1,
+    "explanation": "Washout/cooldown windows between switchback blocks or fresh-user cohorts prevent lingering behavioral or state effects from polluting subsequent intervals.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "When testing a change intended *not* to worsen conversion (e.g., migrating to a cheaper payment processor), which testing framing is appropriate?",
+    "options": [
+      "Non-inferiority test verifying the lower bound of the confidence interval stays above an acceptable degradation margin (-delta)",
+      "One-tailed superiority test looking only for positive lift",
+      "Chi-square goodness-of-fit test",
+      "A/A test with no control group"
+    ],
+    "correctIndex": 0,
+    "explanation": "Failing to find a statistically significant drop in a standard test doesn't prove parity; non-inferiority testing bounds worst-case regression below a pre-agreed tolerance.",
+    "difficulty": "Hard",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What is 'Sequential Testing' (such as Group Sequential Design or mSPRT) used for in modern A/B testing?",
+    "options": [
+      "Testing features in strict alphabetical order",
+      "Requiring 10x more traffic than fixed-horizon tests",
+      "Running SQL queries sequentially instead of in parallel",
+      "Allowing valid continuous monitoring and early stopping for clear winners or futility while preserving overall Type I error control"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sequential boundaries (like O'Brien-Fleming or always-valid confidence sequences) spend alpha budgets formally across interim peeks so early stops remain statistically valid.",
+    "difficulty": "Medium",
+    "topic": "A/B Testing"
+  },
+  {
+    "questionText": "What defines a 'cohort' in Cohort Analysis?",
+    "options": [
+      "All customers currently on the Enterprise tier",
+      "A random subset of web sessions from one server",
+      "Users who clicked the same ad twice",
+      "A group of users who share a common starting event or characteristic within a defined time window (such as signup month)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cohorts group subjects by shared origin (e.g., January 2025 signups) so lifecycle retention, spend, or behavior can be tracked cleanly over relative age (`Month 0, 1, 2...`).",
+    "difficulty": "Easy",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "Why is cohort retention analysis far more revealing than looking solely at blended overall monthly churn rate?",
+    "options": [
+      "Blended churn mixes brand-new signups (who churn heavily) with loyal tenured users, masking whether recent product updates improved or worsened new-user retention",
+      "Cohort retention requires no signup dates",
+      "Blended churn cannot be computed monthly",
+      "Cohort charts always trend upward"
+    ],
+    "correctIndex": 0,
+    "explanation": "A surge in new acquisitions can artificially inflate or mask blended churn; cohort triangles isolate each intake's true retention curve over time.",
+    "difficulty": "Easy",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "In a SaaS retention triangle (cohorts as rows, months since signup `M0, M1, M2...` as columns), what does it mean when the retention curve flattens out parallel to the x-axis after Month 4 (e.g., stabilizing around 28%)?",
+    "options": [
+      "Product-market fit for a core retained segment—users who survive past Month 4 remain long-term habitual customers",
+      "Data logging broke in Month 4",
+      "Acquisition stopped in Month 4",
+      "All customers upgraded in Month 4"
+    ],
+    "correctIndex": 0,
+    "explanation": "A retention curve that asymptotes above zero (smiling or flat plateau) indicates durable value for retained users, whereas a curve plunging steadily toward 0% signals no lasting retention.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "What is the key difference between 'N-Day Retention' and 'Unbounded (Rolling) Retention' for Day 7?",
+    "options": [
+      "N-Day Retention is always higher than Unbounded Retention",
+      "Unbounded Retention only applies to annual subscriptions",
+      "N-Day Retention ignores Day 0 signups",
+      "N-Day Retention requires the user to return specifically on Day 7; Unbounded Retention counts users active on Day 7 *or any day after Day 7*"
+    ],
+    "correctIndex": 3,
+    "explanation": "N-Day (classic) retention is strict (`active on exact day N`), suited for daily habit apps, while Unbounded retention asks whether the user hadn't churned yet by day N (fitting infrequent-use apps).",
+    "difficulty": "Hard",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "In an e-commerce conversion funnel (`Product View -> Add to Cart -> Begin Checkout -> Purchase`), what is the difference between 'Closed (Strict) Funnel' and 'Open Funnel'?",
+    "options": [
+      "An Open Funnel only counts logged-in users",
+      "Open Funnels always show lower drop-off than Closed Funnels at Step 1",
+      "A Closed Funnel requires users to enter at Step 1 (`Product View`) and progress sequentially, whereas an Open Funnel allows users to enter at any intermediate step",
+      "A Closed Funnel excludes completed purchases"
+    ],
+    "correctIndex": 2,
+    "explanation": "Closed funnels enforce sequential step-by-step progression from the top entry event; open funnels let deep-linked users enter directly at checkout or cart.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "In a 4-step signup funnel (`Landing -> Email -> Verify -> Complete`) with step conversion rates of 60%, 50%, 80%, and overall conversion of 24%, which step presents the biggest absolute bottleneck if improved proportionally?",
+    "options": [
+      "Email -> Verify (50% drop, losing half of remaining users)",
+      "All steps yield identical impact on overall conversion",
+      "Landing -> Email (40% drop)",
+      "Verify -> Complete (20% drop)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because overall funnel rate is multiplicative (`0.60 * 0.50 * 0.80`), raising the lowest-converting step (`Email -> Verify`, 50% loss) or testing effort vs. lift there often yields the largest relative multiplier, though practical friction also guides prioritization.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "Why is imposing a 'Conversion Window' (e.g., 24 hours or 7 days from Step 1) critical in SQL funnel queries?",
+    "options": [
+      "It removes bot traffic automatically",
+      "Without a bounded window, a user who viewed a product in January and bought in November gets counted as a single funnel conversion, distorting recent cohorts vs. older ones",
+      "SQL `JOIN`s crash without time limits",
+      "Funnel percentages exceed 100% without a 24-hour limit"
+    ],
+    "correctIndex": 1,
+    "explanation": "A consistent conversion window ensures fair apples-to-apples comparisons between older cohorts and recently acquired users.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "In a cohort analysis table, what is 'Right-Censoring' for the most recent cohorts (e.g., looking at 90-day LTV for users who joined 20 days ago)?",
+    "options": [
+      "Hiding sensitive customer names on the right column",
+      "Dropping users from the eastern timezone",
+      "Recent cohorts have not yet lived through the full 90-day observation window, so comparing their partial totals directly against mature cohorts understates their performance",
+      "Filtering out high-spending outliers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Incomplete observation windows truncate recent cohorts; always compare cohorts at matched tenure ages (`Day 14 vs. Day 14`) or exclude immature cells.",
+    "difficulty": "Hard",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "What does a 'Smile Curve' in Revenue Cohort Retention (e.g., Month 1 = 100%, Month 4 = 82%, Month 12 = 108%) signify?",
+    "options": [
+      "The company stopped acquiring customers in Month 4",
+      "Early logo churn is later outweighed by expansion/upsells among surviving customers, driving net cohort revenue back above 100%",
+      "Seasonality only occurs in December",
+      "Billing errors refunded everyone in Month 12"
+    ],
+    "correctIndex": 1,
+    "explanation": "A revenue smile curve shows healthy expansion dynamics inside retained accounts outgrowing initial churn.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "Why can 'Behavioral Cohorts' (e.g., users who invited 3 teammates in Week 1 vs. those who didn't) reveal correlation rather than guaranteed causation?",
+    "options": [
+      "Highly motivated power users self-select into inviting teammates early; forcing casual users to invite 3 friends may not replicate the retention lift without testing via A/B experiments",
+      "Time-based cohorts always have lower variance",
+      "Behavioral cohorts cannot be queried in SQL",
+      "Retention curves for behavioral cohorts never stabilize"
+    ],
+    "correctIndex": 0,
+    "explanation": "Behavioral milestones highlight promising activation hypotheses (like Slack's 2,000 messages or Facebook's 7 friends), which must still be validated causally via experiments.",
+    "difficulty": "Hard",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "When building a funnel in SQL from an `events(user_id, event_name, event_time)` table, what common bug happens if you join `Step1` to `Step2` solely on `user_id` without checking `step2.event_time >= step1.event_time`?",
+    "options": [
+      "Step 1 counts drop by half",
+      "The query returns zero rows",
+      "A user who completed Step 2 *before* Step 1 in an earlier session gets falsely counted as progressing forward through the funnel",
+      "All timestamps convert to UTC"
+    ],
+    "correctIndex": 2,
+    "explanation": "Funnels are strictly chronological; joins or `MIN(CASE WHEN ...)` comparisons must verify `t_step1 <= t_step2 <= t_step3` within the conversion window.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "What does 'Bracket Retention' (e.g., Week 1: Days 1–7, Week 2: Days 8–14) fix compared to strict Day-7 N-Day retention?",
+    "options": [
+      "It captures users who return any day within a weekly window rather than penalizing users who happened to skip Day 7 specifically",
+      "It forces retention to reach 100%",
+      "It removes Month 0 from the table",
+      "It measures revenue instead of users"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bracket retention smooths noisy day-of-week gaps for weekly-cadence products by checking activity anywhere inside each multi-day interval.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "In a subscription business with annual contracts, why can looking at monthly cohort churn show a rhythmic spike every 12 months (`M12, M24, M36`)?",
+    "options": [
+      "Annual subscribers only face renewal decisions at 12-month anniversary boundaries, concentrating cancellations in Month 12, 24, etc.",
+      "SQL `DATEDIFF` fails at 365 days",
+      "Payment gateways expire every December",
+      "Customers only join in January"
+    ],
+    "correctIndex": 0,
+    "explanation": "Contract billing cycles dictate when churn can occur; monthly vs. annual plans should always be segmented into separate cohort views.",
+    "difficulty": "Easy",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "How does a 'User-Scoped Funnel' differ from a 'Session-Scoped Funnel'?",
+    "options": [
+      "Both always give identical conversion rates",
+      "User-scoped funnels ignore timestamps",
+      "User-scoped allows a user to view a product in Session 1 (mobile) and purchase in Session 2 (desktop) within the window; Session-scoped requires all steps within a single session",
+      "Session-scoped funnels track logged-in users across months"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multi-session buying journeys (like high-ticket retail or B2B software) drop off artificially in session-scoped funnels; user-scoped funnels capture cross-session journeys.",
+    "difficulty": "Easy",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "What is 'Resurrection' (or Reactivation) in user growth accounting alongside New, Retained, and Churned users?",
+    "options": [
+      "Users who never verified their email",
+      "Duplicate user IDs merged in data cleaning",
+      "Test accounts created by QA engineers",
+      "Previously active users who went dormant/churned in prior periods and returned to active status in the current period"
+    ],
+    "correctIndex": 3,
+    "explanation": "Growth accounting decomposes `MAU_t = New_t + Retained_t + Resurrected_t`, distinguishing re-engaged win-back users from genuinely new acquisitions.",
+    "difficulty": "Easy",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "In a heatmap retention triangle, reading diagonally from bottom-left toward top-right (`(Jan, M3)`, `(Feb, M2)`, `(Mar, M1)`, `(Apr, M0)`) tracks what dimension?",
+    "options": [
+      "Acquisition marketing spend",
+      "A single calendar period (e.g., April across all cohorts), revealing site-wide outages, holidays, or pricing changes affecting everyone simultaneously",
+      "The average age of users",
+      "A single signup cohort over time"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rows = cohort origin, Columns = relative tenure, and Diagonals = calendar date; spotting a bad diagonal quickly diagnoses global shocks like an outage or Easter weekend.",
+    "difficulty": "Hard",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "When analyzing checkout funnel drop-off across mobile web vs. iOS app vs. desktop, you see desktop converts at 4.5%, mobile web at 1.2%, and iOS at 4.2%. What is the smartest diagnostic step?",
+    "options": [
+      "Shut down mobile web immediately",
+      "Average all three rates into 3.3%",
+      "Inspect step-by-step drop-offs segmented by device/browser (e.g., mobile payment form validation, Apple Pay availability, page load latency)",
+      "Assume mobile users never buy anything"
+    ],
+    "correctIndex": 2,
+    "explanation": "Segmenting the funnel by platform pinpoints whether mobile friction occurs at page load, cart, address entry, or payment errors.",
+    "difficulty": "Easy",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "Why is 'Time-to-Convert' distribution (e.g., median vs. P90 time between signup and purchase) an essential companion to funnel conversion percentage?",
+    "options": [
+      "It eliminates bot traffic",
+      "It calculates CAC automatically",
+      "It reveals how long users deliberate, guiding optimal remarketing cadence, trial lengths, and experiment conversion windows",
+      "It replaces the need for step counts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Knowing that 80% of eventual converters buy within 3 days—or 21 days for B2B—sets realistic trial durations and attribution windows.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "What happens in a Retention Cohort chart if you calculate 'Logo Retention' (customer count %) alongside 'Dollar Retention' (revenue %)?",
+    "options": [
+      "Both percentages are always mathematically equal",
+      "Logo retention tracks how many accounts stayed, while Dollar retention reveals whether high-value accounts stayed/expanded even if small low-paying logos churned",
+      "Dollar retention ignores churned accounts",
+      "Logo retention tracks brand impressions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Comparing logo vs. dollar retention diagnoses whether churn is concentrated among low-ARPU small accounts or hurting core enterprise revenue.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "In funnel tracking, what causes 'Step Skipping' anomalies where Step 3 has more users than Step 2?",
+    "options": [
+      "Users entering via deep links/bookmarks directly at Step 3, or missing client-side telemetry events on Step 2 (e.g., ad-blockers/offline caching)",
+      "Step 2 occurring too fast for databases to store",
+      "Users traveling backward in time",
+      "SQL `COUNT(*)` rounding errors"
+    ],
+    "correctIndex": 0,
+    "explanation": "Open funnels or broken instrumentation (such as Express Checkout bypassing the Cart view) frequently create higher counts on downstream steps.",
+    "difficulty": "Medium",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "When building a Cohort Analysis in SQL, which expression correctly computes the cohort month index (`month_number = 0, 1, 2...`) between `cohort_month` and `activity_month` in PostgreSQL?",
+    "options": [
+      "EXTRACT(MONTH FROM activity_month) - EXTRACT(MONTH FROM cohort_month)",
+      "activity_month / cohort_month",
+      "activity_month - cohort_month",
+      "(EXTRACT(YEAR FROM age(activity_month, cohort_month)) * 12) + EXTRACT(MONTH FROM age(activity_month, cohort_month))"
+    ],
+    "correctIndex": 3,
+    "explanation": "Simply subtracting `EXTRACT(MONTH ...)` breaks across year boundaries (Jan 2025 - Dec 2024 = -11 instead of +1); multiplying year differences by 12 handles multi-year horizons cleanly.",
+    "difficulty": "Hard",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "Why is 'Channel-Segmented Cohort Analysis' important for growth teams evaluating paid user acquisition?",
+    "options": [
+      "Channel segmentation reduces SQL query cost",
+      "All acquisition channels retain identically after Day 1",
+      "Paid social ads might bring cheap signups with terrible 30-day retention, whereas search/referral cohorts cost more upfront but yield far higher 6-month LTV",
+      "Organic users cannot be placed in cohorts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tying cohort retention and cumulative LTV back to acquisition source prevents scaling low-CAC channels that churn immediately.",
+    "difficulty": "Easy",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "What is 'Survival Analysis' (e.g., Kaplan-Meier curves) used for in customer churn analytics compared to basic monthly retention tables?",
+    "options": [
+      "It removes all churned customers from the dataset",
+      "It requires every customer to have identical signup dates",
+      "It predicts stock prices",
+      "It properly handles right-censored customers (who haven't churned yet by the analysis cutoff date) to estimate unbiased survival probabilities over tenure"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kaplan-Meier estimation incorporates partial observation durations from active right-censored users without throwing them away or treating them as churned.",
+    "difficulty": "Hard",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "In mobile app funnel analysis, why should you track 'Uninstalls' or 'Push Opt-Out' events alongside active conversion steps?",
+    "options": [
+      "App stores require uninstalls in every chart",
+      "Push opt-outs automatically delete user rows",
+      "Aggressive onboarding prompts might lift short-term notification opt-ins while driving a hidden spike in app uninstalls",
+      "Uninstalls increase DAU"
+    ],
+    "correctIndex": 2,
+    "explanation": "Negative outcome events act as essential funnel guardrails against dark patterns.",
+    "difficulty": "Easy",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "What does 'Cohort Saturation' refer to when evaluating a mature subscription business?",
+    "options": [
+      "Running too many A/B tests on one cohort",
+      "Every cohort reaching 100% retention",
+      "Over time, early-adopter cohorts are gradually replaced by later mainstream cohorts who may exhibit lower natural engagement or willingness to pay",
+      "Databases running out of disk space"
+    ],
+    "correctIndex": 2,
+    "explanation": "As marketing expands beyond high-intent early adopters into broader audiences, newer cohorts often display lower baseline retention—distinguishing market saturation from product decay.",
+    "difficulty": "Hard",
+    "topic": "Cohort & Funnel Analysis"
+  },
+  {
+    "questionText": "In data cleaning, what are the three classic classifications of missing data mechanisms?",
+    "options": [
+      "Static, Dynamic, and Volatile",
+      "Left, Right, and Inner",
+      "Null, NaN, and Blank",
+      "MCAR (Missing Completely at Random), MAR (Missing at Random), and MNAR (Missing Not at Random)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Understanding whether missingness is purely random (MCAR), depends on observed variables (MAR), or depends on the unobserved missing value itself (MNAR) dictates whether dropping or imputing introduces bias.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "A survey asks respondents for their annual income, and the highest-income respondents disproportionately leave the field blank. Which missingness mechanism is this?",
+    "options": [
+      "MNAR (Missing Not at Random)",
+      "MAR",
+      "Random sensor dropout",
+      "MCAR"
+    ],
+    "correctIndex": 0,
+    "explanation": "When the probability of being missing depends directly on the unobserved value itself (high income -> refusal to report), it is MNAR, and simple mean/median imputation will bias estimates downward.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "What is the danger of blindly calling `df.dropna()` on a real-world dataset with 40 columns?",
+    "options": [
+      "`dropna()` permanently corrupts the CSV file on disk",
+      "If each column has only 5% random missingness independently, listwise deletion can discard over 85% of all rows and introduce severe selection bias",
+      "`dropna()` converts strings into floats",
+      "`dropna()` deletes columns with zero missing values"
+    ],
+    "correctIndex": 1,
+    "explanation": "Listwise deletion compounds across columns (`0.95^40 ≈ 12.8%` complete rows), slashing sample size and biasing results whenever missingness isn't strictly MCAR.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "Why is 'Winsorization' sometimes used instead of deleting extreme outlier rows?",
+    "options": [
+      "Winsorization removes all negative numbers",
+      "Winsorization turns continuous variables into categories",
+      "Winsorization doubles the sample size",
+      "Winsorization caps extreme values at specified percentiles (e.g., 1st and 99th) so observations remain in the dataset while limiting distortion"
+    ],
+    "correctIndex": 3,
+    "explanation": "Capping rather than dropping preserves sample counts and valid signals from other columns on that row when extreme outliers are plausible rather than data corruption.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "Before removing or imputing an apparent outlier like `age = 999` or `order_amount = -450`, what is the analyst's first diagnostic step?",
+    "options": [
+      "Log-transform the entire table",
+      "Replace both with the column mean automatically",
+      "Delete all rows outside 3 standard deviations immediately",
+      "Investigate domain context and upstream systems—`999` may be a legacy sentinel code for 'Unknown', and `-450` may represent a legitimate refund"
+    ],
+    "correctIndex": 3,
+    "explanation": "Outliers can be data-entry errors, sentinel placeholders (`-1`, `999`, `1900-01-01`), or genuine high-value domain events (refunds, VIP orders); root-cause inspection prevents destroying valid business truth.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "Which string normalization issue causes `GROUP BY country` in SQL or Pandas to split `'USA'` into multiple separate buckets (`'USA'`, `'usa'`, `'USA '`, `'U.S.A.'`)?",
+    "options": [
+      "Null pointer exceptions",
+      "UTF-8 integer overflow",
+      "Inconsistent casing, leading/trailing whitespace, and punctuation/synonym variants",
+      "Primary key collisions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Applying `TRIM()`, consistent casing (`UPPER`/`LOWER`), punctuation stripping, and canonical mapping dictionaries (e.g., ISO-3166 country codes) resolves split categories.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "What happens when a CSV file encoded in UTF-8 containing characters like `'São Paulo'` or `'Café'` is opened or parsed using Latin-1 / Windows-1252 encoding?",
+    "options": [
+      "All numeric columns turn negative",
+      "Rows are sorted alphabetically",
+      "Mojibake—garbled multi-character sequences like `'SÃ£o Paulo'` appear instead of accented characters",
+      "Duplicate rows are created"
+    ],
+    "correctIndex": 2,
+    "explanation": "Encoding mismatch misinterprets multi-byte UTF-8 sequences as separate single-byte characters; explicitly specifying `encoding='utf-8'` (or `utf-8-sig` for BOM) prevents corruption.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "Why is storing monetary values like `$19.99` as floating-point (`FLOAT` / `float64`) discouraged in financial data pipelines compared to `DECIMAL(18,2)` or integer cents?",
+    "options": [
+      "Floats take 100 bytes per number",
+      "Floats cannot represent negative values",
+      "Decimals are faster in neural networks",
+      "Binary floating-point arithmetic introduces tiny representation rounding errors (e.g., `0.1 + 0.2 = 0.30000000000000004`) that accumulate across millions of ledger rows"
+    ],
+    "correctIndex": 3,
+    "explanation": "Exact base-10 fixed-point `DECIMAL`/`NUMERIC` or integer cents guarantee penny-exact reconciliation across accounting aggregations.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "When parsing dates from mixed international sources (`'03/04/2025'`), what severe silent bug can occur?",
+    "options": [
+      "SQL automatically converts strings to ISO-8601 reliably",
+      "Ambiguity between MM/DD/YYYY (March 4) and DD/MM/YYYY (April 3) silently swaps months and days for days <= 12",
+      "Timezones always shift by 12 hours",
+      "Dates before 2000 cannot be parsed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Enforcing strict ISO-8601 (`YYYY-MM-DD`) formats at ingestion or parsing per known source locale prevents silent month-day inversions.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "What is 'Entity Resolution' (Fuzzy Deduplication) in customer data cleaning?",
+    "options": [
+      "Dropping exact row duplicates with `DROP DUPLICATES`",
+      "Encrypting customer names with SHA-256",
+      "Splitting full name into first and last name",
+      "Identifying and merging records referring to the same real-world entity despite slight variations in name, email, phone, or address (e.g., `'Jon Smith'` vs. `'Jonathan Smith'`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Probabilistic record linkage and string similarity metrics (Jaro-Winkler, Levenshtein) unify fragmented customer profiles when exact IDs are absent.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "In Excel or Pandas, why do leading zeros in US ZIP codes (e.g., `'02138'` for Cambridge, MA) or account IDs frequently disappear upon CSV import?",
+    "options": [
+      "ZIP codes cannot start with zero in UTF-8",
+      "Excel deletes numbers shorter than 6 digits",
+      "Auto-type inference parses `'02138'` as an integer `2138`, stripping leading zeros unless the column is explicitly read as a string (`dtype={'zip': str}`)",
+      "CSVs automatically multiply integers by 10"
+    ],
+    "correctIndex": 2,
+    "explanation": "Identifier codes (ZIP codes, phone numbers, SKUs, padded IDs) should always be typed as text/strings at ingestion to preserve formatting.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "What is the purpose of an 'Assertion / Data Quality Gate' (e.g., Great Expectations, dbt tests) in an analytics pipeline?",
+    "options": [
+      "Compressing Parquet files",
+      "Formatting PowerPoint slides",
+      "Automatically validating schema contracts—uniqueness, non-null keys, accepted enum values, and referential integrity—before bad data reaches dashboards",
+      "Training predictive models faster"
+    ],
+    "correctIndex": 2,
+    "explanation": "Automated data tests (`unique`, `not_null`, `accepted_values`, `relationships`) catch upstream ETL regressions immediately rather than letting executives discover broken KPIs.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "When forward-filling (`ffill`) missing daily stock prices or IoT sensor readings in a time-series table, what hidden mistake happens if you forget to `.groupby('ticker')` first?",
+    "options": [
+      "The last price of Stock A leaks forward into missing opening rows of Stock B in a stacked multi-entity table",
+      "`ffill` converts NaNs into zeros",
+      "Pandas raises a MemoryError",
+      "All timestamps are shifted by one day"
+    ],
+    "correctIndex": 0,
+    "explanation": "Carry-forward operations in panel/multi-entity datasets must always be partitioned by entity key (`df.groupby('entity_id')['val'].ffill()`).",
+    "difficulty": "Hard",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "Why is 'Data Profiling' always performed as the first step before writing cleaning transformations?",
+    "options": [
+      "Profiling summarizes null rates, min/max bounds, cardinality, distributions, and format anomalies across every column so cleaning rules address actual issues",
+      "Profiling deletes all duplicates automatically",
+      "Profiling encrypts PII columns",
+      "Profiling converts SQL tables to Excel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inspecting summary profiles uncovers unexpected sentinel values, mixed units (kg vs. lbs), and structural nulls early.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "Suppose an `orders` table contains duplicate `order_id` rows caused by a retry bug in an upstream webhook. How should you deduplicate them cleanly?",
+    "options": [
+      "Keep the deterministic authoritative record per `order_id` (e.g., latest `updated_at` or non-null payment status) via `ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY updated_at DESC)` rather than arbitrary `SELECT DISTINCT`",
+      "Use `SELECT DISTINCT order_id` and drop other columns",
+      "Delete all rows for duplicated `order_id`s",
+      "Multiply revenue by 0.5"
+    ],
+    "correctIndex": 0,
+    "explanation": "When duplicates differ slightly in timestamps or status fields, `DISTINCT` won't collapse them; deterministic window ranking selects the single canonical record cleanly.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "In sensor or survey datasets, why is replacing missing numerical values with `0` instead of `NULL`/`NaN` dangerous before computing averages?",
+    "options": [
+      "Replacing missing values with `0` treats unknowns as real zero measurements, artificially dragging down means and distorting distributions",
+      "`0` causes division-by-zero in `SUM()`",
+      "Databases cannot store `0` in float columns",
+      "SQL `AVG()` ignores `0` values"
+    ],
+    "correctIndex": 0,
+    "explanation": "Keep genuine zeros (e.g., `$0` spend) strictly distinct from missing/unrecorded values (`NULL`/`NaN`), since SQL/Pandas aggregations ignore `NULL` by default while averaging `0` into the denominator.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "What regex pattern validates or extracts standard numeric characters from dirty price strings like `'$1,249.50 USD'` before casting to float?",
+    "options": [
+      "Remove all `.` characters as well",
+      "Replace `[a-z]` only, leaving commas and `$` intact",
+      "Split on space and take the last token",
+      "Strip non-numeric characters except `.` and `-` using `[^0-9.-]` (after verifying negative/decimal formatting)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Removing currency symbols, commas, and text via `[^0-9.-]` leaves clean numeric strings ready for decimal casting (while checking parentheses `(100)` accounting negatives separately).",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "Why is 'referential integrity' checking (`orders.customer_id` missing from `customers.id` — orphan records) important before building executive dashboards?",
+    "options": [
+      "An `INNER JOIN` between `orders` and `customers` silently drops orphaned orders, underreporting total company revenue without throwing any error",
+      "Referential integrity only matters for NoSQL databases",
+      "`LEFT JOIN` deletes the `customers` table",
+      "Orphan records automatically double total revenue"
+    ],
+    "correctIndex": 0,
+    "explanation": "Checking unmatched keys (`LEFT JOIN ... WHERE customers.id IS NULL`) prevents silent revenue loss from incomplete dimension syncs.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "What issue occurs when merging datasets containing mixed measurement units (e.g., European warehouse weights in kilograms and US warehouse weights in pounds) in a single `weight` column?",
+    "options": [
+      "SQL raises a unit mismatch exception automatically",
+      "Pounds and kilograms have identical numeric values",
+      "Silent bimodal distortion where US weights appear ~2.2x heavier unless unit metadata is checked and converted to one canonical unit",
+      "Median calculation fixes unit differences automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unit standardization (converting all records to kg or USD at a defined FX rate) is crucial because numeric type checks never flag mixed units.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "How does 'Schema Drift' break automated analytics pipelines, and how do teams guard against it?",
+    "options": [
+      "Tables slowly drift alphabetically over time",
+      "Indexes rebuild automatically",
+      "Upstream APIs rename, drop, or change column data types unexpectedly; teams use explicit schema validation, contract tests, and quarantine dead-letter tables",
+      "Row counts grow linearly each day"
+    ],
+    "correctIndex": 2,
+    "explanation": "Enforcing strict ingestion schemas or dbt source freshness/column checks prevents silent downstream dashboard breakage.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "Why should you inspect `df.duplicated(subset=['user_id', 'timestamp', 'event_name'])` rather than only checking full-row duplicates across all columns?",
+    "options": [
+      "An ingestion timestamp (`ingested_at`) or auto-increment `row_uuid` differs on retried event deliveries, hiding logical duplicates from full-row checks",
+      "Checking a subset is 100x slower",
+      "Full-row checks ignore string columns",
+      "Subset checks delete unique rows"
+    ],
+    "correctIndex": 0,
+    "explanation": "Business-key deduplication ignores technical metadata columns (`load_ts`, `batch_id`) that make logically identical events look unique across full rows.",
+    "difficulty": "Hard",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "When cleaning free-text survey responses or product descriptions, what is the difference between `TRIM()` and normalizing internal whitespace?",
+    "options": [
+      "`TRIM()` only removes spaces at the end of a file",
+      "`TRIM()` removes vowels from strings",
+      "`TRIM()` removes only leading and trailing spaces, whereas regex `\\s+` -> `' '` collapses double spaces, tabs, and newlines inside the string",
+      "Both perform identical transformations in SQL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Values like `'New  York'` and `'New York'` fail equality joins even after `TRIM()`; collapsing internal whitespace handles both.",
+    "difficulty": "Medium",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "Why is preserving raw immutable data in a 'Bronze / Raw' landing zone before applying cleaning transformations in a 'Silver / Clean' layer a core best practice?",
+    "options": [
+      "SQL databases cannot overwrite cleaned tables",
+      "It avoids needing version control",
+      "If a cleaning rule turns out to be flawed or drops valid edge cases, you can fix the transformation code and reprocess cleanly from untouched raw history",
+      "Raw data takes less disk space than cleaned Parquet"
+    ],
+    "correctIndex": 2,
+    "explanation": "Non-destructive ELT/medallion architectures guarantee auditability and safe reproducibility whenever cleaning logic evolves.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "What subtle error occurs when imputing missing values in a dataset *before* inspecting if a column contains placeholder strings like `'N/A'`, `'unknown'`, or `'-'`?",
+    "options": [
+      "Mean imputation converts `'N/A'` into `0`",
+      "Those sentinel strings force the entire column dtype to `object`/string, preventing numeric imputation and causing downstream type errors",
+      "Strings automatically turn into `NaN` in every database",
+      "It improves memory usage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Passing `na_values=['N/A', 'unknown', '-']` during ingestion (or explicit replacement) converts pseudo-null strings into true `NaN`/`NULL` before numeric casting.",
+    "difficulty": "Easy",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "What is 'Imputation-Induced Variance Shrinkage', and why does it matter in analytical reporting?",
+    "options": [
+      "Imputation increases missingness in adjacent columns",
+      "Imputation always doubles the standard deviation",
+      "Filling many missing values with a constant (mean or median) artificially compresses variance and attenuates correlations toward zero",
+      "Mean imputation changes the sample mean"
+    ],
+    "correctIndex": 2,
+    "explanation": "Stacking missing values at a single constant spike understates true spread and weakens statistical tests; sensitivity checks or multiple imputation (MICE) preserve uncertainty.",
+    "difficulty": "Hard",
+    "topic": "Data Cleaning"
+  },
+  {
+    "questionText": "What is the 'Pyramid Principle' (Minto Pyramid) in executive data storytelling?",
+    "options": [
+      "Always display data in triangular pyramid charts",
+      "Present every SQL query chronologically before showing metrics",
+      "Lead with the overarching recommendation or key takeaway first, then support it with grouped logical arguments and underlying data evidence",
+      "Save the conclusion for the final appendix slide to build suspense"
+    ],
+    "correctIndex": 2,
+    "explanation": "Executives have limited time; 'BLUF' (Bottom Line Up Front) lets decision-makers grasp the core conclusion immediately and drill into supporting evidence as needed.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "How should an action-oriented chart title be written on an executive slide compared to a descriptive label?",
+    "options": [
+      "Put SQL table names in the title",
+      "Use `'Q3 Churn Rose 4.2pp Driven by Onboarding Drop-off in SMB'` instead of `'Churn Rate by Quarter'`",
+      "Omit titles altogether to maximize data-ink ratio",
+      "Use `'Figure 3: Line Chart of Metrics'` so executives interpret it themselves"
+    ],
+    "correctIndex": 1,
+    "explanation": "Insight-driven (takeaway) titles state the 'so what' directly at the top of the visual so the chart reinforces a clear narrative immediately.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "What are 'Preattentive Attributes' in visual communication (such as color pop, size, position, and enclosure)?",
+    "options": [
+      "Animations that spin charts onto PowerPoint slides",
+      "Visual properties processed subconsciously by the eye in under 200ms—using muted gray for context and one bold accent color guides attention straight to the key insight",
+      "Font sizes smaller than 8pt for footnotes",
+      "Decorative 3D drop shadows around bars"
+    ],
+    "correctIndex": 1,
+    "explanation": "Strategic contrast—graying out baseline series and highlighting the focal series in one accent hue—eliminates visual clutter and speeds comprehension.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "When presenting a complex revenue variance bridge (e.g., explaining how Q1 `$10M` became Q2 `$12.4M` via price, volume, new logos, and churn), which chart is the executive standard?",
+    "options": [
+      "Radar (spider) chart",
+      "Word cloud",
+      "Stacked pie chart",
+      "Waterfall chart"
+    ],
+    "correctIndex": 3,
+    "explanation": "A waterfall chart visualizes sequential positive and negative contributions bridging a starting total to an ending total clearly.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "Why does showing a number like `'Conversion Rate: 3.8%'` in isolation fail an executive audience, and what fixes it?",
+    "options": [
+      "Numbers lack meaning without context—always anchor KPIs against a benchmark, target/goal, prior period (`+0.6pp YoY`), or control baseline",
+      "Coloring the number green solves context gaps",
+      "Percentages should always be converted to log-odds",
+      "Executives prefer 6 decimal places (`3.814291%`)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Context turns raw numbers into decisions by answering 'compared to what?' (target, last year, industry benchmark, or counterfactual).",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "What is the 'Curse of Knowledge' pitfall when data analysts present findings to non-technical stakeholders?",
+    "options": [
+      "Sharing too few decimal places",
+      "Linking to an appendix slide",
+      "Overloading slides with statistical jargon (eigenvalues, heteroscedasticity, p-hacking nuances) and methodology minutiae instead of translating findings into business impact and decisions",
+      "Using simple bar charts instead of 3D surface plots"
+    ],
+    "correctIndex": 2,
+    "explanation": "Technical rigor belongs in methodology notes or appendices; the main narrative should focus on business risk, financial opportunity, and concrete recommended actions.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "In dashboard design, what is the purpose of the '5-Second Rule' (or F-pattern layout)?",
+    "options": [
+      "Using exactly 5 colors on every chart",
+      "Auto-refreshing dashboards every 5 seconds",
+      "Placing top-level KPIs and status summaries in the top-left / top row so executives grasp overall health within 5 seconds before scanning supporting breakdowns",
+      "Limiting presentations to 5 seconds total"
+    ],
+    "correctIndex": 2,
+    "explanation": "Western readers scan top-left to bottom-right in an F-pattern; placing primary KPIs at the top and granular diagnostic tables below matches natural visual hierarchy.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "How should uncertainty (e.g., an A/B test forecast estimating `+$1.2M` annual lift with 95% CI `[+$0.3M, +$2.1M]`) be communicated honestly to leadership?",
+    "options": [
+      "Present both the expected point estimate and the plausible range (confidence/credible interval), clarifying worst-case and upside scenarios",
+      "Report the p-value instead of dollar figures",
+      "Report only `+$2.1M` to build excitement",
+      "Hide error bars because executives dislike ranges"
+    ],
+    "correctIndex": 0,
+    "explanation": "Showing realistic ranges builds long-term credibility and helps leadership weigh downside risk against capital allocation.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "Why is a Bullet Graph (developed by Stephen Few) superior to speedometer/radial gauge widgets on executive KPI dashboards?",
+    "options": [
+      "Bullet graphs require 3D rendering",
+      "Gauges cannot show percentages",
+      "Gauges cannot display red and green",
+      "Bullet graphs pack actual value, target marker, and qualitative performance bands (poor/fair/good) into a compact linear space without wasting ink or distorting arc angles"
+    ],
+    "correctIndex": 3,
+    "explanation": "Circular gauges consume massive dashboard real estate for a single number; linear bullet graphs allow rapid side-by-side comparison across many KPIs.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "When communicating a negative finding (e.g., a flagship feature launch caused `-3%` retention), what communication approach builds the highest trust with leadership?",
+    "options": [
+      "Delay reporting for two quarters until metrics recover",
+      "Remove the control group baseline from the chart",
+      "Cherry-pick one tiny Tuesday subgroup where the metric looked positive",
+      "State the negative result transparently upfront, diagnose *why* it happened with segmented evidence, and propose concrete next options (rollback, iterate, or target niche segment)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Intellectual honesty paired with root-cause diagnostics and actionable options turns a failed launch into valuable organizational learning.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "Why is relying exclusively on red-and-green status indicators problematic for executive reporting?",
+    "options": [
+      "Red and green cannot be displayed in Power BI",
+      "Roughly 8% of men have red-green color vision deficiency; pairing color with distinct icons/labels or using blue-orange colorblind-safe palettes ensures clarity for everyone",
+      "Green ink prints slower on laser printers",
+      "Blue-orange palettes cannot show negative numbers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Accessible palettes (blue/orange) plus redundant encoding (up/down arrows, `+`/`-` signs, text tags) prevent misreading critical alerts.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "In a presentation deck, what is 'Progressive Disclosure'?",
+    "options": [
+      "Presenting a clean summary insight first, then revealing supporting layers or sending deep-dive tables/methodology to an appendix for Q&A",
+      "Showing every database column on Slide 1",
+      "Hiding negative numbers until the end of the meeting",
+      "Using 10-bullet paragraphs on every slide"
+    ],
+    "correctIndex": 0,
+    "explanation": "Separating executive synthesis from technical backup prevents cognitive overload while keeping rigorous proof immediately accessible if questioned.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "What is the 'MECE' principle (Mutually Exclusive, Collectively Exhaustive) when structuring an analytical diagnosis for leadership?",
+    "options": [
+      "Showing only the top 2 products in every chart",
+      "Rounding every metric to the nearest integer",
+      "Breaking a problem or revenue drop into non-overlapping categories that together account for 100% of the total without gaps or double-counting",
+      "Using maximum entropy clustering on customer segments"
+    ],
+    "correctIndex": 2,
+    "explanation": "MECE breakdowns (e.g., splitting total sales by Region or New vs. Existing customers) assure executives that the diagnosis is complete and logically airtight.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "When comparing the composition of 6 regions across 2024 vs. 2025, why is a Slopegraph or Clustered Bar Chart usually clearer than two side-by-side Pie Charts?",
+    "options": [
+      "Pie charts cannot display percentages",
+      "Pie charts only work for negative values",
+      "Human perception struggles to compare slice angles across two circles, whereas aligned bar lengths or slope lines immediately reveal rank shifts and magnitude gaps",
+      "Slopegraphs automatically compute p-values"
+    ],
+    "correctIndex": 2,
+    "explanation": "Aligned Cartesian positions and slopes allow far more accurate perceptual comparison of changes between two time points than angular areas.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "What distinguishes a 'Decision-Support Analysis' from an 'Exploratory Data Dump'?",
+    "options": [
+      "An exploratory dump uses fewer colors",
+      "Decision-support analyses never include charts",
+      "Exploratory dumps always include financial ROI projections",
+      "A decision-support presentation starts from a clear business decision, quantifies trade-offs across options, and recommends a concrete action with expected impact"
+    ],
+    "correctIndex": 3,
+    "explanation": "Executives care less about every correlation you discovered during exploration and more about which lever to pull and what trade-offs follow.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "When formatting KPI numbers on executive scorecards, why is `$14.2M` preferred over `$14,238,912.47`?",
+    "options": [
+      "Power BI cards cannot display cents",
+      "Excessive precision adds visual noise without changing strategic decisions; rounding to 2–3 significant digits improves scan speed and clarity",
+      "Rounding hides negative variances",
+      "Executives are legally barred from seeing exact totals"
+    ],
+    "correctIndex": 1,
+    "explanation": "Appropriate precision matches the decision granularity—strategic reviews need millions/tenths (`$14.2M`), whereas accounting reconciliations belong in detailed tables.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "What is the role of 'Annotations' (direct callouts on peaks, dips, or vertical reference lines for launch dates) inside time-series charts?",
+    "options": [
+      "They smooth noisy time series automatically",
+      "They hide missing data gaps",
+      "They replace the need for an x-axis",
+      "They connect visual inflections directly to real-world causes (e.g., 'Pricing Change', 'Holiday Promo') right at the point of curiosity"
+    ],
+    "correctIndex": 3,
+    "explanation": "Direct chart annotations prevent viewers from hunting back and forth between bullet text and chart spikes, making the story self-contained.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "Why is distinguishing 'Correlation vs. Causation' verbally and visually critical when presenting observational churn drivers to executives?",
+    "options": [
+      "Executives prefer hearing 'caused' even when unproven",
+      "Acting on a purely correlational driver (e.g., 'support ticket filers retain better' because engaged users file tickets) wastes budget if leadership mistakes it for a causal lever",
+      "Observational data can never show correlations",
+      "Correlation always implies causation if `n > 10,000`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Using precise language ('associated with' vs. 'driven by an A/B test') protects leadership from investing heavily in spurious interventions.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "How can an analyst effectively summarize a 30-page analytical investigation into a single 'Executive Summary' slide?",
+    "options": [
+      "List only the data sources used",
+      "Shrink all 30 charts onto one grid",
+      "Paste the raw SQL queries in 8pt font",
+      "Use a concise 3-part structure: Situation/Question -> 3 Key Data-Backed Findings -> Recommended Actions & Expected Financial/Customer Impact"
+    ],
+    "correctIndex": 3,
+    "explanation": "A crisp Situation–Insight–Recommendation synthesis equips busy leaders to act immediately or ask targeted follow-up questions.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "What makes a 'Data Table' actually the *best* visual choice over a bar or line chart in an executive pack?",
+    "options": [
+      "When stakeholders need to look up exact individual figures across multiple heterogeneous units (e.g., SKU, units, margin %, and YoY delta side-by-side)",
+      "When trying to spot clusters in 5,000 points",
+      "When showing a 10-year monthly trend",
+      "Whenever you have fewer than 3 metrics"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stephen Few notes tables excel at precise lookup and multi-unit comparison (enhanced with subtle heatmap shading or sparklines), whereas charts excel at trends and patterns.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "Why should legends placed far away from lines in a multi-line chart be replaced with 'Direct Data Labeling' at the end of each line whenever space permits?",
+    "options": [
+      "Direct labels eliminate eye-ping-ponging between the legend and lines, cutting cognitive load and solving colorblind ambiguity",
+      "Legends cannot display more than 2 colors",
+      "Legends double chart rendering time",
+      "Direct labels make axes logarithmic"
+    ],
+    "correctIndex": 0,
+    "explanation": "Placing series names directly at the right endpoints of lines lets the reader identify each curve effortlessly in a single glance.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "When presenting a forecast or scenario plan (e.g., Base, Upside, Downside cases) to a CFO, what key element makes the narrative actionable?",
+    "options": [
+      "Clearly stating the explicit key assumptions/sensitivities behind each scenario and the trigger metrics that signal which trajectory is unfolding",
+      "Hiding the assumptions so the model looks objective",
+      "Averaging all three curves into one unlabeled line",
+      "Showing only the Upside case"
+    ],
+    "correctIndex": 0,
+    "explanation": "Transparency on underlying assumptions and early trigger indicators lets finance leaders stress-test risks and adjust spend dynamically.",
+    "difficulty": "Hard",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "What is 'Confirmation Bias' in executive storytelling, and how does a rigorous analyst guard against it?",
+    "options": [
+      "Asking stakeholders to confirm slide colors",
+      "Selectively highlighting metrics that support leadership's pet hypothesis while downplaying contradictory signals; guard against it by pre-defining success metrics and presenting disconfirming evidence transparently",
+      "Confirming SQL syntax before running queries",
+      "Checking confidence intervals twice"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pre-registering evaluation criteria and presenting balanced positive, neutral, and negative metrics prevents narrative cherry-picking.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "In a monthly business review (MBR), what is the difference between a 'Strategic/Executive Dashboard' and an 'Operational Dashboard'?",
+    "options": [
+      "Executive dashboards track high-level long-term KPIs, targets, and strategic trends weekly/monthly; Operational dashboards monitor granular real-time alerts (queues, errors, daily SLAs) for immediate frontline action",
+      "Both display the exact same row-level transaction logs",
+      "Executive dashboards require real-time 1-second refresh",
+      "Operational dashboards never use numbers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tailoring granularity and refresh cadence to the audience avoids overwhelming executives with ticket-level noise or leaving ops teams waiting until month-end.",
+    "difficulty": "Medium",
+    "topic": "Executive Storytelling"
+  },
+  {
+    "questionText": "When concluding an executive data presentation, why should every recommendation explicitly specify Owner, Next Step, and Success Metric?",
+    "options": [
+      "Insights without clear ownership and measurable follow-up criteria stall in meetings and fail to translate into business value",
+      "It shortens the presentation by 50%",
+      "It removes the need for future A/B tests",
+      "It replaces quarterly financial audits"
+    ],
+    "correctIndex": 0,
+    "explanation": "Operationalizing insights with accountable owners, concrete timelines, and post-launch KPIs closes the loop between analysis and measurable impact.",
+    "difficulty": "Easy",
+    "topic": "Executive Storytelling"
+  }
+]

@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "What is the future value of $1,000 invested for 3 years at an annual interest rate of 10%, compounded annually?",
+    "options": [
+      "$1,300.00",
+      "$1,331.00",
+      "$1,210.00",
+      "$1,360.00"
+    ],
+    "correctIndex": 1,
+    "explanation": "Using FV = PV × (1 + r)^n, we get $1,000 × (1.10)^3 = $1,000 × 1.331 = $1,331.00.",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "Why is $1,000 received today worth more than $1,000 received one year from now?",
+    "options": [
+      "Future dollars always have higher nominal face value",
+      "Accounting depreciation reduces cash held in banks",
+      "Opportunity cost, inflation, and uncertainty mean today's dollar can be invested immediately to earn a return",
+      "Banks charge negative interest on all long-term savings"
+    ],
+    "correctIndex": 2,
+    "explanation": "The time value of money reflects earning potential (opportunity cost), purchasing-power erosion from inflation, and risk associated with delayed cash flows.",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "What is the present value of $2,420 to be received in 2 years if the annual discount rate is 10% compounded annually?",
+    "options": [
+      "$2,200.00",
+      "$1,936.00",
+      "$2,178.00",
+      "$2,000.00"
+    ],
+    "correctIndex": 3,
+    "explanation": "Using PV = FV / (1 + r)^n, PV = $2,420 / (1.10)^2 = $2,420 / 1.21 = $2,000.00.",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "Which formula calculates the Effective Annual Rate (EAR) when a stated nominal annual rate (r) is compounded m times per year?",
+    "options": [
+      "(1 + r/m)^m - 1",
+      "r × m",
+      "(1 + r)^m - 1",
+      "r / (1 + m)"
+    ],
+    "correctIndex": 0,
+    "explanation": "EAR converts a nominal APR into an annualized compound yield via (1 + r/m)^m - 1, capturing intra-year compounding.",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "A credit card quotes a nominal Annual Percentage Rate (APR) of 12% compounded monthly. What is the Effective Annual Rate (EAR), rounded to two decimal places?",
+    "options": [
+      "12.00%",
+      "12.68%",
+      "12.36%",
+      "13.20%"
+    ],
+    "correctIndex": 1,
+    "explanation": "Monthly rate = 12% / 12 = 1% = 0.01. EAR = (1.01)^12 - 1 ≈ 1.126825 - 1 = 12.68%.",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "Using the Rule of 72, approximately how many years will it take an investment to double at an annual compound return of 9%?",
+    "options": [
+      "6 years",
+      "12 years",
+      "8 years",
+      "9 years"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Rule of 72 estimates doubling time as 72 / interest rate (%) = 72 / 9 = 8 years (exact ln(2)/ln(1.09) ≈ 8.04 years).",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "What is the present value of a perpetuity paying $500 at the end of every year forever if the discount rate is 8%?",
+    "options": [
+      "$4,000",
+      "$5,400",
+      "$5,000",
+      "$6,250"
+    ],
+    "correctIndex": 3,
+    "explanation": "Present value of a level perpetuity = PMT / r = $500 / 0.08 = $6,250.",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "How does an 'Annuity Due' differ from an 'Ordinary Annuity'?",
+    "options": [
+      "An annuity due has cash flows at the beginning of each period, making both its PV and FV higher by a factor of (1 + r) than an ordinary annuity",
+      "An annuity due pays cash flows at the end of each period",
+      "An annuity due lasts forever with no end date",
+      "An annuity due uses simple interest only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because each payment occurs one period earlier (at t=0, 1, ..., n-1), an annuity due earns or is discounted for one fewer period, multiplying the ordinary annuity PV or FV by (1 + r).",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "A preferred stock promises an annual dividend of $4.00 forever, starting one year from today, and dividends are expected to grow at 2% per year. If the required return is 10%, what is its fair value today?",
+    "options": [
+      "$40.00",
+      "$50.00",
+      "$40.80",
+      "$60.00"
+    ],
+    "correctIndex": 1,
+    "explanation": "Using the growing perpetuity formula PV = CF1 / (r - g), PV = $4.00 / (0.10 - 0.02) = $4.00 / 0.08 = $50.00.",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "As compounding frequency increases from annual to quarterly, monthly, daily, and finally continuous compounding for a given positive nominal rate r, what happens to the Effective Annual Rate?",
+    "options": [
+      "It approaches infinity",
+      "It decreases toward zero",
+      "It increases at a diminishing rate and converges to e^r - 1",
+      "It remains strictly equal to r"
+    ],
+    "correctIndex": 2,
+    "explanation": "In the limit as compounding periods m approach infinity, (1 + r/m)^m converges to e^r, making the continuous EAR equal to e^r - 1.",
+    "difficulty": "Hard",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "In a standard fixed-rate amortizing mortgage loan, how do the interest and principal portions of each monthly payment change over the life of the loan?",
+    "options": [
+      "Principal stays constant and interest rises each month",
+      "Both interest and principal rise every month",
+      "Interest stays constant and total monthly payment falls",
+      "Interest decreases and principal repayment increases with each subsequent payment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because the outstanding loan balance declines after every payment, monthly interest owed shrinks, freeing a progressively larger share of the fixed payment to pay down principal.",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "An investor deposits $10,000 today at a continuously compounded rate of 6% per year. Roughly what will the balance be after 5 years (given e^0.30 ≈ 1.3499)?",
+    "options": [
+      "$13,499",
+      "$13,000",
+      "$13,382",
+      "$14,191"
+    ],
+    "correctIndex": 0,
+    "explanation": "Under continuous compounding, FV = PV × e^(r×t) = $10,000 × e^(0.06×5) = $10,000 × e^0.30 ≈ $13,499.",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "If nominal interest rates are 7% and annual inflation is 3%, what is the exact real interest rate according to the Fisher equation?",
+    "options": [
+      "4.00%",
+      "3.88%",
+      "4.12%",
+      "10.21%"
+    ],
+    "correctIndex": 1,
+    "explanation": "The exact Fisher equation is (1 + r_real) = (1 + r_nom) / (1 + i) = 1.07 / 1.03 ≈ 1.038835, giving a real rate of 3.88% (slightly lower than the 4% approximation).",
+    "difficulty": "Hard",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "What is the present value of a 3-year ordinary annuity paying $1,000 per year at a 10% discount rate?",
+    "options": [
+      "$2,727.27",
+      "$3,000.00",
+      "$2,486.85",
+      "$2,100.00"
+    ],
+    "correctIndex": 2,
+    "explanation": "PV = $1,000/1.1 + $1,000/1.21 + $1,000/1.331 = $909.09 + $826.45 + $751.31 = $2,486.85.",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "You need $50,000 in 4 years for a down payment. If your savings account earns 5% compounded annually, approximately how much lump sum must you invest today?",
+    "options": [
+      "$40,000.00",
+      "$42,500.00",
+      "$45,351.47",
+      "$41,135.12"
+    ],
+    "correctIndex": 3,
+    "explanation": "PV = $50,000 / (1.05)^4 = $50,000 / 1.21550625 ≈ $41,135.12.",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "When an annuity's cash flows are deferred—for instance, a 5-year ordinary annuity of $1,000/year whose first payment occurs at t = 4—what is the correct two-step valuation approach?",
+    "options": [
+      "Compute the annuity's PV at t = 3 (one period before the first payment), then discount that lump sum back 3 years to t = 0",
+      "Compute the PV at t = 4 and discount back 4 years",
+      "Multiply $1,000 × 5 and discount by (1+r)^4",
+      "Treat it as a perpetuity starting at t = 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "The standard ordinary annuity PV formula values cash flows one period prior to the first payment (here t = 3 for a first cash flow at t = 4), so you then discount that t = 3 value by (1 + r)^3 to reach t = 0.",
+    "difficulty": "Hard",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "Which financial rate reflects the actual dollar return earned on an investment including compounding within the year, making loans with different compounding periods directly comparable?",
+    "options": [
+      "Stated Periodic Rate",
+      "Effective Annual Rate (EAR)",
+      "Coupon Rate",
+      "Simple Interest Rate"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because nominal APRs ignore compounding frequency, converting every quote into an Effective Annual Rate provides an apples-to-apples annual cost or yield comparison.",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "What happens to the present value of a fixed future cash flow if the discount rate increases from 6% to 10%?",
+    "options": [
+      "The present value increases",
+      "The present value remains unchanged",
+      "The present value decreases",
+      "The future value decreases"
+    ],
+    "correctIndex": 2,
+    "explanation": "Present value and discount rate have an inverse relationship: a higher discount rate shrinks the present value of future cash flows.",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "If you save $2,000 at the end of each year for 3 years in an account earning 10% annually, what is the future value at the end of Year 3?",
+    "options": [
+      "$6,000.00",
+      "$6,300.00",
+      "$7,282.00",
+      "$6,620.00"
+    ],
+    "correctIndex": 3,
+    "explanation": "FV = $2,000 × [(1.10^3 - 1) / 0.10] = $2,000 × (0.331 / 0.10) = $2,000 × 3.31 = $6,620.00.",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "A $100,000 5-year loan carries a 6% annual interest rate with equal end-of-year payments of $23,739.64. How much of the Year 1 payment goes toward principal?",
+    "options": [
+      "$17,739.64",
+      "$6,000.00",
+      "$20,000.00",
+      "$23,739.64"
+    ],
+    "correctIndex": 0,
+    "explanation": "Year 1 interest = 6% × $100,000 = $6,000.00. Principal repaid in Year 1 = Total payment - Interest = $23,739.64 - $6,000.00 = $17,739.64.",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "If an investment grows from $5,000 to $10,000 over 6 years, what is its Compound Annual Growth Rate (CAGR)?",
+    "options": [
+      "16.67%",
+      "12.25%",
+      "14.87%",
+      "10.00%"
+    ],
+    "correctIndex": 1,
+    "explanation": "CAGR = ($10,000 / $5,000)^(1/6) - 1 = 2^(1/6) - 1 ≈ 1.12246 - 1 = 12.25%.",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "Why is the Arithmetic Mean of annual returns always greater than or equal to the Geometric Mean (CAGR) whenever returns vary over time?",
+    "options": [
+      "Arithmetic mean ignores positive years",
+      "Geometric mean excludes dividends",
+      "Volatility creates 'variance drag'—a 50% loss requires a 100% gain just to break even, reducing compound wealth relative to the simple average",
+      "Arithmetic mean uses continuous compounding"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because compounding is multiplicative, asymmetric percentage losses hurt terminal wealth more than equal percentage gains help; roughly, Geometric Mean ≈ Arithmetic Mean - (Variance / 2).",
+    "difficulty": "Hard",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "A lottery offers either $1,000,000 today or $1,200,000 in 2 years. At what approximate annual discount rate are you indifferent between the two choices?",
+    "options": [
+      "10.00%",
+      "20.00%",
+      "8.45%",
+      "9.54%"
+    ],
+    "correctIndex": 3,
+    "explanation": "Set $1,000,000 × (1 + r)^2 = $1,200,000, so (1 + r)^2 = 1.20 -> r = sqrt(1.20) - 1 ≈ 1.095445 - 1 = 9.54%.",
+    "difficulty": "Medium",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "In a growing perpetuity formula PV = CF1 / (r - g), what happens if the perpetual growth rate g equals or exceeds the discount rate r?",
+    "options": [
+      "The formula breaks down (producing infinite or nonsensical negative values) because cash flows cannot sustainably outgrow the discount rate forever",
+      "The present value equals exactly CF1",
+      "The discount rate automatically resets to zero",
+      "The investment becomes risk-free"
+    ],
+    "correctIndex": 0,
+    "explanation": "A growing perpetuity assumes r > g; if g >= r, the infinite geometric series diverges and fails to converge to a finite positive price.",
+    "difficulty": "Hard",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "How many years does it take for $1,000 to grow to $1,464.10 at a 10% annual compound interest rate?",
+    "options": [
+      "3 years",
+      "4 years",
+      "4.64 years",
+      "5 years"
+    ],
+    "correctIndex": 1,
+    "explanation": "(1.10)^n = 1.4641. Since 1.10^4 = 1.4641, it takes exactly 4 years.",
+    "difficulty": "Easy",
+    "topic": "Time Value of Money"
+  },
+  {
+    "questionText": "Which fundamental accounting equation must always balance on a company's Balance Sheet?",
+    "options": [
+      "Revenue = Expenses + Net Income",
+      "Assets + Liabilities = Shareholders' Equity",
+      "Assets = Liabilities + Shareholders' Equity",
+      "Operating Cash Flow = Net Income + Dividends"
+    ],
+    "correctIndex": 2,
+    "explanation": "The balance sheet identity states that total economic resources (Assets) equal claims against those resources by creditors (Liabilities) plus owners (Shareholders' Equity).",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "Unlike the Income Statement and Cash Flow Statement which cover a period of time, what does the Balance Sheet represent?",
+    "options": [
+      "Only annual tax filings",
+      "Cumulative revenue since founding",
+      "Projected cash flows for the next 12 months",
+      "A snapshot of financial position at a single specific point in time"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Balance Sheet captures assets, liabilities, and equity as of a specific date (e.g., December 31), whereas income and cash flow statements report flows across a quarter or year.",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "A company sells $100,000 of software licenses on credit (net 30) in December, with zero cash collected until January. Under accrual accounting, when is the $100,000 revenue recognized?",
+    "options": [
+      "In December (when earned and delivered), increasing Accounts Receivable on the Balance Sheet",
+      "In January when cash arrives",
+      "Spread evenly across 12 years",
+      "Only after taxes are paid"
+    ],
+    "correctIndex": 0,
+    "explanation": "Accrual accounting recognizes revenue when performance obligations are satisfied (earned), not when cash changes hands, creating an Accounts Receivable asset until paid.",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "Which three sections organize the Statement of Cash Flows under both US GAAP and IFRS?",
+    "options": [
+      "Revenue, Gross Profit, and Net Income",
+      "Operating Activities, Investing Activities, and Financing Activities",
+      "Current Assets, Fixed Assets, and Intangible Assets",
+      "Short-term Debt, Long-term Debt, and Equity"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Cash Flow Statement reconciles beginning and ending cash across Operating (core business), Investing (CapEx, acquisitions), and Financing (debt/equity issuance, buybacks, dividends).",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "When preparing the Cash Flow from Operating Activities using the indirect method, why is Depreciation & Amortization added back to Net Income?",
+    "options": [
+      "Because depreciation generates cash inflows from customers",
+      "Because tax authorities refund depreciation in cash",
+      "Because D&A is a non-cash expense that reduced Net Income without any cash leaving the company during the period",
+      "Because D&A is a financing activity"
+    ],
+    "correctIndex": 2,
+    "explanation": "The cash outflow occurred when the asset was purchased (under Investing CapEx); annual depreciation is merely an accrual allocation, so it is added back to convert Net Income toward cash flow.",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "If a company's Accounts Receivable increases by $25 million during the year while Sales remain recognized on the Income Statement, what is the cash flow impact in Operating Cash Flow?",
+    "options": [
+      "Cash inflow of +$25 million",
+      "No impact on Operating Cash Flow",
+      "Increases Investing Cash Flow by +$25 million",
+      "Cash outflow (subtraction) of -$25 million relative to Net Income"
+    ],
+    "correctIndex": 3,
+    "explanation": "An increase in a non-cash operating asset (like Accounts Receivable or Inventory) means earned revenue hasn't been collected in cash yet, representing a -$25M working capital cash drag.",
+    "difficulty": "Medium",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "A retailer reports Revenue of $500M, COGS of $300M, SG&A of $100M, Depreciation of $20M (excluded from COGS/SG&A), Interest Expense of $10M, and Taxes of $14M. What is its EBITDA?",
+    "options": [
+      "$100M",
+      "$80M",
+      "$200M",
+      "$56M"
+    ],
+    "correctIndex": 0,
+    "explanation": "Operating Income (EBIT) = $500M - $300M - $100M - $20M = $80M. Adding back D&A ($20M) yields EBITDA = $100M (or Revenue - COGS - SG&A = $100M).",
+    "difficulty": "Medium",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "Under the classic three-statement linkage, if a company purchases a $100 machine entirely with cash at the start of the year (10-year straight-line depreciation, 0% salvage, 20% tax rate), what is the net impact on Ending Cash at the end of Year 1?",
+    "options": [
+      "Cash decreases by $100",
+      "Cash decreases by $98",
+      "Cash decreases by $90",
+      "Cash increases by $2"
+    ],
+    "correctIndex": 1,
+    "explanation": "CapEx reduces Investing Cash Flow by -$100. Year 1 depreciation is $10, lowering Pre-Tax Income by $10 and Net Income by $8 (after $2 tax savings). Adding back $10 non-cash depreciation gives Operating Cash Flow +$2. Net Cash impact = -$100 + $2 = -$98.",
+    "difficulty": "Hard",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "Which financial ratio measures a company's ability to cover short-term obligations using only its most liquid current assets (excluding inventory)?",
+    "options": [
+      "Current Ratio",
+      "Debt-to-Equity Ratio",
+      "Quick Ratio (Acid-Test Ratio)",
+      "Asset Turnover Ratio"
+    ],
+    "correctIndex": 2,
+    "explanation": "Quick Ratio = (Cash + Marketable Securities + Accounts Receivable) / Current Liabilities, excluding inventory which may take longer or require discounts to liquidate.",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "During a period of rising inventory prices (inflation), how does FIFO compare to LIFO (under US GAAP) on the Income Statement and Balance Sheet?",
+    "options": [
+      "FIFO produces higher COGS, lower Net Income, and lower Ending Inventory",
+      "LIFO produces higher Net Income and higher Ending Inventory",
+      "Both produce identical Net Income and Taxes",
+      "FIFO produces lower COGS, higher Net Income, and higher Ending Inventory value closer to current replacement cost"
+    ],
+    "correctIndex": 3,
+    "explanation": "Under FIFO during inflation, older cheaper costs flow into COGS (boosting gross profit and taxes), while newer higher-cost inventory remains on the Balance Sheet.",
+    "difficulty": "Medium",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "In the DuPont Decomposition, Return on Equity (ROE) is broken into which three multiplicative drivers?",
+    "options": [
+      "Net Profit Margin × Asset Turnover × Financial Leverage (Equity Multiplier)",
+      "Gross Margin × Current Ratio × Interest Coverage",
+      "EBITDA Margin × CapEx Intensity × Tax Rate",
+      "Operating Margin × Debt-to-EBITDA × Dividend Payout"
+    ],
+    "correctIndex": 0,
+    "explanation": "DuPont analysis expresses ROE = (Net Income / Sales) × (Sales / Assets) × (Assets / Equity), separating profitability, asset efficiency, and leverage.",
+    "difficulty": "Medium",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "Where does a cash dividend paid to common shareholders appear in the financial statements under US GAAP?",
+    "options": [
+      "As an operating expense on the Income Statement",
+      "As a Cash Flow from Financing Activities outflow and a reduction in Retained Earnings on the Balance Sheet",
+      "As an Investing Cash Flow outflow",
+      "As an addition to Cost of Goods Sold"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dividends are a capital distribution rather than an operating expense; they reduce Retained Earnings in Stockholders' Equity and appear in Financing Cash Flows under US GAAP.",
+    "difficulty": "Medium",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "A SaaS company collects $120,000 upfront in cash on January 1 for a 12-month annual subscription. How is this recorded immediately on January 1?",
+    "options": [
+      "$120,000 Revenue on the Income Statement",
+      "$120,000 Accounts Receivable on the Balance Sheet",
+      "$120,000 Cash asset and $120,000 Deferred (Unearned) Revenue liability on the Balance Sheet",
+      "$120,000 Goodwill"
+    ],
+    "correctIndex": 2,
+    "explanation": "Until the service is delivered over the 12 months, the upfront cash creates a Deferred Revenue liability representing the obligation to perform; $10,000/month is then recognized as revenue.",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "If a company writes down $50M of Goodwill due to impairment, what happens across the three financial statements (assuming non-deductible goodwill for tax)?",
+    "options": [
+      "Cash drops by $50M immediately",
+      "Revenue drops by $50M and Debt rises by $50M",
+      "Operating Cash Flow falls by $50M",
+      "Income Statement records a $50M pre-tax impairment expense lowering Net Income; Cash Flow adds back $50M non-cash charge (net 0 cash change); Balance Sheet Assets and Retained Earnings drop by $50M"
+    ],
+    "correctIndex": 3,
+    "explanation": "Goodwill impairment is a non-cash accounting write-down: it reduces Net Income and Retained Earnings/Assets by $50M while leaving actual cash untouched.",
+    "difficulty": "Hard",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "What is 'Goodwill' on a corporate Balance Sheet, and how does it arise?",
+    "options": [
+      "An intangible asset created when an acquirer pays more than the fair market value of an acquired company's identifiable net assets",
+      "The market value of the company's brand estimated by its CEO",
+      "Accumulated profits donated to charity",
+      "Prepaid rent for corporate headquarters"
+    ],
+    "correctIndex": 0,
+    "explanation": "Goodwill is exclusively recorded via M&A transactions (Purchase Price minus Fair Value of Net Identifiable Assets) and is tested annually for impairment rather than amortized for public companies.",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "A firm has Total Debt of $200M, Cash of $50M, Shareholders' Equity of $300M, and EBIT of $40M with Interest Expense of $8M. What is its Interest Coverage Ratio?",
+    "options": [
+      "2.5x",
+      "5.0x",
+      "3.75x",
+      "0.20x"
+    ],
+    "correctIndex": 1,
+    "explanation": "Interest Coverage Ratio = EBIT / Interest Expense = $40M / $8M = 5.0x, measuring how comfortably operating profit covers debt interest.",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "Why is 'Stock-Based Compensation (SBC)' added back in Operating Cash Flow, yet treated cautiously as a real economic cost by institutional analysts?",
+    "options": [
+      "Because SBC reduces cash immediately upon grant",
+      "Because SBC increases inventory turnover",
+      "Because although SBC requires no cash outflow today, issuing shares dilutes existing shareholders' ownership stake over time",
+      "Because SBC is recorded as revenue"
+    ],
+    "correctIndex": 2,
+    "explanation": "SBC is a non-cash expense on the GAAP cash flow statement, but equity dilution transfers real economic value from existing owners to employees—making unadjusted 'FCF' misleading if SBC is ignored.",
+    "difficulty": "Hard",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "Under ASC 842 (US GAAP) and IFRS 16, how must most long-term operating leases (>12 months) be treated on a lessee's Balance Sheet?",
+    "options": [
+      "Kept completely off-balance-sheet in footnotes only",
+      "Expensed 100% upfront on Day 1",
+      "Recorded strictly as Common Equity",
+      "Capitalized on-balance-sheet by recognizing a Right-of-Use (ROU) Asset and a corresponding Lease Liability"
+    ],
+    "correctIndex": 3,
+    "explanation": "ASC 842 and IFRS 16 brought operating leases onto the Balance Sheet as ROU Assets and Lease Liabilities so leverage cannot be hidden off-balance-sheet.",
+    "difficulty": "Medium",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "Which margin metric isolates core manufacturing or service delivery efficiency before corporate overhead (SG&A), R&D, interest, and taxes?",
+    "options": [
+      "Gross Profit Margin",
+      "Net Profit Margin",
+      "EBITDA Margin",
+      "Pre-Tax Margin"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gross Profit Margin = (Revenue - COGS) / Revenue, measuring direct production/delivery unit profitability before operating overhead.",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "A company borrows $40M via a 5-year term loan and uses $30M to buy back its own shares (Treasury Stock). What is the net effect on Cash Flow from Financing Activities?",
+    "options": [
+      "-$70M",
+      "+$10M",
+      "-$30M",
+      "+$40M"
+    ],
+    "correctIndex": 1,
+    "explanation": "Debt issuance is a +$40M Financing inflow and share repurchases are a -$30M Financing outflow, leaving a net Financing Cash Flow of +$10M.",
+    "difficulty": "Medium",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "When a company repurchases $50M of its own common stock, how does that transaction affect Stockholders' Equity?",
+    "options": [
+      "Increases Stockholders' Equity by $50M",
+      "Leaves Stockholders' Equity unchanged",
+      "Decreases Stockholders' Equity by $50M (via a negative contra-equity Treasury Stock account or direct equity reduction)",
+      "Increases Long-Term Debt by $50M"
+    ],
+    "correctIndex": 2,
+    "explanation": "Treasury stock is a contra-equity account; buying back shares reduces both Cash (Assets) and Stockholders' Equity by $50M, raising leverage and often boosting ROE.",
+    "difficulty": "Medium",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "What does 'Net Income' failing to grow alongside rising 'Operating Cash Flow'—or conversely, rapidly growing Net Income accompanied by persistently negative Operating Cash Flow—often signal to forensic analysts?",
+    "options": [
+      "Perfect accounting alignment",
+      "Zero working capital volatility",
+      "High dividend payout ratio",
+      "Aggressive revenue recognition (ballooning receivables) or inventory buildup reducing earnings quality"
+    ],
+    "correctIndex": 3,
+    "explanation": "A persistent divergence where Net Income surges while Operating Cash Flow lags or turns negative is a classic red flag for aggressive accruals, uncollectible receivables, or channel stuffing.",
+    "difficulty": "Hard",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "If Ending Retained Earnings = $450M, Beginning Retained Earnings = $400M, and Net Income for the year = $80M, how much did the company pay in dividends (assuming no other adjustments)?",
+    "options": [
+      "$30M",
+      "$50M",
+      "$130M",
+      "$80M"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ending RE = Beginning RE + Net Income - Dividends -> $450M = $400M + $80M - Dividends -> Dividends = $30M.",
+    "difficulty": "Medium",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "Which accounting principle dictates that expenses incurred to generate revenue should be recorded in the same accounting period as the related revenue?",
+    "options": [
+      "Conservatism Principle",
+      "Matching Principle",
+      "Historical Cost Principle",
+      "Materiality Principle"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Matching Principle pairs expenses (like COGS or sales commissions) with the revenues they helped earn in the same reporting period.",
+    "difficulty": "Easy",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "A company reports EBITDA of $100M, D&A of $20M, Cash Taxes of $15M, CapEx of $30M, and an increase in Net Working Capital of $5M. What is its Unlevered Free Cash Flow (assuming the $15M taxes already reflect unlevered tax)?",
+    "options": [
+      "$70M",
+      "$60M",
+      "$50M",
+      "$80M"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlevered FCF = EBIT(1-t) + D&A - CapEx - ΔNWC = EBITDA - Taxes - CapEx - ΔNWC = $100M - $15M - $30M - $5M = $50M.",
+    "difficulty": "Hard",
+    "topic": "Financial Statements"
+  },
+  {
+    "questionText": "What is the correct formula for Enterprise Value (EV) starting from Equity Value (Market Capitalization)?",
+    "options": [
+      "Equity Value + Cash - Total Debt",
+      "Equity Value + Total Debt + Preferred Stock + Minority Interest - Cash & Cash Equivalents",
+      "Equity Value + Revenue - EBITDA",
+      "Equity Value - Total Debt - Minority Interest"
+    ],
+    "correctIndex": 1,
+    "explanation": "Enterprise Value represents the total value of a company's core operating business to all capital providers: Market Cap + Debt + Preferred Stock + Non-controlling Interest - Cash.",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "Why is Cash subtracted when calculating Enterprise Value?",
+    "options": [
+      "Because cash has negative return on equity",
+      "Because cash belongs exclusively to bondholders",
+      "Because cash is a non-operating asset that an acquirer effectively receives upon buying the company, reducing the net acquisition price",
+      "Because cash is already included in EBITDA"
+    ],
+    "correctIndex": 2,
+    "explanation": "Subtracting cash reflects the net cost of buying the operating business: if you buy all shares for $100M and the firm holds $20M cash, your net outlay for the operations (assuming no debt) is $80M.",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "In a Unlevered Discounted Cash Flow (DCF) model, which discount rate must be used to discount Unlevered Free Cash Flows (UFCF)?",
+    "options": [
+      "Cost of Equity (Ke)",
+      "Pre-tax Cost of Debt (Kd)",
+      "Risk-Free Rate (Rf)",
+      "Weighted Average Cost of Capital (WACC)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unlevered Free Cash Flow belongs to all capital providers (debt and equity holders), so it must be discounted at WACC to yield Enterprise Value.",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "What does the Capital Asset Pricing Model (CAPM) formula calculate?",
+    "options": [
+      "Cost of Equity: Rf + Beta × (Rm - Rf)",
+      "Pre-tax Cost of Debt: Rf + Credit Spread",
+      "Enterprise Value: EBITDA × EV/EBITDA",
+      "Terminal Value: FCF / (WACC - g)"
+    ],
+    "correctIndex": 0,
+    "explanation": "CAPM estimates a firm's Cost of Equity as the risk-free rate plus its systematic risk (Beta) multiplied by the Equity Risk Premium (Rm - Rf).",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "A firm has 60% Equity (Cost of Equity = 10%) and 40% Debt (Pre-tax Cost of Debt = 5%, Corporate Tax Rate = 25%). What is its WACC?",
+    "options": [
+      "8.00%",
+      "7.50%",
+      "8.50%",
+      "7.00%"
+    ],
+    "correctIndex": 1,
+    "explanation": "WACC = (0.60 × 10%) + (0.40 × 5% × (1 - 0.25)) = 6.0% + (0.40 × 3.75%) = 6.0% + 1.50% = 7.50%.",
+    "difficulty": "Medium",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "Why is the after-tax Cost of Debt used inside WACC rather than the pre-tax Cost of Debt?",
+    "options": [
+      "Because dividends are tax-deductible for corporations",
+      "Because debt holders pay no taxes on interest",
+      "Because interest expense is generally tax-deductible, creating a valuable interest tax shield for the firm",
+      "Because Beta is already net of taxes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Interest payments reduce taxable income, lowering the effective net cash cost of debt financing to Kd × (1 - Tax Rate).",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "Which valuation multiple pairing matches numerator and denominator correctly in terms of capital-structure consistency?",
+    "options": [
+      "Enterprise Value / Net Income",
+      "Equity Value / EBITDA",
+      "Equity Value / Revenue",
+      "Enterprise Value / EBITDA and Price / Earnings (P/E)"
+    ],
+    "correctIndex": 3,
+    "explanation": "EV matches pre-debt, all-investor metrics (Revenue, EBIT, EBITDA, UFCF), whereas Equity Value (Price) matches post-interest metrics belonging solely to shareholders (Net Income, EPS, Levered FCF).",
+    "difficulty": "Medium",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "In a DCF model, Year 5 Unlevered FCF is $100M, WACC is 9%, and the perpetual terminal growth rate (g) is 3%. Using the Gordon Growth Method, what is the Terminal Value at the end of Year 5?",
+    "options": [
+      "$1,716.67M",
+      "$1,666.67M",
+      "$1,144.44M",
+      "$3,333.33M"
+    ],
+    "correctIndex": 0,
+    "explanation": "Terminal Value at Year 5 = FCF5 × (1 + g) / (WACC - g) = ($100M × 1.03) / (0.09 - 0.03) = $103M / 0.06 = $1,716.67M.",
+    "difficulty": "Medium",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "When comparing Trading Comps (Comparable Companies) versus Precedent Transactions (M&A Comps), why do Precedent Transactions usually yield higher valuation multiples?",
+    "options": [
+      "Public companies are always undervalued",
+      "Acquirers typically pay a 'control premium' above market price to gain full ownership and expected synergies",
+      "Precedent transactions ignore debt",
+      "Trading comps use higher tax rates"
+    ],
+    "correctIndex": 1,
+    "explanation": "M&A buyers must pay a premium over unaffected trading prices to convince target shareholders to sell control and capture strategic cost/revenue synergies.",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "What is the purpose of 'Unlevering' and 'Re-levering' Beta when estimating Cost of Equity from peer companies?",
+    "options": [
+      "To convert US GAAP earnings into IFRS",
+      "To remove inflation from historical stock prices",
+      "To strip out each peer's specific capital structure (debt) effect on Beta, then apply the target company's own debt-to-equity ratio",
+      "To adjust Enterprise Value for minority interest"
+    ],
+    "correctIndex": 2,
+    "explanation": "Observed equity Beta reflects both business risk and financial leverage risk; unlevering isolates pure asset/business risk across peers before relevering to the subject firm's target leverage.",
+    "difficulty": "Hard",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "In a Leveraged Buyout (LBO) model, what are the three primary drivers of equity returns (IRR) for a private equity sponsor?",
+    "options": [
+      "Dividend yield, stock splits, and goodwill amortization",
+      "Working capital expansion, higher interest rates, and issuing new shares",
+      "Higher tax rates, lower margins, and higher CapEx",
+      "EBITDA growth, debt paydown (de-leveraging via cash flows), and multiple expansion at exit"
+    ],
+    "correctIndex": 3,
+    "explanation": "PE sponsors amplify equity IRR by growing operating EBITDA, using free cash flow to amortize acquisition debt, and ideally exiting at a higher EV/EBITDA multiple.",
+    "difficulty": "Medium",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "A stock is currently trading at $60 per share with 10M basic shares, plus 1M in-the-money options at a $40 strike price. Using the Treasury Stock Method (TSM), how many net diluted shares exist?",
+    "options": [
+      "10.33 million shares",
+      "11.00 million shares",
+      "10.67 million shares",
+      "10.00 million shares"
+    ],
+    "correctIndex": 0,
+    "explanation": "Option proceeds = 1M × $40 = $40M, which buys back $40M / $60 = 0.6667M shares at market price. Net dilution = 1M - 0.6667M = 0.3333M -> Total diluted shares = 10.33M.",
+    "difficulty": "Hard",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "Why is the 'Mid-Year Convention' often applied when discounting cash flows in a DCF?",
+    "options": [
+      "To cut WACC in half",
+      "Because companies generate cash flows continuously throughout the year rather than in a single lump sum on December 31, raising PV by roughly (1 + WACC)^0.5",
+      "Because fiscal years always start on July 1",
+      "To eliminate Terminal Value from the model"
+    ],
+    "correctIndex": 1,
+    "explanation": "Discounting Year n cash flow by (n - 0.5) periods approximates uniform cash generation over the year instead of artificially assuming all cash arrives at year-end.",
+    "difficulty": "Medium",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "If you use the Exit Multiple Method (e.g., EV/EBITDA) to estimate Terminal Value in a DCF, what must you ensure about the perpetuity growth rate implied by that multiple?",
+    "options": [
+      "It should exceed 15% per year",
+      "It must equal WACC",
+      "It should be economically plausible—typically near or below long-term nominal GDP growth/inflation (e.g., 2%–4%)",
+      "It should be negative for every profitable company"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cross-checking the implied perpetual growth rate (g = WACC - FCF_{n+1}/TV or solving Gordon Growth) prevents unintentionally assuming a mature firm outgrows the global economy forever.",
+    "difficulty": "Hard",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "Company A (P/E of 20x) acquires Company B (P/E of 12x) in an all-stock deal with zero synergies and no premium. Assuming equal tax rates, is the acquisition immediately EPS accretive or dilutive for Company A?",
+    "options": [
+      "EPS dilutive",
+      "EPS neutral",
+      "Impossible to tell without knowing EBITDA",
+      "EPS accretive"
+    ],
+    "correctIndex": 3,
+    "explanation": "In an all-stock deal with no synergies, buying a lower-P/E target using higher-P/E acquirer shares yields more earnings per dollar of issued stock, making it immediately EPS accretive.",
+    "difficulty": "Medium",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "A company has Enterprise Value of $1,000M, Total Debt of $300M, Cash of $100M, and 40 million diluted shares. What is its implied share price?",
+    "options": [
+      "$20.00",
+      "$25.00",
+      "$30.00",
+      "$15.00"
+    ],
+    "correctIndex": 0,
+    "explanation": "Equity Value = Enterprise Value - Debt + Cash = $1,000M - $300M + $100M = $800M. Share Price = $800M / 40M = $20.00.",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "Which valuation methodology is typically considered the 'floor' (lowest valuation) or used specifically for banks and insurers where debt is raw material rather than capital structure?",
+    "options": [
+      "Unlevered DCF",
+      "Dividend Discount Model (DDM) / Residual Income / P/BV multiples for financial institutions",
+      "EV / Sales multiple",
+      "Venture Capital method"
+    ],
+    "correctIndex": 1,
+    "explanation": "Banks treat deposits and borrowings as operating inventory, making EV/EBITDA and traditional UFCF meaningless; analysts value financials using Equity-level DDM, Excess Return/Residual Income, and P/TBV.",
+    "difficulty": "Hard",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "In a DCF, what happens to implied Enterprise Value if you increase the perpetual terminal growth rate (g) from 2% to 3% while holding WACC constant at 8%?",
+    "options": [
+      "Enterprise Value decreases",
+      "Enterprise Value stays identical",
+      "Enterprise Value increases significantly",
+      "Only Cash increases"
+    ],
+    "correctIndex": 2,
+    "explanation": "Raising g increases the numerator (1+g) and shrinks the denominator (WACC - g) in Terminal Value, which often accounts for 60–80% of total DCF value—making DCF highly sensitive to g and WACC.",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "What does 'Price / Tangible Book Value (P/TBV)' exclude from book equity in the denominator?",
+    "options": [
+      "Retained Earnings",
+      "Cash and Short-Term Investments",
+      "Accounts Receivable",
+      "Goodwill and other Intangible Assets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tangible Book Value = Total Shareholders' Equity - Preferred Stock - Goodwill - Intangible Assets, stripping out acquisition accounting bloat.",
+    "difficulty": "Medium",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "Why is EV/EBIT sometimes preferred over EV/EBITDA when comparing capital-intensive manufacturing or airline businesses?",
+    "options": [
+      "Because Depreciation & Amortization represents real ongoing capital wear-and-tear (CapEx) needed to sustain operations, which EBITDA ignores",
+      "Because EV/EBIT is always a higher number",
+      "Because EBITDA includes interest expense",
+      "Because EBIT ignores taxes and revenue"
+    ],
+    "correctIndex": 0,
+    "explanation": "In heavy-CapEx industries (airlines, telecom, utilities), D&A approximates ongoing maintenance reinvestment; ignoring it via EV/EBITDA can overstate true economic cash generation.",
+    "difficulty": "Medium",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "If a target company trades at $40/share and an acquirer offers $52/share, what is the implied takeover premium?",
+    "options": [
+      "23.1%",
+      "30.0%",
+      "12.0%",
+      "25.0%"
+    ],
+    "correctIndex": 1,
+    "explanation": "Acquisition Premium = ($52 - $40) / $40 = $12 / $40 = 30.0%.",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "In a Football Field valuation chart presented to a corporate board, what do the horizontal bars represent?",
+    "options": [
+      "Monthly sales seasonality across 12 months",
+      "Quarterly EPS beats and misses",
+      "Valuation ranges (share price or Enterprise Value) implied across multiple methodologies (DCF, Trading Comps, Precedent M&A, 52-week range)",
+      "Debt maturity schedules by year"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Football Field chart visually aligns valuation ranges from each methodology side-by-side so decision-makers see where independent valuation methods converge.",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "What is the 'Sum-of-the-Parts (SOTP)' valuation approach best suited for?",
+    "options": [
+      "Single-product early-stage startups",
+      "Government Treasury bonds",
+      "Commodities futures contracts",
+      "Multi-segment conglomerates whose divisions operate in distinct industries with different growth profiles and valuation multiples"
+    ],
+    "correctIndex": 3,
+    "explanation": "SOTP values each business unit independently using sector-specific peers or DCFs, sums those segment values, and adjusts for corporate overhead and net debt.",
+    "difficulty": "Medium",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "In M&A accretion/dilution analysis, an acquirer uses debt at a 6% pre-tax interest rate (25% tax rate) to buy a target in an all-cash deal. What is the acquirer's after-tax cost of debt financing (the 'breakeven' earnings yield the target must beat to be accretive)?",
+    "options": [
+      "4.5% (implying any target acquired below a 22.2x P/E is accretive before synergies)",
+      "6.0% (implying 16.7x P/E)",
+      "1.5% (implying 66.7x P/E)",
+      "7.5% (implying 13.3x P/E)"
+    ],
+    "correctIndex": 0,
+    "explanation": "After-tax cost of debt = 6% × (1 - 0.25) = 4.5%. The reciprocal 1 / 0.045 = 22.22x P/E; acquiring a target at a lower P/E (higher earnings yield) is EPS accretive.",
+    "difficulty": "Hard",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "When building a DCF sensitivity table (Data Table in Excel), which two input assumptions are most commonly varied on the X and Y axes?",
+    "options": [
+      "Accounts Payable Days and Historical Dividend Yield",
+      "WACC (discount rate) and Terminal Growth Rate (or Exit Multiple)",
+      "CEO Salary and Share Count",
+      "Inventory Turnover and Depreciation Method"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because WACC and terminal growth/exit multiple exert the largest impact on DCF output, analysts present a two-way sensitivity grid across plausible ranges of both.",
+    "difficulty": "Easy",
+    "topic": "Valuation & DCF"
+  },
+  {
+    "questionText": "What is the decision rule for Net Present Value (NPV) when evaluating an independent capital project?",
+    "options": [
+      "Accept if NPV < 0",
+      "Accept if NPV equals the initial investment",
+      "Accept if NPV > 0, because the project creates wealth above its cost of capital",
+      "Accept only if Payback Period < 1 year"
+    ],
+    "correctIndex": 2,
+    "explanation": "A positive NPV means the present value of expected cash inflows exceeds the initial outlay when discounted at the required hurdle rate, directly increasing shareholder value.",
+    "difficulty": "Easy",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "Project X requires an upfront outlay of $100,000 today and generates $60,000 at Year 1 and $60,500 at Year 2. At a 10% discount rate, what is Project X's NPV?",
+    "options": [
+      "$20,500.00",
+      "$10,000.00",
+      "$5,500.00",
+      "$4,545.45"
+    ],
+    "correctIndex": 3,
+    "explanation": "PV of inflows = $60,000/1.10 + $60,500/1.21 = $54,545.45 + $50,000.00 = $104,545.45. NPV = $104,545.45 - $100,000 = $4,545.45.",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "How is the Internal Rate of Return (IRR) formally defined?",
+    "options": [
+      "The discount rate that sets a project's Net Present Value (NPV) equal to exactly zero",
+      "The simple average annual accounting profit divided by initial cost",
+      "The project's WACC plus inflation",
+      "The total undiscounted cash inflows divided by initial outlay"
+    ],
+    "correctIndex": 0,
+    "explanation": "IRR is the breakeven compound rate r at which the present value of future cash inflows equals the initial cash outflow (NPV = 0).",
+    "difficulty": "Easy",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "When evaluating two mutually exclusive projects of different scales (e.g., a small $1M project with 35% IRR vs. a large $10M project with 20% IRR, when WACC is 10%), which metric should determine the winner?",
+    "options": [
+      "Highest IRR",
+      "Highest NPV",
+      "Shortest Payback Period",
+      "Highest Accounting Rate of Return"
+    ],
+    "correctIndex": 1,
+    "explanation": "IRR ignores project scale and can favor smaller projects; NPV measures absolute dollar wealth creation and always selects the value-maximizing mutually exclusive project.",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "What does a Profitability Index (PI) greater than 1.0 indicate for a capital investment?",
+    "options": [
+      "The project has a negative NPV",
+      "The project's IRR is below WACC",
+      "The present value of future cash flows exceeds initial investment (NPV > 0), creating value per dollar invested",
+      "The project breaks even after taxes only"
+    ],
+    "correctIndex": 2,
+    "explanation": "PI = PV(Future Cash Flows) / Initial Outlay = 1 + (NPV / Initial Outlay). When PI > 1.0, NPV is positive; PI is especially useful for ranking projects under capital rationing.",
+    "difficulty": "Easy",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "Which cash flow category should be EXCLUDED when modeling incremental cash flows for a new factory expansion?",
+    "options": [
+      "Opportunity cost of using company-owned land that could otherwise be sold",
+      "Cannibalization of sales from an existing product line",
+      "Incremental working capital required to stock initial inventory",
+      "Sunk costs such as $2M already spent last year on market feasibility R&D"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sunk costs are already incurred regardless of whether the project proceeds and must be excluded; opportunity costs, cannibalization (externalities), and incremental NWC must be included.",
+    "difficulty": "Easy",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "Why are interest payments on debt NOT subtracted from project cash flows in a standard NPV capital budgeting analysis?",
+    "options": [
+      "Because financing costs are already captured in the discount rate (WACC); subtracting interest in cash flows would double-count financing costs",
+      "Because corporations never pay interest on project debt",
+      "Because interest is a sunk cost",
+      "Because IRR cannot be computed if interest exists"
+    ],
+    "correctIndex": 0,
+    "explanation": "WACC incorporates the after-tax cost of debt and cost of equity; including interest payments inside cash flows would penalize the project twice for financing.",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "What mathematical pitfall occurs when a project has 'non-normal' (non-conventional) cash flows—such as an upfront outlay, positive middle cash flows, and a large environmental cleanup outflow at the end?",
+    "options": [
+      "NPV cannot be calculated",
+      "The project can yield multiple IRRs (one for each sign change), making standard IRR ambiguous",
+      "Payback period becomes negative",
+      "WACC automatically drops to zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "By Descartes' Rule of Signs, each sign reversal in a cash flow stream can produce another mathematical root (IRR); NPV or Modified IRR (MIRR) avoids this ambiguity.",
+    "difficulty": "Hard",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "A firm has a limited capital budget of $10M and four independent divisible projects: A ($4M cost, NPV $2.0M), B ($6M cost, NPV $2.4M), C ($4M cost, NPV $1.6M), D ($2M cost, NPV $1.2M). Which combination maximizes total NPV?",
+    "options": [
+      "Projects B and C ($10M cost, NPV $4.0M)",
+      "Projects A and B ($10M cost, NPV $4.4M)",
+      "Projects A, C, and D ($10M cost, NPV $4.8M)",
+      "Projects B and D ($8M cost, NPV $3.6M)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rank by Profitability Index (NPV/Cost): D = 0.60, A = 0.50, B = 0.40, C = 0.40. Selecting D ($2M) + A ($4M) + C ($4M) uses the full $10M budget and generates $1.2M + $2.0M + $1.6M = $4.8M total NPV.",
+    "difficulty": "Hard",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "What is the key reinvestment-rate assumption difference between standard IRR and Modified IRR (MIRR)?",
+    "options": [
+      "Standard IRR assumes cash flows are reinvested at 0%, while MIRR assumes 20%",
+      "MIRR assumes cash flows are reinvested at the IRR itself",
+      "Both assume identical reinvestment at the risk-free rate",
+      "Standard IRR implicitly assumes interim inflows are reinvested at the IRR, whereas MIRR assumes reinvestment at the firm's cost of capital (WACC)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standard IRR overstates attractiveness on very high-IRR projects by assuming interim cash can be reinvested at that same extreme rate; MIRR compounds inflows forward at WACC for greater realism.",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "A project costs $120,000 today and generates uniform cash flows of $40,000 per year for 5 years. What is its simple (undiscounted) Payback Period?",
+    "options": [
+      "3.0 years",
+      "2.5 years",
+      "3.5 years",
+      "4.0 years"
+    ],
+    "correctIndex": 0,
+    "explanation": "Simple Payback Period = $120,000 / $40,000 per year = 3.0 years.",
+    "difficulty": "Easy",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "What are the two major weaknesses of relying solely on the Simple Payback Period for capital budgeting?",
+    "options": [
+      "It requires knowing WACC and Beta",
+      "It ignores the time value of money and ignores all cash flows occurring after the payback cutoff date",
+      "It always prefers long-term R&D projects",
+      "It cannot handle equal annual cash flows"
+    ],
+    "correctIndex": 1,
+    "explanation": "Undiscounted payback treats Year 1 and Year 4 dollars equally and blindly rejects projects with massive cash flows in Years 5–10 if they pay back slowly early on.",
+    "difficulty": "Easy",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "When comparing two mutually exclusive machines with UNEQUAL useful lives (e.g., Machine A lasts 3 years, Machine B lasts 5 years) that must be replaced continually, which method makes a fair comparison?",
+    "options": [
+      "Compare raw 3-year NPV directly against 5-year NPV",
+      "Choose whichever machine has lower upfront CapEx",
+      "Equivalent Annual Annuity (EAA) or Replacement Chain (Least Common Multiple) method",
+      "Simple Payback Period"
+    ],
+    "correctIndex": 2,
+    "explanation": "Converting each project's NPV into an Equivalent Annual Annuity (constant annual value over its life) or repeating cycles to a common horizon puts unequal-life assets on equal footing.",
+    "difficulty": "Hard",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "What is the 'Crossover Rate' on an NPV profile graph comparing two mutually exclusive projects?",
+    "options": [
+      "The rate where both projects have NPV equal to zero",
+      "The corporate tax rate where debt equals equity",
+      "The inflation rate where real return hits zero",
+      "The discount rate at which both projects yield the exact same NPV (above or below which their NPV ranking reverses)"
+    ],
+    "correctIndex": 3,
+    "explanation": "The crossover rate is the IRR of the incremental cash flow difference (Project A - Project B); below the crossover rate, the longer-duration project tends to win on NPV, whereas above it, the faster-paying project wins.",
+    "difficulty": "Hard",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "In Year 5 of a project, a machine purchased for $100,000 (currently depreciated down to a $20,000 book value) is sold for $35,000 salvage value. If the corporate tax rate is 20%, what is the after-tax salvage cash flow?",
+    "options": [
+      "$32,000",
+      "$35,000",
+      "$28,000",
+      "$38,000"
+    ],
+    "correctIndex": 0,
+    "explanation": "Taxable gain = $35,000 - $20,000 = $15,000. Tax owed = 20% × $15,000 = $3,000. After-tax salvage cash flow = $35,000 - $3,000 = $32,000.",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "If a project requires an initial $50,000 increase in Net Working Capital (inventory and receivables minus payables) at t = 0, how is that $50,000 normally treated at the end of the project's life?",
+    "options": [
+      "It is written off as an extra expense at project termination",
+      "It is recovered as a +$50,000 cash inflow when inventory is liquidated and receivables are collected",
+      "It is ignored completely in NPV",
+      "It is taxed at 50%"
+    ],
+    "correctIndex": 1,
+    "explanation": "Working capital tied up during operations is released back as cash at project wind-down (assuming full recovery of receivables and inventory).",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "Why do 'Real Options' (such as the option to expand, delay, or abandon a project) add value beyond a static base-case DCF/NPV?",
+    "options": [
+      "Because they reduce WACC to 0%",
+      "Because they eliminate initial capital outlays",
+      "Because managerial flexibility to scale up winners or cut losses on failures creates asymmetric upside value ignored by static cash flow forecasts",
+      "Because they replace financial statements with Monte Carlo charts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Static NPV assumes a passive 'now-or-never' commitment; real options capture the value of waiting for new information, expanding successful pilots, or abandoning underperforming assets.",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "What happens to a project's Operating Cash Flow when the company switches from straight-line depreciation to accelerated MACRS depreciation (assuming profitable operations)?",
+    "options": [
+      "Total cumulative taxes over the asset's life double",
+      "NPV decreases due to lower accounting net income",
+      "Upfront CapEx increases",
+      "Higher early-year depreciation tax shields pull cash inflows forward, increasing the project's NPV"
+    ],
+    "correctIndex": 3,
+    "explanation": "While total nominal depreciation equals cost either way, front-loading depreciation creates larger tax savings in early years, boosting discounted present value.",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "A division wants to launch a premium electric scooter that is projected to add $10M in annual contribution margin, but will steal $3M/year in contribution margin from the company's existing standard scooter. What net annual pre-tax benefit should go into the capital budgeting model?",
+    "options": [
+      "$7M",
+      "$10M",
+      "$13M",
+      "$3M"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cannibalization of existing company products is a real negative externality; only the incremental $10M - $3M = $7M should be credited to the new project.",
+    "difficulty": "Easy",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "What is the key difference between 'Sensitivity Analysis' and 'Scenario Analysis' in capital budgeting?",
+    "options": [
+      "Sensitivity analysis tests 1,000 random variables simultaneously; scenario analysis changes one variable",
+      "Sensitivity analysis varies one input at a time holding others fixed (ceteris paribus), whereas scenario analysis alters multiple correlated variables together (e.g., Best, Base, Recession cases)",
+      "Scenario analysis never computes NPV",
+      "They are identical terms for IRR"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sensitivity analysis (tornado charts) identifies which single assumption (price, volume, cost) drives NPV most, while scenario analysis models coherent multi-variable economic states.",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "Under what exact condition should a riskier division inside a diversified conglomerate NOT use the parent company's corporate-wide WACC as its hurdle rate?",
+    "options": [
+      "Never—every division must always use corporate WACC",
+      "Only when the division has zero debt",
+      "Whenever the project's systematic risk differs materially from the firm's average business risk, to avoid over-investing in risky projects and under-investing in safe ones",
+      "Only when inflation exceeds 5%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Discount rates must reflect the project's own systematic risk (via pure-play peer Betas), not the parent's blended historical risk; using one flat WACC subsidizes high-risk divisions at the expense of low-risk ones.",
+    "difficulty": "Hard",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "Which metric calculates how many years it takes for the PRESENT VALUE of cumulative cash inflows to equal the initial investment?",
+    "options": [
+      "Accounting Rate of Return",
+      "Profitability Index",
+      "Modified Internal Rate of Return",
+      "Discounted Payback Period"
+    ],
+    "correctIndex": 3,
+    "explanation": "Discounted Payback Period addresses the time-value flaw of simple payback by discounting each cash flow at WACC before summing toward recovery—though it still ignores post-payback cash flows.",
+    "difficulty": "Easy",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "If a project's Operating Cash Flow is $45,000, depreciation is $15,000, and the tax rate is 25%, what is the project's EBIT (Operating Income)?",
+    "options": [
+      "$40,000",
+      "$30,000",
+      "$45,000",
+      "$60,000"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using OCF = EBIT(1 - t) + D&A -> $45,000 = EBIT(0.75) + $15,000 -> EBIT(0.75) = $30,000 -> EBIT = $30,000 / 0.75 = $40,000.",
+    "difficulty": "Medium",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "In capital budgeting, when is 'Lease vs. Buy' analysis properly evaluated?",
+    "options": [
+      "By comparing the undiscounted sum of lease payments to the sticker purchase price",
+      "By discounting the incremental after-tax cash flows of leasing relative to buying at the firm's after-tax borrowing rate (cost of debt)",
+      "By choosing whichever option increases Depreciation",
+      "By discounting lease payments at the firm's Cost of Equity"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because a lease is a contractual financial obligation functionally equivalent to secured debt financing, incremental lease-vs-buy cash flows are discounted at the after-tax cost of debt.",
+    "difficulty": "Hard",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "If a project has an initial cost of $200,000 and an NPV of $50,000, what is its Profitability Index (PI)?",
+    "options": [
+      "0.25",
+      "1.50",
+      "1.25",
+      "4.00"
+    ],
+    "correctIndex": 2,
+    "explanation": "PV of inflows = Initial Cost + NPV = $200,000 + $50,000 = $250,000. PI = $250,000 / $200,000 = 1.25.",
+    "difficulty": "Easy",
+    "topic": "Capital Budgeting"
+  },
+  {
+    "questionText": "In portfolio theory, what is the crucial distinction between 'Systematic Risk' (market risk) and 'Unsystematic Risk' (idiosyncratic risk)?",
+    "options": [
+      "Systematic risk can be completely eliminated by owning 10 tech stocks",
+      "Unsystematic risk affects the entire economy equally and cannot be diversified",
+      "Unsystematic risk is firm- or industry-specific and can be diversified away in a broad portfolio, whereas systematic risk affects all assets and is rewarded with a risk premium",
+      "Both risks are measured solely by standard deviation of Treasury bills"
+    ],
+    "correctIndex": 2,
+    "explanation": "Diversification cancels out company-specific shocks (strikes, lawsuits, product recalls), leaving only economy-wide systematic risk (interest rates, recessions) priced by CAPM.",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "Which statistical measure quantifies how two assets move together relative to each other on a standardized scale from -1.0 to +1.0?",
+    "options": [
+      "Variance",
+      "Sharpe Ratio",
+      "Alpha",
+      "Correlation Coefficient"
+    ],
+    "correctIndex": 3,
+    "explanation": "Correlation standardizes covariance by dividing by the product of the two assets' standard deviations, always lying between -1 (perfect negative) and +1 (perfect positive).",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "Portfolio A is invested 50% in Stock X (expected return 12%) and 50% in Stock Y (expected return 8%). What is Portfolio A's expected return?",
+    "options": [
+      "10.0%",
+      "9.8%",
+      "10.5%",
+      "20.0%"
+    ],
+    "correctIndex": 0,
+    "explanation": "Portfolio expected return is always the weighted average of component expected returns: (0.50 × 12%) + (0.50 × 8%) = 6% + 4% = 10.0%.",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "Why is a two-asset portfolio's standard deviation usually LESS than the weighted average of the two assets' individual standard deviations?",
+    "options": [
+      "Because portfolio weights sum to less than 1.0",
+      "Because whenever correlation between the two assets is less than +1.0, diversification dampens combined return swings",
+      "Because Treasury bonds have negative volatility",
+      "Because variance is always smaller than correlation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Only at correlation = +1.0 does portfolio volatility equal the simple weighted sum of volatilities; for any correlation < +1.0, offsetting movements reduce overall portfolio risk.",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "What does the 'Sharpe Ratio' measure for an investment portfolio?",
+    "options": [
+      "Total return divided by Beta",
+      "Dividend yield minus inflation",
+      "Excess return above the risk-free rate per unit of total volatility (standard deviation)",
+      "Maximum drawdown divided by portfolio duration"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sharpe Ratio = (Rp - Rf) / σp, evaluating how much excess return an investor earns for each unit of total portfolio risk.",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "A hedge fund earns 14% annual return with 15% standard deviation, while the risk-free rate is 2%. What is its Sharpe Ratio?",
+    "options": [
+      "0.93",
+      "1.07",
+      "1.25",
+      "0.80"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sharpe Ratio = (14% - 2%) / 15% = 12% / 15% = 0.80.",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "How does the 'Sortino Ratio' improve upon the Sharpe Ratio for asymmetric return profiles?",
+    "options": [
+      "It penalizes only downside volatility (returns below a target/MAR) rather than punishing upside volatility spikes",
+      "It replaces excess return with gross revenue",
+      "It ignores the risk-free rate completely",
+      "It uses Beta instead of standard deviation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sharpe treats sudden positive upside gains as 'risk' because they raise standard deviation; Sortino divides excess return solely by downside deviation.",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "What does a stock with a Beta of 1.5 imply under the Capital Asset Pricing Model (CAPM)?",
+    "options": [
+      "The stock is 50% less volatile than Treasury bills",
+      "When the overall market rises or falls by 1%, the stock tends to move by 1.5% in the same direction due to systematic sensitivity",
+      "The stock guarantees a 15% annual dividend",
+      "The stock has zero correlation with the S&P 500"
+    ],
+    "correctIndex": 1,
+    "explanation": "Beta = Cov(Ri, Rm) / Var(Rm) measures sensitivity to broad market movements; Beta > 1 indicates aggressive cyclical amplification.",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "If the risk-free rate is 4%, the expected market return is 10%, and a stock has a Beta of 1.2, what is its CAPM expected return?",
+    "options": [
+      "16.0%",
+      "12.0%",
+      "11.2%",
+      "10.8%"
+    ],
+    "correctIndex": 2,
+    "explanation": "E(R) = Rf + Beta × (Rm - Rf) = 4% + 1.2 × (10% - 4%) = 4% + 7.2% = 11.2%.",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "If an asset plots ABOVE the Security Market Line (SML) based on your fundamental forecast, how is it priced according to CAPM?",
+    "options": [
+      "Overvalued (expected return is too low for its Beta)",
+      "Fairly valued right on equilibrium",
+      "Riskless",
+      "Undervalued (offers higher expected return than required for its systematic Beta)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Assets plotting above the SML deliver positive Jensen's Alpha—offering more expected return than their Beta risk warrants, making them attractive buys until prices rise and yields normalize.",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "Which line in Modern Portfolio Theory connects the risk-free asset to the tangency portfolio of risky assets on the Markowitz Efficient Frontier?",
+    "options": [
+      "Capital Allocation Line (CAL) / Capital Market Line (CML)",
+      "Security Market Line (SML)",
+      "Yield Curve",
+      "Lorenz Curve"
+    ],
+    "correctIndex": 0,
+    "explanation": "Combining the risk-free asset with the maximum-Sharpe risky tangency portfolio forms the Capital Market Line (CML) in Expected Return vs. Standard Deviation space.",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "What is the key difference between the 'Treynor Ratio' and the 'Sharpe Ratio'?",
+    "options": [
+      "Treynor uses downside deviation; Sharpe uses VaR",
+      "Treynor divides excess return by Beta (systematic risk), whereas Sharpe divides excess return by total standard deviation",
+      "Sharpe applies only to bonds; Treynor applies only to real estate",
+      "Treynor ignores the risk-free rate"
+    ],
+    "correctIndex": 1,
+    "explanation": "Treynor is appropriate when evaluating a sub-portfolio or single fund added to an already well-diversified portfolio (where only Beta matters), while Sharpe evaluates a standalone total portfolio.",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "A portfolio has an equal 50/50 split between two assets, each with 20% annual standard deviation and correlation ρ = 0.0 (uncorrelated). What is the portfolio's standard deviation?",
+    "options": [
+      "20.00%",
+      "10.00%",
+      "14.14%",
+      "0.00%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Variance = (0.5^2)(0.20^2) + (0.5^2)(0.20^2) + 2(0.5)(0.5)(0.20)(0.20)(0) = 0.01 + 0.01 = 0.02. Standard deviation = sqrt(0.02) ≈ 0.1414 = 14.14%.",
+    "difficulty": "Hard",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "What does a 1-day 95% Value at Risk (VaR) of $2 million mean for a trading desk?",
+    "options": [
+      "The maximum possible loss on any day is exactly $2 million",
+      "The desk expects to earn $2 million 95% of days",
+      "95% of all trades are profitable",
+      "Under normal market assumptions, there is a 5% probability of losing more than $2 million over a 1-day horizon"
+    ],
+    "correctIndex": 3,
+    "explanation": "VaR specifies a loss threshold and confidence level (95%): 95% of days losses won't exceed $2M, while the worst 5% tail exceeds $2M (without bounding how bad that tail gets).",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "Why do risk managers supplement Value at Risk (VaR) with 'Conditional Value at Risk (CVaR / Expected Shortfall)'?",
+    "options": [
+      "Because VaR ignores the severity of losses beyond the cutoff threshold, whereas CVaR measures the expected average loss in that worst tail (e.g., worst 5%)",
+      "Because VaR always equals zero for equities",
+      "Because CVaR eliminates market crashes",
+      "Because VaR cannot be computed on daily data"
+    ],
+    "correctIndex": 0,
+    "explanation": "Two portfolios can share the exact same 95% VaR while one loses $2.1M in the worst 5% and the other loses $50M; Expected Shortfall (CVaR) captures tail-loss severity and is a coherent risk measure.",
+    "difficulty": "Hard",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "In the Fama-French 3-Factor Model, which two empirical risk factors were added to the CAPM market factor to explain stock returns better?",
+    "options": [
+      "Inflation and GDP growth",
+      "Size (SMB: Small Minus Big) and Value (HML: High Book-to-Market Minus Low)",
+      "Momentum and Liquidity",
+      "Dividend Yield and Leverage"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fama and French showed that small-cap stocks and high book-to-market (value) stocks historically earned persistent excess returns unexplained by market Beta alone.",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "What is 'Jensen's Alpha'?",
+    "options": [
+      "The correlation between stocks and gold",
+      "The total expense ratio of a mutual fund",
+      "A portfolio's actual return minus the return predicted by CAPM given its Beta: α = Rp - [Rf + βp(Rm - Rf)]",
+      "The standard deviation of tracking error"
+    ],
+    "correctIndex": 2,
+    "explanation": "Positive Jensen's Alpha indicates a manager outperformed the risk-adjusted benchmark predicted by CAPM.",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "Which performance metric evaluates an active equity manager by dividing excess return over their benchmark (e.g., S&P 500) by the standard deviation of those active return differences (Tracking Error)?",
+    "options": [
+      "Treynor Ratio",
+      "Modigliani M-Squared",
+      "Calmar Ratio",
+      "Information Ratio"
+    ],
+    "correctIndex": 3,
+    "explanation": "Information Ratio = Active Return (Rp - Rb) / Tracking Error, measuring consistency of benchmark outperformance per unit of active risk taken.",
+    "difficulty": "Hard",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "What is 'Risk Parity' as an asset allocation strategy?",
+    "options": [
+      "Allocating capital (often using moderate leverage on lower-risk bonds) so that each asset class contributes an equal share of total portfolio volatility rather than equal dollar weights",
+      "Putting 100% of assets in cash during recessions",
+      "Investing 50% in Bitcoin and 50% in tech stocks",
+      "Matching asset Beta strictly to 2.0"
+    ],
+    "correctIndex": 0,
+    "explanation": "A traditional 60/40 stock/bond portfolio derives ~90% of its risk from equities; Risk Parity equalizes risk contributions across equities, nominal bonds, inflation-linked bonds, and commodities.",
+    "difficulty": "Hard",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "During severe market sell-offs (systemic crises), what tends to happen to correlations among risky equity sectors and credit assets?",
+    "options": [
+      "Correlations drop cleanly to -1.0",
+      "Correlations spike sharply toward +1.0 ('correlations go to 1 in a crash'), reducing diversification benefits precisely when needed most",
+      "Correlations remain strictly unchanged",
+      "Correlations become undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "Liquidity panics and forced deleveraging cause risky assets to sell off simultaneously, breaking historical calm-market diversification assumptions.",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "A stock's price drops from $100 to $60 in Year 1 (-40%) and rises from $60 back to $90 in Year 2 (+50%). What are the Arithmetic Average Return and Cumulative Return over the 2 years?",
+    "options": [
+      "Arithmetic = +10%, Cumulative = +10%",
+      "Arithmetic = -5%, Cumulative = -10%",
+      "Arithmetic = +5%, Cumulative = -10%",
+      "Arithmetic = 0%, Cumulative = 0%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Arithmetic mean = (-40% + 50%) / 2 = +5%. Yet terminal wealth fell from $100 to $90, giving a cumulative return of ($90 - $100)/$100 = -10%.",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "Which behavioral finance bias describes investors' tendency to sell winning stocks too early to lock in gains while holding losing stocks too long to avoid realizing a painful loss?",
+    "options": [
+      "Confirmation Bias",
+      "Herd Mentality",
+      "Overconfidence Bias",
+      "Disposition Effect (rooted in Loss Aversion)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shefrin and Statman's Disposition Effect stems from Prospect Theory's asymmetric pain of losses versus gains, leading to suboptimal tax and momentum decisions.",
+    "difficulty": "Medium",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "What is 'Maximum Drawdown (MDD)' in evaluating a fund's risk history?",
+    "options": [
+      "The largest percentage peak-to-trough decline in portfolio value before a new peak is achieved",
+      "The highest single-day gain in fund history",
+      "The annual management fee charged by the fund",
+      "The minimum initial investment allowed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Maximum Drawdown measures worst historical capital erosion from any peak to a subsequent trough, capturing sequence risk and investor pain.",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "In Portfolio Rebalancing, if an investor targets 60% Equities / 40% Bonds and an equity bull market pushes the portfolio to 70% Equities / 30% Bonds, what action restores target risk?",
+    "options": [
+      "Sell bonds and buy more equities",
+      "Sell a portion of equities and buy bonds back to 60/40",
+      "Leave the portfolio permanently at 70/30",
+      "Move 100% into cash"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rebalancing systematically trims appreciated assets and adds to lagging assets, maintaining target risk exposure while enforcing a disciplined 'sell high, buy low' mechanism.",
+    "difficulty": "Easy",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "Why is 'Correlation' alone insufficient for predicting tail co-movement if two assets have a non-linear dependence structure?",
+    "options": [
+      "Because Pearson correlation only measures linear association and ignores joint extreme tail crashes (tail dependence)",
+      "Because correlation cannot exceed 0.5",
+      "Because correlation requires normally distributed bond maturities",
+      "Because correlation ignores expected returns only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pearson correlation captures linear average co-movement; assets can show low linear correlation in normal periods while crashing together in extreme tails (captured better by copulas).",
+    "difficulty": "Hard",
+    "topic": "Risk & Portfolio"
+  },
+  {
+    "questionText": "What right does owning a standard 'Call Option' give the buyer (holder)?",
+    "options": [
+      "The obligation to sell the underlying asset at the strike price",
+      "The right, but not the obligation, to buy the underlying asset at a specified strike price on or before expiration",
+      "The obligation to buy the underlying asset regardless of market price",
+      "The right to receive all corporate dividends without owning shares"
+    ],
+    "correctIndex": 1,
+    "explanation": "A call option gives the buyer upside optionality: exercise to buy at K if market price S > K, or let it expire worthless if S <= K.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "An investor buys a European Put Option on Stock XYZ with a strike price of $50 for a $3 premium. At expiration, Stock XYZ trades at $42. What is the investor's net profit per share?",
+    "options": [
+      "$8 profit",
+      "$3 loss",
+      "$5 profit",
+      "$42 profit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Put payoff at expiration = max(K - S, 0) = max($50 - $42, 0) = $8. Net profit = Payoff - Premium = $8 - $3 = $5 per share.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "What is the key structural difference between a 'Forward Contract' and a 'Futures Contract'?",
+    "options": [
+      "Forwards are always on equities; futures are only on bonds",
+      "Futures have higher counterparty credit risk than forwards",
+      "Forwards are marked-to-market daily on a clearinghouse",
+      "Forwards are customized over-the-counter (OTC) agreements settled at maturity, whereas futures are standardized, exchange-traded, cleared, and marked-to-market daily"
+    ],
+    "correctIndex": 3,
+    "explanation": "Futures eliminate bilateral default risk through central clearinghouses, initial/variation margin, and daily mark-to-market settlement, unlike bespoke OTC forwards.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "Which option Greek measures the sensitivity of an option's price to a $1 change in the price of the underlying asset?",
+    "options": [
+      "Delta",
+      "Gamma",
+      "Vega",
+      "Theta"
+    ],
+    "correctIndex": 0,
+    "explanation": "Delta (∂V/∂S) ranges from 0 to 1 for calls and -1 to 0 for puts, approximating both price sensitivity and hedge ratio.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "For an option buyer (long call or long put), what does 'Theta' typically represent as time passes toward expiration, holding everything else constant?",
+    "options": [
+      "Volatility expansion profit",
+      "Time decay—the steady erosion of an option's extrinsic (time) value each passing day",
+      "Interest rate dividend adjustment",
+      "Convexity of Delta"
+    ],
+    "correctIndex": 1,
+    "explanation": "Long options lose extrinsic value as expiration approaches (negative Theta), accelerating sharply in the final 30 days for at-the-money contracts.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "How does a rise in Implied Volatility (IV) affect the prices of BOTH European Call and Put options on the same underlying asset?",
+    "options": [
+      "Increases call prices and decreases put prices",
+      "Decreases both call and put prices",
+      "Increases both call and put prices (positive Vega) because wider price swings raise upside payoff potential while downside remains floored at zero",
+      "Leaves both unchanged"
+    ],
+    "correctIndex": 2,
+    "explanation": "Options have asymmetric payoffs—buyers capture bigger extreme moves while losing at most the premium—so higher volatility raises the value of both calls and puts.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "According to Put-Call Parity for European options on a non-dividend-paying stock, what relationship holds?",
+    "options": [
+      "C + K = P + S",
+      "C - P = S + PV(K)",
+      "C × P = S × K",
+      "C + PV(K) = P + S"
+    ],
+    "correctIndex": 3,
+    "explanation": "A fiduciary call (Call + risk-free bond paying K at maturity) replicates a protective put (Put + Stock), yielding C + K·e^(-rT) = P + S.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "What is the maximum possible loss for the SELLER (writer) of a 'Naked Call Option'?",
+    "options": [
+      "Theoretically unlimited, because the underlying stock price can rise indefinitely above the strike price",
+      "Limited to the strike price K",
+      "Limited to the option premium received",
+      "Zero, because sellers always collect margin"
+    ],
+    "correctIndex": 0,
+    "explanation": "An uncovered (naked) short call obligates the writer to deliver shares at K regardless of how high S climbs, creating unbounded downside risk.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "If a stock trades at $100, a $95-strike Call trades at $9, what are the Call's Intrinsic Value and Time (Extrinsic) Value?",
+    "options": [
+      "Intrinsic = $9, Time = $0",
+      "Intrinsic = $5, Time = $4",
+      "Intrinsic = $4, Time = $5",
+      "Intrinsic = $0, Time = $9"
+    ],
+    "correctIndex": 1,
+    "explanation": "Intrinsic value of a call = max(S - K, 0) = max($100 - $95, 0) = $5. Extrinsic (time) value = Option Price - Intrinsic = $9 - $5 = $4.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "Which Greek measures the rate of change of Delta with respect to changes in the underlying asset's price, peaking for at-the-money options near expiration?",
+    "options": [
+      "Rho",
+      "Vega",
+      "Gamma",
+      "Theta"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gamma (∂²V/∂S²) measures curvature in option price relative to the underlying; high Gamma means Delta shifts rapidly, requiring frequent re-hedging for market makers.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "A portfolio manager owns 1,000 shares of TechCorp ($100/share) and wants to protect against downside crashes while capping upside above $115 to help pay for the protection. Which two-option strategy achieves this?",
+    "options": [
+      "Long Straddle",
+      "Covered Call only",
+      "Long Strangle",
+      "Zero-Cost / Low-Cost Collar (Buy an OTM Put + Sell an OTM Call)"
+    ],
+    "correctIndex": 3,
+    "explanation": "A Collar pairs long stock with a protective OTM put (floor) financed wholly or partially by selling an OTM covered call (cap).",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "In a plain-vanilla 'Interest Rate Swap', what do the two counterparties typically exchange?",
+    "options": [
+      "Periodic cash flows calculated on a notional principal—one party pays a fixed interest rate while the other pays a floating benchmark rate (e.g., SOFR)",
+      "Physical gold bars for government bonds",
+      "Initial notional principal amounts on Day 1 and never exchange interest",
+      "Corporate equity shares for real estate deeds"
+    ],
+    "correctIndex": 0,
+    "explanation": "In a fixed-for-floating interest rate swap, notional principal isn't exchanged; only net periodic fixed vs. floating interest payments are swapped to hedge rate exposure.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "A corporation has $50M in floating-rate debt (SOFR + 1.5%) and fears rising interest rates. How can it use an Interest Rate Swap to lock in a fixed borrowing cost?",
+    "options": [
+      "Receive fixed, pay floating on a $50M swap",
+      "Pay fixed, receive floating (SOFR) on a $50M swap so the floating legs cancel out",
+      "Buy a put option on its own common stock",
+      "Short 10-year copper futures"
+    ],
+    "correctIndex": 1,
+    "explanation": "Paying fixed and receiving SOFR on the swap cancels the floating SOFR coupon on the loan, converting the firm's net debt service into Fixed Swap Rate + 1.5%.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "Under the Black-Scholes-Merton model, what happens if an option is an AMERICAN call on a NON-dividend-paying stock?",
+    "options": [
+      "It should always be exercised early as soon as it is in-the-money",
+      "Its price equals zero before expiration",
+      "It is never optimal to exercise early, so it carries the exact same value as a European call",
+      "Put-Call parity ceases to hold at maturity"
+    ],
+    "correctIndex": 2,
+    "explanation": "Early exercise forfeits remaining time value and the interest earned by delaying payment of strike K; without dividends to capture, selling the call always beats exercising early.",
+    "difficulty": "Hard",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "When a trader buys both an at-the-money Call and an at-the-money Put with the same strike price and expiration date ('Long Straddle'), what market view are they expressing?",
+    "options": [
+      "The underlying stock will stay completely flat until expiration",
+      "The stock will fall moderately while volatility drops",
+      "Interest rates will fall sharply",
+      "A large price move in EITHER direction (or a spike in implied volatility) will occur, exceeding the combined premiums paid"
+    ],
+    "correctIndex": 3,
+    "explanation": "A Long Straddle is a delta-neutral, long-volatility trade that profits if the stock surges or crashes sharply enough past the upper or lower breakeven points.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "What is 'Basis Risk' in futures hedging?",
+    "options": [
+      "The risk that the spread between the spot price of the asset being hedged and the futures contract price changes unexpectedly before the hedge is lifted",
+      "The risk that the exchange closes on weekends",
+      "The risk that dividends exceed interest rates",
+      "The fee charged by a clearing broker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Basis = Spot Price - Futures Price. Cross-hedging (e.g., hedging jet fuel with heating oil futures) or mismatched maturity dates exposes hedgers to basis fluctuations.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "Under the Cost-of-Carry model, what is the theoretical no-arbitrage Futures price F0 of a non-dividend-paying stock trading at S0 = $100 with risk-free rate r = 5% (continuous) and maturity T = 1 year (e^0.05 ≈ 1.0513)?",
+    "options": [
+      "$95.12",
+      "$105.13",
+      "$100.00",
+      "$110.25"
+    ],
+    "correctIndex": 1,
+    "explanation": "F0 = S0 × e^(rT) = $100 × e^(0.05 × 1) ≈ $105.13; otherwise cash-and-carry arbitrage would yield riskless profit.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "What is a 'Credit Default Swap (CDS)'?",
+    "options": [
+      "A swap exchanging US Dollars for Euros",
+      "A convertible bond issued by a bank",
+      "A derivative contract resembling credit insurance where the protection buyer pays periodic premiums to the seller in exchange for a payout if a reference borrower defaults",
+      "A margin loan from a prime broker"
+    ],
+    "correctIndex": 2,
+    "explanation": "A CDS transfers credit/default risk of a corporate or sovereign bond from the protection buyer to the protection seller without transferring ownership of the underlying bond.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "In commodity futures markets, what terms describe an upward-sloping forward curve (Futures > Spot) versus a downward-sloping forward curve (Futures < Spot)?",
+    "options": [
+      "Bullish vs. Bearish spread",
+      "Delta vs. Gamma",
+      "Nominal vs. Real curve",
+      "Contango (Futures > Spot) vs. Backwardation (Futures < Spot)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Contango reflects storage and financing carry costs pushing distant futures above spot, whereas Backwardation arises when high convenience yield or tight immediate supply pushes spot above futures.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "An option dealer sells 100 call option contracts (10,000 shares total) with a Delta of 0.40. To establish a 'Delta-Neutral' hedge immediately, what must the dealer do?",
+    "options": [
+      "Buy 4,000 shares of the underlying stock",
+      "Short 4,000 shares of the underlying stock",
+      "Buy 10,000 shares of the underlying stock",
+      "Sell 4,000 put contracts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Being short 10,000 calls at +0.40 Delta gives net position Delta = -4,000. Buying +4,000 shares (+1.00 Delta each) brings total portfolio Delta to zero.",
+    "difficulty": "Hard",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "Why is the 'Volatility Smile / Volatility Skew' observed in real equity index options markets (e.g., S&P 500), contradicting Black-Scholes' constant-volatility assumption?",
+    "options": [
+      "Out-of-the-money calls always have higher implied volatility than OTM puts",
+      "Out-of-the-money index puts trade at noticeably higher implied volatility than OTM calls due to crash fears ('fat left tails') and institutional hedging demand",
+      "Options only trade on Mondays",
+      "Dividends double implied volatility at every strike"
+    ],
+    "correctIndex": 1,
+    "explanation": "Real equity returns exhibit negative skewness and fat crash tails, plus institutions heavily bid OTM puts for portfolio insurance, creating a pronounced downward-sloping volatility skew.",
+    "difficulty": "Hard",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "What is a 'Bull Call Spread'?",
+    "options": [
+      "Buying a call and selling a put at the same strike",
+      "Selling two calls at different strikes with no long leg",
+      "Buying a lower-strike call and simultaneously selling a higher-strike call with the same expiration to lower net cost while capping upside",
+      "Buying an index futures contract and shorting Treasury bonds"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Bull Call Spread reduces upfront premium outlay and Theta drag compared to an outright long call in exchange for capping maximum profit at the short higher strike.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "What happens in a futures account when a trader's equity balance falls below the 'Maintenance Margin' due to adverse daily mark-to-market losses?",
+    "options": [
+      "The exchange waives the loss until expiration",
+      "The position automatically converts into a call option",
+      "The broker lowers the maintenance margin to zero",
+      "The trader receives a Margin Call requiring additional funds to restore the account back up to the Initial Margin level (or face forced liquidation)"
+    ],
+    "correctIndex": 3,
+    "explanation": "When variation losses breach maintenance margin, clearing rules require posting enough cash to bring the margin account all the way back to the Initial Margin threshold.",
+    "difficulty": "Easy",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "Which Black-Scholes Greek becomes negative for a European Put when interest rates rise (higher r), and positive for a European Call?",
+    "options": [
+      "Rho",
+      "Vega",
+      "Gamma",
+      "Delta"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rho measures sensitivity to the risk-free interest rate: higher rates reduce PV(K), making calls (buying at K later) more valuable (+Rho) and puts (receiving K later) less valuable (-Rho).",
+    "difficulty": "Hard",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "In hedging currency exposure for a US company expecting to receive €10 million in 6 months, which derivative position locks in the USD value against Euro depreciation?",
+    "options": [
+      "Buying €10 million forward in 6 months",
+      "Selling €10 million forward (or buying EUR put options) for 6-month delivery",
+      "Selling USD Treasury futures",
+      "Writing naked EUR call options only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because the firm is naturally 'long Euros' via its future receivable, selling €10M forward locks in a guaranteed USD/EUR exchange rate regardless of whether the Euro falls.",
+    "difficulty": "Medium",
+    "topic": "Derivatives"
+  },
+  {
+    "questionText": "What is the standard formula for Net Working Capital (NWC) used in corporate liquidity and cash flow analysis?",
+    "options": [
+      "Total Assets - Total Liabilities",
+      "Current Assets - Current Liabilities (often excluding cash and short-term debt for Operating NWC)",
+      "Fixed Assets - Long-Term Debt",
+      "Inventory + Accounts Payable"
+    ],
+    "correctIndex": 1,
+    "explanation": "Accounting NWC equals Current Assets minus Current Liabilities, while Operating NWC focuses on non-cash working capital: (Accounts Receivable + Inventory + Other Operating Current Assets) - (Accounts Payable + Accrued Liabilities).",
+    "difficulty": "Easy",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "Which three components make up the 'Cash Conversion Cycle (CCC)'?",
+    "options": [
+      "ROE + ROA - WACC",
+      "Current Ratio + Quick Ratio - Debt Ratio",
+      "Days Inventory Outstanding (DIO) + Days Sales Outstanding (DSO) - Days Payable Outstanding (DPO)",
+      "Gross Margin + Operating Margin - Tax Rate"
+    ],
+    "correctIndex": 2,
+    "explanation": "CCC = DIO + DSO - DPO measures how many days of cash are tied up between paying suppliers for raw inventory and collecting cash from customers.",
+    "difficulty": "Easy",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "A distributor has DIO = 45 days, DSO = 35 days, and DPO = 30 days. What is its Cash Conversion Cycle?",
+    "options": [
+      "110 days",
+      "40 days",
+      "20 days",
+      "50 days"
+    ],
+    "correctIndex": 3,
+    "explanation": "CCC = DIO + DSO - DPO = 45 + 35 - 30 = 50 days.",
+    "difficulty": "Easy",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "How can a high-growth e-commerce marketplace or subscription company (like Amazon or Costco in peak cycles) operate with a NEGATIVE Cash Conversion Cycle?",
+    "options": [
+      "By collecting cash from customers immediately (very low DSO) and turning inventory quickly (low DIO) while paying suppliers weeks later (high DPO)",
+      "By refusing to pay suppliers permanently",
+      "By holding 5 years of unsold inventory in warehouses",
+      "By offering customers 180-day interest-free credit terms"
+    ],
+    "correctIndex": 0,
+    "explanation": "When DPO exceeds DIO + DSO, customers fund the business before supplier invoices come due, turning growth into a net source of working capital cash rather than a cash drain.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "A supplier offers trade credit terms of '2/10, net 30'. What do these terms mean to the buyer?",
+    "options": [
+      "2% late penalty after 10 days, due in 30 days",
+      "A 2% discount if paid within 10 days; otherwise the full invoice balance is due in 30 days",
+      "10% discount if paid in 2 days, net in 30 days",
+      "20% interest per 30 days"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard trade credit notation '2/10, net 30' grants a 2% cash discount for payment within 10 days, with full payment required by Day 30.",
+    "difficulty": "Easy",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "If a buyer skips the discount on '2/10, net 30' terms and pays on Day 30, what is the approximate Effective Annual Cost (EAR) of foregoing that trade discount (using a 365-day year)?",
+    "options": [
+      "2.0%",
+      "24.3%",
+      "44.6%",
+      "12.0%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Periodic cost = 2 / 98 = 2.0408% for 20 extra credit days (30 - 10). Compounded over 365/20 = 18.25 periods: (1 + 2/98)^(365/20) - 1 ≈ 44.59% (even simple annualized is ~37.2%)—far costlier than a bank revolver!",
+    "difficulty": "Hard",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "A firm reports Annual Credit Sales of $730M and Ending Accounts Receivable of $100M. Using a 365-day year, what is its Days Sales Outstanding (DSO)?",
+    "options": [
+      "73 days",
+      "36.5 days",
+      "20 days",
+      "50 days"
+    ],
+    "correctIndex": 3,
+    "explanation": "DSO = (Accounts Receivable / Annual Credit Sales) × 365 = ($100M / $730M) × 365 = 50.0 days.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "Why is 'Just-In-Time (JIT)' inventory management a double-edged sword for working capital?",
+    "options": [
+      "It minimizes inventory holding costs, obsolescence, and DIO, but leaves operations vulnerable to supply-chain disruptions and stockouts",
+      "It doubles warehouse storage expenses",
+      "It forces customers to wait 6 months for refunds",
+      "It increases Accounts Receivable automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "JIT frees up cash tied in safety stock and storage, but thin buffers heighten sensitivity to shipping delays, supplier bottlenecks, and demand spikes.",
+    "difficulty": "Easy",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "In the Economic Order Quantity (EOQ) inventory model, what two opposing costs are balanced to find the optimal order size?",
+    "options": [
+      "Marketing costs and R&D expenses",
+      "Fixed ordering/setup costs (which fall per unit with larger orders) and inventory carrying/holding costs (which rise with larger average inventory)",
+      "Corporate income taxes and dividend payouts",
+      "Accounts Payable fees and employee wages"
+    ],
+    "correctIndex": 1,
+    "explanation": "EOQ minimizes Total Inventory Cost = Ordering Cost + Carrying Cost, occurring precisely where annual ordering cost equals annual holding cost.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "What is 'Accounts Receivable Factoring'?",
+    "options": [
+      "Writing off bad debts as a tax deduction",
+      "Extending customer payment terms from 30 to 90 days",
+      "Selling unpaid customer invoices at a discount to a third-party financial institution (factor) to obtain immediate cash",
+      "Borrowing against factory real estate"
+    ],
+    "correctIndex": 2,
+    "explanation": "Factoring accelerates cash inflows immediately rather than waiting 30–90 days for customer collection, at the cost of a discount fee (recourse or non-recourse).",
+    "difficulty": "Easy",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "In corporate cash management, what does the 'Baumol-Allais-Tobin (BAT)' model balance when choosing optimal cash transfer sizes from marketable securities to a checking account?",
+    "options": [
+      "Debt vs. Equity tax shields",
+      "Inventory spoilage vs. shipping speed",
+      "Dividend yield vs. stock buybacks",
+      "Fixed brokerage/transaction costs per transfer vs. the foregone interest opportunity cost of holding idle cash"
+    ],
+    "correctIndex": 3,
+    "explanation": "Analogous to EOQ for cash, the Baumol model minimizes total cash management cost by balancing transaction fees against lost interest yield.",
+    "difficulty": "Hard",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "Which short-term liquidity financing policy matches asset maturities with liability maturities—financing permanent working capital with long-term capital and temporary seasonal spikes with short-term debt?",
+    "options": [
+      "Maturity Matching (Self-Liquidating / Hedging) Approach",
+      "Aggressive Short-Term Rollover Approach",
+      "Conservative Long-Term Excess Cash Approach",
+      "Zero-Working-Capital Arbitrage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Maturity matching mitigates both refinancing/rollover risk on permanent assets and unnecessary interest carry on idle seasonal cash.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "What is 'Supply Chain Finance (Reverse Factoring)' and why do large investment-grade buyers use it?",
+    "options": [
+      "Forcing suppliers to wait 180 days with no financing options",
+      "The buyer arranges with a bank to let suppliers get paid early at the buyer's lower credit-risk interest rate while the buyer still pays the bank on extended terms",
+      "Selling finished goods directly to competitors",
+      "Eliminating all Accounts Payable from the Balance Sheet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reverse factoring leverages the large buyer's superior credit rating so smaller suppliers obtain cheap early liquidity while the buyer extends DPO without squeezing its supply base.",
+    "difficulty": "Hard",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "A company has Current Assets of $180M (including $60M Inventory and $20M Cash) and Current Liabilities of $100M. What are its Current Ratio and Quick Ratio?",
+    "options": [
+      "Current = 1.80x, Quick = 1.60x",
+      "Current = 1.00x, Quick = 0.80x",
+      "Current = 1.80x, Quick = 1.20x",
+      "Current = 1.20x, Quick = 1.80x"
+    ],
+    "correctIndex": 2,
+    "explanation": "Current Ratio = $180M / $100M = 1.80x. Quick Ratio excludes inventory: ($180M - $60M) / $100M = $120M / $100M = 1.20x.",
+    "difficulty": "Easy",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "Which working capital metric reveals potential credit collection problems if it climbs steadily from 32 days to 58 days over four quarters while sales stay flat?",
+    "options": [
+      "Days Payable Outstanding (DPO)",
+      "Inventory Turnover",
+      "Asset-to-Equity Ratio",
+      "Days Sales Outstanding (DSO)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rising DSO with flat sales means customers are taking longer to pay, signaling looser credit standards, customer distress, or questionable revenue booking.",
+    "difficulty": "Easy",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "If a manufacturing firm's Inventory Turnover ratio is 6.0x (using a 365-day year), approximately how many days on average does inventory sit before being sold (DIO)?",
+    "options": [
+      "60.8 days",
+      "30.4 days",
+      "91.3 days",
+      "45.6 days"
+    ],
+    "correctIndex": 0,
+    "explanation": "DIO = 365 / Inventory Turnover = 365 / 6.0 ≈ 60.83 days.",
+    "difficulty": "Easy",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "In corporate treasury operations, what is 'Cash Concentration / Zero-Balance Account (ZBA) Sweeping'?",
+    "options": [
+      "Maintaining zero cash across the entire corporation globally",
+      "Automatically sweeping daily balances from decentralized regional/disbursement bank accounts into a single central master account to maximize yield and cut idle borrowing",
+      "Converting all customer checks into cryptocurrency",
+      "Paying every vendor invoice in physical cash"
+    ],
+    "correctIndex": 1,
+    "explanation": "ZBA sweeping pools dispersed cash automatically at day-end so idle subsidiary cash offsets corporate revolver balances or earns overnight money-market returns.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "What risk arises when a company takes an 'Aggressive' working capital financing strategy—funding even permanent core inventory and receivables with short-term commercial paper or lines of credit?",
+    "options": [
+      "Excessive cash sitting idle at 0% return",
+      "Higher corporate income tax rates",
+      "Refinancing (rollover) risk and interest-rate spike exposure if credit markets freeze",
+      "Permanent over-capitalization of long-term equity"
+    ],
+    "correctIndex": 2,
+    "explanation": "Short-term debt may look cheaper in an upward-sloping yield curve, but relying on continuous rollovers exposes the firm to sudden credit crunches or rate surges.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "When building a 13-week direct cash flow forecast for a liquidity-constrained business, why is it superior to an annual GAAP indirect cash flow budget?",
+    "options": [
+      "It ignores payroll and rent expenses",
+      "It uses EBITDA instead of actual bank balances",
+      "It eliminates the need to reconcile bank accounts",
+      "It tracks exact weekly timing of customer cash receipts, payroll runs, rent, debt service, and vendor payments to spot intra-quarter cash troughs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Monthly/annual accrual models can hide severe mid-month cash crunches (e.g., payroll hitting before a major customer pays); a weekly direct cash forecast pinpoints exact liquidity shortfalls.",
+    "difficulty": "Hard",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "What is 'Commercial Paper' in corporate short-term funding?",
+    "options": [
+      "Unsecured, short-term promissory notes (typically under 270 days) issued by large creditworthy corporations to finance working capital needs",
+      "Long-term 30-year secured mortgage bonds",
+      "Preferred equity sold exclusively to retail investors",
+      "Physical paper receipts stored in warehouses"
+    ],
+    "correctIndex": 0,
+    "explanation": "High-credit-quality corporations issue commercial paper at rates below bank prime lines to bridge short-term working capital timing gaps.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "In credit policy management, loosening customer credit standards (e.g., from Net 15 to Net 60) typically creates what trade-off?",
+    "options": [
+      "Lower sales and lower bad-debt expense",
+      "Higher sales revenue and contribution margin, offset by higher Accounts Receivable carrying cost, longer DSO, and higher bad-debt losses",
+      "Higher inventory turnover and zero receivables",
+      "Lower COGS and higher DPO"
+    ],
+    "correctIndex": 1,
+    "explanation": "Optimal credit policy expands terms only as long as the incremental profit from extra sales exceeds the incremental cost of financing receivables and expected credit defaults.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "A seasonal toy manufacturer carries $2M NWC in January–August and $12M NWC in September–November before holiday cash arrives. What is its 'Permanent Working Capital'?",
+    "options": [
+      "$12M",
+      "$10M",
+      "$2M",
+      "$7M"
+    ],
+    "correctIndex": 2,
+    "explanation": "Permanent working capital is the baseline minimum NWC ($2M) required year-round even during the off-season trough; the extra $10M peak spike is temporary/seasonal working capital.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "What is 'Check/Disbursement Float' versus 'Collection Float' in cash management?",
+    "options": [
+      "Both refer to money lost permanently to bank fees",
+      "Collection float is always favorable to the payee",
+      "Disbursement float increases interest expense immediately",
+      "Disbursement float is the delay between writing a payment and funds clearing your bank (keeping cash earning interest longer), while collection float delays incoming funds from becoming available"
+    ],
+    "correctIndex": 3,
+    "explanation": "Treasurers seek to minimize collection float (via lockboxes, ACH, wires) while prudently managing disbursement timing within vendor terms.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "A retailer grows annual sales from $100M to $150M while maintaining Operating NWC at 20% of Sales. How much cash is absorbed by the Working Capital increase during this growth year?",
+    "options": [
+      "$10M cash outflow",
+      "$30M cash outflow",
+      "$10M cash inflow",
+      "$50M cash outflow"
+    ],
+    "correctIndex": 0,
+    "explanation": "NWC rises from 20% × $100M = $20M to 20% × $150M = $30M. The +$10M increase in Operating NWC absorbs $10M of cash.",
+    "difficulty": "Medium",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "Under a 'Revolving Credit Facility' (Revolver) with a $50M commitment, $20M drawn, a 6.0% drawn interest rate, and a 0.50% undrawn commitment fee, what is the firm's total annualized facility fee/interest cost?",
+    "options": [
+      "$1,200,000",
+      "$1,350,000",
+      "$1,450,000",
+      "$3,000,000"
+    ],
+    "correctIndex": 1,
+    "explanation": "Drawn interest = 6.0% × $20M = $1,200,000. Undrawn commitment fee = 0.50% × ($50M - $20M) = 0.50% × $30M = $150,000. Total = $1,350,000.",
+    "difficulty": "Hard",
+    "topic": "Working Capital"
+  },
+  {
+    "questionText": "What distinguishes the 'Primary Market' from the 'Secondary Market' in financial markets?",
+    "options": [
+      "Primary markets trade only bonds; secondary markets trade only stocks",
+      "Primary markets are regulated; secondary markets are unregulated",
+      "In the primary market, issuers sell newly created securities directly to investors to raise capital (e.g., IPOs); in the secondary market, investors trade existing securities among themselves",
+      "Secondary markets set initial IPO underwriting fees"
+    ],
+    "correctIndex": 2,
+    "explanation": "Companies receive fresh capital only in primary issuances (IPOs, follow-ons, new bond issues), while secondary exchanges (NYSE, Nasdaq) provide liquidity and continuous price discovery.",
+    "difficulty": "Easy",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What is the key distinction between 'Money Markets' and 'Capital Markets'?",
+    "options": [
+      "Money markets trade physical currency bills; capital markets trade gold",
+      "Money markets are only for retail investors; capital markets are only for banks",
+      "Capital markets mature in under 30 days",
+      "Money markets trade short-term, highly liquid debt instruments maturing in 1 year or less (T-bills, commercial paper, repo), while capital markets trade long-term debt (>1 year) and equities"
+    ],
+    "correctIndex": 3,
+    "explanation": "Maturity horizon separates the two: money markets fund short-term liquidity (<= 1 year), whereas capital markets channel long-term investment into corporate equity and multi-year bonds.",
+    "difficulty": "Easy",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "If market interest rates (yields) suddenly RISE by 100 basis points (1.0%), what happens to the market price of an existing fixed-rate 10-year Treasury bond?",
+    "options": [
+      "The bond's market price falls",
+      "The bond's market price rises",
+      "The bond's coupon rate automatically increases by 1%",
+      "The bond's market price remains unchanged"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bond prices and yields move inversely: existing lower-coupon fixed cash flows must drop in price so new buyers earn the higher prevailing market yield.",
+    "difficulty": "Easy",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What does 'Modified Duration' of 7.0 years tell a fixed-income portfolio manager about a bond?",
+    "options": [
+      "The bond matures in exactly 7.0 years",
+      "For a 1% (100 bps) parallel increase in yield, the bond's price will fall by approximately 7.0% (and vice versa for a 1% yield drop)",
+      "The bond pays a 7.0% annual coupon",
+      "It takes 7.0 years to recover half the coupon payments"
+    ],
+    "correctIndex": 1,
+    "explanation": "Modified Duration measures first-order linear price sensitivity to yield changes: ΔP/P ≈ -Modified Duration × Δy.",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "Why is 'Positive Convexity' a desirable property for standard non-callable Treasury bonds?",
+    "options": [
+      "It guarantees zero credit default risk on corporate junk bonds",
+      "It lowers the bond's coupon taxes",
+      "When yields fall, the bond price rises MORE than duration predicts, and when yields rise, the price falls LESS than duration predicts",
+      "It converts fixed coupons into floating coupons"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because the price-yield curve bends upward (convexity), standard option-free bonds outperform linear duration approximations during large rate swings in either direction.",
+    "difficulty": "Hard",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What does an 'Inverted Yield Curve' (where 2-year Treasury yields exceed 10-year Treasury yields) historically signal in macro-financial markets?",
+    "options": [
+      "Imminent hyperinflation and booming GDP acceleration",
+      "Zero expectations of future Federal Reserve rate cuts",
+      "Higher credit ratings for high-yield corporate bonds",
+      "Investor expectations of slower economic growth, tighter near-term monetary policy, future rate cuts, and elevated recession risk"
+    ],
+    "correctIndex": 3,
+    "explanation": "An inverted 2s10s curve reflects tight short-term central bank rates alongside market expectations that growth will cool and rates will eventually be cut.",
+    "difficulty": "Easy",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "In order-book trading, what is the 'Bid-Ask Spread'?",
+    "options": [
+      "The difference between the lowest price a seller is willing to accept (Ask) and the highest price a buyer is willing to pay (Bid)",
+      "The difference between a stock's 52-week high and 52-week low",
+      "The SEC regulatory transaction tax",
+      "The gap between opening and closing bell prices"
+    ],
+    "correctIndex": 0,
+    "explanation": "The bid-ask spread compensates market makers for providing immediate liquidity and reflects inventory/adverse-selection risk; tighter spreads signify deeper liquidity.",
+    "difficulty": "Easy",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What is the key difference between a 'Market Order' and a 'Limit Order'?",
+    "options": [
+      "A market order guarantees price; a limit order guarantees immediate execution",
+      "A market order executes immediately at the best available current prices (risking slippage), whereas a limit order specifies the maximum buy or minimum sell price (guaranteeing price but not execution)",
+      "Limit orders only execute after market close",
+      "Market orders have zero bid-ask spread cost"
+    ],
+    "correctIndex": 1,
+    "explanation": "Market orders prioritize execution certainty over price certainty; limit orders protect against unfavorable fills in thin or volatile books.",
+    "difficulty": "Easy",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "Which credit ratings mark the threshold separating 'Investment Grade' corporate bonds from 'High-Yield (Junk)' bonds under S&P / Fitch and Moody's scales?",
+    "options": [
+      "AAA / Aaa and above",
+      "A- / A3 and above",
+      "BBB- / Baa3 and above is Investment Grade; BB+ / Ba1 and below is High-Yield",
+      "B- / B3 and above"
+    ],
+    "correctIndex": 2,
+    "explanation": "BBB- (S&P/Fitch) and Baa3 (Moody's) represent the lowest investment-grade rungs; downgrades below that line ('fallen angels') often trigger forced selling by pension and insurance mandates.",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "How does an 'Open-End Mutual Fund' differ structurally from an 'Exchange-Traded Fund (ETF)'?",
+    "options": [
+      "Mutual funds cannot hold stocks",
+      "ETFs only calculate NAV once per month",
+      "Mutual funds trade intraday on stock exchanges",
+      "Mutual funds price and redeem once daily at end-of-day NAV directly with the fund, while ETFs trade continuously intraday on exchanges and use Authorized Participants (creation/redemption) to stay near NAV"
+    ],
+    "correctIndex": 3,
+    "explanation": "ETF arbitrage via Authorized Participants keeps exchange prices closely aligned with underlying NAV while delivering intraday liquidity and superior tax efficiency (via in-kind creations/redemptions).",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What is a 'Repurchase Agreement (Repo)' in institutional money markets?",
+    "options": [
+      "A short-term collateralized loan where one party sells securities (typically Treasuries) to a cash lender and agrees to buy them back shortly (often overnight) at a slightly higher price",
+      "A corporate stock buyback program announced on earnings calls",
+      "Repossessing defaulted consumer auto loans",
+      "A 10-year subordinated convertible bond"
+    ],
+    "correctIndex": 0,
+    "explanation": "The repo market is the plumbing of short-term institutional funding, allowing dealers and banks to finance Treasury inventories overnight at the repo rate (e.g., SOFR).",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "Under the 'Semi-Strong Form' of the Efficient Market Hypothesis (EMH), which type of analysis CANNOT consistently generate excess risk-adjusted returns?",
+    "options": [
+      "Trading on non-public material inside information",
+      "Both technical analysis (past prices) and fundamental analysis of publicly available financial statements and news",
+      "Holding a diversified index fund",
+      "Borrowing at the risk-free rate"
+    ],
+    "correctIndex": 1,
+    "explanation": "Semi-strong EMH states prices already reflect all publicly available information; only Strong-Form EMH asserts even private insider information yields zero edge.",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What happens to a stock's 'Current Yield' vs. 'Yield to Maturity (YTM)' if a 10-year bond with a 5% annual coupon is trading at a DISCOUNT ($900 vs. $1,000 par)?",
+    "options": [
+      "Coupon Rate > Current Yield > YTM",
+      "YTM = Current Yield = Coupon Rate",
+      "YTM > Current Yield > Coupon Rate (5%)",
+      "Current Yield < Coupon Rate < YTM"
+    ],
+    "correctIndex": 2,
+    "explanation": "For a discount bond: Current Yield ($50 / $900 = 5.56%) exceeds the 5% coupon rate, and YTM is higher still because it also includes the $100 capital gain converging to par at maturity.",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What role do 'Dark Pools' (Alternative Trading Systems) play in modern equity markets?",
+    "options": [
+      "Illegal unregulated cryptocurrency exchanges",
+      "Public auctions displaying all retail limit orders",
+      "Federal Reserve emergency bank lending windows",
+      "Private trading venues allowing institutional investors to execute large block orders anonymously without displaying pre-trade order size to the lit market"
+    ],
+    "correctIndex": 3,
+    "explanation": "Institutions use dark pools to avoid signaling huge buy/sell blocks to predatory high-frequency algorithms on lit exchanges, minimizing market impact slippage.",
+    "difficulty": "Hard",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "In an Initial Public Offering (IPO), what is the 'Greenshoe (Over-Allotment) Option'?",
+    "options": [
+      "An option allowing underwriters to issue up to 15% extra shares at the offering price to stabilize post-IPO trading if demand surges or support the price if it dips",
+      "A mandate requiring IPO proceeds to fund environmental projects",
+      "A lockup rule banning founders from ever selling shares",
+      "A discount given exclusively to company employees"
+    ],
+    "correctIndex": 0,
+    "explanation": "Underwriters initially oversell shares by up to 15%; if the stock rises, they exercise the greenshoe to cover the short; if it drops, they buy shares in the open market to support the price.",
+    "difficulty": "Hard",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "Which benchmark overnight rate officially replaced USD LIBOR as the primary reference rate for US dollar derivatives, floating-rate loans, and swaps?",
+    "options": [
+      "EURIBOR",
+      "SOFR (Secured Overnight Financing Rate)",
+      "S&P 500 Dividend Yield",
+      "Prime Commercial Rate"
+    ],
+    "correctIndex": 1,
+    "explanation": "SOFR is derived from actual observed overnight Treasury repo transactions—making it transaction-backed and nearly risk-free compared to survey-based LIBOR.",
+    "difficulty": "Easy",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What is 'Quantitative Tightening (QT)' by a central bank such as the Federal Reserve?",
+    "options": [
+      "Cutting policy interest rates to zero and buying mortgage bonds",
+      "Raising corporate income tax rates",
+      "Shrinking the central bank's balance sheet by letting maturing bonds roll off without reinvestment (or selling bonds), draining banking system reserves",
+      "Fixing foreign exchange rates to gold"
+    ],
+    "correctIndex": 2,
+    "explanation": "QT reverses Quantitative Easing by reducing central bank bond holdings, withdrawing liquidity/reserves from the financial system to tighten financial conditions.",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "If a $1,000 par Treasury Inflation-Protected Security (TIPS) carries a 2.0% real coupon rate and CPI inflation is 4.0% during Year 1, what are the adjusted principal and interest payment at year-end (assuming annual compounding for simplicity)?",
+    "options": [
+      "Principal stays $1,000; interest is $20.00",
+      "Principal rises to $1,060; interest is $20.00",
+      "Principal stays $1,000; interest is $60.00",
+      "Principal adjusts upward to $1,040; interest is 2.0% × $1,040 = $20.80"
+    ],
+    "correctIndex": 3,
+    "explanation": "TIPS protect purchasing power by indexing the par principal to CPI ($1,000 × 1.04 = $1,040), and then applying the fixed real coupon rate to that inflation-adjusted principal.",
+    "difficulty": "Hard",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What is the 'Credit Spread' (or OAS — Option-Adjusted Spread) on a corporate bond?",
+    "options": [
+      "The additional yield above a comparable-maturity risk-free government Treasury bond demanded by investors to compensate for default, liquidity, and call risks",
+      "The difference between a bond's bid price and par value",
+      "The underwriting fee paid to Goldman Sachs",
+      "The ratio of EBITDA to Interest Expense"
+    ],
+    "correctIndex": 0,
+    "explanation": "Credit spreads widen during recessions and risk-off panics as investors demand higher compensation for corporate default risk, and tighten during benign credit expansions.",
+    "difficulty": "Easy",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "Under the 'Expectations Theory' of the term structure of interest rates, what does a flat or steeply upward-sloping yield curve imply if liquidity premiums are zero?",
+    "options": [
+      "Long-term bonds always have lower yields than T-bills",
+      "The long-term yield equals the geometric average of current and expected future short-term interest rates—so an upward slope implies the market expects short-term rates to rise",
+      "Central banks have abandoned inflation targeting",
+      "Bond investors expect deflation indefinitely"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pure Expectations Theory links long-term spot rates to expected paths of future short-term rates, whereas Liquidity Preference Theory adds a term premium for holding longer-duration risk.",
+    "difficulty": "Hard",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What distinguishes a 'Primary Dealer' from an ordinary commercial bank in the US Treasury market?",
+    "options": [
+      "Primary dealers are prohibited from owning corporate stocks",
+      "Primary dealers set federal income tax rates",
+      "Primary dealers are designated trading counterparties required to bid in Treasury auctions and transact directly with the New York Fed in open market operations",
+      "Primary dealers only serve retail brokerage accounts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Primary dealers underwrite US government debt auctions and act as the Federal Reserve's direct counterparties for implementing monetary policy via Treasury/repo operations.",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What happens during a 'Short Squeeze' in equity markets?",
+    "options": [
+      "Companies split their shares 10-for-1",
+      "Long-term bond yields plunge below zero",
+      "Market makers freeze all limit orders indefinitely",
+      "A heavily shorted stock rallies sharply, forcing short sellers to buy back shares at rising prices to cover margin losses, accelerating the upward spike"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because short sellers face unlimited upside losses and margin calls, forced buy-ins create a self-reinforcing buying cascade when float is tight.",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "Why does a 'Callable Bond' typically trade at a higher yield (lower price) than an otherwise identical non-callable corporate bond?",
+    "options": [
+      "Investors demand higher yield to compensate for reinvestment/call risk—if interest rates fall, the issuer can redeem the bond early and force investors to reinvest at lower yields",
+      "Callable bonds never pay semi-annual coupons",
+      "Callable bonds are legally subordinated below common stock",
+      "Callable bonds carry zero duration"
+    ],
+    "correctIndex": 0,
+    "explanation": "A call option embedded in the bond benefits the issuer at the bondholder's expense, creating negative convexity when yields drop and requiring a higher yield spread.",
+    "difficulty": "Hard",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "In foreign exchange markets, if the EUR/USD spot rate moves from 1.0800 to 1.1200, which currency appreciated?",
+    "options": [
+      "The US Dollar appreciated against the Euro",
+      "Both currencies depreciated equally",
+      "The Euro appreciated because it now takes more US Dollars ($1.12 vs. $1.08) to buy 1 Euro",
+      "Neither currency changed in purchasing power"
+    ],
+    "correctIndex": 2,
+    "explanation": "In base/quote notation (EUR/USD), the quote tells how many USD equal 1 EUR; a higher number means the base currency (EUR) strengthened against the quote currency (USD).",
+    "difficulty": "Medium",
+    "topic": "Financial Markets"
+  },
+  {
+    "questionText": "What is 'Covered Interest Rate Parity (CIRP)' in international currency and money markets?",
+    "options": [
+      "The rule that all central banks must maintain identical 2% policy rates",
+      "The parity stating equity P/E ratios must match across countries",
+      "The assumption that inflation equals nominal GDP growth globally",
+      "The no-arbitrage condition ensuring that the forward currency premium/discount offsets the interest rate differential between two currencies when FX risk is hedged via forward contracts"
+    ],
+    "correctIndex": 3,
+    "explanation": "Under CIRP, borrowing in a low-rate currency, converting spot, investing in a high-rate currency, and selling the proceeds forward yields the exact same riskless return as staying home—preventing risk-free FX carry arbitrage.",
+    "difficulty": "Hard",
+    "topic": "Financial Markets"
+  }
+]

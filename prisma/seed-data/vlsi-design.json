@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "In an enhancement-mode nMOS transistor, what condition must be met for a conductive inversion channel to form between the source and drain?",
+    "options": [
+      "V_DS must be negative relative to the substrate",
+      "V_GD must be strictly less than zero volts",
+      "The body terminal must be forward-biased above V_DD",
+      "V_GS must exceed the threshold voltage V_th"
+    ],
+    "correctIndex": 3,
+    "explanation": "An nMOS inversion layer of electrons forms beneath the gate oxide only when the gate-to-source voltage V_GS rises above the positive threshold voltage V_th.",
+    "difficulty": "Easy",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Why is the electron mobility in silicon typically 2 to 3 times higher than hole mobility, and how does this affect standard CMOS inverter sizing?",
+    "options": [
+      "nMOS transistors are made wider than pMOS to balance drive current",
+      "Both nMOS and pMOS gates use thicker oxide on the pull-up network",
+      "pMOS transistors are made 2 to 3 times wider than nMOS for symmetric rise and fall times",
+      "pMOS devices are biased in accumulation to match nMOS transconductance"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because holes have roughly 2 to 3 times lower mobility than electrons, increasing the pMOS W/L ratio by that factor equalizes pull-up and pull-down currents for symmetric switching.",
+    "difficulty": "Easy",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "In a standard static CMOS logic gate, how are the pull-up network (PUN) and pull-down network (PDN) structured relative to each other?",
+    "options": [
+      "Both networks use identical series-parallel topologies of nMOS transistors",
+      "The PUN and PDN are topological duals, with pMOS in the PUN and nMOS in the PDN",
+      "The PUN uses parallel nMOS devices while the PDN uses series pMOS devices",
+      "Both networks connect directly to V_DD and use pass-transistor feedback"
+    ],
+    "correctIndex": 1,
+    "explanation": "Static CMOS gates pair a pMOS pull-up network with a complementary nMOS pull-down network constructed as topological duals so exactly one network conducts in steady state.",
+    "difficulty": "Easy",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Which region of MOSFET operation is characterized by V_GS > V_th and V_DS >= V_GS - V_th (neglecting channel-length modulation)?",
+    "options": [
+      "Saturation (active) region",
+      "Cutoff region",
+      "Linear (triode) region",
+      "Subthreshold breakdown region"
+    ],
+    "correctIndex": 0,
+    "explanation": "When V_GS > V_th and V_DS >= V_GS - V_th, the channel pinches off near the drain, placing the MOSFET in the saturation region where drain current depends primarily on V_GS.",
+    "difficulty": "Easy",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Why is an nMOS transistor poor at passing a strong logic '1' (V_DD) when used as a single pass transistor?",
+    "options": [
+      "Its gate oxide breaks down above V_DD / 2",
+      "Hole injection from the substrate cancels the drain current",
+      "Channel-length modulation forces the source voltage to ground",
+      "The output node stops charging at V_DD - V_th because V_GS drops to V_th"
+    ],
+    "correctIndex": 3,
+    "explanation": "As the source node rises toward V_DD with the gate at V_DD, V_GS shrinks until it reaches V_th, cutting off the nMOS at V_DD - V_th (further degraded by the body effect).",
+    "difficulty": "Easy",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "What is the primary purpose of placing an nMOS and a pMOS transistor in parallel to form a CMOS transmission gate?",
+    "options": [
+      "To eliminate static gate capacitance on the control line",
+      "To double the noise margin by isolating the input from the output",
+      "To pass both strong logic '0' and strong logic '1' rail-to-rail without threshold drop",
+      "To prevent latchup without requiring substrate well taps"
+    ],
+    "correctIndex": 2,
+    "explanation": "In a transmission gate, the nMOS passes strong '0's down to GND while the pMOS passes strong '1's up to V_DD, enabling full rail-to-rail signal swing.",
+    "difficulty": "Easy",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "In a CMOS inverter, where does the static power dissipation primarily originate when the input is held steadily at 0 V or V_DD in modern sub-micron nodes?",
+    "options": [
+      "Direct-path short-circuit current through both conducting transistors",
+      "Subthreshold leakage and gate-oxide tunneling currents",
+      "Capacitive load charging current through the pull-up network",
+      "Inductive ringing across the bond-wire supply rails"
+    ],
+    "correctIndex": 1,
+    "explanation": "In steady state, one transistor is off, so static power comes from leakage mechanisms such as subthreshold conduction, gate-oxide tunneling, and reverse-biased junction leakage.",
+    "difficulty": "Easy",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "What happens to the threshold voltage V_th of an nMOS transistor when its source voltage V_S rises above its body (bulk) voltage V_B (V_SB > 0)?",
+    "options": [
+      "V_th increases due to the body effect",
+      "V_th decreases linearly to zero",
+      "V_th remains strictly constant regardless of V_SB",
+      "The device permanently switches from enhancement to depletion mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "A positive source-to-body voltage widens the depletion region under the channel, requiring a higher gate voltage to achieve inversion and thus increasing V_th.",
+    "difficulty": "Easy",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Why do standard CMOS logic gates use a 2-input NAND topology in preference to a 2-input NOR topology in high-speed silicon libraries?",
+    "options": [
+      "NOR eliminates all internal parasitic diffusion capacitances",
+      "NAND requires only two transistors instead of four",
+      "NOR cannot drive capacitive fanout greater than one",
+      "NAND puts slower pMOS devices in parallel and faster nMOS devices in series"
+    ],
+    "correctIndex": 3,
+    "explanation": "A 2-input NAND places low-mobility pMOS transistors in parallel and high-mobility nMOS transistors in series, giving smaller total area and lower logical effort than a 2-input NOR.",
+    "difficulty": "Easy",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "In the Shichman-Hodges MOSFET model, what physical phenomenon does the channel-length modulation parameter lambda represent in saturation?",
+    "options": [
+      "Velocity saturation of carriers at high vertical electric fields",
+      "Avalanche multiplication across the gate dielectric",
+      "Reduction of effective channel length as V_DS increases beyond V_DSAT",
+      "Quantum mechanical tunneling through the source-body depletion barrier"
+    ],
+    "correctIndex": 2,
+    "explanation": "As V_DS increases above V_GS - V_th, the pinch-off point moves toward the source, shortening the effective channel length and giving the drain current a finite output slope.",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Which phenomenon causes the drain current of a short-channel MOSFET in saturation to scale roughly linearly with (V_GS - V_th) instead of quadratically?",
+    "options": [
+      "Drain-induced barrier lowering (DIBL)",
+      "Carrier velocity saturation under high lateral electric fields",
+      "Fowler-Nordheim gate tunneling",
+      "Hot-carrier injection into the shallow trench isolation"
+    ],
+    "correctIndex": 1,
+    "explanation": "In short-channel devices, lateral electric fields reach the critical field where carrier drift velocity saturates at v_sat, changing the I_D dependence from quadratic to nearly linear in (V_GS - V_th).",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "What is Drain-Induced Barrier Lowering (DIBL) in a nanoscale MOSFET?",
+    "options": [
+      "Lowering of the source-channel potential barrier by high drain voltage, reducing V_th",
+      "An increase in gate capacitance when the drain is grounded",
+      "Reduction of source series resistance due to silicidation",
+      "Elimination of body effect when the substrate is biased negatively"
+    ],
+    "correctIndex": 0,
+    "explanation": "When the drain depletion region extends close to the source in short channels, high V_DS lowers the injection barrier at the source, reducing V_th and raising off-state leakage.",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "In a twin-well CMOS process, what parasitic bipolar structure is responsible for CMOS latchup?",
+    "options": [
+      "Two Schottky diodes connected back-to-back across the gate oxide",
+      "A vertical JFET formed between adjacent polysilicon gate fingers",
+      "A parasitic MOS capacitor bridging the metal-1 power rails",
+      "A cross-coupled PNP and NPN bipolar pair forming a parasitic SCR (thyristor)"
+    ],
+    "correctIndex": 3,
+    "explanation": "The p+ source/drain in an n-well, the n-well, the p-substrate, and an n+ source/drain form coupled vertical PNP and lateral NPN transistors that act as a silicon-controlled rectifier.",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Which layout technique directly reduces the well and substrate resistances R_well and R_sub to prevent CMOS latchup?",
+    "options": [
+      "Replacing copper interconnects with polysilicon jumpers",
+      "Increasing the gate oxide thickness of all core standard cells",
+      "Adding frequent substrate/well tap contacts and guard rings around I/O transistors",
+      "Removing the silicide block over ESD protection resistors"
+    ],
+    "correctIndex": 2,
+    "explanation": "Placing closely spaced well/substrate ties and guard rings lowers R_well and R_sub, keeping any stray injection voltage below ~0.7 V so the parasitic BJTs never forward-bias.",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Consider a 3-input CMOS NAND gate whose nMOS stack has three transistors in series. If each unit nMOS has width W, what width should each stacked nMOS typically have to match the pull-down resistance of a unit inverter?",
+    "options": [
+      "W / 3",
+      "3W",
+      "W",
+      "9W"
+    ],
+    "correctIndex": 1,
+    "explanation": "Three identical transistors in series have three times the on-resistance of one unit transistor, so widening each stacked nMOS to 3W restores the equivalent unit pull-down resistance.",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "In logical effort theory, what is the logical effort g of a 2-input static CMOS NAND gate relative to a reference symmetric inverter (assuming pMOS-to-nMOS mobility ratio of 2:1)?",
+    "options": [
+      "4/3",
+      "1",
+      "5/3",
+      "2"
+    ],
+    "correctIndex": 0,
+    "explanation": "A symmetric inverter has input capacitance 1+2=3 units. A 2-input NAND with equal drive has two 2-unit nMOS in series and two 2-unit pMOS in parallel, giving input capacitance 2+2=4 units and g = 4/3.",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "When sizing a multi-stage CMOS combinational chain for minimum delay using logical effort, how should the stage efforts f_i = g_i * h_i be distributed across the N stages?",
+    "options": [
+      "Increasing geometrically toward the output load",
+      "Largest at the first stage and smallest at the last stage",
+      "Zero at intermediate stages and maximized at the driver",
+      "Equal across every stage in the path"
+    ],
+    "correctIndex": 3,
+    "explanation": "Delay along an N-stage path is minimized when every stage bears the same stage effort f_hat = (G * B * H)^(1/N).",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "What is the Miller effect on the gate-to-drain overlap capacitance C_gd of a switching CMOS inverter?",
+    "options": [
+      "It halves the effective input capacitance during static operation",
+      "It eliminates the need for body-tie contacts in n-well regions",
+      "Because drain voltage swings opposite to gate voltage, C_gd appears approximately doubled at the input",
+      "It makes rise time completely independent of load capacitance"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because the output of an inverting stage transitions in the opposite direction to the input by roughly V_DD, the voltage across C_gd changes by 2*V_DD, doubling its effective input charge.",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Why does a stack of series nMOS transistors in a NAND gate exhibit lower subthreshold leakage when all inputs are '0' compared to a single off nMOS transistor?",
+    "options": [
+      "The gate oxide thickness triples automatically when transistors are placed in series",
+      "The intermediate nodes float slightly above 0 V, reducing V_GS and V_DS across the upper transistor (stack effect)",
+      "The lower transistor enters breakdown and absorbs holes from the upper drain",
+      "Series transistors share a single drain contact that blocks minority carriers"
+    ],
+    "correctIndex": 1,
+    "explanation": "With multiple series devices off, the intermediate node rises to a small positive potential, making V_GS < 0 on the upper device, increasing its V_th via body effect, and lowering its V_DS (less DIBL).",
+    "difficulty": "Medium",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Which short-channel degradation mechanism occurs when high-energy electrons near the drain overcome the Si-SiO2 energy barrier and become trapped in the gate oxide?",
+    "options": [
+      "Hot-carrier injection (HCI)",
+      "Reverse short-channel effect",
+      "Negative bias temperature instability (NBTI) only in pMOS",
+      "Electromigration in tungsten contacts"
+    ],
+    "correctIndex": 0,
+    "explanation": "High lateral electric fields near the drain accelerate carriers ('hot carriers') enough to inject into the gate oxide, shifting V_th and degrading transconductance over time.",
+    "difficulty": "Hard",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "In a 4-input NAND gate, why should the late-arriving critical input signal generally be connected to the nMOS transistor closest to the output node rather than closest to ground?",
+    "options": [
+      "It eliminates the body effect on all four stacked devices",
+      "The output-side nMOS has half the threshold voltage of the ground-side nMOS",
+      "It halves the static gate leakage of the pull-up pMOS network",
+      "Pre-discharging internal diffusion capacitances reduces the effective RC delay when the top transistor turns on"
+    ],
+    "correctIndex": 3,
+    "explanation": "If earlier-arriving inputs turn on the bottom transistors first, the intermediate internal node capacitances discharge to GND before the late input arrives, minimizing charge sharing and delay.",
+    "difficulty": "Hard",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "What is the primary cause of Negative Bias Temperature Instability (NBTI) aging in pMOS transistors?",
+    "options": [
+      "Copper atom diffusion through the polysilicon gate into the substrate",
+      "Impact ionization induced by positive V_DS pulses in the n-well",
+      "Silicon-hydrogen bond breaking at the Si/SiO2 interface under negative V_GS and elevated temperature",
+      "Latchup triggered by forward-biased drain-to-body junctions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Under negative gate bias at high temperature, holes interact with passivated Si-H bonds at the pMOS oxide interface, creating interface traps and fixed oxide charge that raise |V_thp|.",
+    "difficulty": "Hard",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "When an nMOS pass-transistor network drives a dynamic storage node and the upper input turns off while an intermediate node switches low, what hazard can corrupt the stored logic '1'?",
+    "options": [
+      "Direct-path crowbar current through the p-substrate",
+      "Charge sharing between the storage capacitance and internal parasitic capacitances",
+      "Gate-induced drain leakage turning on the pMOS keeper",
+      "Avalanche breakdown of the metal-2 via array"
+    ],
+    "correctIndex": 1,
+    "explanation": "Redistribution of charge between the charged output capacitance and discharged internal node capacitances pulls down the dynamic node voltage, potentially flipping the logic value.",
+    "difficulty": "Hard",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "Why was a high-k metal gate (HKMG) stack introduced around the 45 nm / 32 nm CMOS technology node to replace SiO2 and polysilicon?",
+    "options": [
+      "To allow a physically thicker dielectric with equivalent oxide thickness (EOT), curbing gate tunneling leakage and poly depletion",
+      "To eliminate shallow trench isolation between standard cells",
+      "To increase subthreshold slope above 120 mV/decade for better noise immunity",
+      "To convert all planar MOSFETs into depletion-mode JFETs"
+    ],
+    "correctIndex": 0,
+    "explanation": "High-k dielectrics like HfO2 provide the high gate capacitance of sub-nanometer SiO2 while being physically thicker to suppress tunneling, and metal gates remove polysilicon depletion.",
+    "difficulty": "Hard",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "How does the Reverse Short-Channel Effect (RSCE) cause V_th to slightly increase before eventually rolling off as gate length shrinks toward minimum feature size?",
+    "options": [
+      "Gate oxide thickness grows faster at the center of short gates",
+      "Source/drain silicide shorts out the channel depletion region",
+      "Electron mobility exceeds the thermal velocity limit in sub-100 nm gates",
+      "Halo (pocket) implants placed near the source and drain overlap more strongly in shorter channels, raising average channel doping"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pocket/halo implants engineered to fight DIBL overlap as L shrinks, increasing effective channel doping concentration and temporarily raising V_th before severe short-channel roll-off dominates.",
+    "difficulty": "Hard",
+    "topic": "CMOS & MOSFETs"
+  },
+  {
+    "questionText": "In Verilog, which assignment operator should be used inside an edge-triggered always @(posedge clk) block to model synchronous flip-flops reliably?",
+    "options": [
+      "Continuous assignment (assign)",
+      "Blocking assignment (=)",
+      "Non-blocking assignment (<=)",
+      "Force/release procedural assignment"
+    ],
+    "correctIndex": 2,
+    "explanation": "Non-blocking assignments (<=) schedule all right-hand-side evaluations before updating left-hand-side registers at the end of the active time step, preventing race conditions across flip-flops.",
+    "difficulty": "Easy",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "What hardware structure is unintentionally inferred in Verilog if a combinational always @(*) block assigns a variable in only one branch of an if-else statement without a default assignment?",
+    "options": [
+      "A synchronous D flip-flop",
+      "A transparent level-sensitive latch",
+      "A tri-state bus buffer",
+      "A dual-port block RAM"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because Verilog variables retain their previous value when no assignment executes, an incomplete combinational conditional forces synthesis to infer a latch to hold state.",
+    "difficulty": "Easy",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In SystemVerilog, what is the primary advantage of using logic instead of reg and wire for RTL signals?",
+    "options": [
+      "logic can be driven by either a single continuous assignment or procedural blocks, and warns on accidental multiple drivers",
+      "logic automatically infers resettable flip-flops for every signal",
+      "logic supports 16-state fuzzy analog simulation values",
+      "logic synthesizes with zero propagation delay"
+    ],
+    "correctIndex": 0,
+    "explanation": "SystemVerilog's 4-state logic type unifies reg and wire usage for single-driver nets/variables and catches unintended multi-driver bugs at compile time.",
+    "difficulty": "Easy",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "Which SystemVerilog procedural block explicitly expresses designer intent for combinational logic and automatically includes all read signals in its sensitivity list?",
+    "options": [
+      "always_ff",
+      "always_latch",
+      "initial",
+      "always_comb"
+    ],
+    "correctIndex": 3,
+    "explanation": "always_comb automatically infers the full sensitivity list (including signals inside called functions), runs once at time zero, and allows tools to flag latch inference.",
+    "difficulty": "Easy",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In Verilog, what is the difference between equality (==) and case equality (===) when comparing two 4-bit vectors?",
+    "options": [
+      "=== ignores x and z bits whereas == returns 1 only if both operands contain x",
+      "== compares signed integers while === compares floating-point reals",
+      "== is synthesizable while === treats x and z bits literally and is non-synthesizable",
+      "There is no functional difference between == and ==="
+    ],
+    "correctIndex": 2,
+    "explanation": "Logical equality (==) evaluates to x if either operand contains x or z, whereas case equality (===) performs an exact 4-state bitwise match (including x and z) for simulation/testbenches.",
+    "difficulty": "Easy",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "What does the Verilog expression {4{2'b10}} evaluate to?",
+    "options": [
+      "8'b10000000",
+      "8'b10101010",
+      "6'b100010",
+      "4'b1010"
+    ],
+    "correctIndex": 1,
+    "explanation": "The replication operator {4{2'b10}} concatenates four copies of the 2-bit literal 2'b10, producing the 8-bit vector 8'b10101010.",
+    "difficulty": "Easy",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "Which keyword in Verilog-2001/SystemVerilog is used to instantiate multiple parameterized copies of a module or logic block statically at elaboration time?",
+    "options": [
+      "generate / for",
+      "repeat",
+      "fork / join",
+      "forever"
+    ],
+    "correctIndex": 0,
+    "explanation": "A generate loop with genvar elaborates replicated module instances or structural blocks statically before simulation or synthesis.",
+    "difficulty": "Easy",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In Verilog, what is the difference between a function and a task?",
+    "options": [
+      "Functions can contain # delay controls while tasks cannot",
+      "Tasks are always synthesizable into combinational gates while functions infer FSMs",
+      "Functions may only be called from initial blocks",
+      "Functions execute in zero simulation time without timing controls and return a value; tasks can consume simulation time"
+    ],
+    "correctIndex": 3,
+    "explanation": "Verilog functions cannot include timing controls (@, #, wait) and return a single value in zero time, whereas tasks can contain delays, event controls, and multiple output/inout arguments.",
+    "difficulty": "Easy",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "What happens in simulation if two separate always @(posedge clk) blocks write to the same signal using blocking assignments, or one reads a signal written with = in another block on the same clock edge?",
+    "options": [
+      "Simulation deterministically prioritizes the alphabetically first module",
+      "The simulator automatically converts blocking assignments to non-blocking",
+      "A simulation race condition occurs whose result depends on simulator scheduling order",
+      "The signal defaults to 1'bz on every rising edge"
+    ],
+    "correctIndex": 2,
+    "explanation": "Using blocking assignments (=) to pass data between posedge-triggered blocks causes read/write ordering ambiguity in the active event queue, creating a race condition.",
+    "difficulty": "Easy",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "Consider the following SystemVerilog snippet inside always_ff @(posedge clk): `a <= b; b <= a;`. What circuit does this synthesize?",
+    "options": [
+      "Both registers receive the old value of b due to sequential execution",
+      "A swap circuit where registers a and b exchange their values on each rising clock edge",
+      "A combinational loop with zero flip-flops",
+      "A shift register where a becomes 0 and b becomes a"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because non-blocking assignments sample both RHS values (b and a) before updating either LHS register, a and b cleanly swap contents on every posedge clk.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "Why is the SystemVerilog `unique case` construct preferred over Verilog `// synopsys full_case parallel_case` pragmas?",
+    "options": [
+      "unique case is part of the language standard, so simulators also check for overlap and missing branches at runtime",
+      "unique case disables all synthesis optimizations on mux trees",
+      "unique case converts one-hot encoding into binary Gray code automatically",
+      "Pragmas only work in VHDL and are ignored by Verilog compilers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Synthesis pragmas are comments ignored by simulators, risking RTL-vs-gate mismatches; `unique case` enforces mutual exclusivity and completeness checks in both simulation and synthesis.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In SystemVerilog, what is the purpose of a `modport` inside an `interface`?",
+    "options": [
+      "To convert parallel buses into differential LVDS pairs",
+      "To dynamically resize vector bit-widths at runtime",
+      "To specify clock-domain crossing synchronizer depth",
+      "To define directional views (input, output, inout) and access restrictions for different modules connecting to the interface"
+    ],
+    "correctIndex": 3,
+    "explanation": "A modport restricts signal directions and visibility (e.g., master vs. slave ports) for modules connected to a shared SystemVerilog interface.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In SystemVerilog, why should `typedef enum logic [1:0] {IDLE, RUN, DONE} state_t;` be preferred over raw `localparam` constants in finite state machines?",
+    "options": [
+      "Enums consume zero flip-flops in FPGA fabric",
+      "Enums automatically add Hamming distance-3 error correction",
+      "Enums provide strong type checking and allow waveform viewers to display symbolic state names directly",
+      "localparam cannot be used inside always_ff blocks"
+    ],
+    "correctIndex": 2,
+    "explanation": "Enumerated types prevent accidental assignment of out-of-range integer values and let debuggers and waveform viewers display readable state names like IDLE and RUN.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "What is the key difference between `bit` and `logic` data types in SystemVerilog?",
+    "options": [
+      "bit is signed by default whereas logic is unsigned",
+      "bit is 2-state (0, 1) defaulting to 0, whereas logic is 4-state (0, 1, x, z) defaulting to x",
+      "bit can only be 1 bit wide whereas logic can be packed into arrays",
+      "logic is strictly for testbenches while bit is required for RTL synthesis"
+    ],
+    "correctIndex": 1,
+    "explanation": "bit is a 2-state type initialized to 0 (useful in fast testbench modeling but hides uninitialized X bugs in RTL), whereas logic is 4-state and initializes to x.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In Verilog arithmetic, what happens in the expression `logic [3:0] a = 4'd10, b = 4'd10; logic [4:0] sum; assign sum = a + b;`?",
+    "options": [
+      "sum becomes 5'd20 because the context-determined bit width of the RHS expands to 5 bits",
+      "sum becomes 5'd4 because a + b truncates to 4 bits before assignment",
+      "sum becomes 5'bxxxxx due to arithmetic overflow",
+      "It fails compilation unless $signed is used"
+    ],
+    "correctIndex": 0,
+    "explanation": "In Verilog/SystemVerilog, addition is context-determined: the 5-bit LHS `sum` expands the evaluation width of `a + b` to 5 bits, preserving the carry bit so sum equals 5'd20.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In Verilog, if `a` and `b` are 4-bit unsigned vectors both equal to 4'd10 and `out` is 5 bits wide, what does `assign out = {a + b};` produce?",
+    "options": [
+      "5'd20 because out is 5 bits wide",
+      "5'd10 because concatenation selects the larger operand",
+      "5'bxxxxx due to width mismatch error",
+      "5'd4 because operands inside a concatenation {} are self-determined and evaluated at 4 bits"
+    ],
+    "correctIndex": 3,
+    "explanation": "Expressions inside concatenation braces `{}` are self-determined in Verilog, so `a + b` is computed in 4 bits (20 mod 16 = 4) and then zero-extended to 5 bits.",
+    "difficulty": "Hard",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In SystemVerilog, what does `always_ff @(posedge clk or negedge rst_n)` require inside its procedural block for clean synthesis and linting?",
+    "options": [
+      "Blocking assignments only for reset branches",
+      "A sensitivity list containing every data input read inside the block",
+      "An `if (!rst_n)` asynchronous reset branch before the synchronous `else` logic, using non-blocking assignments",
+      "A `disable` statement to clear flip-flops at time zero"
+    ],
+    "correctIndex": 2,
+    "explanation": "An active-low asynchronous reset flip-flop checks `if (!rst_n)` first on either edge event and assigns reset values and synchronous updates with `<=`.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "Why does `casex` pose a simulation-versus-synthesis hazard in Verilog compared to `casez` or `case ... inside`?",
+    "options": [
+      "casex cannot synthesize priority encoders",
+      "casex treats both X and Z as wildcards in case expressions and case items, masking uninitialized X-bugs in simulation",
+      "casex automatically generates combinational loops",
+      "casex requires 64-bit wide selector vectors"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because `casex` matches `x` bits as don't-cares, an unintended `x` on the selector during simulation can falsely match a branch instead of exposing the X propagation bug.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In SystemVerilog, what is the difference between a `packed` array `logic [3:0][7:0] data;` and an `unpacked` array `logic [7:0] data [0:3];`?",
+    "options": [
+      "Packed arrays represent contiguous bit vectors usable in arithmetic and slicing, whereas unpacked arrays represent indexed memory elements",
+      "Unpacked arrays are always stored in flip-flops while packed arrays infer SRAMs",
+      "Packed arrays cannot be passed through module ports",
+      "Unpacked arrays support bit-level concatenation directly without loops"
+    ],
+    "correctIndex": 0,
+    "explanation": "Packed dimensions sit to the left of the identifier and form a single contiguous 32-bit vector, whereas unpacked dimensions on the right model separate array elements.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "What happens in Verilog when a signed 4-bit value `4'sb1110` (-2) is added to an unsigned 4-bit value `4'd3` inside an expression?",
+    "options": [
+      "The entire operation is performed as signed arithmetic giving +1",
+      "Verilog raises a compile-time type mismatch error",
+      "The unsigned operand is automatically converted to 2's complement negative",
+      "Because one operand is unsigned, the comparison/addition is evaluated as unsigned (14 + 3 = 17, or 1 in 4 bits)"
+    ],
+    "correctIndex": 3,
+    "explanation": "In Verilog/SystemVerilog, an arithmetic operation is signed only if ALL operands are signed; mixing signed and unsigned forces unsigned evaluation on the operands.",
+    "difficulty": "Hard",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In SystemVerilog, what is the purpose of an indexed part-select like `bus[idx +: 8]`?",
+    "options": [
+      "It performs a barrel shift left by 8 bits",
+      "It adds 8 to `bus[idx]` before indexing",
+      "It selects an 8-bit slice starting at variable bit index `idx` upward (`idx` to `idx+7`) with constant slice width",
+      "It iterates across 8 clock cycles in simulation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Indexed part-select `[base +: width]` allows a dynamic base index `idx` while keeping the slice width constant (`8`), which synthesizes cleanly to a multiplexer.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In the Verilog event scheduling queue (IEEE 1800), in which region are RHS evaluations vs. LHS updates of non-blocking assignments (`<=`) executed?",
+    "options": [
+      "Both RHS evaluation and LHS update occur in the Postponed region",
+      "RHS is evaluated in the Active region, and LHS update is scheduled in the NBA (Non-Blocking Assignment) region",
+      "RHS is evaluated in the Reactive region and LHS in the Active region",
+      "Both occur immediately before blocking assignments in the Inactive region"
+    ],
+    "correctIndex": 1,
+    "explanation": "Non-blocking assignments compute their RHS expressions during the Active region and defer updating the LHS targets to the NBA region within the same simulation time slot.",
+    "difficulty": "Hard",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "What is the role of `clocking` blocks in SystemVerilog testbenches?",
+    "options": [
+      "To sample DUT outputs before the clock edge and drive stimulus after the clock edge, eliminating testbench-DUT race conditions",
+      "To synthesize multi-phase PLL clock dividers in RTL",
+      "To infer gated clocks during ASIC synthesis",
+      "To automatically generate SDF back-annotation files"
+    ],
+    "correctIndex": 0,
+    "explanation": "A `clocking` block specifies input/output skews relative to a clock event, keeping testbench sampling and driving race-free against RTL `always_ff` updates.",
+    "difficulty": "Hard",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "Why does SystemVerilog disallow driving a `logic` variable from both an `always_comb` block and an `assign` statement, while `wire` permits multiple drivers?",
+    "options": [
+      "wire is 2-state and resolves conflicts by logical OR",
+      "assign statements only work on 32-bit integers",
+      "always_comb can only drive output ports declared as trireg",
+      "logic variables lack a resolution function for multiple drivers, so tools catch accidental contention at compile time"
+    ],
+    "correctIndex": 3,
+    "explanation": "`logic` is a variable (unidirectional single-driver semantics) unless resolved like a net (`wire`), enabling compilers to flag accidental multi-driver shorts immediately.",
+    "difficulty": "Medium",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "When writing a parameterized FIFO module in SystemVerilog, how do you compute the pointer bit-width `$clog2(DEPTH)` cleanly if `DEPTH` is 16?",
+    "options": [
+      "$clog2(16) returns 5 so the pointer is 5 bits wide",
+      "$clog2(16) returns 16",
+      "$clog2(16) returns 4, yielding a 4-bit pointer `[3:0]` for 16 entries (or 5 bits if an extra MSB wrap bit is desired)",
+      "$clog2 is a runtime system task unavailable in parameter expressions"
+    ],
+    "correctIndex": 2,
+    "explanation": "`$clog2(N)` computes the ceiling of log2(N) at elaboration time; `$clog2(16)` evaluates to `4`, which addresses 16 entries (0..15), with an optional extra wrap bit for full/empty distinction.",
+    "difficulty": "Hard",
+    "topic": "Verilog & SystemVerilog"
+  },
+  {
+    "questionText": "In Static Timing Analysis (STA), what does a setup time check verify between a launch flip-flop and a capture flip-flop?",
+    "options": [
+      "Data remains stable after the launch clock edge until the reset signal deasserts",
+      "Data launched on a clock edge arrives early enough before the NEXT capture clock edge so the capture flip-flop latches it reliably",
+      "The clock pulse width never falls below 50% duty cycle",
+      "Combinational logic delay is strictly zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setup analysis ensures the data launched by FF1 travels through combinational logic and arrives at FF2's D pin at least T_setup before the next active clock edge arrives at FF2.",
+    "difficulty": "Easy",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "Why is a hold time violation often considered more dangerous to silicon functionality than a setup time violation?",
+    "options": [
+      "Hold checks evaluate the same clock edge for launch and capture, so slowing down the clock frequency CANNOT fix a hold failure in silicon",
+      "Hold violations depend on clock frequency and vanish at low speeds",
+      "Hold violations only occur during scan shift mode",
+      "Hold violations increase dynamic power without changing logic values"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hold time checks verify that new data from the current clock edge does not overwrite the previous data at the capture flop on that same edge; reducing clock frequency does not relax a hold failure.",
+    "difficulty": "Easy",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "In a synchronous path with clock period T_clk, launch FF clock-to-Q delay T_cq, combinational delay T_comb, capture FF setup time T_su, and zero clock skew/uncertainty, what is the maximum allowable T_comb?",
+    "options": [
+      "T_clk + T_cq + T_su",
+      "T_cq + T_su - T_clk",
+      "T_clk / 2 - T_su",
+      "T_clk - T_cq - T_su"
+    ],
+    "correctIndex": 3,
+    "explanation": "Setup requires T_cq + T_comb + T_su <= T_clk, so the maximum combinational path delay is T_clk - T_cq - T_su.",
+    "difficulty": "Easy",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What is positive clock skew between a launch flip-flop and a capture flip-flop (where capture clock arrives later than launch clock)?",
+    "options": [
+      "It hurts setup slack and helps hold slack",
+      "It improves both setup and hold slack simultaneously",
+      "It helps setup slack (gives data more time) but degrades hold slack (makes hold harder to meet)",
+      "It affects only asynchronous reset paths"
+    ],
+    "correctIndex": 2,
+    "explanation": "When the capture clock arrives later by T_skew > 0, data gets extra time before the capture edge (helping setup), but the capture flop holds its old input window later (tightening hold).",
+    "difficulty": "Easy",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "In STA reports, what does a negative slack value indicate?",
+    "options": [
+      "The timing path has extra margin beyond the required constraint",
+      "The timing path violates its constraint and fails timing",
+      "The clock period has been halved by a PLL",
+      "The path has been declared a false path in SDC"
+    ],
+    "correctIndex": 1,
+    "explanation": "Slack equals (Required Time - Arrival Time) for setup or (Arrival Time - Required Time) for hold; a negative slack indicates a timing violation.",
+    "difficulty": "Easy",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "Which SDC constraint tells the STA tool to ignore timing paths between two completely asynchronous clock domains that are properly bridged by a synchronizer?",
+    "options": [
+      "set_false_path (or set_clock_groups -asynchronous)",
+      "set_multicycle_path",
+      "set_max_delay 0",
+      "set_input_delay"
+    ],
+    "correctIndex": 0,
+    "explanation": "`set_clock_groups -asynchronous` or `set_false_path` prevents STA from analyzing meaningless phase-aligned setup/hold relationships between unrelated asynchronous clocks.",
+    "difficulty": "Easy",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What does the `set_multicycle_path -setup 2 -from [get_clocks clkA] -to [get_clocks clkA]` constraint indicate to the STA engine?",
+    "options": [
+      "The clock frequency of clkA is doubled during hold checks",
+      "Two flip-flops are removed from the pipeline automatically",
+      "The path is excluded from all timing checks",
+      "Data launched on clkA is allowed two full clock cycles to reach the capture register before being sampled"
+    ],
+    "correctIndex": 3,
+    "explanation": "A setup multicycle value of 2 moves the capture edge one extra cycle later (to cycle 2), giving combinational logic two clock periods to settle.",
+    "difficulty": "Easy",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What is `clock jitter` as modeled in Static Timing Analysis?",
+    "options": [
+      "Fixed spatial delay mismatch between two clock tree leaf pins",
+      "Intentional skew added during useful skew optimization",
+      "Cycle-to-cycle temporal variation of clock edge arrival due to PLL noise and power-supply ripple",
+      "Total insertion delay from the clock root pad to the flop"
+    ],
+    "correctIndex": 2,
+    "explanation": "Clock jitter is random or deterministic cycle-to-cycle variation in clock period/edge timing, modeled via `set_clock_uncertainty` to guardband setup timing.",
+    "difficulty": "Easy",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "Why is setup timing normally checked at the Slow-Slow (SS) process, low voltage, high temperature (or worst-case) corner, whereas hold is checked at Fast-Fast (FF), high voltage, low temperature?",
+    "options": [
+      "Flip-flops lose their reset value at FF corners",
+      "Gates are slowest at SS/low-V/high-T (maximizing data arrival time for setup) and fastest at FF/high-V/low-T (minimizing arrival time for hold)",
+      "Leakage current reverses clock polarity at SS corners",
+      "Hold violations only occur when transistors switch slowly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setup needs the worst-case longest data path (slow corner), while hold needs the worst-case shortest data path (fast corner) so fast signals don't race through.",
+    "difficulty": "Easy",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "In STA, what is the purpose of Common Path Pessimism Removal (CPPR) / Clock Reconvergence Pessimism Removal (CRPR)?",
+    "options": [
+      "To remove artificial pessimism caused when the shared portion of launch and capture clock trees is simultaneously analyzed at max delay on one side and min delay on the other",
+      "To delete common buffers from the clock tree during CTS",
+      "To halve the transition time on all high-fanout reset nets",
+      "To convert all hold paths into multicycle paths"
+    ],
+    "correctIndex": 0,
+    "explanation": "Under OCV, STA applies late derating to launch and early derating to capture (or vice versa); physical transistors on the shared clock path cannot simultaneously be both slow and fast, so CPPR credits back that shared difference.",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "When specifying `set_multicycle_path -setup 3` between two synchronous registers on the same clock, why must you almost always also specify `set_multicycle_path -hold 2`?",
+    "options": [
+      "Because STA tools automatically delete setup constraints if hold is omitted",
+      "To force the tool to insert 2 clock cycles of delay buffers",
+      "Because hold checks cannot be run on cycle 0",
+      "Without a matching hold multicycle of N-1, the default hold check stays right before the new setup edge (cycle 2), creating an impossible 2-cycle hold requirement"
+    ],
+    "correctIndex": 3,
+    "explanation": "By default, hold is checked one edge before the setup capture edge. Moving setup to edge 3 moves the default hold edge to edge 2; adding `-hold 2` shifts the hold check back by 2 edges to edge 0 (same launch edge).",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "In Non-Linear Delay Models (NLDM) stored in Liberty (.lib) files, which two variables index the 2D lookup tables for cell delay and output transition time?",
+    "options": [
+      "Supply voltage and die temperature",
+      "Gate width and metal layer pitch",
+      "Input signal transition (slew) and total output capacitive load",
+      "Clock frequency and toggling activity factor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Standard NLDM `.lib` tables store cell arc delay and output slew as functions of input transition time and effective output load capacitance.",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "Why did advanced nodes (<= 28 nm) largely adopt Composite Current Source (CCS) or Effective Current Source Model (ECSM) libraries over NLDM?",
+    "options": [
+      "NLDM cannot represent negative setup times",
+      "NLDM assumes a pure capacitive load and fails to accurately capture resistive shielding of long thin wires and Miller-effect nonlinearities",
+      "CCS eliminates the need for SPEF parasitic extraction",
+      "ECSM removes all clock uncertainty from STA"
+    ],
+    "correctIndex": 1,
+    "explanation": "At advanced nodes, interconnect resistance shields downstream capacitance from the driver; current-source models (CCS/ECSM) model driver output waveforms accurately into complex RC pi-loads.",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What do `Recovery` and `Removal` timing checks verify on an asynchronous preset or clear pin of a flip-flop?",
+    "options": [
+      "They verify minimum setup-like and hold-like margins between asynchronous reset deassertion and the next active clock edge",
+      "They verify that power-gating switches wake up within 10 clock cycles",
+      "They check maximum slew rate on bidirectional I/O pads",
+      "They verify scan chain integrity during ATPG capture"
+    ],
+    "correctIndex": 0,
+    "explanation": "Recovery ensures the asynchronous reset deasserts sufficiently early before the clock edge (like setup), while Removal ensures reset stays asserted sufficiently long after the clock edge (like hold).",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What phenomenon does Temperature Inversion cause in sub-65 nm low-voltage CMOS circuits during STA?",
+    "options": [
+      "Interconnect resistance becomes negative below 0 C",
+      "pMOS transistors become faster than nMOS transistors above 125 C",
+      "Leakage power drops to zero at 125 C",
+      "Gate delays increase at lower temperatures because threshold voltage rise dominates mobility improvement at low V_DD"
+    ],
+    "correctIndex": 3,
+    "explanation": "At low supply voltages where V_DD is closer to V_th, lowering temperature increases V_th and reduces overdrive (V_DD - V_th) more strongly than carrier mobility rises, making cold temperature the worst-case slow corner.",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "In STA, what is `time borrowing` in a level-sensitive latch-based pipeline?",
+    "options": [
+      "Stealing clock cycles from an adjacent asynchronous domain",
+      "Running the PLL at twice the nominal frequency during synthesis",
+      "Allowing combinational logic before a transparent latch to exceed one phase/cycle as long as the subsequent stage absorbs the leftover time before its latch closes",
+      "Using negative hold uncertainty to hide violations"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because a latch is transparent throughout its active clock phase, a slow upstream path can arrive after the opening edge and 'borrow' time into the next stage's budget without failing.",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What is the key difference between On-Chip Variation (OCV), Advanced OCV (AOCV), and Parametric OCV (POCV) in STA?",
+    "options": [
+      "OCV is only for FPGAs while POCV is only for analog PLLs",
+      "OCV applies a single flat derate globally; AOCV scales derate by logic depth and distance; POCV models stage delay statistically using mean and sigma distributions",
+      "AOCV ignores wire resistance whereas OCV includes inductance",
+      "POCV disables hold analysis completely"
+    ],
+    "correctIndex": 1,
+    "explanation": "Flat OCV is overly pessimistic on deep paths because random variations average out; AOCV uses depth/distance tables and POCV propagates Gaussian delay distributions (mu, sigma) per instance.",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "In `set_input_delay -max 2.5 -clock clk [get_ports data_in]`, what does the value 2.5 ns physically represent?",
+    "options": [
+      "The maximum external launch delay (external flop T_cq + external board/chip delay) from the clock edge until `data_in` arrives at our chip's input pin",
+      "The maximum internal combinational delay allowed inside our chip from data_in to the first flop",
+      "The setup time of the input pad cell",
+      "The required hold margin at the input port"
+    ],
+    "correctIndex": 0,
+    "explanation": "`set_input_delay` tells STA how much of the clock cycle has already been consumed externally before the signal reaches the chip's input port.",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What is a `clock gating check` in Static Timing Analysis when an enable signal feeds an AND gate whose other input is the clock?",
+    "options": [
+      "It checks that the AND gate has zero leakage power",
+      "It forces the clock net to bypass the CTS engine",
+      "It verifies that the enable signal toggles at twice the clock frequency",
+      "It ensures the enable signal stabilizes before the clock rises and stays stable while the clock is high so no glitches or clipped clock pulses occur"
+    ],
+    "correctIndex": 3,
+    "explanation": "For an active-high AND clock gate, the enable signal must meet setup before the rising clock edge and hold until after the falling clock edge (active-high phase) to avoid spurious glitches or truncated pulses.",
+    "difficulty": "Medium",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "In a synchronous system with clock period 10 ns, launch T_cq = 0.8 ns, capture T_su = 0.4 ns, T_hold = 0.3 ns, clock uncertainty = 0.2 ns, and capture clock arrives 0.5 ns EARLIER than launch clock (negative skew = -0.5 ns). What is the maximum allowable combinational delay T_comb_max for setup?",
+    "options": [
+      "9.1 ns",
+      "8.6 ns",
+      "8.1 ns",
+      "7.5 ns"
+    ],
+    "correctIndex": 2,
+    "explanation": "Required time = T_clk + skew - uncertainty - T_su = 10 + (-0.5) - 0.2 - 0.4 = 8.9 ns. Subtracting launch T_cq (0.8 ns) gives T_comb_max = 8.9 - 0.8 = 8.1 ns.",
+    "difficulty": "Hard",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "Why can crosstalk (signal integrity / SI) noise on a victim net both INCREASE and DECREASE propagation delay in STA?",
+    "options": [
+      "Crosstalk changes the physical dielectric constant of copper",
+      "Simultaneous opposite-direction switching on an adjacent aggressor increases effective coupling capacitance (delay slowdown), whereas same-direction switching reduces it (delay speedup)",
+      "Aggressor nets convert standard cells from nMOS to pMOS",
+      "Crosstalk only alters setup time on clock-to-Q arcs inside flip-flops"
+    ],
+    "correctIndex": 1,
+    "explanation": "Due to capacitive Miller coupling, an aggressor switching opposite to the victim increases charge needed (delta-delay pushout hurting setup), while switching in the same direction speeds up the victim (hurting hold).",
+    "difficulty": "Hard",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "In `set_output_delay -max 3.0 -clock clk [get_ports data_out]`, if the clock period is 10 ns and the output port has zero skew and zero uncertainty, what is the latest time `data_out` may arrive at the chip boundary?",
+    "options": [
+      "7.0 ns",
+      "3.0 ns",
+      "10.0 ns",
+      "13.0 ns"
+    ],
+    "correctIndex": 0,
+    "explanation": "`set_output_delay -max 3.0` reserves 3.0 ns for external path + external flop setup after the chip pin, leaving 10.0 - 3.0 = 7.0 ns as the required arrival time at `data_out`.",
+    "difficulty": "Hard",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "Suppose a flip-flop is driven by a generated divide-by-2 clock created by another flip-flop (`create_generated_clock -divide_by 2`). Why is `create_generated_clock` required instead of `create_clock` at the divider output?",
+    "options": [
+      "create_clock cannot specify a 50% duty cycle",
+      "create_generated_clock disables hold checks on the divided domain",
+      "create_clock only works on negative-edge clocks",
+      "create_clock would reset the source latency to zero and break insertion-delay correlation back to the master clock root"
+    ],
+    "correctIndex": 3,
+    "explanation": "`create_generated_clock` preserves the full master clock path latency through the divider flip-flop, allowing accurate skew/latency analysis between the master and divided clocks.",
+    "difficulty": "Hard",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What happens during STA if a combinational loop exists in the synthesized netlist and is not broken?",
+    "options": [
+      "The STA engine automatically inserts a D flip-flop to break the loop",
+      "The loop runs at infinite frequency and passes all setup checks",
+      "Delay calculation cannot topologically sort the graph, so the STA tool breaks the timing arc at an arbitrary pin and issues a timing loop warning",
+      "Hold slack becomes +infinity on every register in the chip"
+    ],
+    "correctIndex": 2,
+    "explanation": "STA requires a directed acyclic graph (DAG); when a combinational cycle is detected, the tool disables one arc to break the loop, potentially hiding real paths unless corrected or constrained cleanly.",
+    "difficulty": "Hard",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What is `path-based analysis (PBA)` in STA, and why is it run during final signoff instead of relying solely on `graph-based analysis (GBA)`?",
+    "options": [
+      "PBA ignores wire parasitics to speed up runtime by 100x",
+      "GBA propagates worst-case slews at every reconvergent merge pin (adding pessimism), whereas PBA recalculates exact slews along specific violating paths to recover true slack",
+      "GBA evaluates hold checks while PBA evaluates only setup checks",
+      "PBA replaces standard cell libraries with SPICE transistor models for the whole chip"
+    ],
+    "correctIndex": 1,
+    "explanation": "GBA takes the worst slew at each multi-input gate merge, introducing artificial pessimism; PBA traces individual critical paths with their actual arrival slews to eliminate merge pessimism before ECO fixes.",
+    "difficulty": "Hard",
+    "topic": "Static Timing Analysis"
+  },
+  {
+    "questionText": "What are the three major sequential stages performed by an ASIC RTL synthesis tool (such as Design Compiler or Genus)?",
+    "options": [
+      "Translation (elaboration to generic GTECH), Logic Optimization (boolean/structuring), and Technology Mapping",
+      "Floorplanning, Clock Tree Synthesis, and LVS",
+      "DRC checking, Antenna fixing, and Tapeout GDSII streaming",
+      "ATPG pattern generation, Fault simulation, and BIST insertion"
+    ],
+    "correctIndex": 0,
+    "explanation": "RTL synthesis elaborates/translates RTL into generic technology-independent logic, performs boolean and timing optimization, and maps the result onto target standard-cell library gates.",
+    "difficulty": "Easy",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "During RTL synthesis, what is the primary purpose of a `wire load model (WLM)` when pre-layout timing is estimated without physical placement?",
+    "options": [
+      "To route all metal-5 power grids across the die",
+      "To determine the exact thickness of gate oxide",
+      "To measure electromigration lifetime on I/O bond pads",
+      "To estimate interconnect resistance and capacitance statistically as a function of a net's fanout and block area"
+    ],
+    "correctIndex": 3,
+    "explanation": "Before physical placement exists, wire load models estimate wire R and C based on fanout count and design size, though modern flows prefer physical-aware synthesis.",
+    "difficulty": "Easy",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "Why does synthesis prefer `physical-aware synthesis` (using floorplan DEF and macro locations) over pure wire-load-model synthesis in modern SoCs?",
+    "options": [
+      "Physical-aware synthesis eliminates the need for SDC constraints",
+      "Wire load models only work for analog schematics",
+      "Wire load models overestimate or mispredict long global interconnects, causing huge timing divergence between synthesis and place-and-route",
+      "Physical-aware synthesis converts all flip-flops into latches"
+    ],
+    "correctIndex": 2,
+    "explanation": "At sub-65 nm nodes, wire delays dominate gate delays; using floorplan coordinates lets synthesis place cells coarsely, estimate real wire lengths, and avoid unroutable or timing-broken netlists.",
+    "difficulty": "Easy",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "What does `boolean flattening` vs. `structuring` do during logic optimization in RTL synthesis?",
+    "options": [
+      "Flattening inserts scan chains while structuring removes resets",
+      "Flattening collapses intermediate logic into two-level SOP form (reducing logic depth at the cost of area), while structuring factors out shared sub-expressions to save area",
+      "Structuring converts NAND gates into transmission gates",
+      "Flattening deletes hierarchy boundaries between flip-flops and clocks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Flattening reduces multi-level logic to sum-of-products to minimize logic levels for speed, whereas structuring identifies common sub-expressions across cones to reduce gate count and area.",
+    "difficulty": "Easy",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "In RTL synthesis, what happens to an output register or logic cone whose result is never connected to any primary output or observable state?",
+    "options": [
+      "It is pruned away during dead-code / unloaded-logic optimization unless marked with a `dont_touch` or `preserve` attribute",
+      "It is promoted to a top-level debug port automatically",
+      "It is duplicated across every module instance",
+      "It causes synthesis to abort with a fatal DRC error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Synthesis tools remove redundant, constant-propagated, or unloaded logic to save area and power unless explicitly protected by keep/dont_touch attributes.",
+    "difficulty": "Easy",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "Why is coding a reset value on every flip-flop in a large datapath pipeline sometimes discouraged during ASIC RTL synthesis?",
+    "options": [
+      "Flip-flops without reset cannot be clocked above 10 MHz",
+      "Non-resettable flip-flops consume zero dynamic power",
+      "Synthesis tools cannot map non-resettable flip-flops to scan cells",
+      "Resettable flip-flops are larger, slower, have higher pin capacitance, and create huge high-fanout reset trees that hurt area and timing"
+    ],
+    "correctIndex": 3,
+    "explanation": "Control/FSM registers need deterministic resets, whereas deep datapath pipeline stages get flushed naturally by valid control bits and benefit from smaller, faster non-resettable flops.",
+    "difficulty": "Easy",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "What is `resource sharing` in RTL synthesis?",
+    "options": [
+      "Sharing the same clock pad between two separate ASIC dies",
+      "Connecting two module outputs directly without a multiplexer",
+      "Sharing one physical hardware operator (like an adder or multiplier) across mutually exclusive branches of an `if-else` or `case` statement using muxes",
+      "Allowing two designers to edit the same RTL file concurrently"
+    ],
+    "correctIndex": 2,
+    "explanation": "When mutually exclusive branches execute an expensive operation like `+` or `*`, synthesis can instantiate a single functional unit preceded by multiplexers to save significant area.",
+    "difficulty": "Easy",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "When synthesizing a finite state machine (FSM), when is `one-hot` encoding generally preferred over `binary` encoding?",
+    "options": [
+      "When area of flip-flops is severely constrained and clock speed does not matter",
+      "In register-rich architectures (like FPGAs) or high-speed ASIC control FSMs because next-state and output decoding logic is simpler and faster",
+      "Only when the FSM has exactly 2 states",
+      "When the FSM must have zero illegal states without recovery logic"
+    ],
+    "correctIndex": 1,
+    "explanation": "One-hot encoding uses one flip-flop per state, reducing combinational decode depth and improving F_max at the expense of more flip-flops (and requiring attention to illegal state recovery).",
+    "difficulty": "Easy",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "What is the role of `DesignWare` or `Datapath` synthesis optimization (e.g., Carry-Save Adder trees and Booth multipliers)?",
+    "options": [
+      "To merge chained arithmetic operators (`a*b + c + d`) into Carry-Save Adder trees with a single final carry-propagate adder, slashing critical path delay",
+      "To replace sequential FSMs with analog comparators",
+      "To convert Verilog into VHDL automatically",
+      "To enforce 100% toggle coverage in RTL simulation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Datapath synthesis transforms consecutive arithmetic additions/multiplications into redundant carry-save form so carry propagation happens only once at the end, greatly reducing delay and area.",
+    "difficulty": "Easy",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "What is `register retiming` in RTL synthesis?",
+    "options": [
+      "Changing the clock frequency of a flip-flop dynamically at runtime",
+      "Replacing synchronous resets with asynchronous resets",
+      "Adding hold buffers on every data input pin",
+      "Relocating flip-flops forward or backward across combinational logic blocks to balance pipeline stage delays without altering cycle-accurate input/output behavior"
+    ],
+    "correctIndex": 3,
+    "explanation": "Retiming shifts pipeline registers across combinational gates to equalize stage delays and maximize clock frequency while preserving external cycle-by-cycle functionality.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "Why might a synthesis tool fail to infer a standard Integrated Clock Gating (ICG) cell from RTL code like `assign gclk = clk & en;`?",
+    "options": [
+      "Standard cell libraries never contain AND gates",
+      "ICG cells only work on negedge clocks",
+      "An unlatched AND gate passes glitches on `en` directly onto `gclk`; synthesis looks for a synchronous enable pattern `if (en) q <= d;` to insert a latch-based glitch-free ICG",
+      "`assign` statements cannot reference clock signals"
+    ],
+    "correctIndex": 2,
+    "explanation": "Synthesis inserts latch-based ICG cells automatically when it recognizes clocked register enables (`if (en) q <= d;`), whereas manually gating `clk & en` in RTL creates glitch hazards.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "What does `set_ungroup` or `flatten` vs. `compile -no_boundary_optimization` control during hierarchical RTL synthesis?",
+    "options": [
+      "Boundary optimization adds extra buffer stages at every module port",
+      "Boundary optimization allows constant propagation, inversion pushing, and logic sharing across module boundaries, while dissolving hierarchy (`ungroup`) enables cross-boundary gate merging",
+      "Ungrouping locks every submodule to a separate voltage island",
+      "It forces all module ports to remain tri-stated"
+    ],
+    "correctIndex": 1,
+    "explanation": "Preserving module boundaries eases formal equivalence checking and floorplanning, whereas boundary optimization/ungrouping lets the tool optimize across submodule interfaces for better QoR.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "How do `Design Rule Constraints (DRCs)` such as `max_transition`, `max_capacitance`, and `max_fanout` affect synthesis even on paths with positive timing slack?",
+    "options": [
+      "Synthesis prioritizes fixing DRC violations (by upsizing drivers or buffering) even if paths already meet setup timing, to ensure signal integrity and valid library table interpolation",
+      "Synthesis fixes DRC violations only after tapeout",
+      "DRC constraints only apply to power pads",
+      "Synthesis ignores max_transition if hold slack is positive"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exceeding `max_transition` or `max_capacitance` pushes gates outside characterized `.lib` lookup tables and causes excessive short-circuit power or crosstalk vulnerability, so tools treat them as mandatory constraints.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "What happens in RTL synthesis if you write a priority `if / else if` chain versus a parallel `case` statement for 8 mutually exclusive decode conditions?",
+    "options": [
+      "Both always produce identical single-gate outputs",
+      "The `case` statement infers 8 flip-flops while `if` infers latches",
+      "Priority `if` chains always consume half the area of `case` statements",
+      "The `if / else if` chain synthesizes a cascaded priority chain with deeper worst-case delay for later branches, whereas a parallel `case` synthesizes a balanced mux/decoder tree"
+    ],
+    "correctIndex": 3,
+    "explanation": "In an `if / else if` cascade, lower-priority conditions depend on the negation of all higher-priority conditions, forming a linear delay chain unless flattened into parallel logic.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "Why is Logic Equivalence Checking (LEC / Formality) executed immediately after RTL synthesis?",
+    "options": [
+      "To measure exact post-route clock skew in picoseconds",
+      "To check metal spacing rules against the foundry PDK",
+      "To verify that the synthesized gate-level netlist is mathematically functionally equivalent to the original RTL despite optimizations like retiming, resource sharing, and constant propagation",
+      "To generate VCD switching waveforms for power analysis"
+    ],
+    "correctIndex": 2,
+    "explanation": "Formal equivalence checking compares the boolean cones between compare points (flip-flops and primary outputs) of the RTL and gate netlist to prove zero functional bugs were introduced by synthesis.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "In RTL synthesis, why does `register merging` (combining two flip-flops that always store identical values) sometimes need to be disabled via constraints?",
+    "options": [
+      "Because merged flip-flops violate setup timing on every clock cycle",
+      "Because merging can break physical fanout distribution, increase routing congestion, or interfere with redundant TMR fault tolerance",
+      "Because merged flip-flops cannot be simulated in Verilog",
+      "Because LEC cannot compare designs with merged registers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Merging functionally equivalent registers saves area, but in Triple Modular Redundancy (TMR) or geographically separated modules it removes intentional redundancy or creates long cross-chip routes.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "What is `multibit banking` (multibit flip-flop / MBFF inference) during synthesis and physical optimization?",
+    "options": [
+      "Grouping 2, 4, or 8 single-bit flip-flops sharing the same clock and reset into one multi-bit standard cell with a shared internal clock inverter",
+      "Replacing a 4-bit shift register with combinational latches",
+      "Connecting multiple clock domains to the same flip-flop clock pin",
+      "Duplicating critical flip-flops across all corners of the die"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multi-bit flip-flops share internal clock drivers and scan/reset logic, reducing clock tree sink count, clock power, and total standard-cell area.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "During RTL synthesis, what happens if a `set_dont_use` constraint is applied to high-drive-strength or ultra-low-Vt standard cells?",
+    "options": [
+      "The synthesis tool removes those cells from existing RTL instantiations",
+      "All paths using those cells become false paths",
+      "The tool converts those cells into macro SRAMs",
+      "The mapper is prevented from selecting those library cells during technology mapping and optimization"
+    ],
+    "correctIndex": 3,
+    "explanation": "`set_dont_use` excludes specified library cells (e.g., complex slow cells, excessive leakage cells, or high-EM drivers) from being chosen during mapping and sizing.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "Why does synthesis perform `phase assignment` or `bubble pushing` across combinational logic cones?",
+    "options": [
+      "To convert all active-high resets into active-low resets",
+      "To balance rising and falling clock tree skews",
+      "To replace non-inverting AND/OR gates with faster, smaller inverting NAND/NOR gates by propagating inversions across logic boundaries",
+      "To insert delay lines on hold-violating paths"
+    ],
+    "correctIndex": 2,
+    "explanation": "In static CMOS, inverting gates (NAND, NOR, INV) are single-stage and faster than non-inverting AND/OR gates; pushing inversions eliminates unnecessary inverters.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "When synthesizing a design containing `// synopsys translate_off` and `// synopsys translate_on` blocks, what hazard can arise if those pragmas wrap functional reset or initialization logic?",
+    "options": [
+      "The synthesis tool refuses to compile the module",
+      "RTL simulation executes the hidden code while synthesis ignores it, causing a functional mismatch between RTL and gate-level netlists",
+      "Static timing analysis doubles the clock period automatically",
+      "The pragmas force all variables inside to synthesize as 64-bit registers"
+    ],
+    "correctIndex": 1,
+    "explanation": "`translate_off` should only wrap non-synthesizable testbench assertions or debug `$display` statements; hiding functional logic inside it causes RTL-vs-netlist mismatches.",
+    "difficulty": "Medium",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "In high-speed datapath synthesis, why does a Carry-Lookahead or Kogge-Stone parallel-prefix adder outperform a Ripple-Carry Adder (RCA) for 64-bit addition?",
+    "options": [
+      "Parallel-prefix adders compute carry signals in O(log N) logic depth instead of O(N) linear ripple delay",
+      "Parallel-prefix adders require zero XOR gates",
+      "Ripple-carry adders cannot add unsigned numbers",
+      "Kogge-Stone adders consume fewer transistors than ripple-carry adders"
+    ],
+    "correctIndex": 0,
+    "explanation": "A 64-bit RCA suffers O(N) carry-chain delay, whereas logarithmic parallel-prefix adders like Kogge-Stone or Brent-Kung compute carries in O(log2 N) stages at higher wiring/area cost.",
+    "difficulty": "Hard",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "How does `ungrouping` a submodule affect a `set_false_path -through [get_pins sub_u/sig]` SDC constraint during synthesis?",
+    "options": [
+      "The tool automatically preserves `sub_u/sig` as a top-level I/O port",
+      "The constraint automatically converts into a multicycle path",
+      "Hold timing on the entire chip is disabled",
+      "Dissolving the `sub_u` hierarchy removes the hierarchical pin name `sub_u/sig`, potentially causing the SDC constraint to fail to match"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hierarchical pin names in SDC disappear or rename when a module is ungrouped or optimized across boundaries, so constraints should target registers or ports whenever possible.",
+    "difficulty": "Hard",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "What is `SAIF` (Switching Activity Interchange Format) used for when supplied to an RTL synthesis tool?",
+    "options": [
+      "Defining metal layer routing rules",
+      "Specifying I/O pad slew rates",
+      "Providing realistic toggle rates and static probabilities from simulation so synthesis optimizes dynamic power on high-activity nets",
+      "Compressing ATPG scan test vectors"
+    ],
+    "correctIndex": 2,
+    "explanation": "SAIF captures signal static probabilities and toggle counts from simulation; power-aware synthesis uses it to downsize or gate high-activity cones and keep high-toggle nets short.",
+    "difficulty": "Hard",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "During synthesis, if a designer writes `for (i = 0; i < 8; i = i + 1)` inside an `always_comb` block to implement a priority encoder, what does the synthesizer generate?",
+    "options": [
+      "An 8-cycle sequential state machine",
+      "Unrolled combinational logic cascading 8 iterations in parallel/priority hardware",
+      "An 8-entry synchronous SRAM",
+      "A non-synthesizable simulation-only loop error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Synthesis statically unrolls `for` loops with constant bounds inside combinational blocks, replicating the loop body into spatial combinational hardware.",
+    "difficulty": "Hard",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "Why is `compile_ultra` or `syn_opt` retiming restricted around registers that have `set_dont_touch`, multi-cycle constraints, or asynchronous set/reset pins?",
+    "options": [
+      "Moving registers with non-trivial reset semantics or path-specific SDC exceptions across combinational logic can alter reset behavior or invalidate timing exceptions",
+      "Retiming only works on level-sensitive latches",
+      "Retiming deletes the clock pin of asynchronous-reset flops",
+      "Synthesis tools cannot move more than one flip-flop per module"
+    ],
+    "correctIndex": 0,
+    "explanation": "Combinational gates have no equivalent of an asynchronous reset state, and shifting registers across exception boundaries breaks path-based SDC constraints, so tools block retiming across them.",
+    "difficulty": "Hard",
+    "topic": "RTL Synthesis"
+  },
+  {
+    "questionText": "In ASIC Physical Design, what is the correct high-level sequence of stages from synthesized netlist to GDSII?",
+    "options": [
+      "Routing -> CTS -> Placement -> Floorplan -> Signoff",
+      "CTS -> Floorplan -> Synthesis -> Routing -> Placement",
+      "LVS -> DRC -> Floorplan -> Placement -> Routing",
+      "Floorplanning & Power Planning -> Placement -> Clock Tree Synthesis (CTS) -> Routing -> Physical & Timing Signoff"
+    ],
+    "correctIndex": 3,
+    "explanation": "Physical implementation begins with floorplanning and power distribution, places standard cells, builds balanced clock trees (CTS), routes signal nets, and concludes with DRC/LVS/STA signoff.",
+    "difficulty": "Easy",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What is the purpose of `halo` (keepout margin) around hard macros (such as SRAMs and PLLs) during floorplanning?",
+    "options": [
+      "To disable power supply connections to the macro",
+      "To increase clock skew intentionally on macro inputs",
+      "To reserve empty space around macro boundaries so standard cells are not placed right against macro pins, avoiding routing congestion and DRC violations",
+      "To shield the macro from substrate well taps"
+    ],
+    "correctIndex": 2,
+    "explanation": "A placement halo/keepout margin prevents standard cells from crowding macro pin edges, preserving routing channels for macro pin access and avoiding DRC spacing conflicts.",
+    "difficulty": "Easy",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "Why are `endcap` and `tap` (well-tap) physical cells inserted into standard-cell rows before placement?",
+    "options": [
+      "They act as high-speed clock buffers for the PLL",
+      "Endcap cells terminate row well/implant geometries cleanly and tap cells tie the n-well to VDD and p-substrate to VSS periodically to prevent latchup",
+      "They store scan test patterns on-chip",
+      "They convert core 0.8 V logic to 3.3 V I/O levels"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because tapless standard cells omit internal well ties for area density, periodic well-tap cells prevent latchup while endcap cells satisfy foundry well-enclosure DRC rules at row edges.",
+    "difficulty": "Easy",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What are `decap` (decoupling capacitor) filler cells used for in physical design?",
+    "options": [
+      "To provide local charge reservoirs between VDD and VSS that suppress dynamic IR drop and supply droop during simultaneous switching",
+      "To fix setup violations on critical paths",
+      "To isolate analog blocks from digital ground",
+      "To reduce static subthreshold leakage by 90%"
+    ],
+    "correctIndex": 0,
+    "explanation": "Decap cells act as local MOS capacitors across the power rails, supplying instantaneous switching current before inductive package/grid impedance causes voltage droop.",
+    "difficulty": "Easy",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What is the primary goal of Clock Tree Synthesis (CTS) in Physical Design?",
+    "options": [
+      "To route all data signals on Metal 1",
+      "To eliminate all combinational logic between flip-flops",
+      "To replace flip-flops with dynamic latches",
+      "To distribute the clock from its source to all sequential sink pins with minimal skew, controlled insertion delay, and clean signal transitions"
+    ],
+    "correctIndex": 3,
+    "explanation": "CTS inserts balanced clock buffers/inverters so every synchronous register receives a sharp clock edge with bounded skew and latency.",
+    "difficulty": "Easy",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "Why does CTS typically prefer building clock trees using `clock-specific inverters/buffers` (symmetric rise/fall) rather than regular combinational buffers?",
+    "options": [
+      "Clock cells consume zero static leakage",
+      "Regular buffers cannot connect to Metal 4",
+      "Clock cells have balanced PMOS/NMOS sizing for equal rise and fall delays, preserving 50% duty cycle across many buffer stages",
+      "Clock inverters operate without VDD connections"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unequal rise/fall delays in standard buffers accumulate across a multi-level tree and shrink clock pulse width (duty-cycle distortion), which symmetric clock cells prevent.",
+    "difficulty": "Easy",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "In ASIC power planning, why are upper thick metal layers (e.g., M7-M9 / AP) used for global VDD/VSS power rings and stripes?",
+    "options": [
+      "Upper metals are closer to silicon transistors and have higher capacitance",
+      "Upper metals are much thicker and wider, yielding dramatically lower sheet resistance to minimize static and dynamic IR drop",
+      "Lower metals cannot carry DC current",
+      "Upper metals prevent electromigration completely without via arrays"
+    ],
+    "correctIndex": 1,
+    "explanation": "Higher metal layers have thicker cross-sections and lower resistivity per square, enabling low-resistance power distribution grids across large dies.",
+    "difficulty": "Easy",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What is the difference between `DRC` (Design Rule Check) and `LVS` (Layout Versus Schematic) in physical verification?",
+    "options": [
+      "DRC checks geometric foundry rules (widths, spacings, enclosures), while LVS extracts devices/nets from GDSII and verifies topological equivalence against the gate-level netlist",
+      "DRC checks functional Verilog simulation while LVS checks setup slack",
+      "LVS checks metal density while DRC checks clock skew",
+      "DRC is only for FPGAs while LVS is only for PCBs"
+    ],
+    "correctIndex": 0,
+    "explanation": "DRC validates manufacturability geometry rules against the PDK, whereas LVS proves the physical layout implements the exact same circuit connectivity as the schematic/netlist.",
+    "difficulty": "Easy",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "Why are `spare cells` (unused standard cells placed across the floorplan and tied off) included before tapeout?",
+    "options": [
+      "To improve metal density only",
+      "To act as thermal sensors during burn-in",
+      "To reduce dynamic clock power",
+      "To enable post-layout / post-silicon Metal-Only ECO functional fixes by reconnecting unused gates using only upper metal masks"
+    ],
+    "correctIndex": 3,
+    "explanation": "Base-layer masks (diffusion, poly, implants) are very expensive; pre-placed spare cells let engineers fix bugs late in the cycle by changing only a few metal/via masks.",
+    "difficulty": "Easy",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What causes the `antenna effect` (plasma-induced gate oxide damage) during wafer fabrication, and how is it fixed in PnR?",
+    "options": [
+      "Two parallel signal wires couple inductively and flip a latch; fixed by clock gating",
+      "Excessive current melts copper vias; fixed by inserting decap cells",
+      "Long unconnected upper-metal segments collect plasma charge during etching and discharge through a thin gate oxide; fixed via metal layer hopping (jumper) or reverse-biased antenna diodes",
+      "High clock frequency causes RF radiation from bond wires; fixed by shielding"
+    ],
+    "correctIndex": 2,
+    "explanation": "During plasma etching, a long metal wire attached only to a transistor gate acts as an antenna accumulating charge that can rupture gate oxide; routing up to a higher metal layer near the gate or adding a diode safely bleeds the charge.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What is `electromigration (EM)` in integrated circuit interconnects, and which nets are most susceptible?",
+    "options": [
+      "Diffusion of dopant atoms from source to drain at room temperature",
+      "Momentum transfer from high-density electron flow gradually displaces metal atoms, forming voids or hillocks; unidirectional DC power nets and high-current clock/driver nets are most vulnerable",
+      "Corrosion of silicon dioxide when exposed to laser trimming",
+      "Capacitive coupling between Metal 1 and polysilicon"
+    ],
+    "correctIndex": 1,
+    "explanation": "High unidirectional current density (power stripes, high-drive buffers) causes metal atom migration over years, creating open voids or shorting hillocks unless wire widths and multi-via arrays meet EM limits.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "In PnR, what is `useful skew` optimization during or after CTS?",
+    "options": [
+      "Intentionally delaying or advancing clock arrival at specific flip-flops to borrow margin from adjacent slack-positive stages and fix setup violations",
+      "Forcing zero skew across every flip-flop on the chip",
+      "Routing clock nets on Metal 1 without shielding",
+      "Removing hold buffers from scan shift paths"
+    ],
+    "correctIndex": 0,
+    "explanation": "Useful skew shifts a register's clock edge slightly later (giving incoming slow setup paths extra time while tightening outgoing paths that have abundant slack) or earlier, improving overall F_max.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "Why do clock trees and sensitive analog/high-speed nets often use `Non-Default Rules (NDRs)` such as double-width and double-spacing?",
+    "options": [
+      "NDRs allow signals to pass through SRAM macros without vias",
+      "Double width removes the need for clock buffers",
+      "NDRs double the dielectric constant of SiO2",
+      "Double width lowers wire resistance and EM risk, while double spacing lowers coupling capacitance, reducing crosstalk delta-delay and skew variation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Wider wires cut RC delay and electromigration stress, while extra spacing reduces lateral coupling capacitance C_c, shielding clock edges from aggressor crosstalk jitter.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "During detailed routing, why are `double vias` (redundant vias) inserted wherever geometry allows during post-route optimization?",
+    "options": [
+      "To increase resistance on hold-violating nets",
+      "To prevent DRC tools from checking Metal 1",
+      "To improve manufacturing yield (guarding against single-via open defects), lower via resistance, and improve electromigration reliability",
+      "To halve the capacitance of standard-cell inputs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Single vias are a major source of open/resistive yield failures in deep sub-micron processes; replacing single vias with multi-cut vias dramatically boosts reliability and cuts via resistance.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What happens during `legalization` and `detailed placement` right after `global placement`?",
+    "options": [
+      "Legalization deletes macro blocks from the floorplan",
+      "Global placement allows slight cell overlaps on continuous coordinates; legalization snaps cells onto valid standard-cell rows and site grids without overlaps while minimizing displacement",
+      "Detailed placement routes all Metal 8 power stripes",
+      "Legalization converts RTL Verilog into LEF abstracts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Analytical global placers treat cells as continuous boxes that may overlap; legalization snaps them cleanly onto discrete site grids and rows while respecting orientation and keepouts.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What is the purpose of `LEF` (Library Exchange Format) vs. `GDSII` for standard cells and hard macros in PnR?",
+    "options": [
+      "LEF provides abstract physical views (cell outline, pin locations, routing blockages, tech layer rules) for fast PnR, while GDSII contains complete full-polygon fabrication geometries merged at tapeout",
+      "GDSII is used only for timing analysis while LEF contains SPICE netlists",
+      "LEF contains RTL behavioral code and GDSII contains SDC constraints",
+      "They are identical binary formats"
+    ],
+    "correctIndex": 0,
+    "explanation": "PnR tools route against lightweight LEF pin/obstruction abstracts for speed and IP protection, then stream out and merge full GDSII polygons before DRC/LVS/mask generation.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "Why must `metal fill` (dummy floating or tied metal shapes) be added in empty regions before tapeout?",
+    "options": [
+      "To increase signal coupling between distant buses",
+      "To replace clock buffers in sparse floorplan areas",
+      "To eliminate the need for substrate tap cells",
+      "To achieve uniform metal density across each layer so Chemical Mechanical Polishing (CMP) does not dish or erode dielectric/metal thickness non-uniformly"
+    ],
+    "correctIndex": 3,
+    "explanation": "Foundry CMP steps polish wafers flat; large density gradients cause dishing/erosion and thickness variations that alter R/C parasitics and fail manufacturing rules.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "In Physical Design, what is `routing congestion`, and what are two effective ways to relieve a localized hotspot before detailed routing?",
+    "options": [
+      "Too many clock buffers on Metal 10; relieved by removing all power stripes",
+      "High static leakage in spare cells; relieved by raising VDD",
+      "Exceeding available routing tracks in a global routing grid (G-cell); relieved by partial placement blockages (density screens), cell padding, pin-access spacing, or fixing macro channel widths",
+      "Excessive setup margin; relieved by shrinking die size by 50%"
+    ],
+    "correctIndex": 2,
+    "explanation": "When wire demand exceeds track capacity in a G-cell, routers detour wires or create DRC shorts; spreading dense AOI/mux cells via density screens or cell padding relieves local track pressure.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "Why does `CTS` sometimes build an `H-tree` or `multisource CTS (MSCTS)` clock spine for large high-frequency ASICs?",
+    "options": [
+      "H-trees eliminate all hold violations automatically",
+      "Symmetric H-trees / clock meshes match wire lengths and load from the root to regional tap points, drastically reducing global skew and OCV sensitivity across a large die",
+      "MSCTS removes flip-flops from the design",
+      "H-trees route clocks exclusively on diffusion layers"
+    ],
+    "correctIndex": 1,
+    "explanation": "A balanced geometric H-tree or regular clock mesh feeds local sub-trees with tightly matched phase and low common-path variation across multi-millimeter dies.",
+    "difficulty": "Medium",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What is the `IR drop` problem during dynamic switching, and why is `dynamic (vectorless or VCD-based) rail analysis` needed in addition to static IR drop?",
+    "options": [
+      "Static IR drop only captures average current through R, whereas transient L*di/dt inductive noise and simultaneous clock/logic switching peaks cause much deeper localized voltage droop that slows gates",
+      "Static IR drop ignores copper resistivity",
+      "Dynamic IR drop occurs only when the chip is powered off",
+      "Dynamic rail analysis only checks I/O ESD clamp diodes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Simultaneous switching (e.g., right on a rising clock edge) draws sharp current spikes interacting with power-grid resistance and package inductance, producing transient droop far worse than DC average.",
+    "difficulty": "Hard",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "In advanced nodes (<= 16 nm / 7 nm) using Self-Aligned Double Patterning (SADP) or Litho-Etch-Litho-Etch (LELE) multi-patterning, what is a `coloring conflict`?",
+    "options": [
+      "A mismatch between RGB waveform colors in a simulator",
+      "A failure to assign power domains in UPF",
+      "An incorrect thermal heatmap color scale",
+      "An odd-cycle loop of closely spaced metal shapes where adjacent features cannot be assigned opposite photomask colors without violating minimum same-mask spacing"
+    ],
+    "correctIndex": 3,
+    "explanation": "When sub-resolution pitches are split across two masks (colors A and B), an odd-numbered cycle of minimum-spaced polygons cannot be 2-colored, causing an unmanufacturable DRC error.",
+    "difficulty": "Hard",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "Why is `hold fixing` intentionally deferred until AFTER Clock Tree Synthesis (CTS) rather than performed during pre-CTS placement?",
+    "options": [
+      "Hold buffers cannot be placed before CTS because rows do not exist",
+      "Setup timing is completely independent of placement",
+      "Pre-CTS clocks are ideal (zero skew); real clock skew from CTS strongly alters hold margins, so fixing hold pre-CTS wastes area on unnecessary buffers that may even hurt post-CTS setup",
+      "Synthesis tools forbid inserting delay cells"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ideal pre-CTS clock assumptions hide real launch-capture skew; once CTS builds the physical tree, actual clock arrival skews are known and hold buffers are inserted accurately only where needed.",
+    "difficulty": "Hard",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "What is `pin access` failure in ultra-compact standard cells (e.g., 5T/6T cells at 7 nm/5 nm), and how do PnR tools mitigate it?",
+    "options": [
+      "Standard cells lack VDD pins",
+      "Dense internal M1/M2 cell geometry leaves too few valid via landing points for the router; mitigated by cell padding, spacing out high-pin-density cells (AOI22/MUX), and pin-access-aware placement",
+      "Input pins become disconnected from transistor gates during LVS",
+      "Clock pins accidentally short to substrate ties"
+    ],
+    "correctIndex": 1,
+    "explanation": "When complex multi-pin cells sit side-by-side on tight tracks, router via-access rules block adjacent pins; placement tools add local spacing/padding around pin-dense cells to preserve legal via access.",
+    "difficulty": "Hard",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "During post-route ECO timing closure, if a setup-violating path has zero spare routing space for upsizing, what non-disruptive technique can often recover positive slack?",
+    "options": [
+      "Swapping critical cells on the path in-place with footprint-compatible lower-threshold-voltage (LVT/ULVT) cells, or applying minor useful skew",
+      "Deleting power stripes above the path",
+      "Increasing the clock frequency by 10%",
+      "Converting the critical flip-flops to slower HVT cells"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vt swapping replaces HVT/SVT cells with footprint-identical LVT/ULVT variants without changing placement or routing, speeding up the path cleanly during late ECO.",
+    "difficulty": "Hard",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "In `ERC` (Electrical Rule Check) during physical signoff, which type of layout issue does ERC flag that geometric DRC might miss?",
+    "options": [
+      "Minimum Metal 3 width violations",
+      "Clock setup slack of -5 ps",
+      "Uncompressed ATPG scan patterns",
+      "Floating gates/wells, disconnected bulk ties, missing ESD paths, or mismatched well potentials"
+    ],
+    "correctIndex": 3,
+    "explanation": "ERC inspects electrical connectivity extracted from layout to catch floating transistor gates, untied wells, soft-connections, and missing ESD protection structures.",
+    "difficulty": "Hard",
+    "topic": "Physical Design & PnR"
+  },
+  {
+    "questionText": "In CMOS digital circuits, what is the standard formula for dynamic switching power dissipated when charging and discharging load capacitance C_L?",
+    "options": [
+      "P_dyn = alpha * C_L * V_DD * f",
+      "P_dyn = 0.5 * C_L * V_DD / f",
+      "P_dyn = alpha * C_L * V_DD^2 * f",
+      "P_dyn = I_leak * V_DD^2"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dynamic switching power scales quadratically with supply voltage (V_DD^2) and linearly with switching activity factor alpha, capacitance C_L, and clock frequency f.",
+    "difficulty": "Easy",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "Why is lowering the supply voltage V_DD one of the most effective ways to reduce total CMOS power consumption?",
+    "options": [
+      "Lowering V_DD increases switching frequency automatically",
+      "Dynamic power drops quadratically with V_DD, and leakage currents also decrease significantly as drain/gate electric fields drop",
+      "Lowering V_DD eliminates load capacitance C_L",
+      "Static subthreshold leakage increases exponentially when V_DD drops"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because P_dyn is proportional to V_DD^2, even a modest voltage reduction produces huge dynamic power savings while also curbing DIBL and gate leakage.",
+    "difficulty": "Easy",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "What are the three primary components of total power dissipation in a CMOS digital integrated circuit?",
+    "options": [
+      "Dynamic switching power, short-circuit (internal crowbar) power, and static leakage power",
+      "Inductive coupling power, thermal radiation power, and substrate power",
+      "Antenna power, CMP power, and clock skew power",
+      "Bond-wire resistance, package capacitance, and pad ring current"
+    ],
+    "correctIndex": 0,
+    "explanation": "Total CMOS power comprises capacitive charging/discharging (switching), transient direct-path current when both PUN and PDN conduct briefly (short-circuit), and steady-state leakage.",
+    "difficulty": "Easy",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "How does `clock gating` reduce dynamic power in synchronous SoCs?",
+    "options": [
+      "It shuts off VDD completely to the entire chip",
+      "It doubles the threshold voltage of unused gates",
+      "It replaces flip-flops with dynamic RAM",
+      "It disables the clock signal to idle registers and their downstream clock tree branches, eliminating unnecessary flip-flop and clock-net toggling"
+    ],
+    "correctIndex": 3,
+    "explanation": "The clock network often consumes 30-50% of dynamic power; gating the clock when a bank of flip-flops does not update stops both clock-pin and internal-node switching.",
+    "difficulty": "Easy",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "Why does an Integrated Clock Gating (ICG) cell include a negative-level-sensitive latch before its AND gate (for an active-high rising-edge clock)?",
+    "options": [
+      "To store the flip-flop's data output during reset",
+      "To invert the clock polarity by 180 degrees",
+      "To sample the enable signal only while the clock is LOW and hold it stable while the clock is HIGH, preventing clock glitches",
+      "To double the clock frequency when enable is asserted"
+    ],
+    "correctIndex": 2,
+    "explanation": "If enable changes while CLK is high, raw `CLK & EN` produces runt pulses or glitches; a negative-phase latch locks EN while CLK=1 so transitions occur cleanly only when CLK=0.",
+    "difficulty": "Easy",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "What is `Multi-Vt (Multi-Threshold Voltage)` optimization in low-power ASIC flows?",
+    "options": [
+      "Connecting multiple external power supplies to a single standard cell",
+      "Using fast, higher-leakage LVT cells only on timing-critical paths and slower, much lower-leakage HVT/SVT cells on non-critical paths",
+      "Operating the chip at negative supply voltages",
+      "Replacing all combinational gates with pass transistors"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subthreshold leakage depends exponentially on V_th; using HVT cells wherever timing slack allows slashes static leakage without hurting F_max.",
+    "difficulty": "Easy",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "What is `power gating` (MTCMOS), and which type of power dissipation does it primarily target?",
+    "options": [
+      "Inserting high-Vt sleep transistors (headers or footers) to cut off power to idle blocks, drastically reducing static leakage power",
+      "Gating data buses with XOR gates to reduce switching activity",
+      "Lowering clock frequency during standby to reduce dynamic power",
+      "Using thicker metal on VDD rails to lower IR drop"
+    ],
+    "correctIndex": 0,
+    "explanation": "Power gating disconnects the virtual supply (VVDD) or virtual ground (VVSS) of an inactive subsystem via sleep switches, collapsing subthreshold and gate leakage.",
+    "difficulty": "Easy",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "Why must `isolation cells` be placed on signals crossing from a power-gated (switchable) domain into an always-on domain?",
+    "options": [
+      "To shift voltage from 0.8 V to 3.3 V",
+      "To accelerate clock edges across the boundary",
+      "To provide ESD protection on internal nets",
+      "To clamp floating/unknown outputs from the powered-off block to a known '0' or '1' so they do not propagate X's or cause crowbar current in the always-on receivers"
+    ],
+    "correctIndex": 3,
+    "explanation": "When a block powers down, its outputs float toward intermediate voltages that turn on both pMOS and nMOS in always-on receivers (causing huge short-circuit current and functional corruption); isolation clamps them safely.",
+    "difficulty": "Easy",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "What is the role of `retention flip-flops` in a power-gated voltage domain?",
+    "options": [
+      "They store external DRAM refresh commands",
+      "They prevent hold violations during scan shift",
+      "They retain state in an always-on low-leakage balloon latch while the main flip-flop power rail is turned off, enabling fast wake-up without full re-initialization",
+      "They filter supply noise on analog PLLs"
+    ],
+    "correctIndex": 2,
+    "explanation": "A retention flop uses an always-on auxiliary latch powered by a backup rail to preserve critical architectural state across deep sleep, avoiding slow cold-boot restore.",
+    "difficulty": "Easy",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "When a signal crosses between two active power domains operating at DIFFERENT supply voltages (e.g., 0.7 V domain driving a 1.0 V domain), what special cell is required at the domain boundary?",
+    "options": [
+      "A well-tap cell",
+      "A level shifter",
+      "An antenna diode",
+      "A spare tie-high cell"
+    ],
+    "correctIndex": 1,
+    "explanation": "A 0.7 V logic '1' driving a 1.0 V standard cell fails to turn off the receiver's pMOS transistor completely, causing severe static crowbar current and slow switching; a level shifter translates the voltage swing safely.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "What is the correct power-down sequence for a power-gated block equipped with isolation and state retention?",
+    "options": [
+      "Gate clocks -> assert isolation (ISO) -> assert retention SAVE -> turn off power switches",
+      "Turn off power switches -> assert isolation -> assert clock gate -> save retention state",
+      "Assert retention RESTORE -> turn off power switches -> gate clocks -> assert isolation",
+      "Turn off power switches first so isolation clamps naturally"
+    ],
+    "correctIndex": 0,
+    "explanation": "Before cutting power, clocks must stop, outputs must be isolated so the always-on world sees clean clamped values, state must be saved into retention latches, and only then may sleep switches turn off.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "During wake-up of a large power-gated block, why are header/footer sleep switches typically turned on in a staged `daisy-chain` (weak turn-on followed by main switches)?",
+    "options": [
+      "To increase subthreshold leakage during wake-up",
+      "To prevent the PLL from locking",
+      "To allow retention flops to clear their contents",
+      "To limit inrush current spikes that would otherwise cause severe VDD droop (IR drop) on adjacent always-on domains"
+    ],
+    "correctIndex": 3,
+    "explanation": "Discharging or charging a huge virtual power rail capacitance all at once creates a massive inrush spike that can crash active neighboring logic; trickle/staged turn-on caps di/dt.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "What is the IEEE 1801 `UPF` (Unified Power Format) standard used for across the ASIC design flow?",
+    "options": [
+      "Describing standard cell RC parasitics in binary format",
+      "Generating BIST scan test vectors for SRAMs",
+      "Capturing power intent—power domains, supply nets/sets, isolation, retention, level shifters, and power states—separately from functional RTL for simulation, synthesis, PnR, and verification",
+      "Specifying package ball-grid-array pinouts"
+    ],
+    "correctIndex": 2,
+    "explanation": "UPF lets designers specify multi-voltage and power-gating architectures orthogonally to RTL so all EDA tools consistently implement and verify power management logic.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "In `Dynamic Voltage and Frequency Scaling (DVFS)`, why must voltage be raised BEFORE frequency is increased, and frequency lowered BEFORE voltage is decreased?",
+    "options": [
+      "Because PLLs only accept frequency changes when VDD is 0 V",
+      "Because gate propagation delay increases at lower voltage; running at high frequency while voltage is still low would cause immediate setup timing failures",
+      "Because level shifters invert signals during voltage ramping",
+      "Because leakage increases if frequency drops first"
+    ],
+    "correctIndex": 1,
+    "explanation": "The chip's maximum operating frequency F_max depends on V_DD; ramping frequency before V_DD rises—or dropping V_DD before frequency drops—violates setup timing and crashes execution.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "How does `glitch power` arise in deep combinational circuits (like unbalanced multiplier trees), and how can RTL/synthesis reduce it?",
+    "options": [
+      "Unequal arrival times at multi-input gates cause spurious intermediate output transitions before settling; mitigated by balancing path delays, pipelining, or operand isolation",
+      "Glitches occur only when the clock stops",
+      "Glitches are caused by well-tap cells shorts",
+      "Glitches arise purely from subthreshold leakage"
+    ],
+    "correctIndex": 0,
+    "explanation": "Skewed input arrivals cause combinational cones to toggle multiple times per clock cycle; path balancing, pipelining, and operand isolation (gating inputs to idle datapath units) suppress dynamic glitches.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "What is `operand isolation` in low-power RTL/synthesis design?",
+    "options": [
+      "Isolating power-gated domains with always-on clamp cells",
+      "Separating n-wells from p-wells with deep trench isolation",
+      "Converting parallel buses into serial UART streams",
+      "Adding a latch or AND gate on the inputs to a large idle combinational block (such as a multiplier or ALU) so changing upstream buses do not toggle internal logic when its output is unused"
+    ],
+    "correctIndex": 3,
+    "explanation": "Even if a mux ignores an ALU's result on a given cycle, changing inputs still burn dynamic power inside the ALU; gating/holding its input operands stops wasted internal toggling.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "In bus encoding for off-chip or long on-chip buses, how does `Bus-Invert coding` reduce I/O switching power?",
+    "options": [
+      "It converts binary data into thermometer code",
+      "It sends every bit twice at half the voltage",
+      "If more than half the bits would toggle relative to the previous word, the transmitter inverts the entire bus and asserts an INV polarity bit, capping toggles per cycle at N/2",
+      "It triples the bus width to eliminate crosstalk"
+    ],
+    "correctIndex": 2,
+    "explanation": "By checking Hamming distance against the prior word and selectively sending the bitwise complement with 1 extra INV line, Bus-Invert guarantees at most N/2 transitions per cycle.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "How does `Reverse Body Bias (RBB)` reduce standby leakage power in planar or FDSOI CMOS circuits?",
+    "options": [
+      "Forward biasing the body lowers V_th and speeds up clocks",
+      "Applying a reverse bias between body and source widens the depletion region and raises V_th via the body effect, exponentially reducing subthreshold leakage",
+      "Reverse body bias increases gate oxide thickness dynamically",
+      "RBB shorts VDD to ground through the substrate"
+    ],
+    "correctIndex": 1,
+    "explanation": "Raising |V_SB| increases V_th via the body effect, cutting subthreshold off-current exponentially during standby, though excessive RBB can raise junction/GIDL leakage in bulk FinFETs.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "In a `Dark Silicon` era multi-core SoC, what does the dark silicon problem describe?",
+    "options": [
+      "Because Dennard scaling broke down (voltage no longer scales linearly with feature size), power density limits prevent powering all transistors simultaneously at peak frequency within a thermal TDP budget",
+      "Transistors beneath Metal 10 cannot receive light during optical testing",
+      "SRAM cells lose data unless illuminated by UV light",
+      "Unused dies on the wafer edge must remain unpatterned"
+    ],
+    "correctIndex": 0,
+    "explanation": "With V_DD scaling stalled near ~0.7 V, packing more transistors per mm^2 exceeds chip thermal limits if everything runs at once, forcing large fractions of silicon to be power-gated or underclocked ('dark').",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "Why does `short-circuit power` (direct-path crowbar current) grow disproportionately if an input net has a very slow transition (slew) driving a fast standard cell?",
+    "options": [
+      "Slow slews disable all internal capacitances",
+      "Slow slews cause the flip-flop to enter metastability",
+      "Crowbar current only occurs when input slew is zero picoseconds",
+      "Both the pMOS pull-up and nMOS pull-down networks remain simultaneously turned on for a longer fraction of the slow input ramp, creating a direct VDD-to-GND current path"
+    ],
+    "correctIndex": 3,
+    "explanation": "Whenever V_thn < V_in < V_DD - |V_thp|, both networks conduct simultaneously; slow input slews prolong this overlap window and can also degrade output reliability.",
+    "difficulty": "Hard",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "In a `retention` power-gating scheme, why must the `RESTORE` and `SAVE` control signals themselves be routed through always-on buffers?",
+    "options": [
+      "Because they switch at double the clock frequency",
+      "Because retention latches use higher threshold voltage than SRAM",
+      "Because when the main power domain is off or waking up, buffers powered by the switched rail would float and drop the control edges",
+      "Because always-on buffers invert the polarity of UPF supply nets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Control signals driving sleep switches, isolation clamps, and retention SAVE/RESTORE pins operate across off-states, so they must stay powered by an always-on domain.",
+    "difficulty": "Hard",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "Why is an `always-on (AON)` buffer required when a signal from an always-on domain passes physically through the floorplan area of a power-gated block before returning to an always-on receiver?",
+    "options": [
+      "To convert the signal to differential signaling",
+      "To guarantee the repeater buffer stays powered via secondary always-on rails even while surrounding standard cells in that region are shut down",
+      "To lower the signal voltage from 1.8 V to 0.8 V",
+      "To act as an antenna diode during metal etching"
+    ],
+    "correctIndex": 1,
+    "explanation": "Feedthrough nets crossing a shutdown domain cannot use regular switched-rail repeaters; special AON cells tap an always-on rail (or secondary power pin) to buffer the signal cleanly.",
+    "difficulty": "Hard",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "In `Adaptive Voltage Scaling (AVS)` compared to open-loop `DVFS`, how does the chip determine the minimum safe supply voltage for a given target frequency?",
+    "options": [
+      "It uses on-chip process/timing monitors (like critical-path replicas or canary circuits) in a closed feedback loop to trim VDD dynamically for each silicon die's actual speed and temperature",
+      "It reads a fixed worst-case lookup table fused at package test",
+      "It shuts down half the CPU cores during voltage transitions",
+      "It doubles the clock frequency until an ECC parity error occurs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Closed-loop AVS monitors real silicon performance via on-chip delay/slack sensors, eliminating worst-case process and temperature guardbands to save extra power on fast dies.",
+    "difficulty": "Hard",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "When analyzing low-power SRAM arrays, what is `wordline boosting` or `dual-rail SRAM` (higher V_DD_array than V_DD_logic) used to overcome?",
+    "options": [
+      "Static clock tree skew on peripheral buses",
+      "Electromigration in top-level power rings",
+      "Crosstalk between adjacent I/O bond pads",
+      "Bitcell read/write stability failures (SNM degradation) when logic V_DD scales down near V_th"
+    ],
+    "correctIndex": 3,
+    "explanation": "6T SRAM bitcells suffer severe Static Noise Margin and write-margin loss at ultra-low logic voltages due to local random V_th variation, so keeping the array on a higher V_DD_mem preserves yield while logic scales down.",
+    "difficulty": "Hard",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "In `UPF` power-aware verification, what is a `Power State Table (PST)` used to verify?",
+    "options": [
+      "Total silicon die area in square millimeters",
+      "Maximum allowable metal density per routing layer",
+      "All legal combinations of supply-net voltage states across power domains, catching missing level shifters or invalid cross-domain crossings",
+      "Exact transistor gate length distribution across the wafer"
+    ],
+    "correctIndex": 2,
+    "explanation": "A PST enumerates valid simultaneous supply states (e.g., ON/OFF/0.7V/0.9V) so static UPF checkers and power-aware simulators verify that every crossing has required isolation or level-shifting.",
+    "difficulty": "Medium",
+    "topic": "Low Power Design"
+  },
+  {
+    "questionText": "What is the primary purpose of `Design for Testability (DFT)` scan insertion in an ASIC?",
+    "options": [
+      "To accelerate normal functional clock frequency by 20%",
+      "To convert sequential flip-flops into controllable/observable shift-register chains (scan chains) so ATPG can test internal logic for manufacturing defects",
+      "To eliminate the need for functional RTL verification",
+      "To encrypt the chip bitstream against reverse engineering"
+    ],
+    "correctIndex": 1,
+    "explanation": "Scan insertion replaces regular flip-flops with muxed-D scan flops linked into chains, turning hard-to-test sequential circuits into combinational blocks during test mode.",
+    "difficulty": "Easy",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In a standard muxed-D scan flip-flop, what happens when the `Scan Enable (SE)` pin is asserted high (`SE = 1`)?",
+    "options": [
+      "The flip-flop selects the `Scan In (SI)` serial input instead of functional data `D`, shifting test vectors along the chain on each clock edge",
+      "The flip-flop resets asynchronously to zero",
+      "The flip-flop enters low-power retention mode",
+      "The clock pin is gated off permanently"
+    ],
+    "correctIndex": 0,
+    "explanation": "When SE=1, the input mux selects SI so test patterns shift serially into all flip-flops (and captured responses shift out); when SE=0, normal functional D data is captured.",
+    "difficulty": "Easy",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What defect does a `stuck-at-0 / stuck-at-1` fault model represent in ATPG?",
+    "options": [
+      "A slow transition failing setup timing at functional clock speed",
+      "An intermittent thermal failure above 125 C",
+      "A coupling glitch between two adjacent routing tracks",
+      "A signal net behaving as if permanently shorted to ground (0) or VDD (1) regardless of upstream logic"
+    ],
+    "correctIndex": 3,
+    "explanation": "The classical stuck-at fault model abstracts physical opens or shorts as a single gate pin permanently fixed at logic 0 or logic 1.",
+    "difficulty": "Easy",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "Why is `at-speed (transition delay)` ATPG testing required in addition to static `stuck-at` testing at modern process nodes?",
+    "options": [
+      "Stuck-at tests only test SRAM macros and ignore standard cells",
+      "Transition delay tests require zero clock pins",
+      "Stuck-at tests cannot detect resistive vias, weak transistors, or path-delay defects that only fail when switching at full operational clock frequency",
+      "At-speed tests replace LVS verification"
+    ],
+    "correctIndex": 2,
+    "explanation": "Slow scan-frequency stuck-at tests miss resistive bridges and via defects that produce valid DC logic levels but fail timing at functional speed; at-speed launch-on-capture/shift tests catch timing defects.",
+    "difficulty": "Easy",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What is `MBIST (Memory Built-In Self-Test)` used for in SoCs containing dozens of embedded SRAMs?",
+    "options": [
+      "To compress functional simulation waveforms",
+      "To generate and check deterministic March algorithms directly on-chip via dedicated BIST controllers, avoiding huge external ATE memory test patterns",
+      "To balance clock tree skew across flip-flops",
+      "To program external flash bootloaders"
+    ],
+    "correctIndex": 1,
+    "explanation": "Embedded SRAMs are too numerous and dense to access directly via chip pins; on-chip MBIST FSMs run March C-/March X patterns at speed to detect cell, decoder, and coupling faults.",
+    "difficulty": "Easy",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What standard defines the `JTAG (Boundary Scan)` 4/5-pin Test Access Port (`TCK, TMS, TDI, TDO, TRST*`) used for PCB interconnect testing and on-chip debug?",
+    "options": [
+      "IEEE 1149.1",
+      "IEEE 1800",
+      "IEEE 1364",
+      "IEEE 802.3"
+    ],
+    "correctIndex": 0,
+    "explanation": "IEEE 1149.1 specifies the JTAG TAP controller and boundary-scan cells around I/O pads for board-level connectivity testing (EXTEST) and internal DFT/debug access.",
+    "difficulty": "Easy",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In SystemVerilog / UVM functional verification, what is the role of a `scoreboard`?",
+    "options": [
+      "To synthesize the DUT into gate-level cells",
+      "To generate constrained-random clock jitter",
+      "To check DRC spacing rules on the chip I/O ring",
+      "To compare actual DUT output transactions observed by monitors against expected outputs from a reference predictor/golden model"
+    ],
+    "correctIndex": 3,
+    "explanation": "A UVM scoreboard receives transactions from input/output monitors, predicts expected results via a reference model, and flags any functional data or ordering mismatches.",
+    "difficulty": "Easy",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What is the key difference between `code coverage` and `functional coverage` in RTL verification?",
+    "options": [
+      "Functional coverage is measured automatically without writing covergroups",
+      "Code coverage guarantees the specification has zero missing features",
+      "Code coverage measures how thoroughly RTL lines, branches, expressions, and toggles were exercised; functional coverage measures whether user-defined architectural scenarios and corner cases actually occurred",
+      "Functional coverage only runs on post-layout GDSII"
+    ],
+    "correctIndex": 2,
+    "explanation": "High code coverage cannot detect missing specification logic; functional coverage (`covergroup`/`coverpoint`) tracks whether required protocol states, cross-conditions, and corner cases were tested.",
+    "difficulty": "Easy",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In SystemVerilog Assertions (SVA), what is the difference between an `immediate assertion` (`assert(...)`) and a `concurrent assertion` (`assert property (@(posedge clk) ...)`)?",
+    "options": [
+      "Immediate assertions only run during synthesis",
+      "Immediate assertions evaluate procedurally at a single simulation instant like an `if` statement, whereas concurrent assertions evaluate temporal sequences across clock cycles",
+      "Concurrent assertions only check single-bit wires",
+      "Immediate assertions require formal tools while concurrent assertions cannot run in simulation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Concurrent SVA assertions sample values synchronously across clock edges to express multi-cycle temporal protocol properties (like `req |-> ##[1:3] ack`).",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In SVA temporal logic, what is the difference between overlapping implication `|->` and non-overlapping implication `|=>`?",
+    "options": [
+      "`a |-> b` checks `b` starting in the SAME clock cycle that `a` matches, whereas `a |=> b` checks `b` starting one clock cycle later (`##1 b`)",
+      "`a |-> b` checks `b` in the NEXT clock cycle, while `a |=> b` checks `b` in the SAME cycle",
+      "`|->` is used for asynchronous resets while `|=>` is for clocks",
+      "There is no difference between `|->` and `|=>`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Overlapping implication (`|->`) evaluates the consequent on the exact cycle the antecedent completes; non-overlapping implication (`|=>`) waits one clock tick before starting the consequent.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "During scan shifting in DFT, why is a `lockup latch` inserted at the boundary where a scan chain crosses from one clock domain (or clock skew group) to another?",
+    "options": [
+      "To invert the scan data polarity",
+      "To double the scan shift frequency",
+      "To compress scan vectors by 10x",
+      "To add half a clock cycle of hold margin so clock skew between domains does not cause scan-shift hold failures (shoot-through)"
+    ],
+    "correctIndex": 3,
+    "explanation": "If launch flop and capture flop in a scan chain belong to different clock domains/trees with large skew, a negative-edge latch holds the shifted bit for half a period, preventing shoot-through.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What is `scan compression` (e.g., EDT / Tessent TestKompress), and why is it essential in large SoCs?",
+    "options": [
+      "It shrinks flip-flop transistor widths by 50%",
+      "It eliminates the need for a JTAG TAP controller",
+      "On-chip decompressor logic fans out a few external scan-in pins to many short internal scan chains, and a compactor merges outputs, slashing ATE test time and vector memory",
+      "It runs functional C tests inside the PLL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Scanning millions of flops through a handful of chip I/O pins would take forever; scan compression splits flops into hundreds of short internal chains fed by an on-chip decompressor and XOR/MISR compactor.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In at-speed transition fault ATPG, what is the difference between `Launch-on-Capture (LOC / broadside)` and `Launch-on-Shift (LOS / skewed-load)`?",
+    "options": [
+      "LOS cannot test combinational logic between flip-flops",
+      "LOC uses two functional capture clocks after `SE` goes low (requiring slower SE relaxation), whereas LOS launches the transition on the last shift clock and requires `SE` to switch at full at-speed frequency",
+      "LOC tests only stuck-at faults while LOS tests only IDDQ",
+      "LOS requires zero scan chains"
+    ],
+    "correctIndex": 1,
+    "explanation": "In LOS, the second pattern vector comes directly from the final shift pulse, forcing high-fanout `SE` to deassert within one fast clock cycle; LOC drops `SE` slowly and uses two fast capture pulses instead.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What is `scan chain reordering` in Physical Design (PnR), and why is it performed after standard-cell placement?",
+    "options": [
+      "To reconnect scan-chain SI->Q hops based on physical proximity of placed flops rather than logical RTL order, cutting wirelength, congestion, and hold violations",
+      "To randomize the order of bits in a bus for security",
+      "To delete unused scan flip-flops",
+      "To change asynchronous resets into synchronous resets"
+    ],
+    "correctIndex": 0,
+    "explanation": "RTL scan stitching knows nothing about physical coordinates; post-placement scan reordering chains neighboring flops together, drastically reducing scan routing detour and skew.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In UVM, what is the difference between a `uvm_sequence_item`, a `uvm_sequencer`, and a `uvm_driver`?",
+    "options": [
+      "The driver runs formal proofs while the sequencer checks waveforms",
+      "The sequencer directly drives DUT pins while the driver computes coverage",
+      "All three are synonyms for the top-level testbench module",
+      "The sequence_item holds transaction data; the sequencer arbitrates sequences and hands items to the driver; the driver translates items into pin-level DUT protocol wiggles"
+    ],
+    "correctIndex": 3,
+    "explanation": "UVM separates transaction generation (`uvm_sequence`/`item`), arbitration (`uvm_sequencer`), and physical pin-level timing (`uvm_driver`) for modular stimulus reuse.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "Why must DFT `test_mode` / `scan_mode` multiplexers bypass internally generated clocks, asynchronous resets, and gated clocks during scan shift?",
+    "options": [
+      "To double the chip's power consumption during test",
+      "To convert all SRAMs into shift registers",
+      "To allow the external ATE clock and reset pins to directly control every flip-flop deterministically without internal FSMs or dividers blocking shifts",
+      "To disable setup timing checks on functional paths"
+    ],
+    "correctIndex": 2,
+    "explanation": "If a flip-flop is clocked by an internal divider or gated by functional logic, or reset by internal logic, scan shifting fails; DFT muxes force external test clocks/resets and bypass ICGs during shift.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What does `OCC (On-Chip Clock Controller)` do during at-speed ATPG testing?",
+    "options": [
+      "It lowers VDD to 0.3 V during capture",
+      "It switches cleanly between the slow ATE scan-shift clock and exactly two fast PLL-generated capture pulses so at-speed transitions can be tested using cheap low-speed testers",
+      "It replaces external JTAG pins with PCIe lanes",
+      "It repairs defective SRAM rows permanently via eFuse"
+    ],
+    "correctIndex": 1,
+    "explanation": "Low-cost ATE testers cannot toggle chip pins at multi-GHz speeds; the OCC uses the on-chip PLL to emit precisely two high-speed capture pulses right after slow scan shifting completes.",
+    "difficulty": "Hard",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What is `formal property verification (model checking)` capable of proving that constrained-random simulation fundamentally cannot?",
+    "options": [
+      "Exhaustive mathematical proof across ALL reachable states and input sequences (e.g., proving a deadlock or overflow can NEVER occur, or producing a minimal counterexample trace)",
+      "Exact silicon power dissipation in milliwatts",
+      "DRC antenna spacing on Metal 6",
+      "Package thermal resistance"
+    ],
+    "correctIndex": 0,
+    "explanation": "Simulation only exercises sampled input traces, whereas formal model checking explores the entire state space mathematically to prove invariants hold universally or find the shortest counterexample.",
+    "difficulty": "Hard",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In UVM, why is `TLM analysis_port` used by monitors to broadcast transactions to scoreboards and coverage collectors?",
+    "options": [
+      "It connects directly to Verilog `wire` nets without a virtual interface",
+      "It synthesizes into an AXI crossbar",
+      "It pauses simulation time until the user presses a key",
+      "It provides a one-to-many publisher-subscriber broadcast mechanism that works cleanly even with zero subscribers connected"
+    ],
+    "correctIndex": 3,
+    "explanation": "`uvm_analysis_port.write()` broadcasts observed transactions non-blockingly to zero, one, or many connected subscribers (scoreboards, functional coverage) without modifying the monitor.",
+    "difficulty": "Hard",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What causes `X-bounding` / `X-masking` requirements in ATPG when a design contains uninitialized non-scan flip-flops, black-box analog macros, or multi-cycle paths?",
+    "options": [
+      "X values reduce ATE test time by half",
+      "X values automatically increase stuck-at fault coverage to 100%",
+      "Unknown X values captured into scan chains corrupt MISR/XOR compactors (turning whole signatures into X) unless masked or forced to known values before compaction",
+      "X values permanently blow eFuses in the I/O ring"
+    ],
+    "correctIndex": 2,
+    "explanation": "If even a single unknown `X` shifts into an XOR/MISR compactor unmasked, it masks out valid fault responses across many chains; DFT adds observation/control points or X-masking logic.",
+    "difficulty": "Hard",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In constrained-random SystemVerilog verification, what does the `solve A before B;` constraint do inside a `class` constraint block?",
+    "options": [
+      "It executes `A` on an earlier clock edge than `B`",
+      "It does not change the legal solution set, but forces the solver to choose `A`'s value uniformly first without letting `B`'s solution count skew `A`'s probability distribution",
+      "It makes `A` a constant parameter",
+      "It disables all soft constraints on `B`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without `solve A before B`, a constraint like `(A == 0) -> (B == 0)` gives `A=1` 256 possible values of 8-bit `B` vs. 1 for `A=0`, heavily biasing `A=1`; `solve A before B` gives `A=0` and `A=1` equal 50/50 weight.",
+    "difficulty": "Hard",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In a `scan` ATPG flow, what is `IDDQ testing` used to detect?",
+    "options": [
+      "Elevated quiescent supply current (I_DDQ) caused by bridging shorts, gate-oxide pinholes, or stuck-on defects that might not alter DC logic voltage levels",
+      "High-frequency PLL phase noise",
+      "Package solder ball opens only",
+      "Hold violations on reset synchronizers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Static CMOS draws tiny quiescent leakage current; measuring I_DDQ after scanning in test vectors catches resistive shorts and oxide defects that create abnormal static current paths.",
+    "difficulty": "Hard",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "What are the fundamental programmable logic building blocks inside a modern SRAM-based FPGA Configurable Logic Block (CLB) / Logic Array Block (LAB)?",
+    "options": [
+      "Analog operational amplifiers and switched-capacitor filters",
+      "EEPROM floating-gate transistors only",
+      "Standard-cell NAND2 gates routed via custom photomasks",
+      "Look-Up Tables (LUTs), dedicated carry-chain multiplexers, and D flip-flops"
+    ],
+    "correctIndex": 3,
+    "explanation": "Modern FPGA slices pair k-input SRAM-based LUTs (implementing arbitrary boolean functions) with fast dedicated carry chains and flip-flops interconnected by programmable routing switches.",
+    "difficulty": "Easy",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "How many arbitrary boolean functions of 6 variables can a single 6-input FPGA Look-Up Table (6-LUT) implement?",
+    "options": [
+      "6 functions",
+      "64 functions",
+      "2^64 (any boolean function of up to 6 inputs, stored in 64 configuration SRAM bits)",
+      "2^6 = 64 bits of state memory only"
+    ],
+    "correctIndex": 2,
+    "explanation": "A 6-LUT is a 64-bit truth table addressed by 6 inputs (2^6 = 64 rows), allowing it to implement any of the 2^64 possible 6-input boolean functions.",
+    "difficulty": "Easy",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "Besides general-purpose LUTs and flip-flops, what hardened IP blocks are commonly embedded directly into modern FPGA fabrics to improve performance and area efficiency?",
+    "options": [
+      "Only external PCB resistors",
+      "Block RAMs (BRAMs), DSP multiply-accumulate slices, PLL/MMCM clock managers, and high-speed transceivers",
+      "Mechanical relays and crystal oscillators",
+      "Discrete vacuum-tube amplifiers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Implementing large memories, wide multipliers, or GHz SerDes in soft LUTs would be huge and slow, so FPGAs harden BRAMs, DSP48 blocks, PLLs, and SerDes across the silicon die.",
+    "difficulty": "Easy",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "Why do SRAM-based FPGAs typically require an external non-volatile flash memory (or processor configuration host) on the PCB?",
+    "options": [
+      "Because SRAM configuration cells are volatile and lose the bitstream when power is removed, requiring reload on every power-up",
+      "To supply 5 V bias to the FinFET substrates",
+      "To store intermediate DSP audio samples only",
+      "Because LUTs cannot implement combinational logic without external ROM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike flash- or antifuse-based FPGAs, SRAM-based FPGAs lose their routing and LUT configuration bits on power-off and boot by loading a bitstream from SPI/QSPI flash or JTAG/CPU.",
+    "difficulty": "Easy",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "What structural change distinguishes a `FinFET` from a classical planar MOSFET?",
+    "options": [
+      "The source and drain are made of pure copper",
+      "The gate oxide is removed completely",
+      "It operates strictly using magnetic flux instead of electric fields",
+      "The conducting silicon channel rises vertically as a thin 3D 'fin' wrapped on three sides by the gate electrode"
+    ],
+    "correctIndex": 3,
+    "explanation": "In a FinFET, the gate wraps around three sides (top and two sidewalls) of a thin vertical silicon fin, giving vastly superior electrostatic control over the channel.",
+    "difficulty": "Easy",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "Why did the semiconductor industry transition from planar bulk MOSFETs to 3D FinFETs around the 22 nm / 16 nm nodes?",
+    "options": [
+      "To eliminate the need for metal interconnect layers",
+      "To double the threshold voltage above 2.0 V",
+      "To suppress severe short-channel effects (DIBL, subthreshold leakage, V_th roll-off) using multi-side gate electrostatic control",
+      "To make transistors larger for easier probing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Below ~20 nm, a single top planar gate loses control of the channel to the drain; wrapping the gate around a thin fin suppresses DIBL and sharpens subthreshold slope close to ~60-65 mV/decade.",
+    "difficulty": "Easy",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In FinFET layout, what does `width quantization` mean for standard-cell and analog circuit designers?",
+    "options": [
+      "Fin height can be tuned continuously to any nanometer value per transistor",
+      "Effective channel width can only be increased in discrete integer multiples of fins (N_fins * W_eff_per_fin), rather than arbitrary continuous widths",
+      "Every transistor must use a single shared gate polygon",
+      "Transistor lengths must always equal 1 micrometer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because all fins on a wafer share a fixed foundry height and thickness, effective transistor width W_eff = N_fins * (2*H_fin + W_fin) scales only in integer fin increments.",
+    "difficulty": "Easy",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In FPGA RTL coding, why can coding an `asynchronous reset` on large datapath registers or shift registers prevent mapping into efficient FPGA `SRL` (Shift Register LUT) or `BRAM` primitives?",
+    "options": [
+      "Asynchronous resets force tools to use regular flip-flops instead of LUT-based shift registers or synchronous Block RAMs, which lack async-clear of all memory words",
+      "FPGAs have zero routing wires for reset signals",
+      "Async resets reduce clock frequency by exactly 50% in all LUTs",
+      "BRAMs only operate with negative-edge clocks"
+    ],
+    "correctIndex": 0,
+    "explanation": "SRLs and BRAMs cannot asynchronously clear every stored bit in one cycle; adding an async reset forces synthesis to unpack them into scarce individual slice flip-flops.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "Why is `Pipelining` especially beneficial for achieving high F_max in FPGA designs compared to ASICs?",
+    "options": [
+      "FPGAs have zero flip-flop setup time",
+      "Pipelining eliminates the need for BRAMs",
+      "FPGA LUTs have slower propagation delay than copper traces",
+      "FPGAs have abundant flip-flops paired right at every LUT output, while programmable routing switches dominate path delay, so extra pipeline registers come nearly free and break long routing delays"
+    ],
+    "correctIndex": 3,
+    "explanation": "In FPGAs, programmable interconnect switches typically account for 60-70% of path delay and every LUT already sits next to an unused flip-flop, making deep pipelining highly area- and speed-efficient.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In FPGA architecture, what is a `fracturable LUT` (such as Xilinx 6-LUT with O5/O6 outputs or Intel ALM)?",
+    "options": [
+      "A LUT that permanently breaks after one configuration cycle",
+      "A LUT designed exclusively for analog voltage division",
+      "A single 6-input LUT structure that can be split into two independent 5-input LUTs sharing the same 5 inputs (or smaller combinations), boosting logic packing density",
+      "A LUT that replaces the external SPI flash memory"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because a 6-LUT consists internally of two 5-LUTs plus a 2:1 mux, exposing both the intermediate 5-LUT output and the full 6-LUT output lets tools pack two small functions into one LUT.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "Why do FPGA designs commonly prefer `active-high synchronous resets` (and avoid global resets on datapath flops) on Xilinx/AMD architectures?",
+    "options": [
+      "Because active-low signals cannot route inside FPGAs",
+      "Because FPGA slice flip-flops have native active-high synchronous Set/Reset control pins; active-low resets require extra LUT inverters or force reset into LUT logic",
+      "Because synchronous resets bypass the global clock buffer",
+      "Because active-high resets consume zero routing tracks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Native slice flip-flop SR pins on major FPGAs are active-high (and synchronous reset aligns with BRAM/DSP register behavior), avoiding wasted LUT inputs for reset inversion.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In FPGA Block RAM (BRAM) inference, what happens if your RTL reads from a BRAM address asynchronously (`assign dout = mem[raddr];`) rather than registering either the read address or output?",
+    "options": [
+      "The tool cannot use synchronous BRAM and instead implements the memory using thousands of distributed LUT RAMs or flip-flops",
+      "The FPGA tool maps it cleanly into true dual-port BRAM anyway",
+      "The BRAM automatically runs at double clock frequency",
+      "The bitstream fails CRC check during configuration"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hard FPGA BRAMs have synchronous registered read addresses; combinational/asynchronous reads force synthesis to build the memory out of expensive distributed LUTs/FFs.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "What is `Partial Reconfiguration (PR)` in modern FPGAs?",
+    "options": [
+      "Loading only half of a bitstream and leaving the rest uninitialized",
+      "Erasing the external flash memory while powered off",
+      "Running synthesis without place-and-route",
+      "Dynamically reconfiguring a designated physical region (Reconfigurable Partition) of the FPGA fabric at runtime while the rest of the chip continues operating uninterrupted"
+    ],
+    "correctIndex": 3,
+    "explanation": "Partial reconfiguration downloads a partial bitstream via ICAP/PCAP to swap accelerator personalities in an isolated region without halting static system interfaces like PCIe or DDR.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In FinFET technology, why do designers often achieve `low-Vt` vs. `high-Vt` cells WITHOUT heavily doping the thin silicon fin itself?",
+    "options": [
+      "By altering the copper thickness on Metal 8",
+      "By removing the gate dielectric under the fin",
+      "By changing the metal gate workfunction material (workfunction engineering) rather than heavy channel doping, avoiding Random Dopant Fluctuation (RDF) variability",
+      "By heating the fin during packaging"
+    ],
+    "correctIndex": 2,
+    "explanation": "In tiny undoped/lightly doped fins, discrete random dopant atoms would cause huge V_th variation (RDF); FinFETs tune V_th cleanly by adjusting metal gate workfunction layers.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "What is `self-heating` in FinFET transistors, and why is it significantly worse than in older planar bulk MOSFETs?",
+    "options": [
+      "Copper interconnect carries zero heat",
+      "The narrow 3D fin is surrounded by thermally insulating oxide/dielectric and narrow sub-fin neck, trapping Joule heat inside the active channel and raising local device temperature",
+      "Fins sit on higher voltage 5 V supplies",
+      "FinFETs operate without source/drain contacts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because narrow fins have tiny cross-sectional thermal conduction paths to the substrate and sit wrapped in low-k/SiO2 insulators, local channel temperature spikes degrade mobility, EM, and BTI reliability.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In FinFET standard-cell layout, what is `fin pitch` vs. `contacted poly pitch (CPP)`?",
+    "options": [
+      "Fin pitch is the center-to-center spacing between parallel silicon fins, while CPP is the center-to-center spacing between adjacent transistor gates (determining cell horizontal width)",
+      "Fin pitch is the vertical thickness of Metal 10, while CPP is the die aspect ratio",
+      "CPP is the distance between two bonding pads",
+      "Both refer to the height of the shallow trench isolation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fin pitch (along with number of fins per track) sets standard-cell vertical track height, while CPP sets horizontal gate-to-gate pitch; together they govern transistor density.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "Why does an `SRAM-based FPGA` consume far more static and dynamic power than an equivalent ASIC implemented at the same process node?",
+    "options": [
+      "FPGAs run only at 5 V TTL levels",
+      "FPGA logic cannot be clock-gated",
+      "FPGAs lack CMOS transistors",
+      "Programmable routing switches (pass transistors + buffers) and configuration SRAM overhead add massive parasitic capacitance, resistance, and leakage compared to direct metal wires in an ASIC"
+    ],
+    "correctIndex": 3,
+    "explanation": "Every programmable routing hop passes through buffered pass-transistor switchboxes and extra wire length, causing 5-15x higher area, 3-5x lower F_max, and ~10x higher dynamic power than custom ASICs.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "What is `Single Event Upset (SEU)` susceptibility in SRAM-based FPGAs operating in aerospace or high-altitude environments, and why is it uniquely dangerous?",
+    "options": [
+      "Ionizing radiation heats up the crystal oscillator",
+      "SEUs only affect external DDR4 memory chips",
+      "A cosmic-ray strike flips a configuration SRAM bit (CRAM), permanently altering the hardware's LUT truth table or routing connectivity until scrubbed/reconfigured—not just a transient data bit",
+      "SEUs permanently melt the copper bonding wires"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike ASICs where radiation only flips transient data registers, an upset in FPGA configuration RAM changes the circuit topology itself; mitigation uses TMR plus continuous CRAM scrubbing.",
+    "difficulty": "Hard",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In FinFET layout, what are `dummy fins` and `dummy poly gates` (and `gate cut` / `diffusion break`) used for?",
+    "options": [
+      "To store JTAG IDCODE values",
+      "To maintain uniform lithography/etch loading at active fin/gate edges and isolate adjacent standard cells cleanly (SDB/DDB)",
+      "To carry high-current VDD power across the chip",
+      "To bypass DRC checks on Metal 9"
+    ],
+    "correctIndex": 1,
+    "explanation": "SAD/EUV patterning requires strictly regular periodic fin and gate grids; dummy edge structures prevent optical proximity distortion while single/double diffusion breaks isolate adjacent transistors.",
+    "difficulty": "Hard",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "What architectural evolution succeeded FinFET at 3 nm / 2 nm nodes (`Gate-All-Around` / `Nanosheet` / `MBCFET`), and why was it needed?",
+    "options": [
+      "Stacking horizontal silicon nanosheets surrounded on ALL FOUR sides by the gate, giving superior electrostatic control at ultra-short gate lengths plus continuously tunable sheet widths",
+      "Returning to 2D planar polysilicon MOSFETs for higher leakage",
+      "Removing the gate dielectric completely",
+      "Replacing silicon channels with pure aluminum wires"
+    ],
+    "correctIndex": 0,
+    "explanation": "Below ~3 nm, FinFETs hit minimum fin-width limits and 3-sided control degrades; GAA nanosheets wrap the gate around all 4 sides of stacked horizontal channels, boosting drive current per footprint and allowing width flexibility.",
+    "difficulty": "Hard",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "What is `middle-of-line (MOL)` parasitic resistance/capacitance (such as local interconnect M0/V0 and trench contacts) in FinFET nodes, and why does it increasingly dominate cell delay?",
+    "options": [
+      "MOL connects external PCB traces to package pins",
+      "MOL refers to deep n-well isolation implants only",
+      "MOL exists only in FPGA configuration SRAMs",
+      "Tiny vertical contacts/local interconnects linking narrow fins to Metal 1 suffer severe narrow-wire resistance and high sidewall capacitance to the tall 3D gate, rivaling channel resistance"
+    ],
+    "correctIndex": 3,
+    "explanation": "As contact dimensions shrink below ~15 nm, tungsten/cobalt trench-contact and M0 resistance plus gate-to-contact fringe capacitance contribute a huge fraction of intrinsic FinFET stage delay.",
+    "difficulty": "Hard",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "When mapping a high-fanout signal or wide bus onto an FPGA, why can `over-constraining` clock frequency in XDC/SDC actually WORSEN Place-and-Route timing closure?",
+    "options": [
+      "FPGAs ignore all SDC clock constraints",
+      "Over-constraining doubles the FPGA configuration bitstream size",
+      "Excessive unrealistic targets force the router to burn scarce fast routing tracks and replicate logic excessively on false/impossible goals, starving genuinely achievable critical paths",
+      "The PLL automatically shuts down if target F_max exceeds 100 MHz"
+    ],
+    "correctIndex": 2,
+    "explanation": "FPGA PnR tools are timing-driven; pushing unreachable clock targets causes severe routing congestion and logic duplication across too many paths, degrading overall QoR.",
+    "difficulty": "Hard",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In FPGA clocking, why must a clock signal NOT be routed through general-purpose fabric LUTs or normal data routing tracks before reaching flip-flop clock pins?",
+    "options": [
+      "Fabric LUTs cannot pass 1-bit signals",
+      "Routing clocks through general fabric adds huge variable delay, massive skew, and jitter (risking hold violations across slices) instead of using dedicated low-skew global/regional clock buffers (BUFG/BUFR)",
+      "It permanently damages the FPGA silicon",
+      "General routing tracks invert clock polarity randomly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dedicated clock spines (`BUFG`) guarantee ultra-low skew across the die; gated or divided clocks in LUT fabric drop onto slow data routing, introducing nanosecond skews and hold failures.",
+    "difficulty": "Easy",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "What is `Retiming` / `Register Balancing` in FPGA synthesis, and why can synchronous resets or initial values block it?",
+    "options": [
+      "Flip-flops with different initial/reset values or global set/reset semantics cannot always be moved across combinational LUTs without changing power-up initialization behavior",
+      "FPGAs lack synchronous reset inputs",
+      "LUTs cannot implement combinational logic before flip-flops",
+      "Retiming only works on Block RAM outputs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike ASIC flops, FPGA registers power up to deterministic `INIT` states; pushing a register across gates can alter the initial output state unless the tool can mathematically prove equivalent initialization.",
+    "difficulty": "Hard",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In modern Multi-Die / Chiplet FPGAs (such as Xilinx SSI / Stacked Silicon Interconnect), what happens when a timing path crosses a `Super Logic Region (SLR)` boundary across the silicon interposer?",
+    "options": [
+      "The path experiences zero delay across the interposer",
+      "Signals crossing SLRs automatically invert polarity",
+      "Clock domains cannot span multiple SLRs",
+      "Inter-die micro-bump / SLL (Super Long Line) crossings incur significantly higher interconnect delay (~0.5-1 ns) than intra-SLR hops, requiring dedicated pipeline registers and floorplan Pblocks"
+    ],
+    "correctIndex": 3,
+    "explanation": "Crossing the passive silicon interposer between FPGA chiplets incurs large SLL crossing delay; high-speed designs pipeline SLR crossings and constrain modules into single SLRs.",
+    "difficulty": "Medium",
+    "topic": "FPGA & FinFET"
+  },
+  {
+    "questionText": "In UVM verification, what is the purpose of the `UVM Register Abstraction Layer (RAL)`?",
+    "options": [
+      "To synthesize hardware register files into SRAM macros",
+      "To replace all SystemVerilog assertions with Python scripts",
+      "To mirror DUT control/status register fields in software objects so tests can read/write by field name via frontdoor bus transactions or backdoor HDL paths",
+      "To balance scan chains across clock domains automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "UVM RAL models register maps, field access policies (RW, RO, W1C), and mirror values, enabling bus-protocol-independent stimulus and automated reset/bit-bash register tests.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "In DFT `March C-` memory testing for SRAMs, what types of defects do marching up and down across all addresses with alternating 0/1 patterns detect?",
+    "options": [
+      "Only package ball-grid solder opens",
+      "Stuck-at faults, transition faults, address-decoder faults, and two-cell coupling faults within the memory array",
+      "Only PLL VCO phase noise",
+      "Only off-chip DDR4 termination mismatches"
+    ],
+    "correctIndex": 1,
+    "explanation": "March tests sweep ascending and descending addresses with read-write-read sequences of 0s and 1s to verify every bitcell transitions both ways and adjacent cells do not couple.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  },
+  {
+    "questionText": "Why is `gate-level simulation (GLS)` with SDF timing back-annotation still run on critical blocks even when RTL simulation and STA both pass?",
+    "options": [
+      "To catch reset-sequence X-propagation bugs, false/multicycle path mis-constraints in SDC, and asynchronous synchronizer timing issues that static STA/RTL can miss",
+      "Because STA ignores all setup constraints",
+      "Because RTL simulation runs slower than SPICE",
+      "Because SDF back-annotation disables all clock trees"
+    ],
+    "correctIndex": 0,
+    "explanation": "Timing-annotated GLS validates real reset initialization, catches overly aggressive false/multicycle SDC exceptions, and exposes uninitialized X-optimism/pessimism issues in synthesized gates.",
+    "difficulty": "Medium",
+    "topic": "DFT & Verification"
+  }
+]

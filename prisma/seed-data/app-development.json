@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "Which React Native core component maps directly to a native UIView on iOS and an android.view.View on Android as the fundamental building block for UI layout?",
+    "options": [
+      "<Box>",
+      "<Container>",
+      "<Div>",
+      "<View>"
+    ],
+    "correctIndex": 3,
+    "explanation": "`<View>` is React Native's core container component that backs onto platform-native views and supports Flexbox layout, styling, touch handling, and accessibility.",
+    "difficulty": "Easy",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "Why must all text strings in React Native be wrapped inside a `<Text>` component rather than placed directly inside a `<View>`?",
+    "options": [
+      "`<View>` automatically converts raw strings into accessibility labels",
+      "React Native's Yoga layout engine ignores strings longer than 10 characters outside `<Text>`",
+      "Native view containers like `UIView` and `ViewGroup` cannot render text directly; placing raw text inside `<View>` throws a runtime invariant error",
+      "Only `<Text>` supports UTF-8 emoji encoding"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike HTML where text nodes live inside `<div>`, React Native delegates text rendering to native text views (`UILabel`/`TextView`) represented exclusively by `<Text>`.",
+    "difficulty": "Easy",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "How does the default `flexDirection` in React Native differ from CSS Flexbox on the web?",
+    "options": [
+      "React Native defaults to `row` while web CSS defaults to `column`",
+      "React Native does not support `flexDirection`",
+      "React Native defaults to `row-reverse` on iOS and `column` on Android",
+      "React Native defaults to `column` (vertical axis) while web CSS defaults to `row` (horizontal axis)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because mobile interfaces typically scroll and stack vertically, React Native's Yoga layout engine sets `flexDirection: 'column'` as the default.",
+    "difficulty": "Easy",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "Which React Native component should be used instead of `<ScrollView>` when rendering a long list of 1,000+ items?",
+    "options": [
+      "<PortalList>",
+      "<View overflow=\"scroll\">",
+      "<FlatList>",
+      "<ListView>"
+    ],
+    "correctIndex": 2,
+    "explanation": "`<FlatList>` virtualizes list rendering by mounting only items near the viewport and recycling offscreen views, whereas `<ScrollView>` renders every child upfront and consumes excessive memory.",
+    "difficulty": "Easy",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "Which module allows React Native code to check whether the app is currently running on `'ios'` or `'android'` and branch logic accordingly?",
+    "options": [
+      "NativeBridge.os",
+      "System.platform",
+      "Device.osName",
+      "Platform.OS"
+    ],
+    "correctIndex": 3,
+    "explanation": "`Platform.OS` returns `'ios'` or `'android'` (or `'web'` in React Native Web), and `Platform.select({ ios: ..., android: ... })` cleanly chooses platform-specific values.",
+    "difficulty": "Easy",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "What is the purpose of `<SafeAreaView>` (or `react-native-safe-area-context`) in React Native?",
+    "options": [
+      "To prevent screenshots of sensitive screens",
+      "To encrypt AsyncStorage keys on the device",
+      "To catch JavaScript runtime exceptions inside child components",
+      "To automatically pad content away from hardware obstructions like the iPhone notch/Dynamic Island, status bars, and home indicator bars"
+    ],
+    "correctIndex": 3,
+    "explanation": "Safe area insets ensure interactive controls and text are not clipped behind rounded corners, camera cutouts, status bars, or bottom gesture bars.",
+    "difficulty": "Easy",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "Which component is the modern recommended replacement for `TouchableOpacity` and `TouchableHighlight` in React Native for handling tap, long-press, and press-in/out states?",
+    "options": [
+      "<TapArea>",
+      "<Clickable>",
+      "<Pressable>",
+      "<ButtonView>"
+    ],
+    "correctIndex": 2,
+    "explanation": "`<Pressable>` is the flexible core primitive offering hit-slop configuration, `pressed` state styling callbacks, and Android ripple support without wrapper limitations.",
+    "difficulty": "Easy",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "How are dimensions specified in React Native styles (such as `width: 100, fontSize: 16`)?",
+    "options": [
+      "As physical millimeters on screen",
+      "As raw hardware pixels that shrink on Retina screens",
+      "As CSS strings like `'100px'` or `'1rem'`",
+      "As unitless numbers representing density-independent pixels (dp / pt) scaled automatically by the device's pixel ratio"
+    ],
+    "correctIndex": 3,
+    "explanation": "React Native uses unitless numbers representing density-independent points/dp so UI elements appear roughly the same physical size across low-DPI and Retina/xxhdpi screens.",
+    "difficulty": "Easy",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "What is Expo Go vs. an Expo Development Build (`expo-dev-client`)?",
+    "options": [
+      "Development Builds cannot use Over-The-Air (OTA) updates",
+      "Expo Go is required for App Store and Google Play production submissions",
+      "Expo Go is a sandbox app bundled with a fixed set of native modules for quick prototyping; a Development Build is a custom-compiled binary of your app supporting arbitrary third-party native code and config plugins",
+      "Expo Go compiles C++ code on the phone; Development Builds only run in a web browser"
+    ],
+    "correctIndex": 2,
+    "explanation": "Expo Go works out of the box with Expo's built-in SDK modules, while custom native SDKs (e.g., Bluetooth, custom C++ native modules, or native payment SDKs) require building your own Development Build.",
+    "difficulty": "Easy",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "What does `StyleSheet.create({ ... })` provide compared to passing plain inline object literals `{ flex: 1 }` on every render?",
+    "options": [
+      "It validates style property names/values in development and freezes/references style objects cleanly without recreating them on every render",
+      "It compiles styles into native CSS stylesheets in Safari",
+      "It enables CSS media queries inside React Native",
+      "It automatically generates responsive tablet breakpoints"
+    ],
+    "correctIndex": 0,
+    "explanation": "Defining styles outside the render function with `StyleSheet.create` avoids allocating fresh objects every render and catches invalid style keys early in dev mode.",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "In React Native's `Animated` API, what does setting `useNativeDriver: true` accomplish, and which properties are incompatible with it?",
+    "options": [
+      "It disables interpolation easing curves",
+      "It runs animations inside a separate JavaScript Web Worker",
+      "It enables hardware acceleration exclusively for `width`, `height`, and `backgroundColor`",
+      "It offloads animations to run on the native UI thread without crossing the JS thread every frame, supporting `transform` and `opacity`—but NOT layout properties like `width`, `height`, or `marginTop`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Native-driver animations serialize the animation graph to the UI thread once, preventing frame drops when JS is busy, but Yoga layout properties (`width`, `flex`, `padding`) cannot be driven natively by the legacy `Animated` driver.",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "How does React Native Reanimated (v2/v3+) achieve smooth 60–120fps gesture-driven animations even when the JavaScript thread is busy?",
+    "options": [
+      "By throttling React state updates to 10fps",
+      "By executing animation logic as 'worklets' directly on a dedicated UI-thread JavaScript runtime synchronously alongside native UI frames",
+      "By converting React components into native Swift Storyboards at build time",
+      "By delegating animations to a remote WebSocket server"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reanimated uses worklets (`'worklet'`) running on a secondary JS context on the UI thread, allowing shared values and layout/style mutations to update synchronously within each native frame.",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "What is the role of the Hermes JavaScript engine in React Native?",
+    "options": [
+      "It translates JavaScript automatically into Kotlin and Swift source files",
+      "It is an AOT-bytecode-optimized JS engine built for mobile that compiles JS into bytecode at build time, lowering startup TTI, memory usage, and app size",
+      "It manages Apple Push Notification certificates",
+      "It renders 3D WebGL graphics instead of Skia"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hermes pre-compiles JS to bytecode during the app build and avoids JIT warm-up overhead, significantly improving cold startup time and reducing RAM footprint on Android and iOS.",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "In `<FlatList>`, what does passing an accurate `getItemLayout` function optimize when all list items have a fixed height?",
+    "options": [
+      "It lets `FlatList` calculate exact scroll offsets synchronously without measuring rendered items dynamically, enabling instant `scrollToIndex` jumps and smoother fast scrolling",
+      "It converts `FlatList` into a horizontal grid automatically",
+      "It disables `keyExtractor` requirements",
+      "It caches network images on disk automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "When row heights are known (`(data, index) => ({ length: H, offset: H * index, index })`), `FlatList` skips incremental measurement passes and can jump directly to arbitrary indices.",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "Why does `<KeyboardAvoidingView>` sometimes behave inconsistently between iOS and Android?",
+    "options": [
+      "Android always hides `<TextInput>` when the keyboard opens",
+      "`KeyboardAvoidingView` only works inside `<FlatList>` headers",
+      "iOS does not have an on-screen software keyboard",
+      "Android handles `windowSoftInputMode` (`adjustResize` vs `adjustPan`) at the Activity manifest level, whereas iOS requires explicit `behavior=\"padding\"` and `keyboardVerticalOffset`"
+    ],
+    "correctIndex": 3,
+    "explanation": "On Android, the native window resizing mode (`android:windowSoftInputMode`) interacts with `KeyboardAvoidingView`; configuring `behavior` conditionally per platform (or using `react-native-keyboard-controller`) prevents double-padding or clipped inputs.",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "When building a cross-platform React Native app, how can you cleanly load platform-specific code without `Platform.OS` conditionals everywhere?",
+    "options": [
+      "Use CSS `@media (platform: ios)` rules",
+      "Create two separate `package.json` files in the root folder",
+      "Name files `Component.ios.tsx` and `Component.android.tsx` and import `./Component`—Metro bundler automatically resolves the matching platform file",
+      "Place Android code inside comments labeled `// @android`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Metro supports platform extensions (`.ios.tsx`, `.android.tsx`, `.native.tsx`), bundling only the relevant file for each target platform.",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "What is the purpose of `<FlatList>`'s `removeClippedSubviews` and `windowSize` props?",
+    "options": [
+      "To tune memory usage and view recycling by detaching offscreen native views and controlling how many viewport heights of items stay mounted around the visible window",
+      "To enable pull-to-refresh spinners",
+      "To crop profile avatar images into circles",
+      "To remove duplicate items from the `data` array automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "`windowSize` (default 21 viewports) and `removeClippedSubviews` let developers trade off blank-area visibility during fast flings against RAM consumption on memory-constrained devices.",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "Why is FlashList (by Shopify) often chosen over React Native's built-in `FlatList` for media-heavy or complex feeds?",
+    "options": [
+      "FlashList recycles existing native view instances in-place (like Android `RecyclerView` / iOS `UICollectionView`) instead of destroying and recreating components on scroll, dramatically cutting blank frames and JS CPU spikes",
+      "FlashList runs entirely in pure HTML5 Canvas",
+      "FlashList bypasses Metro bundling",
+      "FlashList automatically fetches paginated API endpoints without user code"
+    ],
+    "correctIndex": 0,
+    "explanation": "Whereas `FlatList` unmounts and remounts cells scrolling out/in of the window, `FlashList` reuses mounted cell containers by rebinding new props, reducing layout/allocation churn.",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "In React Native, what happens if an image requires a dynamic local asset path like `<Image source={require('./assets/' + iconName + '.png')} />`?",
+    "options": [
+      "It loads fine from the device filesystem at runtime",
+      "Metro bundler throws an error because `require()` image paths must be statically analyzable string literals at bundle time",
+      "It renders a blank `<View>` with zero warnings",
+      "React Native automatically downloads the missing image from npm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Metro resolves `require()` asset references statically during bundling so assets are packaged into the native binary. Dynamic local icons should use a static lookup map (`{ home: require('./home.png') }`).",
+    "difficulty": "Medium",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "In React Native's New Architecture, what replaces the legacy asynchronous JSON Bridge between JavaScript and Native code?",
+    "options": [
+      "WebSockets over loopback 127.0.0.1",
+      "JSI (JavaScript Interface), a C++ layer allowing JS to hold direct host-object references to native C++/TurboModule/Fabric instances for synchronous, zero-serialization calls",
+      "An embedded SQLite message queue",
+      "HTTP localhost REST calls inside the app"
+    ],
+    "correctIndex": 1,
+    "explanation": "The legacy Bridge serialized all calls to asynchronous JSON batches. JSI exposes native C++ HostObjects directly to the JS engine, enabling synchronous calls, shared memory buffers, and lazy-loaded TurboModules.",
+    "difficulty": "Hard",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "What is the key difference between TurboModules and Fabric in React Native's New Architecture?",
+    "options": [
+      "TurboModules replace legacy Native Modules (allowing lazy initialization and type-safe JSI calls for device APIs), while Fabric is the new C++ concurrent UI rendering system replacing the legacy UIManager",
+      "TurboModules manage Redux state; Fabric manages React Navigation",
+      "TurboModules are for iOS only; Fabric is for Android only",
+      "Fabric compiles TypeScript to Kotlin; TurboModules compile CSS to Flexbox"
+    ],
+    "correctIndex": 0,
+    "explanation": "TurboModules modernize non-UI native API access (Camera, Biometrics, Storage) via Codegen and JSI, while Fabric unifies the shadow tree in C++ for synchronous layout measurement and React 18 concurrent rendering.",
+    "difficulty": "Hard",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "Why must you avoid storing un-memoized `renderItem` functions or inline `extraData` objects when optimizing a `<FlatList>` with pure/memoized row components?",
+    "options": [
+      "`FlatList` can only render `Text` elements unless `renderItem` is inline",
+      "Creating new `style` or callback props inside `renderItem`—or passing a fresh `extraData={{}}` literal on every parent render—forces all visible rows to re-render needlessly",
+      "`extraData` prevents `keyExtractor` from running",
+      "`FlatList` deletes items when `renderItem` changes reference"
+    ],
+    "correctIndex": 1,
+    "explanation": "`FlatList` is a `PureComponent`-like boundary that checks `extraData` via shallow equality and passes props to row items; keeping `renderItem` wrapped in `useCallback` and row items wrapped in `React.memo` preserves scroll framerate.",
+    "difficulty": "Hard",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "When integrating React Native Codegen for a custom native TurboModule, where does Codegen derive the strongly typed C++/ObjC/Java interfaces from?",
+    "options": [
+      "From Apple `Info.plist` XML keys",
+      "From a static TypeScript (or Flow) spec file named `Native<ModuleName>.ts` extending `TurboModule`",
+      "From Android `build.gradle` comments",
+      "From runtime `console.log` inspection during Metro startup"
+    ],
+    "correctIndex": 1,
+    "explanation": "Codegen statically parses `Native*.ts` spec files at build time to generate JSI C++ bindings and native Java/Kotlin/ObjC protocols, catching JS-to-Native signature mismatches at compile time.",
+    "difficulty": "Hard",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "Why can calling `console.log()` heavily inside scroll handlers or animations cause severe frame drops in React Native debug builds—and even affect release builds if not stripped?",
+    "options": [
+      "`console.log` restarts the Hermes VM after 100 calls",
+      "In dev mode logs serialize across DevTools/Metro sockets, and even in release builds stringifying large objects on the JS thread consumes CPU and blocks the event loop unless stripped by a Babel plugin",
+      "`console.log` writes synchronously to Apple iCloud",
+      "`console.log` triggers Yoga full-tree relayouts"
+    ],
+    "correctIndex": 1,
+    "explanation": "High-frequency logging inside 60fps gestures or scroll events saturates the JS thread and native stdout/DevTools channels. Using `babel-plugin-transform-remove-console` in production avoids accidental overhead.",
+    "difficulty": "Hard",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "What causes an Over-The-Air (OTA) update (via `expo-updates` or CodePush) to crash if a developer pushes a JS bundle that imports a newly added native package (like `react-native-camera`)?",
+    "options": [
+      "OTA updates can only update CSS files, not JavaScript",
+      "Apple blocks any app using Hermes from downloading OTA bundles",
+      "OTA updates wipe AsyncStorage on startup",
+      "OTA updates replace only the JS bundle and assets; they cannot add or modify compiled native Swift/Kotlin/C++ code inside the already-installed app store binary"
+    ],
+    "correctIndex": 3,
+    "explanation": "If new JS invokes native module methods that do not exist in the binary installed on users' devices, calling them crashes at runtime. Native changes require a new binary build and matching `runtimeVersion` gating.",
+    "difficulty": "Hard",
+    "topic": "React Native"
+  },
+  {
+    "questionText": "In Flutter, what is the primary difference between a `StatelessWidget` and a `StatefulWidget`?",
+    "options": [
+      "`StatefulWidget` runs on a background isolate; `StatelessWidget` runs on the main thread",
+      "`StatelessWidget` is immutable and rebuilds only when its parent passes new configuration, whereas `StatefulWidget` pairs with a mutable `State` object whose `setState()` triggers localized rebuilds",
+      "`StatelessWidget` cannot contain child widgets",
+      "`StatelessWidget` cannot receive constructor parameters; `StatefulWidget` can"
+    ],
+    "correctIndex": 1,
+    "explanation": "A `StatelessWidget` holds only immutable fields and describes UI purely from its inputs, while a `StatefulWidget` separates immutable widget configuration from a persistent `State<T>` object holding mutable state.",
+    "difficulty": "Easy",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "How does Flutter render its user interface onto the screen compared to React Native?",
+    "options": [
+      "Flutter translates widgets into native UIKit `UIButton` and Android `AppCompatButton` objects",
+      "Flutter uses Yoga to lay out XML templates",
+      "Flutter renders HTML inside a hidden Chromium WebView",
+      "Flutter draws every pixel directly onto a high-performance canvas using its own rendering engine (Impeller / Skia) rather than wrapping platform OEM UI widgets"
+    ],
+    "correctIndex": 3,
+    "explanation": "Flutter bypasses OEM platform UI controls and paints its own widgets via Skia/Impeller directly to the GPU surface, giving identical pixel control across iOS, Android, desktop, and web.",
+    "difficulty": "Easy",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "In Dart, what does declaring a variable with `final` vs `const` mean?",
+    "options": [
+      "`final` can only be set once at runtime; `const` requires a compile-time constant value known before the program runs",
+      "`final` is for strings and `const` is for numbers",
+      "They are completely interchangeable keywords in Dart",
+      "`const` allows mutating list items at runtime; `final` makes lists deeply immutable"
+    ],
+    "correctIndex": 0,
+    "explanation": "`final` binds a variable once at runtime (e.g., `final now = DateTime.now()`), whereas `const` creates canonicalized compile-time constants (`const EdgeInsets.all(8)`) that Flutter can reuse across rebuilds.",
+    "difficulty": "Easy",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "Which Flutter widget arranges its children in a vertical array along the main axis?",
+    "options": [
+      "Stack",
+      "Column",
+      "Wrap",
+      "Row"
+    ],
+    "correctIndex": 1,
+    "explanation": "`Column` lays out children vertically, `Row` lays them out horizontally, `Stack` overlaps children, and `Wrap` wraps overflowing children to the next line.",
+    "difficulty": "Easy",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "In Dart's sound null safety system, what does the type `String?` allow that `String` forbids?",
+    "options": [
+      "It makes the string mutable character by character",
+      "It marks the string as lazily initialized",
+      "It allows the variable to hold either a `String` or `null`",
+      "It converts non-string values into strings automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Types in modern Dart are non-nullable by default (`String` can never be `null`). Appending `?` (`String?`) explicitly permits `null` and requires null checks or `?.` / `??` before use.",
+    "difficulty": "Easy",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "Which Flutter widget constructor should you use to display a potentially huge scrollable list of items lazily as the user scrolls?",
+    "options": [
+      "ListView(children: [...])",
+      "GridView.count(children: [...])",
+      "ListView.builder(itemCount: ..., itemBuilder: ...)",
+      "SingleChildScrollView(child: Column(...))"
+    ],
+    "correctIndex": 2,
+    "explanation": "`ListView.builder` invokes `itemBuilder` lazily only for items visible in or near the viewport, keeping memory and build cost minimal for large lists.",
+    "difficulty": "Easy",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "What does Flutter's Hot Reload (`r`) do compared to Hot Restart (`R`) during development?",
+    "options": [
+      "Hot Reload recompiles the entire native iOS/Android binary from scratch",
+      "Hot Reload only updates `pubspec.yaml` dependencies",
+      "Hot Reload injects updated Dart source files into the running VM and triggers `build()` while preserving existing app state; Hot Restart resets all app state back to `main()`",
+      "Hot Restart preserves navigation stack and form inputs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Stateful Hot Reload patches changed Dart code into the running Dart VM in sub-seconds without losing current screen state, whereas Hot Restart re-runs the Dart isolate from scratch (needed after global/static/initState changes).",
+    "difficulty": "Easy",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "What is the purpose of the `pubspec.yaml` file in a Flutter project?",
+    "options": [
+      "It defines Android Gradle signing keys",
+      "It declares project metadata, Dart/Flutter SDK constraints, third-party package dependencies, fonts, and asset paths",
+      "It stores iOS App Store screenshots",
+      "It configures Dart linter rules exclusively"
+    ],
+    "correctIndex": 1,
+    "explanation": "`pubspec.yaml` is the central manifest used by `dart pub` and Flutter tooling to resolve packages, register bundled images/fonts, and specify SDK compatibility.",
+    "difficulty": "Easy",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "In Flutter, what does wrapping a child widget in `Expanded` inside a `Row` or `Column` do?",
+    "options": [
+      "Forces the child to fill the remaining available space along the Row/Column's main axis according to its `flex` factor",
+      "Makes the widget overflow outside the screen bounds",
+      "Converts the child into a scrollable list",
+      "Adds 16px of padding on all sides"
+    ],
+    "correctIndex": 0,
+    "explanation": "`Expanded` (a shorthand for `Flexible(fit: FlexFit.tight)`) tells a `Flex` parent (`Row`/`Column`) to allocate remaining main-axis space proportionally via `flex`.",
+    "difficulty": "Easy",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "What causes the classic Flutter error `'RenderFlex children have non-zero flex but incoming height constraints are unbounded'` (e.g., putting `Expanded` or `ListView` inside a `Column` inside a `SingleChildScrollView`)?",
+    "options": [
+      "Putting more than 5 widgets inside a `Column`",
+      "Using `const` constructors on `Text`",
+      "Calling `setState()` inside `build()`",
+      "A `SingleChildScrollView` gives its child infinite vertical constraints, so an `Expanded` or `ListView` trying to fill all available height does not know what finite height to take"
+    ],
+    "correctIndex": 3,
+    "explanation": "Scroll views impose unbounded height along their scroll axis. Placing an unbounded `ListView` or `Expanded` directly inside another vertical scroll view creates an unresolvable sizing conflict.",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "What are the three parallel trees Flutter maintains under the hood to keep 60/120fps rebuilds fast?",
+    "options": [
+      "Widget Tree (immutable blueprints), Element Tree (lifecycle & state holders managing tree identity), and RenderObject Tree (layout, constraints, and painting)",
+      "Bloc Tree, Provider Tree, and Route Tree",
+      "DOM Tree, CSSOM Tree, and Accessibility Tree",
+      "Dart Tree, Gradle Tree, and Swift Tree"
+    ],
+    "correctIndex": 0,
+    "explanation": "Widgets are lightweight immutable configs recreated frequently. Elements persist across rebuilds and update existing `RenderObject`s only when widget runtimeType/key/properties change.",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "How does Flutter's layout algorithm work in a single pass?",
+    "options": [
+      "Every widget runs a two-pass CSS Flexbox solver",
+      "Constraints go down (parent passes `BoxConstraints` to children), sizes go up (children choose sizes within those constraints), and parents set child positions",
+      "Children compute their sizes first and force parents to expand",
+      "The GPU calculates widget coordinates after painting"
+    ],
+    "correctIndex": 1,
+    "explanation": "'Constraints go down. Sizes go up. Parent sets position.' is Flutter's O(N) linear layout protocol, avoiding multi-pass layout thrashing.",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "Why is marking static subtrees with `const` (e.g., `const SizedBox(height: 16)`, `const Icon(Icons.check)`) an important Flutter performance best practice?",
+    "options": [
+      "It prevents users from tapping the widget",
+      "It compiles those widgets to WebAssembly",
+      "It reduces the APK file size to zero",
+      "Compile-time `const` widgets reuse the exact same canonical instance across parent `build()` calls, allowing Flutter's Element reconciler to short-circuit and skip rebuilding that subtree"
+    ],
+    "correctIndex": 3,
+    "explanation": "When `oldWidget == newWidget` (identical `const` instance), Flutter immediately skips walking and diffing that widget's subtree.",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "In Dart, what is the difference between `Future` and `Stream`?",
+    "options": [
+      "A `Future` represents a single asynchronous result (value or error) completing once, whereas a `Stream` delivers a sequence of zero or more asynchronous events over time",
+      "`Future` is synchronous while `Stream` is asynchronous",
+      "`Stream` runs on a background CPU core; `Future` blocks the UI thread",
+      "`Stream` can only emit strings"
+    ],
+    "correctIndex": 0,
+    "explanation": "`Future<T>` models a one-shot async operation (like an HTTP GET), whereas `Stream<T>` models ongoing sequences (WebSockets, Firebase snapshots, sensor readings, or scroll events).",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "Why is calling an async fetch directly inside a widget's `build()` method (like `FutureBuilder(future: api.fetchUsers(), ...)`) an anti-pattern?",
+    "options": [
+      "Dart forbids async calls inside `StatelessWidget` files",
+      "`FutureBuilder` cancels the future immediately on first frame",
+      "`FutureBuilder` cannot accept a `Future` parameter",
+      "Every time the parent rebuilds (e.g., on animation, keyboard open, or theme change), `build()` runs again and fires a brand-new HTTP request, causing flickering and wasted network calls"
+    ],
+    "correctIndex": 3,
+    "explanation": "`build()` must stay pure and idempotent. The `Future` should be created once in `initState()` (or cached in a state manager/provider) and passed into `FutureBuilder`.",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "How do you communicate with native Android (Kotlin/Java) or iOS (Swift/ObjC) device APIs from Flutter when no existing pub.dev plugin covers your need?",
+    "options": [
+      "By calling `dart:io` shell commands on the phone",
+      "By writing inline Swift inside `pubspec.yaml`",
+      "Through `MethodChannel` / `EventChannel` (Platform Channels) or Pigeon type-safe code generation",
+      "By embedding a local HTTP server inside `main.dart`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Platform Channels (`MethodChannel`, `BasicMessageChannel`, `EventChannel`) pass serialized messages between Dart and native host code, and `pigeon` generates type-safe bindings over them.",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "When must you pass a `ValueKey` or `ObjectKey` to stateful list items in Flutter (e.g., reorderable or dismissible todo rows)?",
+    "options": [
+      "When stateful widgets of the same `runtimeType` are reordered, inserted, or removed—so Flutter matches each `Element` and its `State` to the right item rather than its list position",
+      "Whenever using `StatelessWidget` with `const`",
+      "Whenever a widget has more than two child widgets",
+      "Only inside `Row` widgets, never `Column` or `ListView`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flutter's reconciler matches children by `runtimeType` + `Key`. Without a `Key`, deleting row 0 causes row 1 to inherit row 0's `State` object (checkboxes, animations, or text controllers).",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "What happens if you use `BuildContext` after an `await` gap inside a `StatefulWidget` method (e.g., `await save(); Navigator.of(context).pop();`) and the user navigated away while `save()` was in flight?",
+    "options": [
+      "Calling methods on an unmounted `context` can throw a `Looking up a deactivated widget's ancestor is unsafe` error; you must guard with `if (!context.mounted) return;`",
+      "Dart cancels the `await` automatically on unmount",
+      "Flutter automatically queues the `pop()` for the next screen",
+      "The app restarts silently"
+    ],
+    "correctIndex": 0,
+    "explanation": "Across an asynchronous gap, the widget may unmount. Checking `if (!mounted) return;` (or `if (!context.mounted) return;`) prevents using a deactivated `BuildContext`.",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "What does `late final String token;` mean in Dart?",
+    "options": [
+      "It forces `token` to be a compile-time `const`",
+      "It promises the compiler that the non-nullable `token` will definitely be assigned before it is first read, deferring initialization until runtime (or lazily on first access if given an initializer)",
+      "It initializes `token` on a background thread after `main()` returns",
+      "It makes `token` nullable automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "`late` defers initialization checks to runtime (throwing a `LateInitializationError` if read before assignment) and enables lazy evaluation of expensive initializers.",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "What is the purpose of Dart `Isolate`s (such as `Isolate.run(() => parseHugeJson(raw))`) in Flutter?",
+    "options": [
+      "To encrypt local SQLite files",
+      "To share mutable global memory locks across UI threads",
+      "To run CPU-heavy work on a separate memory-isolated worker thread with its own event loop so the main UI isolate never drops animation frames (jank)",
+      "To isolate CSS styles between Material and Cupertino widgets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dart executes on single-threaded event loops within isolated memory spaces (Isolates) that communicate via message passing rather than shared mutable memory, preventing frame drops during heavy parsing or image processing.",
+    "difficulty": "Medium",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "Why is Flutter's Impeller rendering engine replacing Skia on iOS and modern Android?",
+    "options": [
+      "Impeller converts Flutter widgets directly into React Native components",
+      "Skia did not support `ListView.builder`",
+      "Skia only supports 2D text and cannot render gradients",
+      "Skia compiled shaders lazily at runtime, causing first-frame shader compilation jank during animations; Impeller pre-compiles a smaller set of shaders ahead of time at build time"
+    ],
+    "correctIndex": 3,
+    "explanation": "Runtime shader compilation hitches were a notorious Flutter pain point on iOS Metal/Vulkan. Impeller precompiles all required shaders offline during the build, delivering consistent frame times from the very first animation.",
+    "difficulty": "Hard",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "When a `StatefulWidget` calls `didChangeDependencies()` vs `initState()`, why does `Theme.of(context)` or `MediaQuery.of(context)` work in `didChangeDependencies()` (or `build()`) but throw an exception if called inside `initState()`?",
+    "options": [
+      "In `initState()`, the `Element` is not yet registered to receive `InheritedWidget` dependency notifications cleanly; `didChangeDependencies()` runs right after `initState()` and whenever an inherited dependency changes",
+      "`Theme` is initialized asynchronously after the first frame",
+      "Calling `Theme.of(context)` is only permitted in `StatelessWidget`",
+      "`initState()` runs on a background isolate without `BuildContext`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Calling `dependOnInheritedWidgetOfExactType` (which `.of(context)` does) inside `initState()` throws because the framework hasn't finished mounting/subscribing the element to `InheritedWidget` updates yet.",
+    "difficulty": "Hard",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "How can wrapping an expensive static or independently animating subtree in `RepaintBoundary` improve Flutter frame times?",
+    "options": [
+      "It isolates that subtree into its own cached raster layer so repaints inside (e.g., a spinning loader) don't force unrelated surrounding widgets to repaint—and vice versa",
+      "It skips `build()` completely for the entire application",
+      "It disables `CustomPainter` anti-aliasing",
+      "It moves layout calculations into a Dart Isolate"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without a `RepaintBoundary`, dirtying a small animated widget can propagate repaint regions up to a shared layer. Isolating fast-changing or expensive static regions prevents redundant GPU redraws (though overusing them increases layer memory).",
+    "difficulty": "Hard",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "What subtle bug happens if you pass `MediaQuery.of(context).size` inside the root of a widget tree just to read `padding.bottom` for keyboard handling?",
+    "options": [
+      "It disables `SafeArea` padding",
+      "`MediaQuery` always returns `(0, 0)` on release builds",
+      "It crashes on Android tablets",
+      "`MediaQuery.of(context)` subscribes the widget to EVERY `MediaQueryData` field, causing full subtree rebuilds on every single frame of a keyboard slide animation; using targeted `MediaQuery.viewInsetsOf(context)` or `MediaQuery.sizeOf(context)` avoids unnecessary rebuilds"
+    ],
+    "correctIndex": 3,
+    "explanation": "`MediaQuery` is an `InheritedModel`. Reading `.of(context)` rebuilds on any change (keyboard insets, orientation, text scale), whereas `.sizeOf(context)` or `.paddingOf(context)` subscribes only to that specific aspect.",
+    "difficulty": "Hard",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "In Dart, why does a `GlobalKey<FormState>` allow calling `_formKey.currentState?.validate()`, and why should `GlobalKey` be used sparingly?",
+    "options": [
+      "`GlobalKey` only works inside `MaterialApp.builder`",
+      "`GlobalKey` forces the entire app to rebuild every 16ms",
+      "`GlobalKey` uniquely identifies an `Element` across the entire widget tree (and enables reparenting state), but incurs global registry lookup overhead and preserves state longer than expected if misused",
+      "`GlobalKey` converts the widget into a singleton stored on disk"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unlike local keys (`ValueKey`), `GlobalKey` registers in a global map so you can reach a widget's `State` or `RenderBox` from outside—useful for forms/scaffolds, but heavy if created carelessly inside `build()`.",
+    "difficulty": "Hard",
+    "topic": "Flutter & Dart"
+  },
+  {
+    "questionText": "In Kotlin, what is the key difference between declaring a variable with `val` versus `var`?",
+    "options": [
+      "`val` is lazily initialized on a background thread",
+      "`var` variables are automatically persisted across app restarts",
+      "`val` can only hold primitive integers while `var` holds objects",
+      "`val` is a read-only (immutable) reference that cannot be reassigned, whereas `var` is mutable and can be reassigned"
+    ],
+    "correctIndex": 3,
+    "explanation": "In Kotlin, `val` creates a read-only reference (similar to `final` in Java), while `var` allows reassigning the reference to a new value.",
+    "difficulty": "Easy",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "How does Kotlin's type system prevent most `NullPointerException` bugs at compile time?",
+    "options": [
+      "It automatically wraps every function in try/catch blocks",
+      "Types are non-nullable by default (`String`); nullable types must be declared explicitly with `?` (`String?`) and safely handled with `?.`, `?:`, or null checks",
+      "It converts null strings into empty strings at runtime",
+      "It forbids the `null` keyword completely in Android apps"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kotlin distinguishes nullable (`T?`) and non-nullable (`T`) types in its compiler type system, rejecting unsafe dereferences on nullable values unless narrowed or safely accessed.",
+    "difficulty": "Easy",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "What is the purpose of an `AndroidManifest.xml` file in an Android project?",
+    "options": [
+      "It declares essential app metadata for the Android OS, including package/application info, Activities, Services, BroadcastReceivers, intent filters, and required permissions",
+      "It stores encrypted SQLite database rows",
+      "It defines Jetpack Compose UI themes and color palettes",
+      "It lists third-party Kotlin Maven library versions"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Android system reads `AndroidManifest.xml` before running any app code to discover declared components, entry-point launchers, permissions, and hardware requirements.",
+    "difficulty": "Easy",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "In Jetpack Compose, what annotation marks a function as a UI building block that emits declarative UI elements?",
+    "options": [
+      "@ViewBinding",
+      "@Render",
+      "@Composable",
+      "@UIElement"
+    ],
+    "correctIndex": 2,
+    "explanation": "Functions annotated with `@Composable` describe UI declaratively in Kotlin and participate in Compose's snapshot state tracking and recomposition.",
+    "difficulty": "Easy",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "Why is an Android `ViewModel` (from Jetpack Lifecycle) preferred over storing UI state directly inside an `Activity` or `Fragment`?",
+    "options": [
+      "`ViewModel` runs all functions on a background network thread automatically",
+      "`ViewModel` survives configuration changes (like screen rotation or dark-mode toggles) while the `Activity` is destroyed and recreated",
+      "`ViewModel` persists state to disk automatically when the user uninstalls the app",
+      "`ViewModel` replaces `AndroidManifest.xml` permissions"
+    ],
+    "correctIndex": 1,
+    "explanation": "When orientation or locale changes, Android destroys and recreates the Activity. `ViewModel` stays alive in a `ViewModelStore` across configuration changes until the Activity finishes permanently.",
+    "difficulty": "Easy",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "In Kotlin, what does a `data class User(val id: String, val name: String)` automatically generate that a regular `class` does not?",
+    "options": [
+      "`equals()`, `hashCode()`, `toString()`, `copy()`, and destructuring `componentN()` functions based on primary constructor properties",
+      "Automatic JSON HTTP serialization without plugins",
+      "Thread-safe mutex locks on every property",
+      "SQLite table migration scripts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kotlin `data class` generates structural equality (`equals`/`hashCode`), readable `toString()`, immutable cloning via `copy(...)`, and component functions automatically.",
+    "difficulty": "Easy",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "Which Jetpack Compose layout component efficiently renders a vertically scrolling list of many items by composing only what is visible on screen (analogous to `RecyclerView`)?",
+    "options": [
+      "LazyColumn",
+      "Box",
+      "ConstraintLayout",
+      "Column with verticalScroll"
+    ],
+    "correctIndex": 0,
+    "explanation": "`LazyColumn` (and `LazyRow`) composes and lays out only visible items plus a small prefetch buffer, avoiding composing thousands of offscreen items.",
+    "difficulty": "Easy",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "What does an Android `Intent` do when passed to `startActivity(intent)`?",
+    "options": [
+      "It acts as a messaging object requesting an action from another app component—such as launching another Activity within your app or opening a URL/camera in another app",
+      "It declares a database foreign key",
+      "It compiles Gradle dependencies at runtime",
+      "It pauses garbage collection during animations"
+    ],
+    "correctIndex": 0,
+    "explanation": "Explicit Intents target a specific Activity/Service class inside your app, while Implicit Intents declare a general action (e.g., `ACTION_VIEW` or `ACTION_SEND`) for the OS to resolve.",
+    "difficulty": "Easy",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "In Jetpack Compose, what happens if you create `val count = mutableStateOf(0)` inside a `@Composable` function WITHOUT wrapping it in `remember { ... }`?",
+    "options": [
+      "The app crashes with a MemoryLeakException",
+      "Every time the composable recomposes, `count` resets back to `0` because `mutableStateOf(0)` re-executes on each recomposition",
+      "Compose throws a compile-time error",
+      "The state automatically persists across Activity recreation"
+    ],
+    "correctIndex": 1,
+    "explanation": "`remember` stores a value in Compose's slot table across recompositions. Without `remember`, recomposing re-runs the initialization and discards the previous state.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "What is the difference between `remember` and `rememberSaveable` in Jetpack Compose?",
+    "options": [
+      "`remember` survives recompositions only, whereas `rememberSaveable` also saves and restores state across configuration changes (rotation) and OS process death via `Bundle`",
+      "`remember` works on background threads while `rememberSaveable` runs on main thread",
+      "`rememberSaveable` encrypts state inside Android Keystore",
+      "`rememberSaveable` syncs state with Firebase automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "`rememberSaveable` stores Bundle-compatible (or `Saver`-backed) state inside Android's saved instance state mechanism so UI state like scroll or search text survives rotation and process recreation.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "In Kotlin Coroutines, which `CoroutineDispatcher` is designed for blocking disk I/O or synchronous network calls vs. CPU-heavy sorting/JSON parsing?",
+    "options": [
+      "`Dispatchers.UI` for file reads",
+      "`Dispatchers.Main` for both disk I/O and heavy CPU work",
+      "`Dispatchers.IO` for blocking disk/network I/O (scales a larger elastic thread pool), and `Dispatchers.Default` for CPU-intensive computation (sized to CPU cores)",
+      "`Dispatchers.Unconfined` for all database queries"
+    ],
+    "correctIndex": 2,
+    "explanation": "`Dispatchers.IO` maintains a larger thread pool (~64+ threads) suited for threads waiting on I/O, whereas `Dispatchers.Default` matches CPU core count to avoid excessive context switching during compute.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "Why is launching coroutines inside `viewModelScope.launch { ... }` safer than using `GlobalScope.launch { ... }` in an Android app?",
+    "options": [
+      "`GlobalScope` runs on the Main thread and blocks the UI",
+      "`GlobalScope` cannot use `suspend` functions",
+      "`viewModelScope` persists coroutines even after the user force-closes the app",
+      "`viewModelScope` enforces Structured Concurrency tied to the `ViewModel` lifecycle—automatically cancelling in-flight coroutines in `onCleared()` to prevent memory leaks and wasted work"
+    ],
+    "correctIndex": 3,
+    "explanation": "`GlobalScope` outlives screens indefinitely and leaks references if callbacks retain UI/ViewModels. `viewModelScope` cancels child jobs cleanly when the ViewModel is cleared.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "How does a Kotlin `sealed interface` (or `sealed class`) improve UI state modeling compared to an open `interface` or multiple booleans (`isLoading`, `isError`, `data`)?",
+    "options": [
+      "It runs state mutations on `Dispatchers.IO` automatically",
+      "It automatically serializes the state to Protobuf",
+      "It makes impossible states (like `isLoading = true` AND `isError = true` simultaneously) unrepresentable and allows the compiler to verify exhaustive `when` branches",
+      "It allows subclasses to be defined in external third-party JARs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Modeling UI state as `sealed interface UiState { data object Loading; data class Success(val items: ...); data class Error(val msg: ...) }` guarantees mutually exclusive states and compiler-checked `when` handling.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "In Jetpack Compose, what is 'State Hoisting'?",
+    "options": [
+      "Moving all state into static global variables in `Application`",
+      "Uploading Compose UI state to a remote server",
+      "Moving mutable state out of a child composable to its caller by passing `(value: T, onValueChange: (T) -> Unit)` parameters, making the child stateless, reusable, and easy to test",
+      "Caching composable lambdas inside `SharedPreferences`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hoisting state creates a single source of truth in the parent/ViewModel while keeping child composables stateless, decoupled, and predictable ('state flows down, events flow up').",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "What is the key difference between `StateFlow` and `SharedFlow` in Kotlin Coroutines for Android ViewModels?",
+    "options": [
+      "`SharedFlow` cannot be collected inside Jetpack Compose",
+      "`StateFlow` emits duplicate consecutive equal values while `SharedFlow` deduplicates them",
+      "`StateFlow` always holds a current `.value` (initial state required) and conflates/replays only the latest distinct state, whereas `SharedFlow` is configurable for replay count and suits one-time events or streams without a single sticky value",
+      "`SharedFlow` is synchronous while `StateFlow` is asynchronous"
+    ],
+    "correctIndex": 2,
+    "explanation": "`StateFlow` behaves like an observable state holder (`distinctUntilChanged` + replay 1 + `.value`), ideal for UI state; `SharedFlow` suits event streams or multicast buses.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "Why should Android UI layers collect a `Flow` using `repeatOnLifecycle(Lifecycle.State.STARTED)` (or `collectAsStateWithLifecycle()` in Compose) rather than `lifecycleScope.launch { flow.collect { ... } }`?",
+    "options": [
+      "`flow.collect` can only emit one item without `repeatOnLifecycle`",
+      "`lifecycleScope.launch` crashes when the phone locks",
+      "`repeatOnLifecycle` runs collection on `Dispatchers.IO` automatically",
+      "`collectAsStateWithLifecycle()` / `repeatOnLifecycle(STARTED)` stops upstream Flow collection when the UI goes to the background (`STOPPED`) and restarts it on foreground, saving battery and preventing wasted location/socket updates"
+    ],
+    "correctIndex": 3,
+    "explanation": "Plain `lifecycleScope.launch` keeps collecting active Flows even while the app is backgrounded until `onDestroy()`, keeping database queries or GPS sensors alive needlessly.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "In Jetpack Compose, what does `LaunchedEffect(userId) { ... }` do?",
+    "options": [
+      "Runs a synchronous calculation during every recomposition pass",
+      "Launches a coroutine scoped to the composable's composition lifecycle that runs once on enter and automatically cancels/relaunches whenever `userId` changes",
+      "Starts a background Android Foreground Service",
+      "Saves `userId` into Room Database"
+    ],
+    "correctIndex": 1,
+    "explanation": "`LaunchedEffect` is the safe Compose side-effect API for running suspending work tied to composition keys without triggering side effects on unrelated recompositions.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "Why does Android prohibit performing network requests directly on the Main (UI) thread, throwing `NetworkOnMainThreadException`?",
+    "options": [
+      "Because Android's Wi-Fi driver only binds to background process IDs",
+      "Because HTTP packets cannot be parsed inside Activity classes",
+      "Because Kotlin coroutines require at least 4 CPU cores",
+      "Because blocking the UI thread for unpredictable network latency freezes rendering and input handling, triggering an Application Not Responding (ANR) dialog if blocked >5 seconds"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Android Main thread drives every 16ms/8ms frame and touch dispatch; synchronous network I/O on Main causes UI freezes and ANRs.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "What is Android's `WorkManager` designed for compared to standard Kotlin coroutines in a `ViewModel`?",
+    "options": [
+      "Handling button click ripple effects",
+      "Replacing `RecyclerView` adapters",
+      "Scheduling deferrable, guaranteed background work (like syncing logs or uploading photos when network/battery constraints are met) that survives app restarts and device reboots",
+      "Animating 60fps transitions between screens"
+    ],
+    "correctIndex": 2,
+    "explanation": "`WorkManager` persists jobs in SQLite and delegates to `JobScheduler`/system alarms so critical background tasks complete reliably even if the user closes the app or reboots.",
+    "difficulty": "Medium",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "In Jetpack Compose, why does passing an unstable mutable collection (like standard `kotlin.collections.List` from another module or a `var` field in a data class) prevent Compose from skipping recomposition of a composable?",
+    "options": [
+      "Compose forbids `List` parameters entirely",
+      "Unless strong skipping mode is enabled or the type is inferred as Stable/Immutable (or wrapped in `kotlinx.collections.immutable`), the Compose compiler cannot prove the parameter hasn't been mutated in-place and must conservatively recompose",
+      "Mutable lists automatically trigger `NetworkOnMainThreadException`",
+      "Compose converts `List` into `Array` on every frame"
+    ],
+    "correctIndex": 1,
+    "explanation": "Compose's smart skipping relies on stability guarantees. Unstable parameters (like `List` interfaces without Strong Skipping or `@Immutable` annotations) force recomposition even when the reference looks unchanged.",
+    "difficulty": "Hard",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "In Jetpack Compose, what problem does `derivedStateOf { listState.firstVisibleItemIndex > 0 }` solve when driving a 'Scroll to Top' button?",
+    "options": [
+      "It turns a `Column` into a `LazyColumn`",
+      "It disables touch scrolling while animations run",
+      "Reading `firstVisibleItemIndex` directly inside the composable recomposes on EVERY scrolled item; `derivedStateOf` buffers state reads and triggers recomposition ONLY when the boolean result (`false` <-> `true`) actually changes",
+      "It persists scroll position to disk"
+    ],
+    "correctIndex": 2,
+    "explanation": "When an input changes far more frequently than the derived UI condition (e.g., scroll offset -> show/hide FAB), `derivedStateOf` prevents redundant recompositions on intermediate scroll changes.",
+    "difficulty": "Hard",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "What happens in Kotlin Coroutines if one child coroutine launched with `launch` inside a standard `CoroutineScope(Job())` fails with an uncaught exception—versus inside a `SupervisorJob()`?",
+    "options": [
+      "With a regular `Job()`, failure propagates upward and cancels the parent scope and all sibling coroutines; with `SupervisorJob()` (or `supervisorScope`), a child failure does NOT cancel sibling coroutines",
+      "With `Job()`, only the failing child is cancelled; with `SupervisorJob()`, all siblings are cancelled",
+      "Both swallow uncaught exceptions silently",
+      "`SupervisorJob()` automatically retries the failed coroutine 3 times"
+    ],
+    "correctIndex": 0,
+    "explanation": "`viewModelScope` uses a `SupervisorJob` specifically so one failed network call inside a screen doesn't kill unrelated coroutines in the same ViewModel.",
+    "difficulty": "Hard",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "Why is storing a direct reference to an `Activity` or `View` inside a `ViewModel` or singleton a classic Android memory leak?",
+    "options": [
+      "Android forbids `Context` usage anywhere outside `Application.onCreate`",
+      "Because `ViewModel` and singletons outlive destroyed `Activity` instances during rotation; holding an `Activity` context pins the entire old View hierarchy and Bitmaps in memory",
+      "ViewModels serialize all fields to `SharedPreferences` on pause",
+      "Activities cannot be garbage collected unless `finish()` is called twice"
+    ],
+    "correctIndex": 1,
+    "explanation": "On rotation, the old `Activity` is destroyed while `ViewModel` survives. Any strong reference from `ViewModel` to the old `Activity` or its `View`s leaks the whole destroyed view tree.",
+    "difficulty": "Hard",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "What does Compose's three-phase frame pipeline (Composition -> Layout -> Drawing) enable when you pass a state read inside a lambda modifier like `Modifier.offset { IntOffset(x = scrollOffset.value, y = 0) }` instead of `Modifier.offset(x = scrollOffset.value.dp)`?",
+    "options": [
+      "It prevents the composable from ever laying out on screen",
+      "It freezes `scrollOffset` as a compile-time constant",
+      "Deferring the state read into the `offset { ... }` lambda skips the Composition phase completely when `scrollOffset` animates, re-running only Layout/Draw phases",
+      "It moves animation rendering to a WebView"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reading snapshot state inside lambda-based modifiers (`offset { }`, `graphicsLayer { }`, `drawBehind { }`) restricts invalidation to Layout or Draw only, skipping Composition completely.",
+    "difficulty": "Hard",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "When configuring R8 / ProGuard shrinking for an Android release build (`isMinifyEnabled = true`), why can Retrofit/Gson/Moshi JSON models suddenly break at runtime with missing fields or crashes unless keep rules or codegen are configured?",
+    "options": [
+      "R8 converts all `Int` properties into `String`",
+      "R8 disables HTTPS TLS certificates in release builds",
+      "R8 deletes all Kotlin `data class` files from release APKs",
+      "R8 obfuscates and strips reflection-accessed class/field names unless annotated (`@Keep`, `@SerializedName`) or using compile-time codegen serializers (like Kotlinx Serialization or Moshi KSP)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reflection-based serializers rely on runtime field names. R8 renames or tree-shakes unreferenced fields unless explicit keep rules, `@SerializedName`, or reflection-free compile-time serializers are used.",
+    "difficulty": "Hard",
+    "topic": "Android & Kotlin"
+  },
+  {
+    "questionText": "In Swift, what is the key difference between a `struct` (value type) and a `class` (reference type)?",
+    "options": [
+      "`struct` supports multiple inheritance; `class` does not",
+      "`struct` instances are managed by garbage collection while `class` uses ARC",
+      "`class` instances cannot have methods in Swift",
+      "Assigning or passing a `struct` copies its value independently (copy semantics), whereas assigning a `class` copies a reference to the same shared instance on the heap"
+    ],
+    "correctIndex": 3,
+    "explanation": "Swift favors value types (`struct`, `enum`) because copying values eliminates unintended shared-state mutations across threads and views, whereas `class` provides shared reference semantics and inheritance.",
+    "difficulty": "Easy",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In Swift, how do you safely unwrap an Optional `var username: String?` without risking a runtime crash?",
+    "options": [
+      "Cast with `username as! String`",
+      "Force unwrap with `username!` everywhere",
+      "Use optional binding (`if let name = username` or `guard let name = username else { return }`) or nil-coalescing (`username ?? \"Guest\"`)",
+      "Convert it with `String(describing: username)` before checking"
+    ],
+    "correctIndex": 2,
+    "explanation": "`if let`, `guard let`, optional chaining (`?.`), and `??` safely handle `nil` cases, whereas `!` triggers a fatal runtime crash if the optional is `nil`.",
+    "difficulty": "Easy",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In SwiftUI, which property wrapper should own a simple local mutable value (such as `isExpanded: Bool` or `counter: Int`) privately inside a `View` struct?",
+    "options": [
+      "@Environment",
+      "@State",
+      "@Published",
+      "@Binding"
+    ],
+    "correctIndex": 1,
+    "explanation": "`@State` instructs SwiftUI to manage persistent storage for a simple local value outside the immutable `View` struct value and re-evaluate `body` whenever it changes.",
+    "difficulty": "Easy",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "What is the role of `@Binding` in SwiftUI?",
+    "options": [
+      "It binds a network socket to port 443",
+      "It creates a two-way read/write reference to state owned by an ancestor view (passed with `$property`) without duplicating ownership",
+      "It binds an iOS app to an Android Gradle module",
+      "It persists user preferences in `UserDefaults`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`@Binding` lets a child view (such as a custom toggle or text field) read and mutate a parent's `@State` source of truth directly.",
+    "difficulty": "Easy",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "What memory management mechanism does Swift use on iOS to automatically deallocate `class` instances when they are no longer needed?",
+    "options": [
+      "Automatic Reference Counting (ARC)",
+      "Stop-the-world Mark-and-Sweep Garbage Collection",
+      "Reference counting only for `struct` values",
+      "Manual `malloc` and `free` calls required in every ViewController"
+    ],
+    "correctIndex": 0,
+    "explanation": "Swift uses ARC at compile time to insert retain/release calls, freeing class instances deterministically the moment their strong reference count drops to zero.",
+    "difficulty": "Easy",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "Which iOS framework/API provides a declarative, reactive UI syntax in Swift similar in spirit to React/Compose?",
+    "options": [
+      "SwiftUI",
+      "CoreData",
+      "AVFoundation",
+      "StoreKit"
+    ],
+    "correctIndex": 0,
+    "explanation": "SwiftUI lets developers declare views as lightweight Swift structs driven by state, replacing imperative UIKit ViewController boilerplate for modern Apple platforms.",
+    "difficulty": "Easy",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In SwiftUI, what does `List` (or `LazyVStack` inside a `ScrollView`) do for large datasets compared to a plain `VStack`?",
+    "options": [
+      "`LazyVStack` converts views into UIKit `UIImage` snapshots",
+      "`List` disables vertical scrolling automatically",
+      "`VStack` animates faster for 10,000 rows",
+      "`List` and `LazyVStack` create/render child views lazily as they scroll near the viewport, whereas a plain `VStack` eagerly instantiates every single child immediately"
+    ],
+    "correctIndex": 3,
+    "explanation": "Eager `VStack`s initialize all 10,000 child views upfront, causing launch hangs and memory spikes. `List` and `LazyVStack` defer view creation until rows become visible.",
+    "difficulty": "Easy",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "Where should sensitive secrets like OAuth access tokens, refresh tokens, or private keys be stored on iOS rather than `UserDefaults`?",
+    "options": [
+      "In `AppStorage`",
+      "Inside `Info.plist`",
+      "In the iOS Keychain Services",
+      "In a plain `.txt` file in the `Documents` directory"
+    ],
+    "correctIndex": 2,
+    "explanation": "`UserDefaults` (`@AppStorage`) stores unencrypted plist preferences easily readable from backups/jailbroken devices, whereas the iOS Keychain encrypts secrets with hardware-backed security.",
+    "difficulty": "Easy",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "How does a strong reference cycle (retain cycle) occur in Swift ARC, and how do `[weak self]` or `weak var delegate` prevent it?",
+    "options": [
+      "A retain cycle happens when two class instances hold strong references to each other (or an instance holds a closure that strongly captures `self`), keeping reference counts > 0 forever; `weak` references do not increment the retain count and become `nil` when deallocated",
+      "A retain cycle happens when two `struct` values copy each other; `[weak self]` disables copying",
+      "Retain cycles only occur with `Int` and `String` properties",
+      "`weak` forces ARC to run on a background thread"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because ARC frees objects only when strong references reach zero, mutually strong references leak permanently. Marking one side (like a delegate or escaping closure capture) `weak` breaks the cycle.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In SwiftUI, what was the critical bug in earlier SwiftUI when developers used `@ObservedObject var vm = MyViewModel()` inside a `View` instead of `@StateObject` (or `@State` with `@Observable`)?",
+    "options": [
+      "Because SwiftUI recreates `View` structs frequently on parent updates, `@ObservedObject` does NOT own the instance's lifetime—re-instantiating `MyViewModel()` from scratch on parent redraws and wiping state",
+      "`@ObservedObject` freezes UI updates permanently",
+      "`@StateObject` cannot publish updates to child views",
+      "`@ObservedObject` only works on macOS"
+    ],
+    "correctIndex": 0,
+    "explanation": "`@StateObject` (and `@State` with the iOS 17 `@Observable` macro) ties the model's lifetime to SwiftUI's view identity across struct re-creations, whereas `@ObservedObject` expects an externally owned object.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "How does iOS 17's `@Observable` macro (Observation framework) improve SwiftUI rendering efficiency over legacy `ObservableObject` + `@Published`?",
+    "options": [
+      "SwiftUI tracks which specific properties each view's `body` actually reads, triggering re-evaluation only when those accessed properties change rather than on ANY `@Published` property mutation in the object",
+      "It compiles SwiftUI views into WebAssembly",
+      "It eliminates ARC memory management",
+      "It automatically syncs models over CloudKit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Legacy `ObservableObject` broadcasts a single `objectWillChange` signal for any `@Published` property change, rebuilding all observing views. `@Observable` provides fine-grained per-property dependency tracking.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In Swift Concurrency, what is the purpose of marking a ViewModel class or UI-updating function with `@MainActor`?",
+    "options": [
+      "It guarantees at compile time (and enforces via executor hopping) that its properties and methods execute on the main UI thread, preventing UIKit/SwiftUI main-thread violations and data races",
+      "It disables `async`/`await` inside that class",
+      "It forces all `URLSession` network downloads onto the main thread synchronously",
+      "It runs the class on a separate background process"
+    ],
+    "correctIndex": 0,
+    "explanation": "`@MainActor` is a global actor bound to the main thread. Any `await` inside a `@MainActor` method suspends onto background threads for I/O and automatically hops back to the main thread for UI state updates.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In SwiftUI, what happens when a `.task { await loadData() }` modifier is attached to a view and the user navigates back before `loadData()` completes?",
+    "options": [
+      "The async task keeps running until the app is terminated",
+      "SwiftUI automatically cancels the `Task` when the view disappears, allowing cooperative cancellation checks inside `loadData()` (like `URLSession` or `Task.checkCancellation()`)",
+      "`.task` blocks navigation until `loadData()` finishes",
+      "The app throws a fatal cancellation exception"
+    ],
+    "correctIndex": 1,
+    "explanation": "`.task` ties an async `Task` lifetime to view appearance/disappearance (and optionally re-runs on `.task(id:)` changes), automatically signalling cancellation on disappear.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "What does `[weak self]` vs `[unowned self]` do in an escaping Swift closure, and when can `[unowned self]` crash your app?",
+    "options": [
+      "`[weak self]` crashes if `self` is nil; `[unowned self]` safely returns nil",
+      "`[weak self]` turns `self` into an Optional (`Self?`) that safely becomes `nil` if `self` is deallocated; `[unowned self]` assumes `self` is still alive and triggers an immediate fatal crash if accessed after deallocation",
+      "`[unowned self]` only works for `struct` types",
+      "Both prevent deallocation of `self` equally"
+    ],
+    "correctIndex": 1,
+    "explanation": "Use `[unowned self]` only when you can guarantee the closure can never outlive `self`. For async network callbacks or timers where the user may close the screen, `[weak self]` is safe.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In Swift, why does the `Codable` protocol (`Encodable & Decodable`) dramatically simplify JSON API parsing?",
+    "options": [
+      "It turns JSON responses into SQLite tables",
+      "It automatically caches every HTTP response in CoreData",
+      "It bypasses `JSONDecoder` validation errors silently",
+      "The Swift compiler synthesizes `init(from:)` and `encode(to:)` automatically when all stored properties are `Codable`, with `CodingKeys` handling snake_case/camelCase mapping"
+    ],
+    "correctIndex": 3,
+    "explanation": "`Codable` eliminates manual dictionary casting boilerplate by generating type-safe serialization/deserialization at compile time via `JSONDecoder` and `JSONEncoder`.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "What is the difference between `weak` and `strong` when connecting an `@IBOutlet` or holding a `delegate` property in UIKit?",
+    "options": [
+      "Delegates must be `strong` or UIKit refuses to call delegate methods",
+      "There is no memory difference between `weak` and `strong` in UIKit",
+      "`weak` converts UIKit classes into SwiftUI views",
+      "Delegates are typically `weak` because the parent ViewController strongly owns the child view/service; if the child also strongly owned the parent as its `delegate`, they would form a retain cycle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standard delegation creates an upward link from a child component back to a parent owner; declaring `weak var delegate: MyDelegate?` avoids circular strong ownership.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In SwiftUI, why is providing stable `id` values (`Identifiable` or `ForEach(items, id: \\.id)`) crucial instead of `ForEach(items.indices, id: \\.self)` for mutable lists?",
+    "options": [
+      "`indices` throws a compile error in Swift 6",
+      "Using array indices as identity causes out-of-bounds crashes when deleting items during animations and mixes up row animation/state across insertions",
+      "`ForEach` requires database UUIDs specifically",
+      "Using `\\.id` converts the `ForEach` into a background `Task`"
+    ],
+    "correctIndex": 1,
+    "explanation": "SwiftUI relies on stable structural identity (`id`) to animate additions/removals and track state; index-based IDs break as soon as elements shift or are deleted.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "What does a Swift `actor` provide in Swift Concurrency compared to a regular `class`?",
+    "options": [
+      "It automatically distributes tasks across iCloud devices",
+      "It forces all operations to run on the main UI thread",
+      "It protects its mutable stored state from concurrent data races by serializing access—requiring external callers to use `await` when interacting with its isolated properties/methods",
+      "It renders 3D SceneKit characters"
+    ],
+    "correctIndex": 2,
+    "explanation": "An `actor` is a reference type with compiler-enforced data isolation: only one task executes inside an actor's isolated state at a time, eliminating manual `DispatchQueue` locks.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In iOS networking, what does App Transport Security (ATS) enforce by default?",
+    "options": [
+      "`URLSession` automatically caches every POST request",
+      "Apps can only connect to Apple-hosted domains",
+      "All API payloads must be encrypted with RSA-4096 manually in Swift",
+      "Apps must use HTTPS (TLS 1.2+) for network connections unless specific domain exceptions are explicitly justified in `Info.plist`"
+    ],
+    "correctIndex": 3,
+    "explanation": "ATS blocks plaintext `http://` traffic by default to protect user privacy and integrity, requiring secure TLS connections.",
+    "difficulty": "Medium",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "What is 'actor reentrancy' in Swift Concurrency, and what subtle bug can it cause if you assume an `actor` acts like a blocking mutex across an `await` suspension point?",
+    "options": [
+      "Actor reentrancy prevents calling `URLSession.data(from:)` inside an actor",
+      "While an actor method is suspended at an `await`, other tasks CAN enter the actor and mutate its state—so invariants checked before `await` (e.g., cache miss check or balance check) must be re-verified after `await`",
+      "Actors lock the entire thread during `await`, causing deadlocks",
+      "Actors automatically restart from the first line after every `await`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Swift actors prevent data races without blocking threads, meaning they release execution at `await` suspension points. Storing an in-flight `Task` in a cache dictionary avoids duplicate fetches across reentrant calls.",
+    "difficulty": "Hard",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "In Swift, why does `Sendable` conformance matter when passing values across `Task`, `actor`, or `@MainActor` boundaries in Swift 6 strict concurrency mode?",
+    "options": [
+      "`Sendable` automatically converts classes into structs at runtime",
+      "`Sendable` marks types that can be sent over Apple AirDrop",
+      "`Sendable` statically verifies that a type is safe to share across concurrent isolation domains (e.g., value types with `Sendable` fields, immutable classes, or actors) without introducing data races",
+      "`Sendable` makes every property `Codable`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Passing a non-thread-safe mutable `class` between background tasks and `@MainActor` creates data races; `Sendable` lets the compiler catch unsafe cross-actor sharing at compile time.",
+    "difficulty": "Hard",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "Why is putting conditional `if` branches inside a SwiftUI `ForEach` or changing a view's `AnyView` / `.id(...)` arbitrarily harmful to SwiftUI animation and state?",
+    "options": [
+      "Replacing view structural identity (such as changing `.id(...)` or switching between two branches instead of toggling a modifier like `.opacity`) destroys the underlying view state and breaks smooth interpolation animations",
+      "Conditional views disable `@MainActor`",
+      "`AnyView` causes immediate App Store rejection",
+      "SwiftUI cannot compile `if` statements inside `body`"
+    ],
+    "correctIndex": 0,
+    "explanation": "SwiftUI identifies views structurally by their position in the `ViewBuilder` type tree or explicit `.id()`. Toggling an explicit `.id()` or swapping view types resets state and performs an insertion/removal transition instead of interpolating.",
+    "difficulty": "Hard",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "How does `TaskGroup` (`withTaskGroup` / `withThrowingTaskGroup`) differ from `async let` in Swift structured concurrency?",
+    "options": [
+      "`TaskGroup` runs tasks sequentially one by one",
+      "`TaskGroup` ignores cancellation of the parent task",
+      "`async let` is for a fixed, statically known number of concurrent child tasks, whereas `TaskGroup` spawns a dynamic runtime-determined number of child tasks (e.g., fetching thumbnails for an array of N URLs)",
+      "`async let` runs on `@MainActor` only while `TaskGroup` cannot"
+    ],
+    "correctIndex": 2,
+    "explanation": "Both provide structured concurrency (waiting for children and propagating cancellation), with `async let` suited for 2–3 known calls and `TaskGroup` suited for dynamic collections of tasks.",
+    "difficulty": "Hard",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "When wrapping a UIKit `UITableView` or `MKMapView` inside SwiftUI via `UIViewRepresentable`, what is the purpose of `makeCoordinator()`?",
+    "options": [
+      "To create a persistent `NSObject` Coordinator instance that acts as the UIKit `delegate` or `dataSource` and forwards callbacks back into SwiftUI bindings/closures",
+      "To manage Swift Package Manager dependencies",
+      "To replace `makeUIView` during unit tests",
+      "To convert SwiftUI Colors into Android XML colors"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because `UIViewRepresentable` is a `struct`, it cannot conform directly to Objective-C `@objc` delegate protocols or stay alive as a reference. The `Coordinator` bridges UIKit delegate/target-action events back to SwiftUI.",
+    "difficulty": "Hard",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "Why can SwiftUI `GeometryReader` inside a `ScrollView` or `List` row cause unexpected layout expansion if used carelessly?",
+    "options": [
+      "`GeometryReader` blocks touch events on child buttons",
+      "`GeometryReader` greedily proposes and consumes ALL available space from its parent unless constrained or placed inside `.background` / `.overlay` when only measuring a child's size",
+      "`GeometryReader` crashes on iPadOS Split View",
+      "`GeometryReader` always forces height to 0"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike a `Text` or `HStack` that sizes to its content, `GeometryReader` expands to fill all proposed width/height. Putting it in `.background { GeometryReader { ... } }` measures the target view without distorting layout.",
+    "difficulty": "Hard",
+    "topic": "iOS & Swift"
+  },
+  {
+    "questionText": "What is the main difference between 'ephemeral UI state' and 'shared application state' in mobile apps?",
+    "options": [
+      "Ephemeral UI state belongs to a single widget/screen (like a local toggle or tab index), whereas shared state is needed across multiple screens or persists across flows (like auth session or shopping cart)",
+      "Shared state can never be modified by user interactions",
+      "Ephemeral state requires Redux or Bloc by definition",
+      "Ephemeral state is stored in SQLite; shared state cannot be persisted"
+    ],
+    "correctIndex": 0,
+    "explanation": "Local UI details (dropdown open, animation progress) belong inside local component/widget state (`useState`, `remember`, `@State`), while cross-screen state belongs in a shared store or state holder.",
+    "difficulty": "Easy",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "What does 'Unidirectional Data Flow' (UDF) mean in mobile architectures like Redux, MVI, or Jetpack ViewModel + Compose?",
+    "options": [
+      "Every screen reads and writes directly to a global mutable dictionary",
+      "State flows downward from a single source of truth to the UI, and user events/actions flow upward to trigger predictable state transitions",
+      "Data can only travel from the phone to the cloud, never back",
+      "Components mutate parent props directly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unidirectional Data Flow avoids circular two-way binding bugs: UI renders immutable state snapshots and dispatches intents/actions upward to reducers or ViewModels.",
+    "difficulty": "Easy",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In Redux / Redux Toolkit, what must a reducer function `(state, action) => newState` always be?",
+    "options": [
+      "A pure, synchronous function that computes the next state without mutating arguments or causing side effects",
+      "A function that writes directly to `AsyncStorage`",
+      "A React component returning JSX",
+      "An async function that performs `fetch()` calls"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pure reducers guarantee predictable, testable state transitions and time-travel debugging; Redux Toolkit uses Immer under the hood so 'mutating' draft syntax still produces immutable updates cleanly.",
+    "difficulty": "Easy",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "Why is separating 'server state' (cached remote API data via TanStack Query / RTK Query) from 'client state' (theme, modal open, draft form) a best practice?",
+    "options": [
+      "Client state cannot survive navigation transitions",
+      "Server state is always stored in device Keychain",
+      "Redux and Zustand cannot store arrays of JSON objects",
+      "Server state requires background refetching, deduplication, staleness/TTL, pagination, and cache invalidation—which dedicated query libraries handle automatically unlike generic global stores"
+    ],
+    "correctIndex": 3,
+    "explanation": "Managing loading flags, retries, stale-while-revalidate caching, and focus refetching manually in Redux creates massive boilerplate that server-cache libraries solve out of the box.",
+    "difficulty": "Easy",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In Flutter's BLoC (Business Logic Component) pattern, what enters a `Bloc` and what exits it?",
+    "options": [
+      "HTTP requests enter and JSON strings exit",
+      "Events (user intents) enter the `Bloc`, and immutable State objects are emitted as a Stream to the UI (`BlocBuilder`)",
+      "Themes enter and animations exit",
+      "Widgets enter and SQL rows exit"
+    ],
+    "correctIndex": 1,
+    "explanation": "BLoC decouples business logic from Flutter UI by transforming an incoming stream of `Event`s into an outgoing stream of `State`s.",
+    "difficulty": "Easy",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "What is 'derived state' and why should you usually compute it on the fly (or memoize it) instead of duplicating it into store state?",
+    "options": [
+      "Derived state is always persisted to `SharedPreferences`",
+      "Derived state is data fetched from a GraphQL subscription",
+      "Derived state is computed from existing state (like `cartTotal` from `cartItems`); storing it separately risks synchronization bugs if one updates without the other",
+      "Derived state can only be computed inside `AppDelegate`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Computing `filteredItems` or `totalPrice` from the canonical `items` array via selectors eliminates stale duplicate values and guarantees consistency.",
+    "difficulty": "Easy",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In Zustand (for React Native), how do you subscribe a component to ONLY `user.name` so it doesn't re-render when `notificationsCount` changes in the same store?",
+    "options": [
+      "Call `useStore()` with no arguments",
+      "Pass a selector function: `const name = useStore((state) => state.user.name)`",
+      "Wrap the entire app in `React.StrictMode`",
+      "Store every field in a separate SQLite database"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zustand compares the selector's return value (`Object.is` by default, or `useShallow` for object slices), re-rendering the component only when the selected slice changes.",
+    "difficulty": "Easy",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In Flutter Riverpod, what advantage does `ref.watch(provider)` have over `BuildContext`-based `Provider.of<T>(context)`?",
+    "options": [
+      "Riverpod providers are compile-time safe, work without depending on widget tree `BuildContext` hierarchy placement, and cleanly support multiple providers of the same type",
+      "Riverpod runs all Dart code on the GPU",
+      "Riverpod automatically translates Dart apps to Kotlin",
+      "Riverpod requires zero `pubspec.yaml` dependencies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Riverpod avoids `ProviderNotFoundException` runtime errors from misplaced widget ancestors and simplifies reading/combining providers across services and tests.",
+    "difficulty": "Easy",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "What is an 'optimistic UI update' when a user taps a 'Like' button on a mobile feed?",
+    "options": [
+      "Immediately updating the UI heart icon and count locally as if the request succeeded, then rolling back (and showing an error) only if the API call fails",
+      "Disabling the Like button for 5 seconds until the server responds",
+      "Retrying failed POST requests infinitely without telling the user",
+      "Caching the Like click only inside `console.log`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mobile networks have variable latency; optimistic updates make interactions feel instantaneous while preserving consistency via error rollback if the mutation fails.",
+    "difficulty": "Easy",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "Why is storing a one-time side effect (like 'show error snackbar' or 'navigate to OrderSuccessScreen') as a plain `errorMessage: string | null` inside state often tricky—and how should one-shot UI events be handled?",
+    "options": [
+      "Because rotating the screen or navigating back can re-trigger the snackbar/navigation if the flag wasn't cleared; consume/acknowledge the event in state (e.g., an event queue/ID cleared on consumption) or emit via an explicit channel/SharedFlow",
+      "Because snackbars must always be triggered inside reducers",
+      "Because state cannot store `null` values in Redux",
+      "Because strings longer than 20 chars crash `Snackbar`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sticky state replays on re-subscription or configuration changes. Representing events with unique IDs consumed back to the ViewModel—or using buffered channels/callbacks safely—prevents duplicate toasts or lost events.",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "How does Redux Toolkit's `createEntityAdapter` (or state normalization) simplify managing collections like `posts` and `comments`?",
+    "options": [
+      "It compiles reducers into SQLite triggers",
+      "It stores entities in a lookup table `{ ids: [...], entities: { [id]: item } }` rather than nested arrays, avoiding O(N) scans, duplicate copies across screens, and deep update boilerplate",
+      "It automatically syncs Redux state to iCloud",
+      "It renders flat lists automatically without React Native"
+    ],
+    "correctIndex": 1,
+    "explanation": "Normalized state stores each entity once by ID so updating a post's like count in one place updates every screen referencing that ID in O(1) time.",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In TanStack Query (React Query) on React Native, how do you enable automatic query refetching when a mobile app returns from the background to the foreground (since `window` focus events don't exist natively)?",
+    "options": [
+      "Wire React Native's `AppState.addEventListener('change', ...)` into TanStack Query's `focusManager.setFocused(status === 'active')`",
+      "Call `queryClient.clear()` on every button press",
+      "Poll every query every 500ms with `setInterval`",
+      "Use `localStorage` event listeners"
+    ],
+    "correctIndex": 0,
+    "explanation": "TanStack Query supports custom platform focus adapters; hooking `AppState` into `focusManager` triggers `refetchOnWindowFocus` naturally when users switch back into the mobile app.",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In Flutter Riverpod, what is the purpose of the `.autoDispose` modifier (now default on `@riverpod` codegen)?",
+    "options": [
+      "It runs `dispose()` before `build()` completes",
+      "It automatically disposes the provider's state and cancels streams/timers when no widget or other provider is listening to it anymore, preventing memory leaks",
+      "It deletes the user's SQLite database on logout",
+      "It forces the provider to persist permanently in `SharedPreferences`"
+    ],
+    "correctIndex": 1,
+    "explanation": "When a user leaves a detail screen (`/item/42`), an `.autoDispose` family provider frees its state and resources automatically once listeners unmount (unless `ref.keepAlive()` is called).",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In Zustand, why does returning a brand-new object from a selector like `useStore(s => ({ a: s.a, b: s.b }))` without `useShallow` cause unnecessary re-renders (and even infinite loops in React 18)?",
+    "options": [
+      "Zustand forbids returning objects with 2 keys",
+      "Because `{ a: s.a, b: s.b }` creates a new object reference on every store change, failing `Object.is` equality even when `s.a` and `s.b` did not change; `useShallow` compares top-level keys shallowly",
+      "React 18 freezes objects returned from hooks",
+      "Zustand mutates objects returned from selectors"
+    ],
+    "correctIndex": 1,
+    "explanation": "Under `useSyncExternalStore`, selectors must return referentially stable snapshots when underlying data hasn't changed. `useShallow` (or separate primitive selectors) avoids false-positive re-renders.",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "What is the role of `BlocSelector` in `flutter_bloc` compared to `BlocBuilder`?",
+    "options": [
+      "`BlocSelector` filters updates by projecting a specific sub-value from state and only rebuilds its child when that selected value changes",
+      "`BlocSelector` merges two unrelated Blocs into one",
+      "`BlocSelector` persists state to Hive automatically",
+      "`BlocSelector` replaces `Navigator` routing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using `BlocSelector` (or `context.select(...)`) prevents rebuilding an entire dashboard widget when an unrelated field on the Bloc's state object updates.",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "Why is storing a `Form` or `TextEditingController` text directly in a high-level Redux store on every single keystroke generally discouraged on mobile?",
+    "options": [
+      "Android keyboards disconnect whenever Redux updates",
+      "`TextInput` only works with `AsyncStorage`",
+      "Dispatching global store actions and notifying selectors on every keystroke adds unnecessary bridge/JS/re-render overhead and lags typing; keep live input local and commit on submit/debounce",
+      "Redux cannot store strings with spaces"
+    ],
+    "correctIndex": 2,
+    "explanation": "High-frequency keystroke state belongs locally inside the screen or native text controller, syncing up to global/server state only when validated or submitted.",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In Redux Toolkit / Reselect, what does a memoized selector (`createSelector`) guarantee?",
+    "options": [
+      "It recomputes its derived output ONLY when its input selector results change by reference, returning the cached result otherwise so components receive stable array/object references",
+      "It executes selectors on a separate native thread",
+      "It caches results permanently in AsyncStorage",
+      "It disables Immer immutability"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without memoization, `.filter()` or `.map()` inside a selector returns a new array reference on every unrelated store update, triggering needless `FlatList` or component re-renders.",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "How should authentication state (`loading` -> `unauthenticated` | `authenticated(user)`) be structured at app startup to avoid flashing the Login screen before checking secure storage?",
+    "options": [
+      "Render both Login and Home screens stacked in a `ZStack`",
+      "Default to `unauthenticated` and redirect later if a token appears",
+      "Model an explicit `initializing` / `unknown` initial state while keeping the native Splash Screen visible until the secure token check resolves to `authenticated` or `unauthenticated`",
+      "Clear secure storage on every launch and require re-login"
+    ],
+    "correctIndex": 2,
+    "explanation": "Representing the initial bootstrap phase explicitly (and holding the splash screen during that brief async Keychain/Keystore read) prevents jarring login flashes for signed-in users.",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In Kotlin / Jetpack Compose or SwiftUI, what problem does modeling a screen's async load with a single `AsyncValue` / `Loadable<T>` (`Loading`, `Success(T)`, `Error(Throwable)`) solve?",
+    "options": [
+      "It makes HTTP requests 10x faster over 5G",
+      "It converts JSON directly to SQLite",
+      "It automatically caches responses on disk for 30 days",
+      "It eliminates impossible combinations of boolean flags (like `isLoading = false, data = null, error = null`) and enforces handling loading, error, and empty/success states cleanly"
+    ],
+    "correctIndex": 3,
+    "explanation": "Algebraic/sealed result wrappers encapsulate loading, error, and data cleanly in one state machine rather than juggling fragile independent booleans.",
+    "difficulty": "Medium",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "When implementing optimistic updates in TanStack Query (`onMutate` -> `onError` -> `onSettled`), why must `onMutate` call `await queryClient.cancelQueries(...)` BEFORE snapshotting and writing the optimistic cache value?",
+    "options": [
+      "To delete the user's authentication token",
+      "To disable offline persistence permanently",
+      "To abort any already-in-flight background refetch for that query key whose older server response might arrive moments later and overwrite your optimistic update",
+      "Because `setQueryData` throws an error if queries aren't cancelled"
+    ],
+    "correctIndex": 2,
+    "explanation": "If a stale GET refetch started before the mutation completes right after `onMutate`, it would clobber the optimistic cache entry with pre-mutation data. Cancelling in-flight fetches prevents that race.",
+    "difficulty": "Hard",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "When persisting a Zustand or Redux store (`redux-persist`) to `AsyncStorage` / `MMKV`, why can blindly persisting and rehydrating the entire store cause crashes after releasing an app update?",
+    "options": [
+      "`MMKV` refuses to read files created by older app versions",
+      "JavaScript `JSON.parse` cannot parse nested objects older than 7 days",
+      "Persisted stores erase themselves on every OS update",
+      "If the new app version changes state shape (renames fields, splits slices, or expects a new non-null property), rehydrating old persisted JSON without a `version` + `migrate` function leaves missing/incompatible properties at runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "Persisted client state is effectively a local schema on disk. Versioning persisted state with `migrate(persistedState, version)` hooks (and excluding transient flags like `isLoading`) prevents post-update crashes.",
+    "difficulty": "Hard",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In a large modular mobile app using Redux or Bloc, why is dispatching actions or events directly between two feature stores synchronously inside a listener a risk, and what is the cleaner pattern?",
+    "options": [
+      "Cross-store imperative ping-pong creates circular dependency loops and hard-to-trace cascading state transitions; instead, either derive combined state via selectors, coordinate via a shared domain repository/event bus, or lift shared state",
+      "It violates TypeScript compiler rules",
+      "Bloc only allows 3 events per screen",
+      "Redux forbids having more than one slice"
+    ],
+    "correctIndex": 0,
+    "explanation": "Circular store-to-store reactions make state transitions unpredictable and hard to debug. Domain repositories (reactive streams) or clean unidirectional composition avoid cyclic coupling.",
+    "difficulty": "Hard",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "In Flutter Riverpod, why should you avoid calling `ref.read(...)` inside a widget's `build()` method for state that can change over time?",
+    "options": [
+      "`ref.read` clears the provider's cache",
+      "`ref.read` fetches the current value once without registering a subscription, so the widget will NOT rebuild when that provider's state changes later—reserve `ref.read` for event callbacks (`onPressed`) and use `ref.watch` in `build()`",
+      "`ref.read` throws an exception in release builds",
+      "`ref.watch` only works inside `initState`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`ref.watch` establishes a reactive dependency inside `build()`, whereas `ref.read` is strictly for one-off reads inside callbacks like button taps.",
+    "difficulty": "Hard",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "What memory leak or stale-UI risk arises when storing large binary blobs, unpaginated 10,000-item feeds, or raw `Image` objects indefinitely in an in-memory Redux/Riverpod/ViewModel store?",
+    "options": [
+      "Redux stores automatically compress strings into ZIP archives after 5MB",
+      "Mobile OSes terminate apps with excessive RAM pressure (OOM kills on iOS/Android), especially when backgrounded; bounding cache size/TTL (LRU eviction) and offloading large datasets to SQLite keeps memory stable",
+      "iOS automatically moves JS/Dart heap objects to iCloud",
+      "ViewModels limit arrays to 50 elements by default"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mobile devices enforce strict RAM ceilings and aggressively jetpack-kill memory-heavy background apps. Evicting stale query caches (`gcTime`), paginating feeds, and backing huge datasets with disk/SQLite prevents OOM crashes.",
+    "difficulty": "Hard",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "How does a Finite State Machine (e.g., XState or explicit sealed-state transitions) improve complex multi-step mobile flows like Bluetooth pairing or checkout payments compared to ad-hoc `if` flags?",
+    "options": [
+      "It explicitly defines valid states and allowed transitions (`idle -> scanning -> connecting -> paired`), guaranteeing impossible transitions (like receiving a `paymentSuccess` event while `cancelled`) are cleanly ignored or rejected",
+      "It stores all transitions inside `Info.plist`",
+      "It compiles JavaScript into native C++ automatically",
+      "It eliminates the need for network error handling"
+    ],
+    "correctIndex": 0,
+    "explanation": "Explicit state machines eliminate race-condition bugs caused by async callbacks arriving after the user cancelled or navigated away, because unhandled events in a given state are ignored deterministically.",
+    "difficulty": "Hard",
+    "topic": "State Management"
+  },
+  {
+    "questionText": "Which local storage mechanism is best suited for storing small, non-sensitive key-value user preferences (like dark mode toggle or onboarding completed flag) in React Native / Flutter / Android / iOS?",
+    "options": [
+      "Plain PNG metadata headers",
+      "Bundled read-only JSON assets",
+      "AsyncStorage / MMKV (RN), SharedPreferences (Flutter/Android), or UserDefaults (iOS)",
+      "Remote Redis directly from the client"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lightweight key-value stores (`UserDefaults`, `SharedPreferences`, `MMKV`, `AsyncStorage`) are built for small settings flags—whereas secrets belong in Keychain/Keystore and structured relational data belongs in SQLite.",
+    "difficulty": "Easy",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "Why should you NEVER store JWT access tokens, refresh tokens, or API secrets in plain `AsyncStorage` (React Native), `SharedPreferences` (Android), or `UserDefaults` (iOS)?",
+    "options": [
+      "They sync publicly to Google Drive without encryption",
+      "They are limited to 10 characters per key",
+      "They store data in unencrypted plain files/XML/plist on disk; sensitive tokens must use hardware-backed secure storage (`expo-secure-store` / Keychain on iOS / EncryptedSharedPreferences or Android Keystore)",
+      "They automatically erase on Wi-Fi disconnect"
+    ],
+    "correctIndex": 2,
+    "explanation": "Plain key-value files can be extracted via device backups, rooted/jailbroken access, or ADB debugging. Keychain (iOS) and Android Keystore encrypt secrets using hardware-backed keys.",
+    "difficulty": "Easy",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "What is the primary advantage of SQLite (e.g., Room on Android, Drift/sqflite in Flutter, CoreData/SwiftData/GRDB on iOS, op-sqlite in RN) over storing a large dataset as one huge JSON blob in `AsyncStorage`?",
+    "options": [
+      "AsyncStorage cannot store strings containing numbers",
+      "SQLite automatically syncs tables across devices without a backend",
+      "SQLite supports indexed queries, partial reads/writes, transactions (ACID), relations, and sorting without loading and `JSON.parse`-ing the entire dataset into RAM",
+      "SQLite requires zero schema planning"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reading/updating one item inside a 5MB JSON key forces loading, parsing, modifying, and re-serializing all 5MB every time. SQLite queries indexed rows directly on disk in milliseconds.",
+    "difficulty": "Easy",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "In Android, what is Jetpack Room?",
+    "options": [
+      "A video-conferencing SDK for Kotlin",
+      "A Gradle plugin for shrinking PNG icons",
+      "An in-memory-only key-value map",
+      "An abstraction layer over SQLite providing compile-time SQL query verification, `@Entity` data mapping, DAOs, and reactive `Flow` queries"
+    ],
+    "correctIndex": 3,
+    "explanation": "Room catches SQL typos and schema mismatches at compile time and seamlessly emits Kotlin `Flow` updates whenever underlying SQLite tables change.",
+    "difficulty": "Easy",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "What does 'offline-first' mobile architecture mean?",
+    "options": [
+      "The app only downloads assets when installed from the App Store",
+      "The app treats local storage (like SQLite) as the primary read/write source of truth for the UI and synchronizes changes asynchronously with the backend whenever connectivity is available",
+      "The app refuses to use Wi-Fi or cellular data",
+      "The app shows a blocking 'No Internet' modal whenever offline"
+    ],
+    "correctIndex": 1,
+    "explanation": "Offline-first apps read and write locally first for instant responsiveness regardless of tunnel/airplane connectivity, reconciling with the server in the background.",
+    "difficulty": "Easy",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "Why is MMKV (by Tencent) noticeably faster than legacy `AsyncStorage` in React Native?",
+    "options": [
+      "MMKV compresses every integer into an MP4 file",
+      "MMKV stores values in remote cloud memory",
+      "AsyncStorage requires an active internet connection",
+      "MMKV uses memory-mapped (`mmap`) C++ files accessed synchronously via JSI rather than asynchronous JSON serialization across the legacy Bridge into SQLite"
+    ],
+    "correctIndex": 3,
+    "explanation": "`mmap` maps disk storage directly into virtual memory and JSI invokes C++ directly without async JSON bridge hops, making MMKV orders of magnitude faster for frequent reads/writes.",
+    "difficulty": "Easy",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "What is the purpose of an 'outbox' (mutation queue) table in an offline-capable mobile app?",
+    "options": [
+      "To store push notification device tokens",
+      "To durably persist user actions/mutations created while offline in FIFO order so a background sync worker can replay them to the server once connectivity returns",
+      "To store deleted user photos temporarily for 30 days",
+      "To log UI frame drop telemetry only"
+    ],
+    "correctIndex": 1,
+    "explanation": "An outbox table guarantees that offline edits (creating notes, checking tasks, submitting field inspections) are never lost if the app closes before network connectivity recovers.",
+    "difficulty": "Easy",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "On iOS, what are the main directories inside an app's sandbox for user-generated documents vs. re-downloadable temporary/cache files?",
+    "options": [
+      "Store everything inside `/System/Library/`",
+      "Store all downloaded image caches in `Documents/` so iCloud backs them up",
+      "Store cache files inside the read-only `.app` bundle",
+      "Store user-created irreplaceable data in `Documents/` (or `Application Support/`), and store re-downloadable caches in `Caches/` (or `tmp/`) so the OS can purge them if disk space is tight and iCloud backups stay lean"
+    ],
+    "correctIndex": 3,
+    "explanation": "Apple rejects apps that bloat `Documents/` (which is backed up to iCloud by default) with large re-downloadable media caches; those belong in `Library/Caches/`.",
+    "difficulty": "Easy",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "What does a database schema migration accomplish in Room, SwiftData, CoreData, or SQLite when you release v2.0 of your app adding a `priority` column?",
+    "options": [
+      "It runs versioned upgrade steps (`ALTER TABLE ... ADD COLUMN`) to transform existing v1 SQLite tables on users' devices into v2 without losing user data",
+      "It wipes every user's local database on update",
+      "It converts SQLite files into CSV spreadsheets",
+      "It downgrades the backend API to match v1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without proper schema migrations (`Migration(1, 2)`), opening an upgraded app crashes with schema mismatch errors or triggers destructive fallback wipes.",
+    "difficulty": "Easy",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "Why is using `Last-Write-Wins` (LWW) based solely on raw client device timestamps (`Date.now()`) dangerous for multi-device offline conflict resolution?",
+    "options": [
+      "JSON strips timestamps during HTTP POST",
+      "Device clocks cannot represent years past 2030",
+      "SQLite cannot store numeric timestamps",
+      "Client device clocks can be skewed (wrong timezone, manual clock change, or NTP drift), causing an older edit from a fast-clock phone to overwrite a genuinely newer edit; server-assigned timestamps, version vectors, or Hybrid Logical Clocks (HLC) are safer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unsynchronized client clocks are notoriously unreliable. Using monotonic server versions (`revision` numbers), HLCs, or field-level CRDTs avoids silent data loss from clock skew.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "Why must offline mutations replayed from a mobile outbox queue include a client-generated UUID and/or `Idempotency-Key`?",
+    "options": [
+      "Because SQLite requires UUID strings as table names",
+      "So the server can compress the payload with Brotli",
+      "Because flaky cellular connections often drop right after the server commits a request—causing the mobile client to time out and retry; idempotency keys ensure the server deduplicates retries instead of creating duplicate records",
+      "To bypass HTTPS TLS handshakes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without idempotency keys (or client-assigned UUID primary keys), retrying an unacknowledged POST creates duplicate invoices, messages, or tasks on the backend.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "What is 'delta sync' (incremental sync using a `updated_since` cursor or change log) vs. full-snapshot sync?",
+    "options": [
+      "Delta sync disables HTTPS encryption",
+      "Delta sync downloads the entire database on every pull-to-refresh",
+      "Delta sync fetches only records created, updated, or tombstoned (soft-deleted) since the client's last sync checkpoint, drastically reducing battery, cellular data, and sync latency",
+      "Delta sync only syncs numerical columns"
+    ],
+    "correctIndex": 2,
+    "explanation": "Incremental sync transfers only changes since the last watermark—including soft-delete tombstones (`deletedAt`) so offline clients know which items were removed on other devices.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "Why are 'tombstones' (soft deletes like `deleted_at` instead of hard SQL `DELETE`) essential in two-way offline synchronization?",
+    "options": [
+      "Tombstones double mobile storage speed",
+      "SQLite does not support the `DELETE` statement",
+      "If Device A hard-deletes a record on the server, Device B performing an incremental delta sync won't see the record in recent updates and would retain a stale copy (or re-upload it!) unless a deletion tombstone is synced",
+      "Tombstones encrypt deleted rows with AES-128"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without deletion markers (or server change logs), offline clients cannot distinguish 'unchanged item' from 'deleted on server'. Tombstones can be garbage-collected after a retention window.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "Why is enabling SQLite WAL mode (`PRAGMA journal_mode=WAL;`) beneficial in mobile apps with concurrent UI reads and background sync writes?",
+    "options": [
+      "WAL mode deletes the database on app crash",
+      "WAL mode sends SQL queries over WebSockets",
+      "Write-Ahead Logging allows concurrent readers to read a consistent snapshot while a writer appends changes to the WAL file, eliminating most `SQLITE_BUSY` locking stalls on the UI thread",
+      "WAL mode compresses images inside BLOB columns"
+    ],
+    "correctIndex": 2,
+    "explanation": "In default rollback journal mode, writers block readers. WAL mode decouples reads from writes and improves commit throughput significantly on mobile flash storage.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "When testing offline network handling in a mobile app, why is checking `NetInfo.isConnected` (or Android `ConnectivityManager`) alone NOT sufficient to guarantee an API call will succeed?",
+    "options": [
+      "Because iOS disables `NetInfo` in release builds",
+      "Because `NetInfo` only detects Bluetooth",
+      "Because `isConnected` returns true on captive-portal Wi-Fi (hotel/airport logins), dead cellular tunnels, or when the backend server itself is down (`503`)",
+      "Because Wi-Fi connections cannot make HTTPS requests"
+    ],
+    "correctIndex": 2,
+    "explanation": "OS network reachability only indicates a local interface is up, not end-to-end internet reachability to your server. Sync engines should handle request timeouts/failures gracefully with exponential backoff.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "What is the role of Exponential Backoff with Jitter when retrying failed background sync jobs on mobile?",
+    "options": [
+      "It drops the mutation permanently after the first timeout",
+      "It retries failed requests continuously every 10ms until the battery dies",
+      "It progressively increases wait intervals between retries (`2s, 4s, 8s...`) with random jitter so thousands of recovering mobile clients don't slam the backend simultaneously (thundering herd) or drain battery",
+      "It switches from HTTPS to plain HTTP on retry"
+    ],
+    "correctIndex": 2,
+    "explanation": "Backoff preserves device battery during outages, and randomized jitter spreads out reconnection spikes when a server outage recovers.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "In iOS SwiftData or CoreData, why must `NSManagedObject` / `@Model` mutations and heavy background JSON imports NOT happen on the main `ModelContext` / `viewContext`?",
+    "options": [
+      "Importing thousands of JSON records on the main context blocks UI rendering and freezes scrolling; performing batch writes on a background `ModelContext` / `performBackgroundTask` keeps the UI smooth at 60/120fps",
+      "CoreData crashes if any read happens on the main thread",
+      "Background contexts cannot save to SQLite",
+      "CoreData disables relationships on the main thread"
+    ],
+    "correctIndex": 0,
+    "explanation": "Heavy parsing and batch persistence should run on a background actor/context and merge/notify changes to the UI's main context.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "When an offline app stores user-uploaded photos locally before syncing them to S3/Cloud Storage, why should you store the image files on the filesystem and only save their relative file paths in SQLite?",
+    "options": [
+      "Filesystem files cannot be read offline",
+      "Large multi-megabyte BLOBs inside SQLite bloat the database file, slow cursor/page caches, and risk exceeding Android `CursorWindow` (~2MB) limits; saving files on disk + metadata paths in SQLite keeps queries fast",
+      "SQLite cannot store binary bytes",
+      "iOS automatically deletes SQLite files larger than 1MB"
+    ],
+    "correctIndex": 1,
+    "explanation": "Keeping large media files on the filesystem (using relative paths—since iOS container UUID paths change across app updates!) and storing lightweight metadata in SQLite avoids database bloat and CursorWindow errors.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "What subtle iOS filesystem bug happens if you store an absolute file path (`file:///var/mobile/Containers/Data/Application/<UUID>/Documents/photo.jpg`) in SQLite and the user updates your app?",
+    "options": [
+      "SQLite escapes slashes in iOS 17+",
+      "iOS converts JPGs into HEIC automatically",
+      "The `Documents` directory is wiped on every app update",
+      "The app sandbox container UUID changes across app updates/reinstalls, breaking stored absolute paths; always store paths relative to `Documents` or `Application Support` and resolve the root directory dynamically at runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "iOS assigns a new sandbox container UUID when updating binaries. Resolving `FileManager.default.urls(for: .documentDirectory, ...)` at runtime and appending a stored relative filename guarantees valid paths.",
+    "difficulty": "Medium",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "How do CRDTs (Conflict-free Replicated Data Types) differ from manual server conflict-resolution callbacks in collaborative or offline-first apps?",
+    "options": [
+      "CRDTs only work for numeric integer fields",
+      "CRDTs delete conflicting edits automatically without merging",
+      "CRDTs are mathematical data structures (like LWW-Element-Sets, G-Counters, or RGA/Yjs text sequences) designed so concurrent offline edits on different devices merge deterministically into the exact same state regardless of message arrival order",
+      "CRDTs require an active WebSocket lock before any local edit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because CRDT merge operations are commutative, associative, and idempotent, peers converge identically without centralized locking—ideal for collaborative notes, checklists, or offline multi-device edits.",
+    "difficulty": "Hard",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "In an offline-first app with parent-child entities (e.g., creating a new `Project` offline and immediately creating 3 `Task`s referencing that `Project` before syncing), how do you handle foreign keys cleanly?",
+    "options": [
+      "Embed all tasks as a stringified array inside the Project's title",
+      "Block task creation until the server returns an auto-incremented integer `projectId`",
+      "Store `projectId = -1` until online",
+      "Generate collision-resistant client UUIDs (e.g., UUIDv4/UUIDv7) for both `Project` and `Task` locally so foreign keys are valid immediately offline and on the server, OR maintain an outbox ID-mapping table"
+    ],
+    "correctIndex": 3,
+    "explanation": "Client-generated UUIDs (especially time-ordered UUIDv7 for B-tree index locality) eliminate temporary-to-server ID remapping headaches across offline relational trees.",
+    "difficulty": "Hard",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "What happens in an offline outbox sync engine if Item #1 in the FIFO queue fails permanently with HTTP `400 Bad Request` (validation error) and the engine refuses to advance past Item #1?",
+    "options": [
+      "Item #2 automatically merges into Item #1",
+      "The OS kills the app automatically",
+      "Head-of-line blocking stalls every subsequent valid mutation (#2, #3, #4) indefinitely; separating transient errors (retry with backoff) from permanent 4xx errors (quarantine/dead-letter + surface UI fix) prevents queue deadlock",
+      "SQLite deletes the outbox table after 3 failures"
+    ],
+    "correctIndex": 2,
+    "explanation": "Distinguishing retryable network/5xx errors from non-retryable 4xx validation/permission errors prevents a single 'poison pill' mutation from blocking all future offline sync.",
+    "difficulty": "Hard",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "When storing encrypted user data in a local SQLite database using SQLCipher, why is keeping the encryption key hardcoded in JS/Kotlin/Swift source code ineffective against attackers, and where should the database key live?",
+    "options": [
+      "Hardcoded strings are easily extracted by decompiling/inspecting the app binary; generate a random per-device key stored in iOS Keychain / Android Keystore (optionally gated by biometrics)",
+      "Hardcoded keys slow down SQL SELECT queries",
+      "Apple forbids hardcoded strings in Swift",
+      "SQLCipher rejects keys shorter than 512 characters"
+    ],
+    "correctIndex": 0,
+    "explanation": "Any secret embedded in client source code or bundles can be reverse-engineered. Generating a strong key on first launch and sealing it in hardware-backed Keychain/Keystore protects local data at rest.",
+    "difficulty": "Hard",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "During background sync on iOS (`BGAppRefreshTask` / `BGProcessingTask`) vs Android (`WorkManager`), what constraint makes iOS background sync fundamentally less predictable?",
+    "options": [
+      "iOS disables SQLite writes in background tasks",
+      "Android `WorkManager` only runs when the screen is unlocked",
+      "iOS uses machine-learning heuristics (user habits, battery, thermal state) to grant scarce, short (~30s) `BGAppRefreshTask` windows opportunistically—apps cannot guarantee exact periodic intervals like every 15 minutes",
+      "iOS does not allow HTTPS requests in background tasks"
+    ],
+    "correctIndex": 2,
+    "explanation": "iOS aggressively budgets background execution based on usage patterns and power state. Apps must handle task expiration handlers cleanly (`expirationHandler`), checkpoint sync progress, and also sync eagerly on foreground/silent push.",
+    "difficulty": "Hard",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "If a user logs out of an offline-first app and another user logs into the same device, what critical data-privacy and sync bug occurs if local SQLite/MMKV caches and pending outbox queues aren't wiped or partitioned by `userId`?",
+    "options": [
+      "The App Store automatically uninstalls the app",
+      "SQLite throws a `UserMismatchException` automatically",
+      "User B could see User A's cached private data—or worse, User B's auth token could flush User A's pending outbox mutations to the backend under User B's session",
+      "MMKV encrypts User A's data with User B's password"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multi-account or shared devices require strict teardown on logout (cancelling background workers, purging user-scoped DB/queues/query caches, or isolating per-user database files).",
+    "difficulty": "Hard",
+    "topic": "Offline Storage & Sync"
+  },
+  {
+    "questionText": "In mobile app navigation, how does a Stack Navigator differ from a Bottom Tab Navigator?",
+    "options": [
+      "A Tab Navigator destroys screens on every switch by default",
+      "A Stack Navigator cannot pass parameters between screens",
+      "A Stack Navigator pushes screens onto a history stack (supporting back navigation), whereas a Tab Navigator switches between parallel top-level peer destinations",
+      "A Stack Navigator only works on Android; a Tab Navigator only works on iOS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Stack navigation models hierarchical drill-down flows (List -> Details -> Edit), while Bottom Tabs provide persistent switching between primary app sections (Home, Search, Profile).",
+    "difficulty": "Easy",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "What is a 'deep link' in mobile app development?",
+    "options": [
+      "A CSS anchor link to the bottom of a long page",
+      "A URL (e.g., `myapp://orders/42` or `https://example.com/orders/42`) that launches the app directly into a specific screen/content rather than the default home screen",
+      "A recursive navigation loop inside React Navigation",
+      "A database foreign key across three tables"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deep links let emails, notifications, or web links open a specific in-app route directly (e.g., a product page or password-reset screen).",
+    "difficulty": "Easy",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In Android's traditional `Activity` lifecycle, which callback runs when an Activity becomes visible to the user vs. when it enters the foreground and starts receiving user input?",
+    "options": [
+      "`onRestart()` on every first launch",
+      "`onPause()` for visibility and `onStop()` for input",
+      "`onCreate()` for visibility and `onDestroy()` for input",
+      "`onStart()` when becoming visible, and `onResume()` when entering the foreground and gaining interactive focus"
+    ],
+    "correctIndex": 3,
+    "explanation": "`onStart()` makes the Activity visible (for example, behind a translucent dialog), while `onResume()` places it in active foreground focus; `onPause()` and `onStop()` mirror them in reverse.",
+    "difficulty": "Easy",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In React Navigation (React Native), what is the difference between `navigation.navigate('Details', { id: 5 })` and `navigation.push('Details', { id: 5 })`?",
+    "options": [
+      "`navigate` transitions to an existing `'Details'` route in the stack (or pushes if none), whereas `push` always adds a brand-new `'Details'` instance onto the stack even if you are already on `'Details'`",
+      "`navigate` cannot accept route parameters",
+      "`push` only works inside Drawer Navigators",
+      "`navigate` replaces the entire navigation history; `push` goes back one screen"
+    ],
+    "correctIndex": 0,
+    "explanation": "When navigating from Product #1's Details screen to a related Product #2's Details screen, `push` adds a new stack entry so Back returns to Product #1 instead of updating in place.",
+    "difficulty": "Easy",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "What is the purpose of the Android hardware/gesture Back button behavior (`BackHandler` in React Native / `PopScope` in Flutter / `BackHandler` in Compose) on screens like checkout or unsaved forms?",
+    "options": [
+      "To rotate the screen to landscape mode",
+      "To force-quit the operating system",
+      "To clear all app caches automatically",
+      "To intercept the system back press and prompt a confirmation dialog ('Discard unsaved changes?') or prevent accidental exit during critical actions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Intercepting predictive/system back events lets apps confirm discarding unsaved drafts or close an open modal/drawer before popping the route.",
+    "difficulty": "Easy",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In Flutter, what are the two primary lifecycle methods of a `StatefulWidget`'s `State` class for one-time setup (controllers/listeners) and teardown (disposing controllers/subscriptions)?",
+    "options": [
+      "`mount()` and `unmount()`",
+      "`initState()` for setup and `dispose()` for cleanup",
+      "`onCreate()` and `onDestroy()`",
+      "`build()` for setup and `deactivate()` for network calls"
+    ],
+    "correctIndex": 1,
+    "explanation": "`initState()` runs once when the `State` object is inserted into the tree, and `dispose()` runs permanently when removed—ideal for creating/disposing `TextEditingController`, `AnimationController`, and stream subscriptions.",
+    "difficulty": "Easy",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "What happens to a mobile app's UI state when the OS moves the app to the 'background' (user switches to another app)?",
+    "options": [
+      "All network sockets stay infinitely active with zero battery limits",
+      "iOS automatically restarts `main()` every 5 seconds",
+      "The OS immediately uninstalls the app",
+      "The app is suspended/paused in memory, though the OS may terminate its background process at any time under memory pressure—requiring apps to save critical drafts/state before backgrounding"
+    ],
+    "correctIndex": 3,
+    "explanation": "Backgrounded mobile apps can be killed silently by iOS Jetsam or Android Low Memory Killer without notice; persisting unsaved drafts on background/pause events avoids data loss.",
+    "difficulty": "Easy",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In Expo Router or GoRouter (Flutter), what is 'declarative routing' / 'URL-based routing'?",
+    "options": [
+      "Storing screen screenshots in `UserDefaults`",
+      "Mapping screen trees directly to URL paths (e.g., `/users/42/settings`), automatically unifying deep linking, back-stack reconstruction, and web/mobile navigation from one route definition",
+      "Calling `Navigator.push` inside every `build()` method",
+      "Using `if/else` inside `console.log` to open screens"
+    ],
+    "correctIndex": 1,
+    "explanation": "URL-based declarative routers (`go_router`, Expo Router, SwiftUI `NavigationStack(path:)`) derive the active navigation stack from a declarative path/state rather than imperative push/pop calls scattered across callbacks.",
+    "difficulty": "Easy",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "What are iOS Universal Links and Android App Links compared to custom URL schemes like `myapp://`?",
+    "options": [
+      "App Links only work over Bluetooth",
+      "Universal Links and App Links use verified `https://` web domains (via `apple-app-site-association` / `assetlinks.json`), preventing other malicious apps from hijacking your scheme and gracefully falling back to your website if the app isn't installed",
+      "Custom `myapp://` links work even when the app is NOT installed",
+      "Universal Links bypass HTTPS TLS certificates"
+    ],
+    "correctIndex": 1,
+    "explanation": "Anyone can register a custom `myapp://` scheme on Android/iOS, creating hijacking risks and broken links when uninstalled. Verified HTTPS App/Universal Links prove domain ownership and provide seamless web fallback.",
+    "difficulty": "Easy",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In React Navigation, why does a `useEffect(() => { ... }, [])` inside Screen A NOT re-run when the user navigates forward to Screen B and then presses Back to return to Screen A?",
+    "options": [
+      "React Navigation disables `useEffect` on Android",
+      "Navigating back clears all React Hooks",
+      "Stack navigators keep Screen A mounted in the background while Screen B sits on top; returning to Screen A triggers focus events (`useFocusEffect` or `useIsFocused`), NOT a fresh mount",
+      "Screen A automatically unmounts whenever `push` is called"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because Screen A remains mounted beneath Screen B in the stack, `useFocusEffect` (or navigation `'focus'`/`'blur'` listeners) is needed to refresh data or pause cameras/videos when a screen gains or loses focus.",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In SwiftUI, how does `NavigationStack(path: $router.path)` solve programmatic navigation, multi-screen deep linking, and 'pop to root' cleanly compared to older `NavigationView`?",
+    "options": [
+      "It runs UIKit Storyboards inside an `<iframe>`",
+      "It stores navigation history inside `Keychain`",
+      "It prevents users from swiping back from the left edge",
+      "Binding a mutable `NavigationPath` (or typed array `[Route]`) lets your app inspect, append, deep-link multiple screens at once, or clear (`path.removeAll()`) to pop to root declaratively"
+    ],
+    "correctIndex": 3,
+    "explanation": "Data-driven `NavigationStack` represents the entire back stack as an inspectable array/path value, making deep-link stack synthesis and programmatic pop-to-root trivial.",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "What happens to a `React Native` / `Android` screen if you navigate to an authenticated deep link (`myapp://invoice/99`) while the user is currently logged out?",
+    "options": [
+      "The deep link deletes the user's session",
+      "Android ignores all deep links when logged out",
+      "The router should redirect to Login while preserving the intended destination (`/invoice/99`) so that once authentication succeeds, the user lands on Invoice #99 rather than the generic home screen",
+      "The OS crashes the app with `SecurityException`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Preserving a `pendingRedirect` (and validating it against an allowlist of safe internal routes) delivers seamless deferred/authenticated deep linking without dropping users on Home.",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "Why is passing large complex objects (like a full `Product` JSON object with callbacks or 50 fields) as navigation route parameters discouraged compared to passing just `productId`?",
+    "options": [
+      "Navigation stacks crash on any object with more than 3 keys",
+      "Route parameters must be deep-link serializable (primitives/URL strings), and passing snapshots risks displaying stale data after edits or failing URL/process-death state restoration",
+      "iOS deletes route params longer than 10 bytes",
+      "Passing IDs automatically downloads images faster"
+    ],
+    "correctIndex": 1,
+    "explanation": "Passing lightweight IDs keeps deep links (`https://app.com/products/42`) and OS state restoration (`Bundle`/URLs) clean while letting the destination screen subscribe to the live single source of truth (cache/DB).",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In Jetpack Navigation (Compose), what does `launchSingleTop = true` paired with `popUpTo(graph.startDestinationId) { saveState = true }` and `restoreState = true` accomplish for Bottom Navigation bars?",
+    "options": [
+      "It disables hardware back navigation completely",
+      "It recreates the entire app process on every tab tap",
+      "It locks the user onto the first tab forever",
+      "It avoids piling duplicate copies of tabs onto the back stack and preserves/restores each tab's independent nested navigation stack and scroll state when switching tabs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multiple back stacks (`saveState`/`restoreState` + `launchSingleTop`) follow standard mobile UX: tapping an already active tab doesn't duplicate it, and switching tabs remembers where you were in each tab.",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "What is the role of `AppState` (`active`, `background`, `inactive`) in React Native and `WidgetsBindingObserver.didChangeAppLifecycleState` in Flutter?",
+    "options": [
+      "To manage Redux action types",
+      "To react to OS app lifecycle transitions—such as locking sensitive banking screens with blur/biometrics on `inactive`/`background`, pausing WebSockets/timers, or flushing analytics/drafts",
+      "To configure app store pricing tiers",
+      "To detect screen pixel density"
+    ],
+    "correctIndex": 1,
+    "explanation": "Observing app lifecycle transitions lets apps hide sensitive content in the iOS/Android app switcher snapshot (`inactive`), pause battery-draining sensors/streams, and refresh stale tokens on `active`/`resumed`.",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "When an iOS user drags partway across the screen to preview a Swipe-to-Go-Back gesture and then cancels the swipe (stays on the screen), what lifecycle bug occurs if you trigger cleanup inside `viewWillDisappear` without checking cancellation, or use `onPause` carelessly?",
+    "options": [
+      "Swipe back is disabled automatically whenever `viewWillDisappear` is implemented",
+      "SwiftUI deletes `@State` immediately when the swipe begins",
+      "iOS restarts the ViewController completely",
+      "In UIKit, `viewWillDisappear` fires at the START of the interactive pop gesture even if the user cancels it; destructive cleanup belongs in `viewDidDisappear` (or checking `transitionCoordinator?.isCancelled`), not prematurely in `viewWillDisappear`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Interactive transitions can be aborted mid-gesture. Waiting until `viewDidDisappear` (or inspecting `transitionCoordinator`) prevents tearing down listeners or state on a cancelled back-swipe.",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In Android, why is testing 'Don't keep activities' (in Developer Options) or `adb shell am kill` while backgrounded important for verifying Lifecycle resilience?",
+    "options": [
+      "It simulates OS process death and aggressive Activity destruction under low memory, exposing crashes caused by un-restored in-memory singletons, null static globals, or missing `SavedStateHandle` persistence",
+      "It increases screen refresh rate to 120Hz",
+      "It tests Play Store in-app purchases",
+      "It verifies Dark Mode color contrast"
+    ],
+    "correctIndex": 0,
+    "explanation": "When Android kills a backgrounded process and the user switches back via Recents, Android recreates the Activity stack with an empty heap—crashing apps that relied on static global variables instead of `SavedStateHandle` or disk storage.",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "Why is using `react-native-screens` (native `Screen` / `NativeStackNavigator`) dramatically faster and smoother than the older JS-animated stack navigator in React Navigation?",
+    "options": [
+      "It delegates transitions and offscreen screen detachment/memory optimization to native `UINavigationController` (iOS) and `Fragment`s (Android), achieving native 60/120fps swipe-back gestures and lower memory overhead",
+      "It compiles JS screens into PHP",
+      "It renders screens inside a WebView",
+      "It removes all headers from mobile screens"
+    ],
+    "correctIndex": 0,
+    "explanation": "Native stack navigators run gesture-driven transitions natively on the UI thread with authentic platform physics (iOS swipe-back, Android predictive back) rather than driving JS `Animated` views.",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In Flutter `go_router`, what is the purpose of the top-level `redirect` callback paired with `refreshListenable`?",
+    "options": [
+      "To centralize auth/onboarding route guards cleanly: whenever auth state notifies `refreshListenable`, `go_router` re-evaluates `redirect` and routes unauthenticated users to `/login` (or authenticated users out of `/login`)",
+      "To clear image caches every 10 seconds",
+      "To upload crash logs to Firebase",
+      "To convert `MaterialApp` into `CupertinoApp`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Centralized declarative `redirect` guards prevent duplicating `if (!loggedIn) navigate('/login')` checks across dozens of individual screens.",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "What happens in React Native / Expo when `Linking.getInitialURL()` is checked on cold start vs. `Linking.addEventListener('url', ...)` while the app is warm?",
+    "options": [
+      "Both return `null` on Android 14+",
+      "`addEventListener('url')` handles cold starts automatically without `getInitialURL()`",
+      "`getInitialURL()` fires repeatedly on every tab tap",
+      "`getInitialURL()` retrieves the deep-link URL that cold-launched the app from a terminated state, whereas the `'url'` event listener receives deep links arriving while the app is already running in memory"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cold-start deep links arrive before JS event listeners attach, so apps must handle both initial launch URLs and runtime `'url'` events (usually abstracted by React Navigation's `linking` config or Expo Router).",
+    "difficulty": "Medium",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "On Android 13/14+, what does 'Predictive Back' (`enableOnBackInvokedCallback`) require from apps compared to legacy `onBackPressed()` overrides?",
+    "options": [
+      "Apps must force users to tap a software Back button in the top bar",
+      "Apps must disable all gesture navigation",
+      "Apps must migrate away from unconditional synchronous `onBackPressed()` interception to lifecycle-aware `OnBackPressedCallback` / Compose `BackHandler` enabled ONLY when needed, allowing the OS to render live peek-behind animations (back-to-home/cross-activity) before commit",
+      "Apps must remove `AndroidManifest.xml`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because the OS needs to know *ahead of time* whether the app wants to intercept a back swipe so it can animate a preview of the home screen or previous activity, callbacks must be declaratively enabled/disabled ahead of the gesture.",
+    "difficulty": "Hard",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "Why is presenting a separate root-level 'Auth Stack' vs 'Main App Stack' conditionally (switching navigators based on `isAuthenticated`) preferred over pushing `Home` on top of `Login`?",
+    "options": [
+      "Switching root stacks guarantees users cannot press Back from Home back into the Login screen, automatically tears down authenticated screens/state on logout, and eliminates manual `navigation.reset()` race conditions",
+      "React Navigation crashes if `Login` and `Home` are in the same file",
+      "Android forbids having more than 3 screens in a single Stack",
+      "Conditionals reduce APK size by 50%"
+    ],
+    "correctIndex": 0,
+    "explanation": "Conditional navigator rendering treats auth state as the single source of truth for which screen tree exists, automatically resetting navigation history cleanly on login and logout.",
+    "difficulty": "Hard",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "What subtle bug can occur with 'Deferred Deep Linking' (user clicks a product link, doesn't have the app, installs it from the App Store / Play Store, and opens it for the first time)?",
+    "options": [
+      "Android blocks newly installed apps from opening for 24 hours",
+      "Universal Links automatically survive the App Store install step natively on iOS",
+      "iOS installs the app directly from the browser without the App Store",
+      "Standard Universal Links / App Links do NOT survive installation via the App Store out of the box—deferred deep linking requires store referrer APIs (Play Install Referrer on Android) or attribution/clipboard-less matching links (like Branch/AppsFlyer/SKOverlay)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Once a user leaves Safari/Chrome for the App Store, the original URL isn't passed to the newly installed binary natively unless bridged via Play Install Referrer (Android) or a deferred deep-link service.",
+    "difficulty": "Hard",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "In Android `SavedStateHandle` inside a `ViewModel`, why does `SavedStateHandle` survive OS process death whereas regular `ViewModel` properties (`var selectedFilter = ...`) are wiped?",
+    "options": [
+      "`SavedStateHandle` prevents the OS from ever killing the process",
+      "`SavedStateHandle` stores data in the app's `res/raw/` folder",
+      "`SavedStateHandle` writes to a remote Firebase database",
+      "`SavedStateHandle` is backed by Android's `onSaveInstanceState` `Bundle`, which the OS serializes across process termination and feeds back into the `ViewModel` when the user returns to the app"
+    ],
+    "correctIndex": 3,
+    "explanation": "Regular in-memory `ViewModel` instances survive rotation (config changes) but die on background process kill. `SavedStateHandle` persists lightweight UI navigation/filter state in the OS-managed `Bundle`.",
+    "difficulty": "Hard",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "When implementing biometric lock screens (Face ID / Touch ID / BiometricPrompt) triggered on app foregrounding, what lifecycle edge case happens if you trigger the OS biometric prompt without guarding against the `inactive`/`background` transition caused BY the OS biometric dialog itself?",
+    "options": [
+      "The system biometric prompt briefly puts the app into an `inactive`/paused state; when biometric auth finishes and the app returns to `active`, a naive `onActive -> promptBiometric()` listener triggers an infinite biometric prompt loop",
+      "Android converts `BiometricPrompt` into a `Toast`",
+      "Face ID disables `AppState` listeners permanently",
+      "The device reboots"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tracking a `wasBackgrounded` timestamp/threshold (rather than reacting to brief `inactive` interruptions from system sheets, notification shade, or the biometric modal itself) avoids infinite re-prompt loops.",
+    "difficulty": "Hard",
+    "topic": "Navigation & Lifecycle"
+  },
+  {
+    "questionText": "What is 'jank' in mobile application performance?",
+    "options": [
+      "A typo in `AndroidManifest.xml`",
+      "High cellular data usage during background sync",
+      "A network 404 error from a REST API",
+      "Visible stuttering or dropped frames occurring when rendering a frame takes longer than the display refresh budget (e.g., >16.6ms at 60Hz or >8.3ms at 120Hz)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Smooth mobile interfaces require delivering frames consistently within the screen's VSync budget (16.6ms for 60Hz, 8.3ms for 120Hz ProMotion/LTPO displays); missed deadlines freeze a frame and cause stutter.",
+    "difficulty": "Easy",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "When publishing an Android app to the Google Play Store, why must you upload an Android App Bundle (`.aab`) rather than a universal `.apk`?",
+    "options": [
+      "`.apk` files cannot contain Kotlin code",
+      "Google Play uses the `.aab` to generate optimized, smaller APKs tailored to each user's specific CPU architecture (arm64/armeabi), screen density, and language—reducing download size",
+      "`.aab` bypasses Google Play security scanning",
+      "`.aab` files also run natively on iOS iPhones"
+    ],
+    "correctIndex": 1,
+    "explanation": "App Bundles enable Play Feature Delivery and dynamic splitting by ABI/DPI/locale so users only download assets and native libraries their specific device needs.",
+    "difficulty": "Easy",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "What happens if you lose your Android release upload/signing keystore without Google Play App Signing enabled (or lose your signing certificate)?",
+    "options": [
+      "You can regenerate the exact same private key from the `.aab` file",
+      "Google emails you a replacement private key automatically",
+      "You cannot publish updates to the existing Play Store listing with a different signing key; you would be forced to publish a brand-new app under a new package ID",
+      "Android phones ignore signing keys on updates"
+    ],
+    "correctIndex": 2,
+    "explanation": "Android verifies app authenticity by checking that updates share the exact cryptographic signing certificate. Enabling Play App Signing (where Google holds the app signing key and you hold an upload key) lets Google reset a lost upload key safely.",
+    "difficulty": "Easy",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "What is TestFlight in the Apple iOS ecosystem?",
+    "options": [
+      "A network proxy tool for inspecting HTTPS headers",
+      "An iOS battery profiling widget",
+      "Apple's official beta distribution platform for inviting internal and external testers to install pre-release iOS builds before App Store publication",
+      "An automated unit-testing framework replacing XCTest"
+    ],
+    "correctIndex": 2,
+    "explanation": "TestFlight (managed in App Store Connect) handles provisioning profiles and beta distribution for up to 10,000 external testers without collecting individual device UDIDs manually.",
+    "difficulty": "Easy",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "Why is profiling mobile app performance ONLY in Debug/Dev mode misleading?",
+    "options": [
+      "Debug builds do not render images",
+      "Debug builds disable compiler optimizations (JIT/interpreted instead of AOT/Hermes bytecode, un-minified JS, React/Flutter/Compose debug assertions and dev overlay checks), making them drastically slower than Release builds",
+      "Debug builds run faster than release builds",
+      "Debug builds skip network requests"
+    ],
+    "correctIndex": 1,
+    "explanation": "Always measure startup time, scroll FPS, and memory footprint in Profile or Release builds (`flutter run --profile`, Xcode Release scheme, Android release/benchmark build) for accurate numbers.",
+    "difficulty": "Easy",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "What is 'Cold Start' vs 'Warm Start' when measuring mobile app launch time?",
+    "options": [
+      "Cold start happens when the phone is outdoors in winter; warm start happens indoors",
+      "Cold start only happens on iOS; warm start only on Android",
+      "Cold start launches the app completely from scratch (OS spawns process, initializes runtime/VM, creates Application/UI), whereas warm start resumes an app whose process or activity state already resides partially in memory",
+      "Warm start wipes the SQLite database first"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cold start is the worst-case launch path requiring full binary loading, runtime initialization, DI setup, and initial frame rendering—the primary focus of startup optimization.",
+    "difficulty": "Easy",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "On iOS, what is the difference between `CFBundleShortVersionString` (Version, e.g., `2.1.0`) and `CFBundleVersion` (Build number, e.g., `145`)—or Android's `versionName` vs `versionCode`?",
+    "options": [
+      "Both must always be identical strings",
+      "`versionCode` / `CFBundleVersion` is the human-facing marketing string, while `versionName` is an integer",
+      "Apple ignores build numbers during TestFlight uploads",
+      "`versionName` / `CFBundleShortVersionString` is the user-visible release string (`2.1.0`), whereas `versionCode` / `CFBundleVersion` is an internal monotonically increasing build number required by stores to identify newer builds"
+    ],
+    "correctIndex": 3,
+    "explanation": "App stores enforce strictly increasing internal build numbers/versionCodes for every upload within a release track so the OS knows which binary is newer.",
+    "difficulty": "Easy",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "Why must mobile apps declare a clear Privacy Policy and accurate 'App Privacy' / 'Data Safety' disclosures (and iOS `PrivacyInfo.xcprivacy` manifests) before store submission?",
+    "options": [
+      "To increase app download speed from CDNs",
+      "Apple App Store and Google Play require transparent disclosure of collected/shared data (including third-party SDKs like analytics/ads) and usage reasons for Required Reason APIs, rejecting apps with undisclosed tracking or missing manifests",
+      "To disable App Transport Security",
+      "Only to enable dark mode on iOS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Store review teams audit actual SDK behaviors against declared Data Safety / App Privacy labels and Apple Privacy Manifests (`PrivacyInfo.xcprivacy`), rejecting mismatches.",
+    "difficulty": "Easy",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "How does image downsampling / caching (via `SDWebImage`, `Kingfisher`, `Coil`, `Glide`, or `expo-image`) prevent out-of-memory (OOM) crashes in image-heavy mobile feeds?",
+    "options": [
+      "It decodes images at the exact target display dimensions (`120x120px` thumbnail instead of keeping a `4000x3000px` ~48MB uncompressed bitmap in RAM) and manages bounded memory/disk LRU caches",
+      "It converts all images into Base64 strings in Redux",
+      "It reduces server bandwidth by deleting EXIF headers on the client",
+      "It disables image rendering when scrolling fast"
+    ],
+    "correctIndex": 0,
+    "explanation": "A 12MP JPEG compressed to 1MB on disk expands to ~48MB of uncompressed RGBA bitmap memory if decoded at full resolution. Decoding directly to target view size slashes RAM usage dramatically.",
+    "difficulty": "Easy",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "What is the purpose of 'Baseline Profiles' on Android?",
+    "options": [
+      "To compress Kotlin source files into ZIP archives",
+      "To supply a list of critical startup and scroll classes/methods in the `.aab` so Google Play Cloud Profiles / ART can AOT-compile hot paths right at install time, eliminating first-launch JIT jank",
+      "To store user profile avatars locally",
+      "To enforce Material Design 3 color tokens"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without Baseline Profiles, Android's ART runtime initially interprets or JITs new app code on first launch, causing sluggish startup and early scroll hitches. Baseline Profiles pre-AOT critical paths on install.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "Why does uploading debug symbols (`.dSYM` files on iOS and `mapping.txt` / native `.so` debug symbols on Android) to Crashlytics / Sentry / Play Console matter for production builds?",
+    "options": [
+      "Uploading symbols automatically fixes memory leaks",
+      "Because release builds strip/obfuscate symbol names (R8/Swift optimization), crash reports show unreadable memory addresses or `a.b.c()` frames unless symbolication files map them back to exact source file names and line numbers",
+      "Without symbols, release builds fail to install on user phones",
+      "Debug symbols reduce app binary download size"
+    ],
+    "correctIndex": 1,
+    "explanation": "De-obfuscating stack traces via `mapping.txt` (R8) and `.dSYM` (Xcode) turns cryptic crash addresses into actionable source lines in Sentry/Crashlytics/Play Vitals.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "What is a 'Staged Rollout' (Google Play) or 'Phased Release' (App Store Connect), and why is it critical for mobile releases?",
+    "options": [
+      "Submitting the same binary to two different Apple developer accounts",
+      "Gradually releasing an update to a small percentage of users first (e.g., 1% -> 5% -> 20% -> 100% over 7 days) so crash spikes or critical bugs can be halted before impacting your entire user base",
+      "Releasing an unfinished debug build to production immediately for 100% of users",
+      "Deploying backend SQL migrations without backups"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike web deployments that can roll back instantaneously, mobile binaries sit on users' phones once updated. Phased rollouts limit blast radius while monitoring crash-free session rates.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "What common mistake during `Application.onCreate()` (Android) or `AppDelegate.didFinishLaunchingWithOptions` (iOS) causes slow Cold Startup times (and potential OS watchdog kills)?",
+    "options": [
+      "Synchronously initializing dozens of heavy SDKs (analytics, crash reporting, ads, maps, database migrations) on the main thread before rendering the first frame—instead of deferring non-critical SDKs lazily or asynchronously",
+      "Showing a native Splash Screen",
+      "Using Kotlin instead of Java",
+      "Preloading a single 20KB vector logo"
+    ],
+    "correctIndex": 0,
+    "explanation": "iOS watchdog terminates apps that block launch >20s (or fail responsiveness), and users abandon slow apps. Only initialize essential minimal dependencies upfront and defer secondary SDKs after the first frame renders.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "In iOS App Store Review Guidelines, when does Apple require integrating 'Sign in with Apple' (or an equivalent privacy-preserving login)?",
+    "options": [
+      "Whenever your app offers a third-party/social login button (like Google, Facebook, or GitHub Login), you must also offer 'Sign in with Apple' as an equivalent option (unless exempted for enterprise/school/specific cases)",
+      "Only on iPadOS apps",
+      "On every app, even apps with zero login accounts",
+      "Only if the app uses CoreData"
+    ],
+    "correctIndex": 0,
+    "explanation": "Guideline 4.8 mandates Sign in with Apple alongside third-party/social SSO providers so users have a private option without sharing email/tracking data.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "What triggers Apple App Store rejections under Guideline 3.1.1 (In-App Purchase) for digital goods vs. physical goods?",
+    "options": [
+      "Selling physical shoes via Stripe Checkout inside an iOS app",
+      "Offering a completely free app with zero payments",
+      "Displaying prices in USD",
+      "Unlocking digital content, subscriptions, coins, or in-app premium features via external web/Stripe links rather than Apple's StoreKit In-App Purchase system (outside narrow region/reader exceptions)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Digital goods/subscriptions consumed inside the app generally require StoreKit (iOS) and Google Play Billing (Android), whereas physical goods and real-world services (rides, food delivery) must NOT use IAP.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "What is Android's ANR (Application Not Responding) threshold, and what metric does Google Play Vitals penalize heavily in search/featured rankings?",
+    "options": [
+      "Using more than 10MB of APK size",
+      "Making more than 3 REST calls per minute",
+      "Blocking the UI main thread for ~5 seconds on input events (or 10s on foreground BroadcastReceivers), with Play Vitals flagging apps exceeding the bad-behavior threshold (~0.47% ANR rate or ~1.09% crash rate)",
+      "60 seconds on the background thread"
+    ],
+    "correctIndex": 2,
+    "explanation": "Exceeding Google Play Vitals crash or ANR bad-behavior thresholds directly reduces app discoverability and triggers store listing warnings on Google Play.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "How does Fastlane (or EAS Build / GitHub Actions CI/CD) streamline mobile publishing compared to manual Xcode / Android Studio exports?",
+    "options": [
+      "It runs apps without an Apple Developer membership",
+      "It converts React Native code into native C++ automatically",
+      "It bypasses Apple App Review completely",
+      "It automates reproducible code-signing (`match`), version bumping, automated test execution, `.ipa`/`.aab` building, screenshot framing, and TestFlight/Play Console uploads from CI pipelines"
+    ],
+    "correctIndex": 3,
+    "explanation": "Automating signing certificates/keystores, builds, and store metadata uploads eliminates manual laptop-specific 'works on my machine' signing failures and human release errors.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "Why is testing battery and wake-lock behavior (e.g., Android Battery Historian / Xcode Energy Organizer) important for mobile apps using GPS, WebSockets, or polling?",
+    "options": [
+      "Frequent small radio wakeups, unthrottled high-accuracy GPS, or tight polling loops prevent the cellular modem and CPU from entering low-power sleep, draining battery rapidly and causing OS background throttling",
+      "Apps cannot access Wi-Fi below 50% battery",
+      "iOS automatically refunds paid apps if battery drops by 5%",
+      "Battery optimization only affects tablet devices"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mobile cellular radios stay in high-power tail states for seconds after each packet. Batching network requests, using push notifications instead of polling, and lowering GPS accuracy when coarse suffices dramatically extends battery life.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "What is 'App Thinning' (including Slicing and On-Demand Resources) on iOS?",
+    "options": [
+      "Replacing Swift code with JavaScript",
+      "Removing the app icon from the home screen",
+      "Deleting user `Documents` files when storage is low",
+      "App Store optimization where Apple compiles and delivers only the architecture slices (e.g., arm64) and asset resolutions (@2x vs @3x) needed for the user's exact iPhone/iPad model"
+    ],
+    "correctIndex": 3,
+    "explanation": "Even though you upload a universal archive (`.xcarchive`/`.ipa`) containing `@2x`, `@3x`, and multiple asset variants, the App Store slices it per device model before user download.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "When an iOS user deletes an app and reinstalls it later, why might a bug occur if the app assumes fresh install state when checking `UserDefaults` vs. iOS `Keychain`?",
+    "options": [
+      "Both `UserDefaults` and `Keychain` are synced permanently across uninstalls",
+      "`UserDefaults` and sandbox files are deleted on uninstall, whereas items stored in the iOS `Keychain` persist across app uninstall/reinstall—causing a newly reinstalled app to unexpectedly read an old session token unless cleared on first launch",
+      "`UserDefaults` survives app deletion while `Keychain` is wiped",
+      "iOS blocks Keychain access for 7 days after reinstall"
+    ],
+    "correctIndex": 1,
+    "explanation": "A classic iOS edge case: `Keychain` entries outlive app deletion. Storing a `hasRunBefore` boolean in `UserDefaults` (which DOES wipe on uninstall) lets the app clear stale Keychain tokens on a fresh install.",
+    "difficulty": "Medium",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "How does Android's 'R8 Full Mode' (`android.enableR8.fullMode=true`) + Resource Shrinking (`isShrinkResources = true`) reduce final `.aab`/`.apk` size beyond simple minification?",
+    "options": [
+      "It removes all Kotlin `suspend` functions",
+      "It deletes the Android Manifest permissions list",
+      "It converts PNGs into plain text ASCII",
+      "R8 performs aggressive whole-program dead-code elimination, class merging, and method inlining, while resource shrinking removes unused drawables, layouts, and library assets (such as unused vector icons or locales via `resourceConfigurations`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Third-party libraries often bundle dozens of locales and unused drawables/classes. Combining R8 shrinking, `isShrinkResources`, and `resourceConfigurations` trims megabytes off release binaries.",
+    "difficulty": "Hard",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "Why is implementing an in-app 'Force Update / Soft Update' version gate (driven by a backend/Remote Config minimum supported version) vital before shipping breaking API changes?",
+    "options": [
+      "Play Store deletes old app versions from user phones automatically",
+      "Many users disable automatic app updates or stay on old app versions for months; without a version-check prompt (and backward-compatible API versioning), old clients crash or corrupt data against evolved backend schemas",
+      "Apple forbids updating backend REST APIs after an app launches",
+      "App Stores force every user's phone to auto-update within 5 minutes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike web apps where everyone runs the latest deploy on reload, mobile versions linger in the wild for years. Versioned APIs plus a graceful update-required gate protect legacy users.",
+    "difficulty": "Hard",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "When diagnosing a steady memory growth ('memory leak') in a complex mobile screen using Xcode Instruments (Leaks / Allocations) or Android Studio Profiler, what pattern most reliably confirms a retained screen leak?",
+    "options": [
+      "Heap size increases slightly when opening a screen",
+      "Disk cache grows when downloading new photos",
+      "CPU spikes to 60% for 100ms during navigation",
+      "Pushing Screen X, navigating back (popping Screen X), forcing GC/checking memory graphs, and observing Screen X's `ViewController` / `Activity` / `ViewModel` / large bitmaps STILL alive in the heap—often retained by an unclosed observer, timer, singleton listener, or closure capture"
+    ],
+    "correctIndex": 3,
+    "explanation": "Opening and closing a screen repeatedly while inspecting surviving instances in Xcode Memory Graph Debugger or Android Heap Dump (`LeakCanary`) pinpoints exact strong reference chains holding popped screens alive.",
+    "difficulty": "Hard",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "In iOS and Android production releases, what is the risk of embedding an App Store review prompt (`SKStoreReviewController` / Play In-App Review API) right on cold app launch or immediately after an error?",
+    "options": [
+      "Apple deletes apps that call `SKStoreReviewController` more than once",
+      "Review dialogs crash unless the user has 100% battery",
+      "Google Play charges $0.10 per review dialog shown",
+      "Both OSes limit how often the review sheet is actually shown (Apple caps at 3 prompts per 365-day period per app; Google enforces strict undisclosed quotas), so wasting prompts on cold launch or frustrated moments squanders your quota and invites 1-star ratings"
+    ],
+    "correctIndex": 3,
+    "explanation": "Triggering native review prompts only after clear 'aha' moments (completing a goal, positive streak, successful order) preserves precious OS quota and yields authentic higher ratings.",
+    "difficulty": "Hard",
+    "topic": "Performance & Publishing"
+  },
+  {
+    "questionText": "Why must mobile apps requiring 'Account Creation' also provide an accessible, self-service 'Account Deletion' flow inside the app under modern Apple App Store and Google Play policies?",
+    "options": [
+      "Stores require account deletion to erase local photos from the user's Camera Roll",
+      "Only so users can free up local `AsyncStorage`",
+      "Both Apple (Guideline 5.1.1(v)) and Google Play mandate that apps allowing account registration must also let users initiate permanent deletion of their account and associated server data directly in-app (not just 'temporarily deactivate' or 'email support')",
+      "Account deletion is only required for banking apps"
+    ],
+    "correctIndex": 2,
+    "explanation": "Missing or overly obstructed in-app account deletion (or merely logging out instead of deleting personal data) is one of the most frequent modern App Store and Google Play rejection reasons.",
+    "difficulty": "Hard",
+    "topic": "Performance & Publishing"
+  }
+]

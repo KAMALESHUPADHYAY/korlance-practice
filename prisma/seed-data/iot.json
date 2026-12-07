@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "What is the primary role of an Analog-to-Digital Converter (ADC) in an IoT microcontroller node?",
+    "options": [
+      "Encrypting sensor payloads over Wi-Fi",
+      "Generating PWM signals to control DC motor speed",
+      "Converting continuous analog sensor voltages into discrete digital values the processor can read",
+      "Boosting 3.3V logic signals to 12V relay coils"
+    ],
+    "correctIndex": 2,
+    "explanation": "An ADC samples continuous analog voltages (such as from a thermistor or photodiode) and quantizes them into binary numbers based on its bit resolution.",
+    "difficulty": "Easy",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "With a 12-bit ADC using a 3.3V reference voltage, approximately what voltage step corresponds to 1 Least Significant Bit (LSB)?",
+    "options": [
+      "3.22 mV",
+      "0.806 mV",
+      "12.0 mV",
+      "0.33 V"
+    ],
+    "correctIndex": 1,
+    "explanation": "A 12-bit ADC divides the 3.3V span into 2^12 = 4096 levels (0–4095), giving roughly 3.3V / 4096 ≈ 0.806 mV per step.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Why is a pull-up or pull-down resistor required when connecting a mechanical push button to a microcontroller GPIO input pin?",
+    "options": [
+      "To prevent the GPIO pin from 'floating' at an undefined electrical state when the switch is open",
+      "To increase the button's switching current to 1 ampere",
+      "To convert the digital button signal into an analog voltage",
+      "To eliminate the need for a ground connection"
+    ],
+    "correctIndex": 0,
+    "explanation": "An unconnected CMOS input pin has very high impedance and picks up ambient electrical noise; a pull-up or pull-down resistor holds it at a known logic level until pressed.",
+    "difficulty": "Easy",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "What causes 'contact bounce' on mechanical switches, and how is it commonly mitigated in embedded firmware?",
+    "options": [
+      "Overheating of the PCB trace; mitigated by increasing supply voltage",
+      "ADC quantization error; mitigated by lowering sampling frequency",
+      "Electromagnetic interference from I2C clocks; mitigated by switching to SPI",
+      "Rapid physical vibration of metal contacts opening and closing within milliseconds; mitigated via RC hardware filtering or a software debounce delay/state filter"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mechanical contacts physically chatter for 5–20 ms after actuation, producing multiple spurious edges unless filtered by an RC circuit or firmware debounce window.",
+    "difficulty": "Easy",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "How does Pulse Width Modulation (PWM) control the average power delivered to an LED or DC motor using a digital output pin?",
+    "options": [
+      "By varying the peak amplitude of the voltage continuously between 0V and 5V",
+      "By reversing the polarity of the power supply every second",
+      "By rapidly switching between HIGH and LOW at a fixed frequency while varying the duty cycle (on-time percentage)",
+      "By transmitting I2C register packets to the LED"
+    ],
+    "correctIndex": 2,
+    "explanation": "PWM alters the duty cycle (ratio of HIGH time to total period) fast enough that inertia or human vision perceives the average power.",
+    "difficulty": "Easy",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Which wired bus protocol uses open-drain SDA and SCL lines with external pull-up resistors and 7-bit or 10-bit device addressing?",
+    "options": [
+      "SPI (Serial Peripheral Interface)",
+      "I2C (Inter-Integrated Circuit)",
+      "UART (Universal Asynchronous Receiver-Transmitter)",
+      "RS-485"
+    ],
+    "correctIndex": 1,
+    "explanation": "I2C requires only two shared signal wires (SDA data, SCL clock) with pull-up resistors, supporting multiple peripherals identified by unique bus addresses.",
+    "difficulty": "Easy",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Why is SPI often chosen over I2C when interfacing with high-speed displays, SD cards, or fast IMU sensors?",
+    "options": [
+      "SPI uses push-pull drivers, separate MOSI/MISO full-duplex lines, and per-device Chip Select (CS) lines, enabling tens of MHz throughput without address overhead",
+      "SPI uses only one wire for both clock and data",
+      "SPI includes built-in AES encryption in hardware",
+      "SPI works wirelessly over 2.4 GHz"
+    ],
+    "correctIndex": 0,
+    "explanation": "Push-pull signaling avoids I2C's RC rise-time bottleneck from pull-up resistors, and full-duplex MOSI/MISO transfers allow much higher clock speeds.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "What happens if an I2C bus has pull-up resistors whose resistance is too large (e.g., 100 kΩ) relative to bus capacitance at 400 kHz Fast Mode?",
+    "options": [
+      "The microcontroller burns out from overcurrent",
+      "The slave devices switch to SPI mode",
+      "The I2C addresses automatically shift by 1 bit",
+      "Rising edges become too slow (large RC time constant), violating I2C timing specs and causing NACKs or corrupted reads"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because I2C lines are only pulled HIGH passively via resistors, excessive resistance combined with trace/pin capacitance slows the rising edge past the clock period.",
+    "difficulty": "Hard",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "According to the Nyquist-Shannon sampling theorem, what minimum ADC sampling rate is needed to capture an analog vibration signal containing frequencies up to 500 Hz without aliasing?",
+    "options": [
+      "250 Hz",
+      "500 Hz",
+      "Strictly greater than 1000 Hz",
+      "5000 Hz minimum"
+    ],
+    "correctIndex": 2,
+    "explanation": "To avoid aliasing, the sampling frequency must exceed twice the highest frequency component in the signal (> 2 × 500 Hz = 1000 Hz), typically paired with an anti-aliasing low-pass filter.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Why must a flyback (freewheeling) diode be placed in reverse-parallel across an inductive load like a mechanical relay coil or DC solenoid?",
+    "options": [
+      "To amplify the coil's magnetic field",
+      "To provide a safe dissipation path for high-voltage inductive kickback spikes when the transistor switches the coil off",
+      "To convert AC mains voltage into 3.3V DC",
+      "To measure current draw with an ADC"
+    ],
+    "correctIndex": 1,
+    "explanation": "Interrupting current through an inductor generates a large negative voltage spike (V = L di/dt) that can destroy the switching MOSFET or microcontroller pin unless clamped by a flyback diode.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "How does a Passive Infrared (PIR) motion sensor detect human presence?",
+    "options": [
+      "By detecting rapid changes in ambient infrared thermal radiation across dual pyroelectric elements behind a Fresnel lens",
+      "By emitting 40 kHz ultrasonic sound pulses and timing echoes",
+      "By measuring magnetic field disturbances with a Hall element",
+      "By bouncing 905 nm laser beams off walls"
+    ],
+    "correctIndex": 0,
+    "explanation": "PIR sensors are passive—they emit no energy and instead measure differential infrared heat changes as a warm body moves across Fresnel lens zones.",
+    "difficulty": "Easy",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Which temperature sensor type offers the highest accuracy and linearity across wide industrial ranges (-200°C to +600°C) based on platinum resistance change?",
+    "options": [
+      "NTC Thermistor",
+      "Photodiode",
+      "DHT11 capacitive/resistive module",
+      "RTD (e.g., PT100 / PT1000)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Platinum Resistance Temperature Detectors (RTDs) exhibit highly stable, repeatable, near-linear resistance-vs-temperature curves ideal for industrial precision.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Why is an NTC thermistor circuit typically wired as a voltage divider and linearized using the Steinhart-Hart equation (or lookup table) in firmware?",
+    "options": [
+      "Steinhart-Hart prevents self-heating of the microcontroller CPU",
+      "NTC thermistors output an I2C bitstream directly",
+      "NTC resistance drops exponentially as temperature rises, making the voltage output nonlinear",
+      "Thermistors only operate below 0°C"
+    ],
+    "correctIndex": 2,
+    "explanation": "Thermistors have a highly nonlinear negative temperature coefficient; the Steinhart-Hart (or simplified Beta) model accurately maps measured resistance to Kelvin.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Which actuator allows precise open-loop angular positioning in discrete increments without requiring a continuous feedback encoder?",
+    "options": [
+      "Brushed DC motor",
+      "Stepper motor",
+      "Piezo buzzer",
+      "Solid-state relay"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stepper motors rotate by a fixed step angle per energized coil pulse sequence, allowing predictable incremental positioning (assuming torque limits aren't exceeded).",
+    "difficulty": "Easy",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Why is an N-channel logic-level MOSFET preferred over a mechanical relay when switching a 12V LED strip rapidly via PWM?",
+    "options": [
+      "Mechanical relays have slow switching speeds and finite mechanical contact wear, whereas MOSFETs switch silently at kHz–MHz rates with no moving parts",
+      "MOSFETs provide galvanic isolation between 12V and 3.3V without optocouplers",
+      "Mechanical relays cannot switch DC loads at all",
+      "MOSFETs step 3.3V up to 12V automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mechanical relays click, arc, and wear out rapidly under PWM; solid-state MOSFETs handle high-frequency switching cleanly with low Rds(on) losses.",
+    "difficulty": "Easy",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "What physical principle does a Hall-effect sensor use to detect wheel RPM or door closure?",
+    "options": [
+      "Time-of-flight of radio waves",
+      "Thermal conductivity of air",
+      "Piezoelectric crystal deformation under sound pressure",
+      "A transverse voltage difference generated across a current-carrying conductor when exposed to a perpendicular magnetic field"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hall-effect sensors detect magnetic flux from passing magnets without physical contact, making them immune to dust and mechanical wear.",
+    "difficulty": "Easy",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Why is an ultrasonic distance sensor (e.g., HC-SR04) less reliable than a Time-of-Flight (ToF) laser sensor on soft fabric surfaces or steep angles?",
+    "options": [
+      "Sound waves cannot travel through indoor air",
+      "Ultrasonic sensors require 240V AC power",
+      "Soft porous materials absorb 40 kHz acoustic energy and angled surfaces reflect echoes away from the transducer, whereas optical ToF has a tight beam",
+      "ToF sensors measure temperature instead of distance"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ultrasonic transducers have a wide acoustic cone susceptible to specular reflection on angled walls and absorption by textiles.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "In a 6-axis MEMS IMU (accelerometer + gyroscope), why does integrating gyroscope angular rate alone cause orientation estimates to drift over time, and how is it corrected?",
+    "options": [
+      "Gyroscopes cannot detect rotation faster than 1 deg/s; corrected with a thermistor",
+      "Small gyroscope bias errors accumulate during numerical integration; corrected via sensor fusion (e.g., complementary or Kalman filter) using the accelerometer's gravity vector",
+      "Gyroscopes reverse polarity at midnight; corrected via NTP",
+      "Accelerometers measure magnetic north directly without calibration"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gyroscopes provide crisp short-term angular velocity but suffer unbounded integration drift, while accelerometers measure noisy long-term tilt relative to gravity—sensor fusion combines their strengths.",
+    "difficulty": "Hard",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "What is the purpose of a Wheatstone bridge and instrumentation amplifier (e.g., HX711) when reading a resistive strain-gauge load cell?",
+    "options": [
+      "To convert microvolt-level differential resistance changes into an amplified, noise-rejected digital reading",
+      "To drive high-current stepper motors directly",
+      "To step down 24V industrial power to 1.8V",
+      "To modulate LoRa chirp signals"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strain gauges change resistance by fractions of a percent; a Wheatstone bridge converts this into a tiny differential voltage that a high-gain differential ADC amplifies while rejecting common-mode noise.",
+    "difficulty": "Hard",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "In RS-485 industrial sensor buses (often carrying Modbus RTU), why is differential signaling over twisted-pair cable with 120 Ω termination resistors used?",
+    "options": [
+      "To deliver 100W of AC power over USB",
+      "To encrypt Modbus registers automatically",
+      "To allow single-wire communication without any ground reference",
+      "Differential voltage (A - B) rejects common-mode electromagnetic noise over hundreds of meters, while termination resistors prevent high-speed signal reflections"
+    ],
+    "correctIndex": 3,
+    "explanation": "Twisted-pair differential signaling cancels coupled EMI equally induced on both wires, enabling reliable long-haul factory communication up to ~1200 meters.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "When using a 4–20 mA industrial current loop sensor, why is 4 mA used as the zero-scale baseline instead of 0 mA?",
+    "options": [
+      "Current cannot flow below 4 mA in copper wires",
+      "4 mA corresponds directly to 4 volts",
+      "It enables 'live zero' fault detection—0 mA immediately indicates a broken wire or unpowered sensor rather than a valid zero reading—and powers two-wire transmitters",
+      "It doubles the sensor's sampling rate"
+    ],
+    "correctIndex": 2,
+    "explanation": "A 4 mA baseline clearly distinguishes a true minimum measurement (4 mA) from an open circuit or failed loop (0 mA), and current loops are immune to cable resistance voltage drops.",
+    "difficulty": "Hard",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "What risk arises when connecting a 5V sensor's UART TX or I2C lines directly to a 3.3V-only microcontroller GPIO that is not 5V-tolerant?",
+    "options": [
+      "The baud rate doubles automatically",
+      "Excess voltage forward-biases internal ESD clamping diodes, potentially damaging the 3.3V MCU's I/O pad or silicon",
+      "The 5V sensor switches to 1-Wire mode",
+      "The microcontroller enters Deep Sleep permanently"
+    ],
+    "correctIndex": 1,
+    "explanation": "Driving 5V into a 3.3V non-tolerant pin injects current through the protection diode into the 3.3V rail; use a bidirectional MOSFET level shifter or resistor divider.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "In a DS18B20 1-Wire temperature sensor network, how can multiple sensors share a single microcontroller data pin without address collisions?",
+    "options": [
+      "Every 1-Wire device has a factory-lasered unique 64-bit ROM address discovered via the 1-Wire search algorithm",
+      "Each sensor operates on a different radio frequency",
+      "Only one sensor may be powered at a time using separate relays",
+      "Sensors transmit analog voltages summed together"
+    ],
+    "correctIndex": 0,
+    "explanation": "The 1-Wire bus enumerates devices using their globally unique 64-bit ROM IDs, enabling dozens of sensors on one data line plus ground.",
+    "difficulty": "Medium",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Why do optocouplers (opto-isolators) provide electrical safety when an IoT MCU controls AC mains TRIACs or reads high-voltage industrial inputs?",
+    "options": [
+      "They act as precision 24-bit ADCs",
+      "They convert 50 Hz AC directly into 2.4 GHz Wi-Fi",
+      "They store backup firmware in EEPROM",
+      "They transfer signals optically across an internal LED-phototransistor gap, providing galvanic isolation that blocks dangerous ground loops and high-voltage transients"
+    ],
+    "correctIndex": 3,
+    "explanation": "Galvanic isolation separates high-voltage and low-voltage grounds completely, protecting microcontrollers and human users from surges and ground potential differences.",
+    "difficulty": "Hard",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "When designing an H-bridge motor driver for a bidirectional DC actuator, what catastrophic condition must dead-time insertion prevent?",
+    "options": [
+      "Back-EMF slowing down the motor",
+      "I2C clock stretching",
+      "Shoot-through, where high-side and low-side transistors on the same leg conduct simultaneously, shorting VCC directly to GND",
+      "Timer overflow in the MCU"
+    ],
+    "correctIndex": 2,
+    "explanation": "Inserting brief dead-time ensures one MOSFET turns fully off before the complementary MOSFET turns on, preventing a destructive direct short across the power supply.",
+    "difficulty": "Hard",
+    "topic": "Sensors & Actuators"
+  },
+  {
+    "questionText": "Which communication pattern does MQTT implement to decouple IoT sensor publishers from backend subscribers?",
+    "options": [
+      "Peer-to-peer mesh flooding",
+      "Publish/Subscribe mediated by a central message broker using hierarchical topic strings",
+      "Synchronous HTTP REST polling",
+      "Token-ring master-slave time slots"
+    ],
+    "correctIndex": 1,
+    "explanation": "In MQTT, clients never need to know each other's IP addresses; publishers send messages to topics on a broker, which routes them to interested subscribers.",
+    "difficulty": "Easy",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "In MQTT Quality of Service (QoS) levels, what guarantee does QoS 1 provide compared to QoS 0 and QoS 2?",
+    "options": [
+      "At least once delivery (acknowledged via PUBACK, meaning duplicates are possible on retries)",
+      "At most once delivery (fire-and-forget)",
+      "Exactly once delivery via a four-part handshake",
+      "Guaranteed sub-millisecond latency over UDP"
+    ],
+    "correctIndex": 0,
+    "explanation": "QoS 0 is fire-and-forget; QoS 1 retries until PUBACK (at least once, may duplicate); QoS 2 uses PUBLISH/PUBREC/PUBREL/PUBCOMP for exactly-once delivery.",
+    "difficulty": "Easy",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "What happens when an MQTT publisher sets the 'Retain' flag to true on a message published to topic 'home/livingroom/temp'?",
+    "options": [
+      "The message is encrypted with the broker's root key",
+      "The publisher stays connected even if Wi-Fi drops",
+      "The message is broadcast to every topic on the broker",
+      "The broker stores the last retained message for that topic and immediately delivers it to any future subscriber upon subscription"
+    ],
+    "correctIndex": 3,
+    "explanation": "Retained messages act as 'last known good value' state for a topic so newly connecting clients don't have to wait for the next sensor update cycle.",
+    "difficulty": "Easy",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "What is the purpose of an MQTT Last Will and Testament (LWT) message?",
+    "options": [
+      "It deletes the device's flash memory after 5 years",
+      "It forces QoS 2 upgrades for all topics",
+      "The client registers a message with the broker at CONNECT time; if the client disconnects ungracefully (e.g., power loss or keep-alive timeout), the broker publishes that LWT message to notify subscribers",
+      "It stores firmware rollback images inside the broker"
+    ],
+    "correctIndex": 2,
+    "explanation": "LWT enables reliable offline presence detection: if a sensor dies silently without sending DISCONNECT, the broker publishes its LWT (e.g., status='offline') once keep-alive expires.",
+    "difficulty": "Easy",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "In MQTT topic filters, what is the difference between the '+' and '#' wildcards?",
+    "options": [
+      "'#' matches a single character, whereas '+' matches numeric values only",
+      "'+' matches exactly one topic hierarchy level anywhere in the path, whereas '#' is a multi-level wildcard that must appear only as the final character",
+      "'+' subscribes with QoS 2, whereas '#' subscribes with QoS 0",
+      "Both wildcards are identical aliases"
+    ],
+    "correctIndex": 1,
+    "explanation": "For example, 'sensors/+/temp' matches 'sensors/room1/temp' (not 'sensors/floor1/room1/temp'), whereas 'sensors/#' matches all descendants under 'sensors/'.",
+    "difficulty": "Easy",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "Why is CoAP (Constrained Application Protocol) designed to run primarily over UDP instead of TCP?",
+    "options": [
+      "Constrained microcontrollers save RAM, battery, and handshake round-trips by avoiding TCP connection state, with CoAP providing lightweight optional reliability (CON/ACK) at the application layer",
+      "UDP is required to carry JSON payloads",
+      "UDP offers higher maximum throughput than Gigabit Ethernet",
+      "CoAP cannot encode URIs over TCP"
+    ],
+    "correctIndex": 0,
+    "explanation": "CoAP mimics HTTP's REST semantics (GET/POST/PUT/DELETE) in a compact 4-byte binary header over UDP, reducing overhead for sleeping 8-bit/32-bit IoT nodes.",
+    "difficulty": "Easy",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "Which four message types exist in the CoAP reliability layer?",
+    "options": [
+      "SYN, SYN-ACK, ACK, FIN",
+      "GET, POST, OPTIONS, HEAD",
+      "CONNECT, PUBLISH, SUBSCRIBE, PINGREQ",
+      "Confirmable (CON), Non-confirmable (NON), Acknowledgement (ACK), and Reset (RST)"
+    ],
+    "correctIndex": 3,
+    "explanation": "CoAP uses CON (retransmitted with exponential backoff until ACK) for reliable messages, NON for fire-and-forget telemetry, ACK to acknowledge, and RST to reject unknown/invalid contexts.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "What is the standard CoAP resource discovery URI that a client queries (via GET) to learn what sensors/endpoints a CoAP server exposes?",
+    "options": [
+      "/api/swagger.json",
+      "/mqtt/topics",
+      "/.well-known/core",
+      "/robots.txt"
+    ],
+    "correctIndex": 2,
+    "explanation": "RFC 6690 CoRE Link Format standardizes GET /.well-known/core to discover available CoAP resources and attributes on constrained devices.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "How does CoAP's 'Observe' option (RFC 7641) eliminate wasteful continuous GET polling?",
+    "options": [
+      "It upgrades the UDP socket to an HTTP/2 WebSocket",
+      "A client registers an Observe flag in a GET request, and the CoAP server pushes asynchronous notifications whenever the resource state changes",
+      "It switches the device to MQTT QoS 2",
+      "It caches responses inside DNS TXT records"
+    ],
+    "correctIndex": 1,
+    "explanation": "CoAP Observe provides lightweight pub/sub-like state updates over RESTful CoAP without requiring clients to poll repeatedly.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "Which transport security protocol is standard for securing CoAP over UDP (coaps://), as opposed to TLS over TCP for MQTT (mqtts://)?",
+    "options": [
+      "DTLS (Datagram Transport Layer Security)",
+      "IPsec AH",
+      "SSHv2",
+      "WPA2-PSK"
+    ],
+    "correctIndex": 0,
+    "explanation": "DTLS adapts TLS handshake and AEAD record protection to unreliable, out-of-order UDP datagrams (RFC 7252).",
+    "difficulty": "Easy",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "Why does MQTT over TCP/TLS typically use persistent sessions (Clean Start = false / Session Expiry Interval > 0) for intermittently connected IoT sensors?",
+    "options": [
+      "To disable TCP keep-alive timers",
+      "So the device never needs to authenticate again with certificates",
+      "To convert QoS 0 messages into CoAP NON messages",
+      "So the broker retains the client's subscriptions and queues missed QoS 1/2 messages while the device is offline, delivering them upon reconnect"
+    ],
+    "correctIndex": 3,
+    "explanation": "Persistent MQTT sessions save clients from re-subscribing after every sleep/reconnect cycle and ensure important commands published while offline are buffered by the broker.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "What problem do 'Shared Subscriptions' ($share/{GroupName}/{filter}) introduced in MQTT 5.0 solve for backend microservices?",
+    "options": [
+      "They allow multiple sensors to share one TLS private key",
+      "They compress JSON payloads into CBOR",
+      "They load-balance incoming messages across a pool of worker subscribers so each message is processed by only one worker instead of duplicated to every subscriber",
+      "They disable broker authentication for internal subscribers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without shared subscriptions, every backend instance subscribed to 'devices/+/telemetry' receives a duplicate copy of every message; $share distributes messages across consumers in a group.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "In MQTT 5.0, how do 'Topic Aliases' reduce radio airtime and bandwidth for constrained devices publishing repeatedly to long topic paths?",
+    "options": [
+      "The broker hashes the topic with SHA-256 and returns a 32-byte key",
+      "After sending the full topic string once mapped to a 2-byte integer alias, subsequent PUBLISH packets on that connection send an empty topic string and the integer alias",
+      "Topics are moved into DNS SRV records",
+      "Topic Aliases automatically merge multiple topics into '#' wildcards"
+    ],
+    "correctIndex": 1,
+    "explanation": "Replacing verbose strings like 'factory/building3/line2/motor14/vibration' with a 2-byte Topic Alias significantly shrinks MQTT packet headers.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "What is MQTT-SN (MQTT for Sensor Networks) specifically adapted for?",
+    "options": [
+      "Ultra-constrained non-TCP/IP networks (such as Zigbee or IEEE 802.15.4) via a gateway, adding sleeping client support and short 2-byte topic IDs",
+      "Running MQTT over high-speed 10 Gbps optical links",
+      "Replacing HTTPS in web browsers",
+      "Streaming 4K video over MQTT"
+    ],
+    "correctIndex": 0,
+    "explanation": "MQTT-SN targets tiny battery-powered wireless nodes lacking a full TCP/IP stack, translating compact UDP/raw-frame packets through an MQTT-SN gateway to a standard broker.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "When designing an IoT device fleet that emits 50,000 telemetry readings per second, why is QoS 0 often preferred over QoS 2 for routine periodic sensor readings?",
+    "options": [
+      "QoS 0 skips TLS encryption",
+      "QoS 0 automatically stores missed messages on the client forever",
+      "QoS 2 only allows 10-byte payloads",
+      "QoS 2 requires four packets per message and disk/state tracking on broker and client, creating huge latency and broker bottleneck when occasional dropped readings are tolerable"
+    ],
+    "correctIndex": 3,
+    "explanation": "For high-frequency periodic telemetry (e.g., temperature every 5 seconds), losing one sample is acceptable, making QoS 0 or QoS 1 far more scalable than QoS 2's 4-step handshake.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "In CoAP, what is the role of the 'Token' field versus the 'Message ID' field in the header?",
+    "options": [
+      "Both fields store identical random numbers",
+      "Token authenticates the user via OAuth 2.0, whereas Message ID sets the port number",
+      "Message ID handles link-level deduplication and CON/ACK matching, whereas Token correlates asynchronous responses (e.g., Separate Responses or Observe updates) to the original client request",
+      "Message ID is only used over TCP"
+    ],
+    "correctIndex": 2,
+    "explanation": "When a CoAP server ACKs a CON request immediately ('Separate Response') and sends the actual payload later in a new CON message with a different Message ID, the Token ties that delayed reply to the original request.",
+    "difficulty": "Hard",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "Why is JSON over MQTT often replaced by CBOR or Protocol Buffers (Protobuf) in cellular or LPWAN-connected IoT deployments?",
+    "options": [
+      "JSON cannot represent floating-point numbers",
+      "Binary encodings eliminate verbose field-name repetition and text formatting overhead, dramatically shrinking payload bytes, airtime, and cellular data costs",
+      "MQTT brokers reject JSON payloads larger than 64 bytes",
+      "Protobuf provides built-in asymmetric signatures"
+    ],
+    "correctIndex": 1,
+    "explanation": "Compact binary schemas like CBOR or Protobuf can cut telemetry payload sizes by 50–80% compared to JSON, directly extending battery life and reducing data fees.",
+    "difficulty": "Easy",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "How does a CoAP-HTTP proxy facilitate integration between constrained sensor networks and standard cloud web services?",
+    "options": [
+      "It translates CoAP/UDP/DTLS requests from constrained nodes into standard HTTP/REST calls for cloud backends (and vice versa)",
+      "It installs Linux browsers onto 8-bit microcontrollers",
+      "It disables NAT on corporate firewalls",
+      "It converts UDP packets into MQTT LWT messages"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because CoAP shares HTTP's REST methods, response codes, and media types, stateless cross-protocol proxies cleanly bridge constrained 6LoWPAN networks to HTTP APIs.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "In MQTT, how do you clear (delete) a previously stored Retained Message on a topic?",
+    "options": [
+      "Restart every subscriber client",
+      "Disconnect the publisher without sending DISCONNECT",
+      "Publish a QoS 2 message with 'DELETE' in the payload",
+      "Publish a message with a zero-byte (empty) payload and Retain = true to that exact topic"
+    ],
+    "correctIndex": 3,
+    "explanation": "Per the MQTT specification, publishing an empty (0-length) payload with the Retain flag set instructs the broker to discard the existing retained message for that topic.",
+    "difficulty": "Hard",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "What happens in CoAP if a payload exceeds the network's Path MTU (e.g., sending a 2 KB firmware block over IEEE 802.15.4 with ~127-byte frames)?",
+    "options": [
+      "CoAP refuses to transmit anything over 64 bytes",
+      "CoAP switches automatically to FTP",
+      "CoAP uses its Block-Wise Transfer extension (Block1 / Block2 options, RFC 7959) to fragment and reassemble transfers at the application layer without relying on fragile IP fragmentation",
+      "The UDP header splits the payload into MQTT packets"
+    ],
+    "correctIndex": 2,
+    "explanation": "IPv6/UDP fragmentation over lossy low-power links causes severe packet drop amplification; CoAP Block1 (request) and Block2 (response) options handle clean per-block transfers and retries.",
+    "difficulty": "Hard",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "Why is 'Request-Response' messaging added as a first-class pattern in MQTT 5.0 (via Response Topic and Correlation Data properties)?",
+    "options": [
+      "To eliminate the MQTT broker and use direct UDP sockets",
+      "To allow an RPC-style command publisher to specify where replies should be published and match each response to its specific request",
+      "To enable browsers to render HTML over MQTT",
+      "To replace TLS client certificates"
+    ],
+    "correctIndex": 1,
+    "explanation": "Prior to MQTT 5.0, RPC patterns over MQTT required ad-hoc topic conventions; native Response Topic and Correlation Data properties standardize request-reply workflows.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "Why can subscribing to '#' at the root of a busy production MQTT broker from an unconstrained monitoring client cause cascading disconnects?",
+    "options": [
+      "If the subscriber consumes slower than aggregate fleet publish rates, the broker's per-client outbound buffer overflows, forcing the broker to drop messages or disconnect the slow consumer",
+      "Root wildcards convert all messages to QoS 2",
+      "The '#' wildcard disables TCP flow control",
+      "MQTT brokers only permit 10 topics total"
+    ],
+    "correctIndex": 0,
+    "explanation": "A slow consumer subscribed to '#' creates severe backpressure in the broker's inflight/queued message store; production topologies scope subscriptions and use shared subscriptions or dedicated streaming bridges.",
+    "difficulty": "Hard",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "In MQTT 5.0, what benefit does 'Message Expiry Interval' provide for time-sensitive IoT commands (like 'unlock door' or stale sensor alerts)?",
+    "options": [
+      "It automatically deletes the device's retained certificate",
+      "It extends the Keep Alive interval dynamically",
+      "It forces the device to reboot when the timer hits zero",
+      "If a queued message waits in the broker longer than its expiry interval while the target device is offline, the broker discards it instead of delivering stale commands hours later"
+    ],
+    "correctIndex": 3,
+    "explanation": "Setting Message Expiry Interval prevents dangerous stale actions (e.g., an outdated 'open garage' command) from executing long after the user requested it.",
+    "difficulty": "Medium",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "Why does CoAP enforce strict Congestion Control defaults (such as NSTART = 1, limiting concurrent unacknowledged CON exchanges per destination) on constrained nodes?",
+    "options": [
+      "To prevent DTLS certificates from expiring",
+      "Because CoAP headers only have a 1-bit Message ID",
+      "Because UDP lacks TCP's built-in congestion control; unrestricted CoAP retransmissions could collapse low-bandwidth mesh networks",
+      "To match MQTT QoS 0 speed"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because UDP has no congestion window, RFC 7252 bounds outstanding confirmable exchanges (NSTART=1) and uses randomized ACK_TIMEOUT with binary exponential backoff.",
+    "difficulty": "Hard",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "Which standard TCP port numbers are conventionally assigned to unencrypted MQTT and MQTT over TLS?",
+    "options": [
+      "Port 80 and Port 443",
+      "Port 1883 (unencrypted MQTT) and Port 8883 (MQTT over TLS)",
+      "Port 5683 and Port 5684",
+      "Port 22 and Port 23"
+    ],
+    "correctIndex": 1,
+    "explanation": "IANA assigns TCP 1883 for plain MQTT and 8883 for TLS-encrypted MQTT (while 5683/5684 are UDP ports for CoAP and CoAPS).",
+    "difficulty": "Easy",
+    "topic": "MQTT & CoAP"
+  },
+  {
+    "questionText": "What modulation technique does the LoRa physical layer use to achieve multi-kilometer range and strong resistance to narrowband interference at very low power?",
+    "options": [
+      "Chirp Spread Spectrum (CSS)",
+      "Orthogonal Frequency-Division Multiplexing (OFDM)",
+      "64-QAM Amplitude Modulation",
+      "Pulse Position Modulation (PPM)"
+    ],
+    "correctIndex": 0,
+    "explanation": "LoRa uses Chirp Spread Spectrum, sweeping frequency linearly across a channel bandwidth so receivers can reliably decode signals even below the thermal noise floor.",
+    "difficulty": "Easy",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "In LoRa, how does increasing the Spreading Factor (e.g., from SF7 to SF12) affect communication range, data rate, and battery consumption?",
+    "options": [
+      "Battery consumption drops to zero at SF12",
+      "Range decreases while data rate doubles",
+      "Data rate stays constant while carrier frequency moves to 2.4 GHz",
+      "Range increases and receiver sensitivity improves, while data rate drops and Time-on-Air (battery consumption) increases dramatically"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each increment in Spreading Factor roughly halves the bit rate and doubles Time-on-Air, adding ~2.5 dB of link budget for longer range at the expense of higher energy per packet and stricter duty-cycle usage.",
+    "difficulty": "Easy",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "What is the key architectural difference between 'LoRa' and 'LoRaWAN'?",
+    "options": [
+      "LoRa is encrypted, whereas LoRaWAN transmits plaintext only",
+      "LoRaWAN runs only on cellular LTE towers, whereas LoRa runs on Wi-Fi routers",
+      "LoRa is the proprietary physical-layer (PHY) radio modulation, whereas LoRaWAN is the open MAC/network-layer protocol defining device classes, security, and gateway-to-server architecture",
+      "LoRa is for indoor use only, whereas LoRaWAN is for satellites only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Semtech's LoRa defines how bits are modulated onto RF chirps (Layer 1), while the LoRa Alliance's LoRaWAN specifies star-of-stars networking, OTAA, ADR, and end-to-end AES-128 security.",
+    "difficulty": "Easy",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "In a LoRaWAN network topology, why can an end device's uplink packet be received by multiple gateways simultaneously without needing handover?",
+    "options": [
+      "LoRaWAN end devices maintain TCP sessions with every gateway",
+      "Gateways act as transparent stateless packet forwarders over a star-of-stars topology, and the central Network Server deduplicates identical frames from multiple gateways",
+      "End devices transmit on all 64 channels simultaneously",
+      "Gateways run an IEEE 802.15.4 mesh routing table"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike cellular base stations, LoRaWAN devices don't associate with a single gateway; any nearby gateway forwards received packets to the Network Server, which deduplicates them and selects the strongest gateway for downlinks.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Which LoRaWAN device class achieves the lowest power consumption by only opening two brief receive windows (RX1, RX2) immediately after sending an uplink?",
+    "options": [
+      "Class A",
+      "Class B",
+      "Class C",
+      "Class D"
+    ],
+    "correctIndex": 0,
+    "explanation": "All LoRaWAN devices must support Class A, which stays asleep until an uplink occurs and opens RX1/RX2 shortly afterward, making it optimal for multi-year battery sensors.",
+    "difficulty": "Easy",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "How do LoRaWAN Class B and Class C devices improve downlink latency compared to Class A?",
+    "options": [
+      "Class B uses higher transmit power; Class C switches to Bluetooth",
+      "Class C sleeps for 24 hours between uplinks",
+      "Class B disables encryption; Class C doubles spreading factor",
+      "Class B opens scheduled ping slots synchronized via gateway GPS beacons, while Class C keeps the receiver continuously open whenever not transmitting (highest power)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Class B balances battery and predictable downlink latency via beacon-synced ping slots, whereas mains-powered Class C actuators listen continuously for near-instant commands.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Why is OTAA (Over-The-Air Activation) strongly preferred over ABP (Activation By Personalization) in production LoRaWAN deployments?",
+    "options": [
+      "ABP cannot use Spreading Factor 7",
+      "ABP requires a SIM card inside every node",
+      "OTAA dynamically negotiates fresh DevAddr and session keys (NwkSKey/AppSKey) per join, preventing static key reuse and frame-counter reset vulnerabilities common in ABP",
+      "OTAA bypasses regional ISM duty cycle laws"
+    ],
+    "correctIndex": 2,
+    "explanation": "With ABP, session keys and frame counters are hardcoded; if a device reboots and resets its frame counter to 0 without persistent storage, packets are dropped or vulnerable to nonce-reuse keystream recovery.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "What is the role of Adaptive Data Rate (ADR) in a LoRaWAN network?",
+    "options": [
+      "To convert LoRa frames into NB-IoT frames when out of range",
+      "To dynamically optimize a stationary node's Spreading Factor and transmit power based on link SNR/RSSI history, maximizing network capacity and battery life",
+      "To automatically increase payload size to 1500 bytes",
+      "To rotate TLS certificates every hour"
+    ],
+    "correctIndex": 1,
+    "explanation": "When a stationary node has plenty of link margin, the Network Server instructs it via MAC commands to use a faster Spreading Factor (e.g., SF7 instead of SF12) and lower TX power, reducing airtime congestion.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Why should Adaptive Data Rate (ADR) typically be disabled on fast-moving mobile asset trackers?",
+    "options": [
+      "RF channel conditions change too rapidly for the Network Server's historical SNR averages to track, causing suboptimal SF selection and dropped uplinks",
+      "Mobile trackers have no battery",
+      "ADR only works on Class C devices",
+      "ADR disables GPS receivers"
+    ],
+    "correctIndex": 0,
+    "explanation": "ADR relies on multi-packet SNR trends assuming stable RF paths; fast-moving vehicles outpace the feedback loop, so mobile trackers commonly use blind-ADR or fixed conservative SF/power strategies.",
+    "difficulty": "Hard",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "In Europe's EU868 ISM band, how do duty-cycle regulations (e.g., 1% or 0.1% per sub-band) constrain LoRaWAN deployments?",
+    "options": [
+      "Nodes may only transmit on Tuesdays",
+      "Gateways are prohibited from receiving more than 10 nodes",
+      "Nodes must pay per kilobyte to the telecom carrier",
+      "Each transmitter (including gateways sending downlinks!) is limited in total cumulative airtime per hour, severely restricting frequent downlinks and high-SF chatter"
+    ],
+    "correctIndex": 3,
+    "explanation": "A 1% duty cycle limits a device (or gateway sub-band) to 36 seconds of transmission per hour; excessive confirmed uplinks force gateways to hit their downlink duty-cycle ceiling, starving the whole cell.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Why do LoRaWAN best practices advise against requesting 'Confirmed Uplinks' (ACKs) for every routine sensor telemetry message?",
+    "options": [
+      "Confirmed uplinks are unencrypted",
+      "Confirmed uplinks automatically switch the node to SF12",
+      "LoRa gateways are half-duplex—while transmitting an ACK downlink, the gateway goes deaf to all other nodes' uplinks and rapidly exhausts its regulatory downlink duty cycle",
+      "The Network Server charges double for ACKs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Half-duplex gateways cannot receive while transmitting; heavy ACK traffic scales poorly, causes missed uplinks from neighboring sensors, and triggers retransmission storms.",
+    "difficulty": "Hard",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "How do NB-IoT and LTE-M differ fundamentally from LoRaWAN and Sigfox?",
+    "options": [
+      "NB-IoT and LTE-M operate in the 2.4 GHz unlicensed band",
+      "NB-IoT and LTE-M operate on licensed cellular spectrum managed by mobile network operators, offering higher reliability/QoS and larger payloads at the cost of SIM provisioning and subscription fees",
+      "LoRaWAN requires 5G base stations",
+      "Sigfox supports 100 Mbps video streaming"
+    ],
+    "correctIndex": 1,
+    "explanation": "3GPP cellular LPWANs (LTE-M, NB-IoT) leverage existing carrier towers and licensed spectrum (no duty-cycle airtime cap, better interference SLA), whereas LoRaWAN/Sigfox use unlicensed ISM bands.",
+    "difficulty": "Easy",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Between LTE-M (Cat-M1) and NB-IoT (Cat-NB1/NB2), which technology is better suited for a moving vehicle tracker that requires seamless cell-tower handovers and higher peak throughput?",
+    "options": [
+      "LTE-M, because it supports connected-mode handover between towers, lower latency, VoLTE, and ~375 kbps–1 Mbps speeds",
+      "NB-IoT, because it uses 200 kHz channels",
+      "Sigfox, because it supports 100-byte frames every millisecond",
+      "LoRaWAN Class A, because it has 10 Mbps throughput"
+    ],
+    "correctIndex": 0,
+    "explanation": "NB-IoT excels at deep indoor static penetration (smart meters) with minimal bandwidth, whereas LTE-M supports full mobility handovers and higher bandwidth.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "What two cellular power-saving features allow NB-IoT and LTE-M devices to achieve multi-year battery life despite running on cellular networks?",
+    "options": [
+      "CSMA/CA and RTS/CTS",
+      "Dynamic ARP Inspection and VLAN trunking",
+      "Bluetooth Mesh and Zigbee Green Power",
+      "PSM (Power Saving Mode) and eDRX (extended Discontinuous Reception)"
+    ],
+    "correctIndex": 3,
+    "explanation": "PSM lets the modem power down completely while staying registered with the network (microamp sleep), and eDRX extends paging listening intervals from seconds to minutes or hours.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Approximately what range of maximum application payload size does LoRaWAN support at slow Spreading Factors like SF12 (EU868/US915)?",
+    "options": [
+      "1500 bytes (standard Ethernet MTU)",
+      "64 kilobytes",
+      "Around 11 to 51 bytes depending on region and data rate",
+      "4 megabytes"
+    ],
+    "correctIndex": 2,
+    "explanation": "At high Spreading Factors, packet airtime limits keep maximum MAC payload tiny (e.g., 51 bytes at DR0/SF12 in EU868, or just 11 bytes at DR0/SF10 in US915), making compact binary encoding mandatory.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "In LoRaWAN, what is the practical reason why multiple Spreading Factors (SF7 through SF12) transmitted at the exact same time and frequency can still be decoded?",
+    "options": [
+      "They use different AES encryption keys",
+      "Different LoRa Spreading Factors are quasi-orthogonal, allowing a gateway's multi-channel concentrator (e.g., SX1302) to demodulate overlapping chirps of distinct SFs simultaneously",
+      "The gateway uses a motorized directional antenna",
+      "LoRa frames contain TCP sequence numbers"
+    ],
+    "correctIndex": 1,
+    "explanation": "CSS orthogonality between different SFs (plus multi-channel baseband concentrators) enables simultaneous reception across channels and spreading factors, boosting cell capacity.",
+    "difficulty": "Hard",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Why is 'Link Budget' (measured in dB) a critical metric when comparing wireless LPWAN technologies?",
+    "options": [
+      "It accounts for transmitter power, antenna gains, minus receiver sensitivity, indicating the maximum path loss the radio link can tolerate while still decoding packets",
+      "It measures the total dollar cost of deploying gateways",
+      "It specifies how many bytes fit in an MQTT header",
+      "It measures CPU clock frequency in MHz"
+    ],
+    "correctIndex": 0,
+    "explanation": "LoRa achieves ~155–160 dB link budgets (e.g., +14 dBm TX and -137 dBm RX sensitivity), far exceeding Wi-Fi or BLE and enabling multi-kilometer outdoor or deep-basement links.",
+    "difficulty": "Easy",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "How does Sigfox achieve ultra-narrowband (UNB) long-range communication while keeping node radios simple and cheap?",
+    "options": [
+      "Devices use 2.4 GHz frequency-hopping spread spectrum",
+      "Devices run a full IPv6 stack and negotiate frequency channels via DHCP",
+      "Devices require 5G massive MIMO beamforming arrays",
+      "Devices transmit 100 bps BPSK/GFSK signals randomly three times across frequency and time ('time/frequency diversity') on 100 Hz channels, with base stations scanning the whole band via SDR"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sigfox shifts complexity to the base station: tiny 12-byte uplink frames (capped at ~140/day in Europe) are transmitted redundantly at 100/600 bps over ultra-narrow channels.",
+    "difficulty": "Hard",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "In US915 LoRaWAN, why do nodes employ frequency hopping across 64 uplink channels (125 kHz) instead of a fixed 1% duty-cycle limit?",
+    "options": [
+      "Frequency hopping encrypts packets without AES",
+      "US915 devices only have 1 channel",
+      "FCC Part 15.247 allows higher TX power (up to +30 dBm) without strict percentage duty cycles provided transmitters spread emissions pseudo-randomly across channels with a 400 ms max dwell time",
+      "FCC prohibits Class A devices"
+    ],
+    "correctIndex": 2,
+    "explanation": "Regional RF regulations differ sharply: EU868 enforces duty cycles (or LBT), whereas US915 applies FCC FHSS dwell-time rules (400 ms max per channel per 20 s), which is why DR0/SF10 is the slowest allowed 125 kHz rate in US915.",
+    "difficulty": "Hard",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "What is 'LoRaWAN Relay' (introduced in recent LoRaWAN specs) designed to solve?",
+    "options": [
+      "Streaming video from LoRa cameras",
+      "Extending coverage to deep-indoor or underground battery nodes (like basement water meters) via a battery-powered intermediate relay node without mains-powered gateways",
+      "Replacing Application Servers with blockchain nodes",
+      "Converting LoRa into BLE beacons"
+    ],
+    "correctIndex": 1,
+    "explanation": "LoRaWAN Relay allows ultra-low-power battery relays using Wake-on-Radio to forward packets from shadowed deep-indoor meters to distant gateways.",
+    "difficulty": "Hard",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Which sub-GHz ISM frequency band is standard for LoRaWAN in India (IN865)?",
+    "options": [
+      "865–867 MHz",
+      "433 MHz only",
+      "2400–2483.5 MHz",
+      "5800 MHz"
+    ],
+    "correctIndex": 0,
+    "explanation": "LoRaWAN regional parameters allocate 865–867 MHz in India (IN865), 863–870 MHz in Europe (EU868), and 902–928 MHz in North America (US915).",
+    "difficulty": "Easy",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Why is sending raw floating-point strings like '{\"temperature\":23.4567,\"humidity\":61.2}' over LoRaWAN discouraged?",
+    "options": [
+      "LoRa radios cannot transmit ASCII curly braces",
+      "LoRaWAN Network Servers reject JSON payloads automatically",
+      "JSON causes frequency drift on 868 MHz crystals",
+      "Text JSON wastes scarce payload bytes, pushing frames over DR0 limits and multiplying airtime/battery drain; packed binary integers (e.g., temp × 100 in 2 bytes) are far more efficient"
+    ],
+    "correctIndex": 3,
+    "explanation": "Packing sensor values into fixed-point binary bytes (e.g., 4–10 bytes total) minimizes Time-on-Air, saves battery, and fits easily even at SF12.",
+    "difficulty": "Easy",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "In LoRaWAN, which two separate AES-128 session keys provide end-to-end vs network-layer separation in LoRaWAN 1.0.x?",
+    "options": [
+      "PublicKey and PrivateKey",
+      "RootKey and SessionCookie",
+      "NwkSKey (integrity MIC and MAC commands at the Network Server) and AppSKey (payload encryption end-to-end to the Application Server)",
+      "WiFiKey and BLEKey"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because NwkSKey and AppSKey are distinct, even the LoRaWAN Network Server or gateway operator cannot decrypt the user's application payload encrypted under AppSKey.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "What happens in a LoRaWAN deployment if an attacker captures and replays an old valid uplink packet?",
+    "options": [
+      "The Network Server immediately unlocks all doors",
+      "The Network Server rejects it because each frame carries a monotonically incrementing 32-bit uplink Frame Counter (FCntUp) protected by the MIC",
+      "The device's Spreading Factor resets to SF7",
+      "The gateway crashes"
+    ],
+    "correctIndex": 1,
+    "explanation": "LoRaWAN tracks FCntUp/FCntDown counters cryptographically authenticated by the Message Integrity Code (MIC), causing replayed frames with stale counters to be dropped.",
+    "difficulty": "Medium",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "Why does Sub-GHz LPWAN (868/915 MHz) penetrate walls and foliage noticeably better than 2.4 GHz Wi-Fi or BLE at equal transmit power?",
+    "options": [
+      "Lower frequencies have longer wavelengths with lower free-space path loss and less attenuation/absorption through concrete, water, and vegetation",
+      "Sub-GHz photons travel faster than 2.4 GHz photons",
+      "Sub-GHz radios ignore Fresnel zones completely",
+      "2.4 GHz signals cannot reflect off walls"
+    ],
+    "correctIndex": 0,
+    "explanation": "Free-space path loss scales with frequency squared, and sub-GHz waves diffract around obstacles and penetrate building materials much more effectively than 2.4 GHz.",
+    "difficulty": "Easy",
+    "topic": "LPWAN & LoRa"
+  },
+  {
+    "questionText": "In Bluetooth Low Energy (BLE), what is the difference between GAP (Generic Access Profile) and GATT (Generic Attribute Profile)?",
+    "options": [
+      "GATT is only for Classic Bluetooth audio streaming",
+      "GATT operates at 868 MHz, whereas GAP operates at 2.4 GHz",
+      "GAP encrypts payloads, whereas GATT handles antenna impedance",
+      "GAP controls device discovery, advertising, and connection setup (Central/Peripheral roles), whereas GATT defines how structured data (Services and Characteristics) is exchanged once connected"
+    ],
+    "correctIndex": 3,
+    "explanation": "GAP governs advertising packets, scanning, and establishing links; GATT organizes connected device data into hierarchical Services, Characteristics, and Descriptors.",
+    "difficulty": "Easy",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "When a BLE beacon (such as iBeacon or Eddystone) broadcasts sensor telemetry or location IDs without establishing connections, which BLE mode is it using?",
+    "options": [
+      "GATT Server Write",
+      "L2CAP Connection-Oriented Channel",
+      "GAP Broadcaster / Non-connectable Advertising",
+      "Zigbee Coordinator Polling"
+    ],
+    "correctIndex": 2,
+    "explanation": "Beacons operate as GAP Broadcasters emitting small advertising frames on channels 37, 38, and 39 so unlimited nearby Observers can receive data with ultra-low power and zero pairing.",
+    "difficulty": "Easy",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "In BLE GATT, how does a Notification differ from an Indication when a Peripheral pushes updated sensor data to a Central (phone/gateway)?",
+    "options": [
+      "Notifications are encrypted while Indications are plaintext",
+      "Notifications are unacknowledged (faster, lower overhead), whereas Indications require an application-level ATT Confirmation ACK from the Central",
+      "Indications only work while disconnected",
+      "Notifications can only send 1 bit at a time"
+    ],
+    "correctIndex": 1,
+    "explanation": "Writing 0x0001 to a characteristic's CCCD enables unacknowledged Notifications (high throughput), while 0x0002 enables acknowledged Indications (guaranteed receipt before sending the next).",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "Why do BLE peripherals advertise specifically on RF channels 37, 38, and 39 (2402, 2426, and 2480 MHz)?",
+    "options": [
+      "Those channels sit in the frequency gaps between standard non-overlapping 2.4 GHz Wi-Fi channels 1, 6, and 11, minimizing Wi-Fi interference during discovery",
+      "They are the only channels licensed for medical devices",
+      "They provide 10 km range",
+      "They bypass adaptive frequency hopping"
+    ],
+    "correctIndex": 0,
+    "explanation": "Placing the three primary advertising channels outside Wi-Fi 1, 6, and 11 centers lets BLE beacons and scanners find each other reliably even in Wi-Fi-congested buildings.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "What is the security vulnerability of using BLE 'Just Works' pairing compared to 'Numeric Comparison' or 'Passkey Entry' with LE Secure Connections?",
+    "options": [
+      "Just Works disables AES-CCM encryption completely",
+      "Just Works drains battery 10x faster",
+      "Just Works broadcasts the LTK in plaintext forever",
+      "Just Works performs unauthenticated ECDH key exchange, leaving the pairing vulnerable to an active Adversary-in-the-Middle (MitM) intercepting the link"
+    ],
+    "correctIndex": 3,
+    "explanation": "Just Works is convenient for headless sensors without displays/keypads, but offers zero MitM protection during pairing; Numeric Comparison or OOB (e.g., NFC/QR) prevents MitM.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "How does BLE Mesh differ from standard point-to-star BLE connections?",
+    "options": [
+      "BLE Mesh operates at 915 MHz",
+      "BLE Mesh requires every lightbulb to pair directly with a single smartphone simultaneously",
+      "BLE Mesh builds a managed-flooding many-to-many network over BLE advertising channels (with Relay, Proxy, Low-Power, and Friend nodes) to span large buildings",
+      "BLE Mesh uses TCP/IPv4 routing tables"
+    ],
+    "correctIndex": 2,
+    "explanation": "BLE Mesh uses managed flooding with TTLs, message caching, and Friend/Low-Power node buffering so battery sensors can sleep while mains-powered relays forward messages.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "Which IEEE physical and MAC layer standard forms the foundation for Zigbee, Thread, and 6LoWPAN?",
+    "options": [
+      "IEEE 802.11ax",
+      "IEEE 802.15.4",
+      "IEEE 802.3at",
+      "IEEE 802.15.1"
+    ],
+    "correctIndex": 1,
+    "explanation": "IEEE 802.15.4 defines low-rate wireless personal area network (LR-WPAN) PHY/MAC (250 kbps at 2.4 GHz, 127-byte max frames), upon which Zigbee and Thread build mesh networking.",
+    "difficulty": "Easy",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "In a Zigbee mesh network, what are the distinct responsibilities of the Coordinator, Routers, and End Devices?",
+    "options": [
+      "One Coordinator forms and trusts/manages the network; mains-powered Routers relay mesh traffic for others; battery-powered End Devices sleep and communicate only through their parent Router/Coordinator",
+      "End Devices form the network; Coordinators sleep continuously",
+      "Every node must be a Coordinator",
+      "Routers convert Zigbee directly into LoRaWAN"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zigbee relies on always-on Routers (smart plugs, wired switches) to build a self-healing mesh backbone while battery End Devices (door sensors) sleep most of the time.",
+    "difficulty": "Easy",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "What happens in a Zigbee network if a parent Router loses power or fails?",
+    "options": [
+      "The entire Zigbee network permanently bricks and must be factory-reset",
+      "The Coordinator shuts down until the router is replaced",
+      "All End Devices switch to Wi-Fi automatically",
+      "Self-healing routing discovers alternate mesh paths, and orphaned End Devices rejoin another nearby Router"
+    ],
+    "correctIndex": 3,
+    "explanation": "Zigbee's AODV-style mesh routing and child-aging mechanisms automatically reroute around failed nodes and allow End Devices to re-parent to surviving Routers.",
+    "difficulty": "Easy",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "How does Thread differ from Zigbee even though both run on IEEE 802.15.4 2.4 GHz radios?",
+    "options": [
+      "Zigbee supports IPv6 natively while Thread cannot carry UDP",
+      "Thread is a proprietary 433 MHz protocol",
+      "Thread is IPv6-native (using 6LoWPAN) with no single-point-of-failure Coordinator—Border Routers bridge mesh nodes directly to IP networks—whereas Zigbee uses a non-IP application stack and single Coordinator",
+      "Thread only supports star topologies"
+    ],
+    "correctIndex": 2,
+    "explanation": "Thread provides a secure, IPv6-addressable, self-healing 802.15.4 mesh (used as a primary transport for Matter) without a single Coordinator SPOF.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "What is the role of 6LoWPAN (IPv6 over Low-Power Wireless Personal Area Networks) in Thread and similar IEEE 802.15.4 meshes?",
+    "options": [
+      "Converting BLE advertising packets into LoRa chirps",
+      "Compressing 40-byte IPv6 + 8-byte UDP headers down to a few bytes and handling link-layer fragmentation so IPv6 packets fit inside 127-byte 802.15.4 frames",
+      "Replacing TLS with WEP encryption",
+      "Assigning MAC addresses dynamically via ARP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard IPv6 requires a 1280-byte minimum MTU; 6LoWPAN performs stateless/context header compression and link fragmentation so tiny 802.15.4 frames can participate natively in IPv6.",
+    "difficulty": "Hard",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "How does Matter (formerly Project CHIP) unify smart-home ecosystems across Thread, Wi-Fi, and Ethernet?",
+    "options": [
+      "Matter defines a standardized IPv6 application-layer data model and security layer running uniformly over Thread, Wi-Fi, and Ethernet (using BLE for initial commissioning)",
+      "Matter replaces 2.4 GHz radios with ultrasonic beacons",
+      "Matter forces every smart bulb to run Linux and MQTT",
+      "Matter translates proprietary Zigbee clusters without IP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Matter abstracts transport differences by running an encrypted, standardized application protocol over IPv6—using Wi-Fi/Ethernet for high bandwidth and Thread for low-power mesh.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "When deploying Zigbee (channels 11–26) alongside 2.4 GHz Wi-Fi in a smart building, which Zigbee channels avoid overlapping Wi-Fi channels 1, 6, and 11?",
+    "options": [
+      "Zigbee channels 12, 17, and 22",
+      "Zigbee and Wi-Fi never interfere because Zigbee uses CSS",
+      "Zigbee channels 1, 2, and 3",
+      "Zigbee channels 15, 20, 25, and 26 (sitting in the sidebands/gaps between Wi-Fi 1, 6, and 11)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Zigbee 2 MHz channels 15, 20, 25, and 26 fall neatly between or above the 20 MHz Wi-Fi channels 1, 6, and 11, minimizing co-channel packet collisions.",
+    "difficulty": "Hard",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "Why do BLE 5.x smartphones and IoT sensors use Resolvable Private Addresses (RPA) instead of broadcasting their static hardware MAC address continuously?",
+    "options": [
+      "Because BLE chips lack factory MAC addresses",
+      "To double BLE transmission range to 1 km",
+      "To prevent passive third-party tracking of a user's physical movements via static BLE MAC sniffing while still allowing bonded peers holding the IRK to resolve identity",
+      "To bypass GATT characteristic permissions"
+    ],
+    "correctIndex": 2,
+    "explanation": "BLE Privacy rotates the device's random address periodically; bonded peers share an Identity Resolving Key (IRK) to recognize the device while strangers cannot track it.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "Which BLE 5.0 PHY mode sacrifices throughput (dropping from 1 Mbps to 125 kbps or 500 kbps) using Forward Error Correction (FEC) to roughly quadruple range?",
+    "options": [
+      "LE 2M PHY",
+      "LE Coded PHY (Long Range)",
+      "Classic EDR PHY",
+      "Zigbee Green Power PHY"
+    ],
+    "correctIndex": 1,
+    "explanation": "LE Coded PHY repeats symbols (S=2 or S=8 coding) with convolutional FEC, trading data rate for ~8–12 dB extra sensitivity and significantly extended range.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "In BLE, how does increasing the Connection Interval (e.g., from 15 ms to 500 ms) and Slave/Peripheral Latency affect a battery sensor?",
+    "options": [
+      "It lowers battery drain substantially at the expense of higher command/telemetry latency",
+      "It increases radio TX power to +20 dBm",
+      "It breaks GATT encryption",
+      "It forces the peripheral to stay awake 100% of the time"
+    ],
+    "correctIndex": 0,
+    "explanation": "Longer connection intervals and nonzero peripheral latency allow the peripheral's radio to sleep across multiple connection events when it has no data to send.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "What is 'Zigbee Green Power' (ZGP) designed to enable?",
+    "options": [
+      "Solar-powered Wi-Fi routers",
+      "Running Linux inside Zigbee lightbulbs",
+      "Charging LiPo batteries wirelessly over 2.4 GHz",
+      "Ultra-short energy-harvesting frames (e.g., kinetic push-button light switches with no battery) intercepted by Zigbee Proxy Routers and translated into standard Zigbee commands"
+    ],
+    "correctIndex": 3,
+    "explanation": "A piezo/kinetic switch generates only microjoules per press—far too little to join a Zigbee network normally—so ZGP uses compact unidirectional frames handled by nearby ZGP Proxy Routers.",
+    "difficulty": "Hard",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "Why is the default ATT MTU in BLE 23 bytes (yielding 20 bytes of application payload), and how do BLE apps transfer larger sensor buffers efficiently?",
+    "options": [
+      "BLE hardware cannot handle more than 20 bytes ever",
+      "Applications must compress data into 1-bit Morse code",
+      "23 bytes is the conservative baseline; peers negotiate a larger ATT MTU (e.g., 247 or 512 bytes) after connecting and combine with Data Length Extension (DLE) for faster throughput",
+      "BLE automatically switches to Wi-Fi Direct for payloads over 20 bytes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Executing an ATT Exchange MTU procedure alongside BLE 4.2+ Data Length Extension (up to 251-byte link-layer payloads) dramatically cuts header overhead during OTA updates or bulk sensor dumps.",
+    "difficulty": "Hard",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "In Zigbee 3.0 security, what risk historically existed with the well-known default Trust Center Link Key ('ZigBeeAlliance09') during unassisted network joining?",
+    "options": [
+      "It disabled 2.4 GHz channels 11–14",
+      "An attacker sniffing the airwaves at the exact moment a new device joins could decrypt the transmitted Network Key unless Install Codes (out-of-band per-device keys) are used",
+      "It allowed BLE phones to hijack the Coordinator",
+      "It caused infinite routing loops"
+    ],
+    "correctIndex": 1,
+    "explanation": "Legacy Zigbee networks transmitted the Network Key encrypted with a publicly known fallback key during join; Zigbee 3.0 strongly encourages per-device Install Codes (QR/printed) to protect key transport.",
+    "difficulty": "Hard",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "Why does BLE use Adaptive Frequency Hopping (AFH) across 37 data channels once connected?",
+    "options": [
+      "To avoid persistent narrowband interference (like Wi-Fi or microwave ovens) by dynamically mapping out noisy channels during connection events",
+      "To double the ATT MTU size",
+      "To broadcast public beacons to unconnected phones",
+      "To power the antenna without a battery"
+    ],
+    "correctIndex": 0,
+    "explanation": "AFH continuously hops among the 37 data channels (2 MHz spacing) and marks interfered channels as unused in the channel map, sustaining robust links in busy 2.4 GHz environments.",
+    "difficulty": "Easy",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "What characteristic UUID format does Bluetooth SIG reserve for standardized profiles (like Battery Service 0x180F) versus custom vendor services?",
+    "options": [
+      "SHA-1 hashes of the device serial number",
+      "32-bit IPv4 addresses for SIG services and MAC addresses for custom services",
+      "ASCII text names up to 8 characters",
+      "16-bit short UUIDs (expanded against the Bluetooth Base UUID) for official SIG services, and random 128-bit UUIDs for custom vendor services"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standardized SIG services/characteristics use compact 16-bit aliases (0x180F, 0x2A19) to save advertising/GATT bytes, while custom vendor services must generate 128-bit UUIDs to avoid collisions.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "In an indoor smart-home deployment, why is BLE typically chosen for direct smartphone-to-device setup and wearables, whereas Zigbee/Thread is preferred for dozens of whole-home sensors?",
+    "options": [
+      "Zigbee runs at 5 GHz for faster video",
+      "BLE cannot run on coin-cell batteries",
+      "Smartphones natively include BLE radios (whereas phones lack 802.15.4 radios), while Zigbee/Thread provide mature multi-hop mesh routing across larger homes",
+      "Phones cannot connect to Wi-Fi and Zigbee routers on the same LAN"
+    ],
+    "correctIndex": 2,
+    "explanation": "Every modern phone speaks BLE directly for local control and onboarding, while 802.15.4 mesh protocols (Zigbee/Thread) excel at low-power multi-hop whole-home sensor fabrics.",
+    "difficulty": "Easy",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "What role does a 'Thread Border Router' play in a smart home or building?",
+    "options": [
+      "It acts as the single centralized encryption authority like a Zigbee Coordinator",
+      "It bridges IPv6 traffic seamlessly between the low-power IEEE 802.15.4 Thread mesh and adjacent Wi-Fi/Ethernet LANs (and the internet), and multiple Border Routers can coexist for redundancy",
+      "It converts Thread packets into LoRaWAN chirps",
+      "It disables IPv6 multicast on Wi-Fi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike a single Zigbee Coordinator, multiple Thread Border Routers can operate in the same mesh simultaneously for high-availability IP routing to Matter controllers and cloud services.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "What happens in a BLE connection if a Peripheral stops responding to Central packets for longer than the negotiated 'Supervision Timeout'?",
+    "options": [
+      "Both devices consider the link lost, terminate the connection cleanly in their stacks, and the Peripheral typically resumes advertising",
+      "The Central automatically factory-resets the Peripheral",
+      "The connection switches to Zigbee Channel 15",
+      "The Central doubles the TX power indefinitely"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Connection Supervision Timeout defines the max time between two successfully received packets before the link is declared dropped, preventing hung half-open connection state.",
+    "difficulty": "Easy",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "Why is RSSI (Received Signal Strength Indicator) alone notoriously noisy for centimeter-level indoor BLE asset localization, and what newer BLE feature improves direction/distance accuracy?",
+    "options": [
+      "BLE 5.1 disables advertising channels",
+      "RSSI only updates once per day; BLE 5.1 uses GPS indoors",
+      "RSSI cannot be measured on 2.4 GHz; BLE uses 60 GHz radar",
+      "Multipath reflections, human body absorption, and orientation cause RSSI fluctuations; BLE 5.1 Direction Finding (AoA/AoD) and BLE 6.0 Channel Sounding improve spatial precision"
+    ],
+    "correctIndex": 3,
+    "explanation": "Indoor multipath makes RSSI-based distance estimates erratic; Angle of Arrival/Departure (AoA/AoD) antenna arrays and phase-based Channel Sounding provide much tighter localization.",
+    "difficulty": "Medium",
+    "topic": "BLE & Zigbee"
+  },
+  {
+    "questionText": "What is the primary motivation for processing high-frequency vibration or video telemetry at the IoT Edge rather than streaming all raw data to the cloud?",
+    "options": [
+      "Cloud datacenters cannot store binary data",
+      "Edge microcontrollers have more RAM than cloud servers",
+      "Edge processing slashes backhaul bandwidth costs, achieves deterministic sub-10ms local actuation latency, preserves data privacy, and keeps operations working during WAN outages",
+      "MQTT brokers reject packets originating from factory floors"
+    ],
+    "correctIndex": 2,
+    "explanation": "Filtering, aggregating, and running inference close to sensors prevents saturating WAN links with redundant raw streams and eliminates cloud round-trip delays for safety-critical control.",
+    "difficulty": "Easy",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "How do Edge Computing and Fog Computing differ in industrial IoT architectures?",
+    "options": [
+      "Fog computing only runs on satellites",
+      "Edge computing executes directly on or adjacent to the IoT device/sensor gateway, whereas Fog computing spans a distributed intermediate layer across local LAN routers, on-premise servers, and regional nodes between devices and the cloud",
+      "Edge computing requires a permanent fiber link to AWS",
+      "Fog computing replaces all physical sensors with virtual ones"
+    ],
+    "correctIndex": 1,
+    "explanation": "While often overlapping in practice, Edge focuses on compute right at the endpoints/gateways, while Fog describes the broader multi-tier decentralized infrastructure extending cloud services down into the local network.",
+    "difficulty": "Easy",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "What is TinyML, and what hardware/model optimization makes neural networks viable on Cortex-M or ESP32-class microcontrollers?",
+    "options": [
+      "Deploying ultra-compact ML models on kilobyte-RAM MCUs using techniques like post-training INT8 quantization, pruning, and TensorFlow Lite for Microcontrollers (TFLite Micro)",
+      "Training GPT-scale models directly on 8-bit MCUs",
+      "Streaming raw audio to a cloud GPU over LoRaWAN",
+      "Running CUDA drivers inside FreeRTOS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Quantizing 32-bit floating-point weights to 8-bit integers (INT8) cuts model flash/RAM footprints by ~4x and accelerates integer SIMD/MAC inference on MCUs without FPUs.",
+    "difficulty": "Easy",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "Why is the 'Store-and-Forward' pattern essential on industrial edge gateways connecting remote oilfields, mines, or delivery trucks to cloud platforms?",
+    "options": [
+      "It permanently deletes old sensor readings every 60 seconds",
+      "It forces all sensors to stay awake until the cloud replies",
+      "It broadcasts unencrypted telemetry over public Wi-Fi",
+      "When backhaul connectivity drops, the gateway buffers timestamped messages to local non-volatile storage (disk/SQLite/RocksDB) and replays them in order once connectivity returns"
+    ],
+    "correctIndex": 3,
+    "explanation": "Intermittent WAN links are normal in field deployments; durable local ring-buffering prevents data loss during outages and throttles replay bursts on reconnect.",
+    "difficulty": "Easy",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "What role does an Industrial IoT Edge Gateway (running protocol adapters like Modbus/OPC-UA to MQTT) perform in legacy factories?",
+    "options": [
+      "Replacing all programmable logic controllers (PLCs) with Raspberry Pis",
+      "Disabling plant safety interlocks over the internet",
+      "Polling legacy serial/fieldbus equipment (Modbus RTU/TCP, OPC-UA, BACnet), normalizing tags into structured schemas (e.g., Sparkplug B), and securely publishing telemetry upstream",
+      "Converting 480V three-phase power into PoE"
+    ],
+    "correctIndex": 2,
+    "explanation": "Legacy OT machinery speaks specialized industrial protocols lacking cloud TLS/JSON support; edge gateways bridge OT fieldbuses safely to modern IT/cloud pipelines.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "What is the purpose of 'MQTT Sparkplug B' in industrial edge-to-cloud SCADA architectures?",
+    "options": [
+      "Replacing TCP/IP with Bluetooth Mesh",
+      "Defining a standardized MQTT topic namespace, compact Protobuf payload encoding, Birth/Death certificates, and state awareness on top of standard MQTT",
+      "Compressing video streams for security cameras",
+      "Automating LoRaWAN Spreading Factor tuning"
+    ],
+    "correctIndex": 1,
+    "explanation": "Plain MQTT leaves topic naming and payload schemas undefined; Sparkplug B standardizes OT tag hierarchies, deterministic NBIRTH/NDEATH device lifecycle state, and efficient binary payloads.",
+    "difficulty": "Hard",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "In edge stream processing, how does a 'Tumbling Window' differ from a 'Sliding (Hopping) Window' when computing moving averages over sensor streams?",
+    "options": [
+      "Tumbling windows are fixed-size, non-overlapping contiguous intervals (e.g., every 10s), whereas sliding windows overlap at shorter slide intervals (e.g., 10s window evaluated every 2s)",
+      "Sliding windows only work on cloud servers",
+      "Tumbling windows drop every second sensor reading randomly",
+      "Sliding windows cannot compute averages"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tumbling windows partition time cleanly with zero overlap for periodic downsampling, whereas sliding windows emit overlapping aggregates for responsive anomaly/threshold detection.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "Why is a Time-Series Database (TSDB) like InfluxDB or TimescaleDB commonly deployed on edge gateways instead of a generic key-value store?",
+    "options": [
+      "TSDBs only store string blobs",
+      "TSDBs do not require timestamps",
+      "TSDBs automatically translate Zigbee frames",
+      "TSDBs optimize write throughput, delta/gorilla time-series compression, retention policies (downsampling/TTL), and time-windowed queries for timestamped sensor metrics"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sensor streams are append-heavy and ordered by time; TSDBs compress monotonic timestamps/floats tightly and automatically expire or downsample aging local data so edge flash doesn't fill up.",
+    "difficulty": "Easy",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "What is a 'Device Shadow' (or Digital Twin state document) in IoT cloud-edge platforms?",
+    "options": [
+      "A physical backup hardware board kept in a warehouse",
+      "An unencrypted mirror of the device's TLS private key",
+      "A persistent JSON/state representation storing a device's 'reported' state and 'desired' state so apps can read or queue state changes even while the device is offline/sleeping",
+      "A secondary Wi-Fi access point"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shadows decouple apps from intermittent device connectivity: an app updates 'desired' state, and when the sleeping sensor wakes up, it reconciles the delta and updates 'reported' state.",
+    "difficulty": "Easy",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "Why are lightweight Kubernetes distributions like K3s or MicroK8s popular on ruggedized industrial edge servers?",
+    "options": [
+      "They run directly on 8-bit AVR microcontrollers with 2 KB RAM",
+      "They package Kubernetes control-plane/node components into a minimal binary with low memory footprint, enabling declarative container orchestration across thousands of remote edge sites",
+      "They eliminate the need for Linux",
+      "They automatically convert Python scripts into FPGA bitstreams"
+    ],
+    "correctIndex": 1,
+    "explanation": "Edge gateways with ~1–4 GB RAM benefit from standard container deployment, rollbacks, and declarative fleet management without full datacenter Kubernetes overhead.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "When running TinyML wake-word or anomaly detection continuously on an MCU, why is a two-stage cascade (ultra-low-power threshold/DSP trigger followed by full neural network inference) used?",
+    "options": [
+      "Running the full CNN/RNN only when a cheap RMS/FFT energy threshold triggers preserves battery while maintaining low false-positive accuracy",
+      "Because neural networks cannot run twice in a row",
+      "Two-stage cascades double Flash memory capacity",
+      "DSP algorithms require cloud Wi-Fi"
+    ],
+    "correctIndex": 0,
+    "explanation": "A tiny always-on motion/audio energy check consumes microwatts and wakes the heavier inference pipeline only during candidate events.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "What advantage does 'Edge AI Video Analytics' (running object detection on an NPU-equipped camera or Jetson/Coral gateway) provide for smart retail or traffic monitoring?",
+    "options": [
+      "It sends 4K raw video frames to the cloud for every pixel change",
+      "It stores video inside MQTT retained messages",
+      "It removes the need for camera lenses",
+      "Only compact metadata events (e.g., vehicle counts, bounding-box alerts) leave the premises, slashing LTE/WAN costs and protecting bystander facial privacy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Continuous HD video uploads saturate uplinks and raise GDPR/privacy concerns; extracting structured events on-device keeps raw video local or ephemeral.",
+    "difficulty": "Easy",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "In edge predictive maintenance, why is computing Fast Fourier Transform (FFT) vibration spectra locally much more efficient than transmitting raw 10 kHz accelerometer waveforms?",
+    "options": [
+      "FFT removes the need for mounting the sensor on the motor",
+      "Accelerometers only output frequency spectra in hardware",
+      "10 kHz raw sampling generates huge continuous data volumes, whereas the edge node can summarize dominant frequency peaks/harmonics into a few bytes every minute",
+      "Cloud servers cannot compute FFTs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bearing faults manifest as characteristic frequency peaks; computing RMS, kurtosis, and top FFT bins at the edge cuts transmission volume by orders of magnitude.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "Why is 'Deadband' (Report-by-Exception) filtering commonly implemented at the edge before publishing telemetry?",
+    "options": [
+      "To shut down the sensor permanently after 100 readings",
+      "To avoid wasting airtime and cloud ingestion costs by only transmitting new readings when the value changes beyond a configured delta or heartbeat interval expires",
+      "To introduce deliberate random noise into measurements",
+      "To bypass TLS handshake timeouts"
+    ],
+    "correctIndex": 1,
+    "explanation": "If a warehouse temperature stays steady at 21.0°C for hours, publishing identical samples every second wastes bandwidth; deadband filtering transmits immediately on significant change plus a periodic heartbeat.",
+    "difficulty": "Easy",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "How does WebAssembly (Wasm / WASI) increasingly complement or compete with Linux containers on constrained edge nodes?",
+    "options": [
+      "Wasm modules start in microseconds with tiny memory footprints, strong sandbox isolation, and cross-architecture portability (ARM/x86/RISC-V) without full OS container layers",
+      "Wasm modules require a web browser DOM to execute",
+      "Wasm gives plugins unrestricted raw root access to the host kernel",
+      "Wasm replaces Ethernet drivers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lightweight Wasm runtimes (like Wasmtime or WAMR) safely run hot-swappable filter/analytics functions on resource-constrained gateways and even high-end MCUs.",
+    "difficulty": "Hard",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "What challenge does 'Concept Drift' or 'Data Drift' pose for ML models deployed to remote edge sensors over months or years?",
+    "options": [
+      "Edge devices run out of IPv6 addresses",
+      "Flash memory loses binary 1s and 0s every week",
+      "INT8 weights automatically revert to FP32",
+      "Sensor fouling, mechanical wear, or seasonal shifts alter input distributions, silently degrading edge inference accuracy unless telemetry sampling and OTA model retraining pipelines exist"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without periodic confidence monitoring and OTA model updates, environmental changes or sensor drift slowly render static edge models inaccurate.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "In edge gateway storage design on SD cards or eMMC flash, why can naive high-frequency database writes wear out storage prematurely, and how is it mitigated?",
+    "options": [
+      "SQLite automatically formats the card every 10,000 rows",
+      "SD cards cannot store numbers smaller than 0",
+      "Flash cells have finite program/erase (P/E) cycles (write amplification); mitigated via in-memory ring-buffer batching, industrial SLC/pSLC flash, and read-only root filesystems with tmpfs logs",
+      "Flash memory melts above 10 writes per second"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mounting rootfs read-only (OverlayFS), keeping transient logs in RAM (tmpfs), batching writes, and using high-endurance industrial eMMC prevents premature field storage failures.",
+    "difficulty": "Hard",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "What is 'Federated Learning' in distributed edge IoT fleets?",
+    "options": [
+      "Uploading every customer's private camera footage to a central lake",
+      "Training shared ML models across edge devices by computing local gradient/weight updates on-device and aggregating only model updates centrally without raw data leaving the edge",
+      "Sharing one Wi-Fi password across all factories",
+      "Running identical static rules on every device"
+    ],
+    "correctIndex": 1,
+    "explanation": "Federated learning improves global models from diverse edge environments while preserving privacy and avoiding massive raw dataset uploads.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "Why is hardware-accelerated inference (NPUs, TPUs like Coral Edge TPU, or MCU DSP extensions like CMSIS-NN) critical for real-time edge workloads?",
+    "options": [
+      "They deliver high TOPS/watt performance for matrix multiply-accumulate operations, keeping thermal envelope and power far below general-purpose CPU execution",
+      "They allow running models without any training data",
+      "They eliminate the need for power supplies",
+      "They convert analog signals into JPEG images automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dedicated MAC/systolic-array silicon executes convolutions and activations orders of magnitude faster and cooler than scalar CPU loops.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "When an edge gateway bridges an OT industrial subnet (PLCs) to an IT cloud uplink, what network architecture enforces OT safety?",
+    "options": [
+      "Placing PLCs directly on the public internet with port forwarding",
+      "Using unauthenticated Telnet for remote PLC debugging",
+      "Bridging the PLC Ethernet port directly to guest Wi-Fi",
+      "Dual-homed gateway or OT DMZ with strict firewall rules permitting outbound-only TLS/MQTT connections from edge to cloud while blocking unsolicited inbound internet-to-PLC access"
+    ],
+    "correctIndex": 3,
+    "explanation": "Purdue-model segmentation and outbound-initiated TLS tunnels protect safety-critical OT controllers from external inbound compromise.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "In edge audio/vision TinyML, what does 'Post-Training Quantization' (PTQ) vs 'Quantization-Aware Training' (QAT) address?",
+    "options": [
+      "QAT converts neural networks into SQL queries",
+      "PTQ doubles the number of floating-point layers",
+      "QAT simulates lower-bit precision rounding during training so the model adapts weights, recovering accuracy lost when shrinking FP32 models to INT8/INT4",
+      "PTQ only runs on cloud TPUs"
+    ],
+    "correctIndex": 2,
+    "explanation": "While PTQ is quick and requires only a small calibration set, QAT models quantization noise during backpropagation to preserve accuracy on tight TinyML architectures.",
+    "difficulty": "Hard",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "Why do edge compute nodes operating in remote sites often pair a hardware watchdog with an A/B immutable OS root partition (e.g., Mender, RAUC, or ostree)?",
+    "options": [
+      "To allow dual-booting Windows and macOS",
+      "So failed kernel/rootfs OTA updates or boot hangs automatically roll back to the known-working partition without needing an expensive truck roll",
+      "To double available user storage space",
+      "To disable SSH logins permanently"
+    ],
+    "correctIndex": 1,
+    "explanation": "Atomic A/B rootfs updates combined with bootloader health-check counters ensure remote unattended gateways never brick from interrupted power or bad updates.",
+    "difficulty": "Medium",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "How does an 'Event-Driven Edge Architecture' (e.g., triggering rules only when sensor state transitions cross thresholds) improve scalability over fixed-rate polling?",
+    "options": [
+      "It eliminates unnecessary CPU wakeups, network chatter, and downstream cloud database writes during steady-state periods",
+      "It forces sensors to sample at 1 MHz continuously",
+      "It requires disabling all hardware interrupts",
+      "It replaces MQTT with HTTP 1.0"
+    ],
+    "correctIndex": 0,
+    "explanation": "Interrupt-driven and threshold-triggered edge workflows react instantaneously to anomalies while staying idle during normal operation.",
+    "difficulty": "Easy",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "When syncing edge gateways and local sensors with no external internet access, how can reliable distributed event ordering still be achieved?",
+    "options": [
+      "Using HTTP Date headers from offline browsers",
+      "Guessing timestamps based on CPU temperature",
+      "Resetting all clocks to January 1, 1970 on every packet",
+      "Using local GPS/GNSS-disciplined NTP/PTP time servers or IEEE 1588 Precision Time Protocol on the local OT LAN"
+    ],
+    "correctIndex": 3,
+    "explanation": "Air-gapped industrial/edge sites use local GNSS-backed NTP or PTP grandmasters to keep microsecond-to-millisecond clock alignment across edge nodes.",
+    "difficulty": "Hard",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "What key limitation must engineers account for when deploying TFLite Micro models on an MCU without dynamic heap allocation?",
+    "options": [
+      "TFLite Micro forbids static arrays",
+      "Models must be recompiled every boot over Wi-Fi",
+      "Engineers must pre-allocate a single statically sized 'tensor arena' byte buffer large enough for intermediate activation tensors at peak layer memory",
+      "TFLite Micro only supports single-layer perceptrons"
+    ],
+    "correctIndex": 2,
+    "explanation": "Embedded systems avoid malloc/free fragmentation; TFLite Micro plans memory offline/at init inside a fixed user-provided tensor_arena array.",
+    "difficulty": "Hard",
+    "topic": "Edge Computing"
+  },
+  {
+    "questionText": "On the classic ESP32 (WROOM/WROVER), which CPU architecture and core configuration does it typically feature?",
+    "options": [
+      "Single-core 8-bit AVR at 16 MHz",
+      "Dual-core 32-bit Xtensa LX6 microprocessor (up to 240 MHz) with integrated Wi-Fi, Bluetooth/BLE, and an Ultra-Low-Power (ULP) coprocessor",
+      "Quad-core ARM Cortex-A72 at 1.5 GHz",
+      "16-bit MSP430 without wireless radios"
+    ],
+    "correctIndex": 1,
+    "explanation": "The original ESP32 packs two Xtensa LX6 cores (Protocol CPU + Application CPU) plus a tiny ULP coprocessor for deep-sleep sensor polling, whereas newer variants like ESP32-C3/C6 use RISC-V.",
+    "difficulty": "Easy",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "Why do ESP32 GPIO pins 34, 35, 36, and 39 fail when configured as digital outputs or with internal pull-ups?",
+    "options": [
+      "They are hardware input-only pins lacking output drivers and internal pull-up/pull-down resistors",
+      "They are reserved exclusively for USB-JTAG",
+      "They operate at 5V logic only",
+      "They are permanently tied to the SPI flash clock"
+    ],
+    "correctIndex": 0,
+    "explanation": "On the classic ESP32, GPIOs 34–39 are strictly input-only without internal pull resistors; external pull-ups/pull-downs are required if used with buttons or open-drain sensors.",
+    "difficulty": "Easy",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "On the original ESP32, why should analog sensors be connected to ADC1 channels (GPIO 32–39) instead of ADC2 channels whenever Wi-Fi is active?",
+    "options": [
+      "ADC2 only measures negative voltages",
+      "ADC2 pins cannot read voltages above 0.5V",
+      "ADC1 has 24-bit resolution while ADC2 is 4-bit",
+      "The Wi-Fi RF driver shares hardware resources with ADC2, causing adc2_get_raw() / analogRead() calls on ADC2 pins to fail or return erratic errors while Wi-Fi is enabled"
+    ],
+    "correctIndex": 3,
+    "explanation": "A classic ESP32 hardware caveat is ADC2 contention with the Wi-Fi subsystem; always route continuous analog sensors to ADC1 when Wi-Fi is in use.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "What happens if an external sensor pulls ESP32 strapping pin GPIO0 LOW (or GPIO12 HIGH on classic ESP32) during power-on reset?",
+    "options": [
+      "The Wi-Fi radio switches to 5 GHz",
+      "The ESP32 doubles its CPU clock to 480 MHz",
+      "The ESP32 enters UART bootloader download mode (GPIO0 LOW) or selects wrong flash voltage 1.8V instead of 3.3V (GPIO12 HIGH), preventing normal firmware boot",
+      "Nothing happens after 1 millisecond"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strapping pins are sampled at reset to configure boot mode and flash voltage; external pull-ups/downs or connected hardware must not violate strapping states during reset.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "Why should GPIOs 6 through 11 on a standard ESP32-WROOM module NEVER be used for user LEDs or sensors?",
+    "options": [
+      "They output 12V directly",
+      "They are already wired internally to the module's SPI Flash chip",
+      "They are analog-only DAC pins",
+      "They are disabled in FreeRTOS"
+    ],
+    "correctIndex": 1,
+    "explanation": "GPIOs 6–11 connect the ESP32 SoC to its internal QSPI flash (and PSRAM on WROVER); toggling them crashes or hangs flash instruction fetching immediately.",
+    "difficulty": "Easy",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "What is the role of the ESP32's 'Partition Table' stored in SPI flash (commonly at offset 0x8000)?",
+    "options": [
+      "Defining flash memory layout offsets and sizes for the NVS key-value store, OTA data state, dual OTA app slots (ota_0 / ota_1), and filesystems like LittleFS/SPIFFS",
+      "Storing Wi-Fi router MAC addresses",
+      "Configuring CPU core clock multipliers",
+      "Calibrating the internal RC oscillator"
+    ],
+    "correctIndex": 0,
+    "explanation": "The partition table maps how the 4–16 MB SPI flash is divided among bootloader, NVS configuration, OTA firmware partitions, and static data.",
+    "difficulty": "Easy",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "How does ESP-IDF's dual-partition OTA (ota_0 / ota_1) mechanism prevent a power outage mid-update from bricking a deployed ESP32?",
+    "options": [
+      "The new firmware is streamed directly over RAM without touching flash",
+      "ESP32 holds two separate physical flash chips",
+      "The bootloader downloads firmware over UART if flash fails",
+      "While running from ota_0, the device downloads and verifies the new firmware into inactive ota_1, then atomically flips the otadata boot pointer and verifies self-test before committing rollback protection"
+    ],
+    "correctIndex": 3,
+    "explanation": "Writing to the inactive slot preserves the working image; if power fails mid-download or the new firmware fails health checks before calling esp_ota_mark_app_valid_cancel_rollback(), the bootloader reverts to the previous slot.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "What triggers the ESP32's 'Brownout Detector' reset, often seen as repeated resets right when Wi-Fi or BLE TX turns on?",
+    "options": [
+      "CPU temperature dropping below 20°C",
+      "An unhandled I2C NACK interrupt",
+      "Instantaneous supply voltage dipping below the brownout threshold (~2.4V) during ~300–500 mA Wi-Fi RF TX current spikes due to weak USB cables, under-rated LDOs, or missing bulk capacitance",
+      "Exceeding 100 MQTT subscriptions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Wi-Fi calibration and TX bursts draw sharp current spikes; inadequate power supplies or thin jumper wires cause rail sag, tripping the brownout protection to prevent flash corruption.",
+    "difficulty": "Easy",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "What happens in ESP-IDF/FreeRTOS if a high-priority task executes a tight `while(1)` loop without yielding (vTaskDelay or blocking on a queue/semaphore)?",
+    "options": [
+      "FreeRTOS automatically moves the loop to the ULP coprocessor",
+      "The Task Watchdog Timer (TWDT) trips because lower-priority IDLE tasks never run to feed the watchdog, causing a diagnostic dump and/or reset",
+      "The CPU enters Deep Sleep",
+      "SPI flash automatically doubles its clock speed"
+    ],
+    "correctIndex": 1,
+    "explanation": "FreeRTOS uses preemptive priority scheduling; starving the IDLE task (or subscribed task) prevents watchdog resets, catching deadlocks and CPU-hogging loops.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "Why is the ESP32's NVS (Non-Volatile Storage) library preferred over raw flash sector erases for storing Wi-Fi credentials, calibration values, and boot counters?",
+    "options": [
+      "NVS implements key-value pages with CRC integrity, power-loss resilience, and wear leveling across flash sectors, plus optional AES-XTS NVS encryption",
+      "NVS stores data in volatile SRAM so it clears on reboot",
+      "NVS bypasses flash write-cycle limits completely",
+      "NVS automatically syncs data to AWS S3"
+    ],
+    "correctIndex": 0,
+    "explanation": "Raw SPI NOR flash requires 4 KB sector erases before rewriting and fails if power drops mid-erase; NVS abstracts safe wear-leveled atomic key-value updates.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "In ESP32 firmware development, why must interrupt service routines (ISRs) attached to GPIOs use `IRAM_ATTR` and avoid heavy operations like `printf` or heap allocation?",
+    "options": [
+      "IRAM holds 64 MB of storage",
+      "IRAM_ATTR encrypts GPIO interrupts with AES",
+      "ISRs run on the Wi-Fi antenna directly",
+      "Code in IRAM executes directly from internal RAM even while SPI flash cache is disabled during flash writes/erases, and ISRs must return in microseconds using ISR-safe FreeRTOS primitives (`FromISR`)"
+    ],
+    "correctIndex": 3,
+    "explanation": "During NVS/OTA flash operations, the SPI flash cache is temporarily disabled; any ISR residing in flash crashes unless tagged `IRAM_ATTR`, and blocking inside an ISR freezes the system.",
+    "difficulty": "Hard",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "How does ESP32's RTC Fast/Slow Memory behave across Deep Sleep cycles compared to standard DRAM?",
+    "options": [
+      "Standard DRAM persists even when the battery is completely disconnected",
+      "RTC memory clears every 10 milliseconds",
+      "Standard DRAM is powered down and lost in Deep Sleep, whereas variables marked `RTC_DATA_ATTR` reside in RTC memory that stays powered to retain state across wakeups",
+      "RTC memory is read-only factory ROM"
+    ],
+    "correctIndex": 2,
+    "explanation": "Storing wakeup counts, buffered sensor readings, or Wi-Fi BSSID/channel info in `RTC_DATA_ATTR` avoids unnecessary flash wear and speeds up wakeups.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "What is the role of the ESP32's Ultra-Low-Power (ULP) coprocessor?",
+    "options": [
+      "Rendering 3D graphics on HDMI displays",
+      "Sampling ADCs, reading I2C sensors, or checking GPIO states in Deep Sleep while consuming microamps, waking the main Xtensa/RISC-V cores only when thresholds are met",
+      "Running TLS 1.3 handshakes",
+      "Overclocking the main CPU past 500 MHz"
+    ],
+    "correctIndex": 1,
+    "explanation": "The ULP lets an ESP32 monitor environment sensors periodically during Deep Sleep without paying the ~40+ mA active-core wakeup penalty every sample.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "In FreeRTOS on a dual-core ESP32, what synchronization primitive safely passes sensor structs from a sampling task to a network-publishing task without race conditions?",
+    "options": [
+      "A FreeRTOS Queue (`xQueueSend` / `xQueueReceive`)",
+      "A global volatile array accessed without locks",
+      "Busy-waiting with `delayMicroseconds(1)`",
+      "Writing to `GPIO0` simultaneously"
+    ],
+    "correctIndex": 0,
+    "explanation": "FreeRTOS Queues provide thread-safe FIFO buffering and task blocking across cores without spin-waiting, cleanly decoupling producer and consumer tasks.",
+    "difficulty": "Easy",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "How do ESP32-C3, ESP32-C6, and ESP32-H2 differ fundamentally in CPU architecture from the classic ESP32 and ESP32-S3?",
+    "options": [
+      "They run 8-bit PIC instruction sets",
+      "They use x86-64 Intel processors",
+      "They remove all GPIO pins",
+      "They use 32-bit RISC-V cores instead of Xtensa LX6/LX7 cores (with C6/H2 adding IEEE 802.15.4 for Thread/Zigbee/Matter)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Espressif transitioned newer C- and H-series chips to open RISC-V cores, and C6/H2 integrate 802.15.4 radios for Thread/Zigbee alongside BLE (and Wi-Fi 6 on C6).",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "Why is an external hardware watchdog timer (or internal RTC Watchdog) critical in unattended remote IoT hardware?",
+    "options": [
+      "It automatically updates firmware over USB",
+      "It charges the LiPo battery faster",
+      "If cosmic-ray bit flips, RF lockups, or rare firmware deadlocks hang the MCU, an un-petted watchdog pulls RESET to recover the node autonomously without manual power cycling",
+      "It improves antenna SWR"
+    ],
+    "correctIndex": 2,
+    "explanation": "Field-deployed sensors without human operators rely on watchdogs as the last line of defense against permanent firmware hangs.",
+    "difficulty": "Easy",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "What is the purpose of 'eFuses' inside ESP32 SoCs?",
+    "options": [
+      "Resettable thermal breakers on USB ports",
+      "One-Time-Programmable (OTP) memory bits inside the silicon used to permanently burn MAC addresses, Secure Boot public key hashes, Flash Encryption keys, and JTAG disable flags",
+      "External glass fuses on 12V relays",
+      "Temporary DRAM buffers cleared on reset"
+    ],
+    "correctIndex": 1,
+    "explanation": "Once blown (0 -> 1), eFuses cannot be reverted, establishing immutable hardware root-of-trust configuration and irreversible debug-port lockouts.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "When debugging complex memory corruption or FreeRTOS multi-core crashes on an ESP32, how does JTAG (or USB-Serial/JTAG on S3/C3/C6) outperform `Serial.print`?",
+    "options": [
+      "JTAG allows hardware breakpoints, single-stepping, live register/memory inspection, and OpenOCD/GDB post-mortem analysis without altering timing with UART prints",
+      "JTAG doubles Wi-Fi throughput",
+      "JTAG automatically fixes C pointer bugs",
+      "JTAG works wirelessly over 1 km LoRa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Print debugging introduces timing shifts (Heisenbugs) and fails on hard crashes before UART flushes; JTAG gives direct CPU halt and core-state visibility.",
+    "difficulty": "Easy",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "Why does ESP32's hardware Peripheral DMA (Direct Memory Access) matter when driving high-resolution SPI displays, I2S audio microphones, or fast ADC sampling?",
+    "options": [
+      "DMA turns off the Wi-Fi radio automatically",
+      "DMA boosts GPIO voltage to 5V",
+      "DMA replaces the external flash chip",
+      "DMA moves buffers directly between peripherals and RAM without CPU intervention per byte, freeing the CPU cores for networking or DSP"
+    ],
+    "correctIndex": 3,
+    "explanation": "Without DMA, high-rate SPI/I2S transfers consume massive CPU interrupt cycles; DMA transfers entire buffers autonomously and raises a single completion interrupt.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "What common mistake causes PCB antennas (such as the ESP32-WROOM meandered PCB trace antenna) to suffer severe range loss?",
+    "options": [
+      "Using a 3.3V regulator",
+      "Running FreeRTOS at 100 Hz tick rate",
+      "Placing copper ground planes, metal enclosures, batteries, or tall components directly underneath or overlapping the antenna keep-out zone",
+      "Using I2C pull-up resistors of 4.7 kΩ"
+    ],
+    "correctIndex": 2,
+    "explanation": "Copper pours or metal shields inside the antenna keep-out area detune impedance and absorb 2.4 GHz RF radiation; always hang the antenna past the carrier board edge or leave a clear cutout.",
+    "difficulty": "Hard",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "In ESP32-IDF, why should `xSemaphoreTake` / mutexes be carefully designed against 'Priority Inversion'?",
+    "options": [
+      "Because mutexes disable Wi-Fi",
+      "If a low-priority task holds a shared lock needed by a high-priority task while a medium-priority task preempts the low-priority one, execution stalls—FreeRTOS Mutexes (unlike binary semaphores) mitigate this via Priority Inheritance",
+      "Because ESP32 has only 1 interrupt line",
+      "Because mutexes erase NVS flash"
+    ],
+    "correctIndex": 1,
+    "explanation": "FreeRTOS mutexes temporarily elevate the lock-holder's priority to match the blocked high-priority waiter, preventing unbounded priority inversion delays.",
+    "difficulty": "Hard",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "What is the role of the `EN` (CHIP_PU) pin RC delay circuit (typically a 10 kΩ pull-up and 0.1–1 µF capacitor to GND) on ESP32 boards?",
+    "options": [
+      "It holds the chip in reset briefly at power-up until the 3.3V supply rail stabilizes and meets power-on-reset timing specs",
+      "It acts as an analog temperature sensor",
+      "It converts UART signals into SPI",
+      "It powers the BLE radio independently"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without proper RC rise delay on EN, slow-ramping regulators can release reset before 3.3V is stable, causing boot failures.",
+    "difficulty": "Hard",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "Why is LittleFS generally preferred over the older SPIFFS filesystem for storing logs or config files in ESP32 flash?",
+    "options": [
+      "LittleFS requires no flash partition",
+      "LittleFS stores files in the cloud automatically",
+      "SPIFFS cannot store text files",
+      "LittleFS supports real directories, bounded RAM usage, dynamic wear leveling, and strong power-loss atomicity—whereas SPIFFS lacks directories and degrades severely as flash fills"
+    ],
+    "correctIndex": 3,
+    "explanation": "SPIFFS suffers slow garbage collection and corruption risk on unexpected power loss; LittleFS is built specifically for power-fail-safe embedded NOR flash.",
+    "difficulty": "Medium",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "What does 'PSRAM' (Pseudo-SRAM, e.g., 4–8 MB SPI/OSPI RAM on ESP32-WROVER or S3 modules) enable that standard internal ~520 KB SRAM cannot handle?",
+    "options": [
+      "Permanent storage when power is disconnected",
+      "Sub-microamp Deep Sleep current",
+      "Large framebuffers for cameras/LVGL displays, bigger TLS buffers, audio ring buffers, and larger TinyML models",
+      "Hardware AES key burning"
+    ],
+    "correctIndex": 2,
+    "explanation": "Internal SRAM is tight once Wi-Fi + TLS stacks load (~150–200 KB free); external SPI PSRAM expands volatile heap to megabytes at slightly higher access latency.",
+    "difficulty": "Easy",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "In hardware PCB design for an ESP32 battery node, why are 0.1 µF ceramic decoupling capacitors placed physically right next to every VDD pin?",
+    "options": [
+      "To act as ESD spark gaps",
+      "To provide a local low-inductance high-frequency current reservoir that suppresses switching transients and supply ripple",
+      "To step up 3.3V to 5V",
+      "To tune the 2.4 GHz antenna frequency"
+    ],
+    "correctIndex": 1,
+    "explanation": "Trace inductance prevents distant regulators from supplying nanosecond current edges; nearby ceramic decoupling capacitors stabilize local silicon rail voltage.",
+    "difficulty": "Hard",
+    "topic": "ESP32 & Hardware"
+  },
+  {
+    "questionText": "In battery-powered IoT devices, why is Deep Sleep (plus brief active bursts) dramatically more effective at extending battery life than merely lowering CPU clock speed while staying awake?",
+    "options": [
+      "Active wireless radios, voltage regulators, and leakages draw milliamps even at low clocks, whereas Deep Sleep gates clocks and powers down radio/CPU domains to microamps—cutting average current by 1000x+",
+      "Lowering CPU clock speed disables the battery chemically",
+      "Deep Sleep recharges LiPo batteries from ambient Wi-Fi",
+      "Lower CPU clock speeds prevent ADC conversions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Following the 'race to sleep' principle, finishing sensing and transmission quickly at normal speed and returning to a ~10 µA Deep Sleep achieves far lower average energy than lingering awake at reduced MHz.",
+    "difficulty": "Easy",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "An IoT sensor draws 50 mA while active for 1 second once every 100 seconds, and 20 µA (0.02 mA) during the remaining 99 seconds of Deep Sleep. What is its approximate average current consumption?",
+    "options": [
+      "50.0 mA",
+      "5.0 mA",
+      "0.02 mA (20 µA)",
+      "0.52 mA (520 µA)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Average current = (50 mA × 1 s + 0.02 mA × 99 s) / 100 s = (50 + 1.98) / 100 ≈ 0.52 mA. With a 2000 mAh battery, that yields ~3846 hours (~160 days) before accounting for self-discharge.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "Why is a linear LDO regulator like the classic AMS1117-3.3 a terrible choice for a battery-powered ESP32 sensor sleeping at 10 µA?",
+    "options": [
+      "The AMS1117 outputs AC instead of DC",
+      "The AMS1117 cannot deliver more than 1 mA",
+      "The AMS1117 has a huge ~5 mA quiescent ground current (Iq) and ~1.1V dropout voltage, draining a battery in days even while the MCU sleeps at 10 µA",
+      "Linear regulators destroy SPI flash memory"
+    ],
+    "correctIndex": 2,
+    "explanation": "Regulator quiescent current (Iq) burns continuously regardless of MCU sleep; battery designs require ultra-low-Iq LDOs (<1–5 µA) or high-efficiency PFM buck converters.",
+    "difficulty": "Easy",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "When stepping down a 12V solar/lead-acid supply to 3.3V at 200 mA continuous load, why does a Buck (switching) converter vastly outperform a linear LDO?",
+    "options": [
+      "A buck converter increases voltage to 24V first",
+      "An LDO dissipates (12V - 3.3V) × 0.2A = 1.74W as wasted heat (~27% efficiency), whereas a synchronous buck converter switches inductively at ~85–95% efficiency",
+      "An LDO blocks Wi-Fi radio frequencies",
+      "Buck converters require no inductors or capacitors"
+    ],
+    "correctIndex": 1,
+    "explanation": "Linear regulators act like variable resistors burning excess voltage drop as heat; switching buck converters transfer energy efficiently via inductors, critical when input-to-output voltage delta is large.",
+    "difficulty": "Easy",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "Why is a LiFePO4 (Lithium Iron Phosphate, nominal 3.2V) battery often connected directly to a 3.3V IoT microcontroller without any voltage regulator?",
+    "options": [
+      "LiFePO4 has a remarkably flat discharge curve (~3.4V full down to ~3.0V empty) that fits safely within typical 2.7V–3.6V 3.3V MCU operating specs",
+      "LiFePO4 cells output 12V when fully charged",
+      "LiFePO4 cells never lose charge over 100 years",
+      "LiFePO4 batteries convert LoRa signals directly"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike standard Li-Ion/LiPo (4.2V full -> 3.0V empty, which exceeds 3.6V MCU limits at full charge), LiFePO4 peaks ~3.6V and sits around 3.2–3.3V for most of its capacity, eliminating regulator quiescent loss.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "What happens if you try to power an ESP32 Wi-Fi transmission burst (~350–450 mA peaks) directly from a standard CR2032 lithium coin cell without a large buffer capacitor?",
+    "options": [
+      "The CR2032 explodes immediately",
+      "Wi-Fi speed doubles to 150 Mbps",
+      "The ESP32 charges the CR2032 instead",
+      "A CR2032 has high internal resistance (10–30+ Ω), causing massive voltage sag below brownout thresholds during TX bursts"
+    ],
+    "correctIndex": 3,
+    "explanation": "Coin cells are rated for sub-milliamp continuous loads (and small ~15 mA pulses); high-current Wi-Fi TX collapses their terminal voltage unless buffered by supercapacitors or using ultra-low-power BLE/sub-GHz radios.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "Why is Lithium Thionyl Chloride (Li-SOCl2, 3.6V primary non-rechargeable) widely used in 10-year industrial utility meters?",
+    "options": [
+      "It delivers 50A continuous motor current",
+      "It supports fast USB-C PD 100W recharging",
+      "It offers ultra-high energy density, extremely low self-discharge (<1% per year), and wide operating temperatures (-55°C to +85°C)",
+      "It costs less than AA alkaline cells for toys"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bobbin-type Li-SOCl2 cells last 10–15+ years in harsh outdoor/underground meters (often paired with a Hybrid Layer Capacitor to handle LoRa/NB-IoT TX pulse currents despite passivation).",
+    "difficulty": "Hard",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "What is 'passivation' in a Li-SOCl2 battery, and how can it surprise IoT deployments?",
+    "options": [
+      "The battery turns into a supercapacitor permanently",
+      "A beneficial thin LiCl film slows self-discharge during storage, but increases internal impedance—causing sudden voltage drop on the first high-current TX burst after long sleep unless depassivated or buffered with an HLC/capacitor",
+      "Passivation causes the voltage to spike to 9V",
+      "It prevents the battery from powering BLE"
+    ],
+    "correctIndex": 1,
+    "explanation": "After months of microamp sleep or warehouse storage, the internal passivation layer causes temporary voltage delay under sudden 50–100 mA pulses; parallel pulse capacitors or brief controlled pre-loads mitigate it.",
+    "difficulty": "Hard",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "How does ESP32 Light Sleep differ from Deep Sleep?",
+    "options": [
+      "In Light Sleep, CPU clocks are gated and digital peripherals pause, but full SRAM and Wi-Fi/BLE association state remain retained for sub-millisecond wakeup, whereas Deep Sleep resets the CPU on wake",
+      "Light Sleep turns off RTC memory completely",
+      "Light Sleep consumes less current than Hibernation",
+      "Deep Sleep keeps the Wi-Fi radio continuously receiving"
+    ],
+    "correctIndex": 0,
+    "explanation": "Light Sleep (~0.8 mA on classic ESP32) preserves RAM and FreeRTOS context for quick resume (used in Wi-Fi DTIM power save), while Deep Sleep (~10 µA) powers off main SRAM/CPU and reboots through the bootloader on wake.",
+    "difficulty": "Easy",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "When a battery-powered Wi-Fi sensor wakes from Deep Sleep to publish an MQTT reading, which phase typically consumes the largest share of total wakeup energy?",
+    "options": [
+      "Reading an I2C temperature sensor in 2 ms",
+      "Returning to Deep Sleep",
+      "Multiplying two floats on the CPU",
+      "Wi-Fi scanning, association, DHCP negotiation, and full TLS/TCP handshake taking 1.5–4 seconds at ~100–250 mA"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reconnecting Wi-Fi + DHCP + TLS from scratch dominates energy budgets; caching BSSID/channel, using static IP (or fast DHCP), TLS session resumption, or batching readings slashes active awake time.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "How does 'Peripheral Power Gating' (using a high-side P-MOSFET or load switch controlled by a GPIO) save battery in Deep Sleep?",
+    "options": [
+      "It steps up 1.5V AA cells to 5V",
+      "It doubles the sensor's ADC sampling rate",
+      "It disconnects external sensors, voltage dividers, and pull-up resistors completely from power while the MCU sleeps, eliminating their standby leakage",
+      "It keeps GPS receivers locked continuously"
+    ],
+    "correctIndex": 2,
+    "explanation": "Even when the MCU sleeps at 5 µA, an always-powered GPS module, SD card, or 10 kΩ voltage divider can silently waste milliamps; gating their VCC rail cuts standby draw to near zero.",
+    "difficulty": "Easy",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "What hidden power-drain bug occurs if a sleeping MCU leaves a GPIO driving HIGH into a power-gated (powered-off) external sensor's I2C/UART pin?",
+    "options": [
+      "The battery charges backwards",
+      "Back-powering ('phantom powering') leaks current through the unpowered sensor's internal ESD protection diodes into its VCC rail",
+      "The MCU's internal flash erases",
+      "The sensor starts transmitting BLE beacons"
+    ],
+    "correctIndex": 1,
+    "explanation": "Before cutting power to a peripheral, firmware must set shared signal GPIOs to high-impedance (INPUT) or LOW so current doesn't leak through the unpowered IC's input clamping diodes.",
+    "difficulty": "Hard",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "Why is MPPT (Maximum Power Point Tracking) used in solar-powered outdoor IoT nodes?",
+    "options": [
+      "To dynamically match the DC-DC converter's load impedance so the solar panel operates at its optimal voltage/current knee (Vmp) across changing sunlight and temperature",
+      "To convert moonlight into electricity",
+      "To encrypt solar telemetry over LoRaWAN",
+      "To discharge batteries overnight intentionally"
+    ],
+    "correctIndex": 0,
+    "explanation": "Directly connecting a 6V solar panel to a 3.7V battery drags the panel voltage down well below its Vmp peak power point; MPPT chargers extract up to 20–40% more harvestable energy.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "In battery monitoring via an MCU ADC voltage divider, why do ultra-low-power designs use megaohm resistors (e.g., 1 MΩ + 1 MΩ) buffered by a 100 nF capacitor or switched via a MOSFET?",
+    "options": [
+      "10 kΩ resistors burn out at 3.7V",
+      "Megaohm resistors boost battery capacity by 50%",
+      "ADCs cannot read voltages divided by kiloohm resistors",
+      "Low-value dividers (e.g., 10 kΩ + 10 kΩ) continuously leak ~200 µA—20x more than Deep Sleep—whereas switched or high-value capacitive dividers cut continuous divider drain to microamps"
+    ],
+    "correctIndex": 3,
+    "explanation": "A 4.2V battery across 20 kΩ drains 210 µA nonstop; a 100 nF capacitor across the lower megaohm resistor supplies the ADC sample-and-hold charge burst without starving impedance, or a MOSFET switches the divider only during measurement.",
+    "difficulty": "Hard",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "Why is measuring battery State of Charge (SoC) solely by resting open-circuit voltage inaccurate for LiFePO4 batteries compared to Coulomb Counting (fuel gauge ICs)?",
+    "options": [
+      "Voltage dividers cannot measure voltages below 5V",
+      "LiFePO4 batteries always read 0V until empty",
+      "LiFePO4 voltage stays nearly flat around ~3.2–3.3V across 20%–80% capacity, making voltage-based SoC guesses inaccurate under load or temperature swings",
+      "Coulomb counters only measure AC current"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because LiFePO4 has a very flat plateau and voltage sags under RF TX current, dedicated fuel-gauge ICs integrate charge flow (mAh in/out) and impedance models for accurate SoC.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "On an ESP32, what is the difference between `ext0` and `ext1` GPIO wake-up sources from Deep Sleep?",
+    "options": [
+      "`ext1` only works over Wi-Fi",
+      "`ext0` wakes on a single RTC GPIO edge/level using RTC peripheral power, whereas `ext1` can wake on logical ANY_HIGH or ALL_LOW across a bitmask of multiple RTC GPIOs while keeping RTC peripherals powered off for lower sleep current",
+      "`ext0` wakes the chip every 5 seconds automatically",
+      "`ext1` requires an external 5V relay"
+    ],
+    "correctIndex": 1,
+    "explanation": "Using `ext1` lets multiple buttons/sensors wake the ESP32 with slightly lower Deep Sleep current because the RTC_PERIPH domain isn't kept active (though external pull-ups/downs are needed).",
+    "difficulty": "Hard",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "Why does Wi-Fi Target Wake Time (TWT) in Wi-Fi 6 (IEEE 802.11ax, supported on ESP32-C6) significantly improve battery life over legacy Wi-Fi DTIM beacon listening?",
+    "options": [
+      "TWT lets the IoT station and AP negotiate explicit, infrequent scheduled wake windows (minutes or hours apart), avoiding waking every 100–300 ms beacon interval",
+      "TWT removes the need for Wi-Fi SSIDs",
+      "TWT reduces TX frequency to 433 MHz",
+      "TWT turns off WPA3 encryption"
+    ],
+    "correctIndex": 0,
+    "explanation": "Legacy Wi-Fi stations must wake briefly every DTIM period (~100–300 ms) to check buffered frames; TWT negotiates deterministic sleep schedules lasting seconds to hours without losing association.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "Why should onboard power-indicator LEDs and USB-to-UART bridge chips (like CP2102/CH340) be removed or powered only from USB VBUS on production battery IoT PCBs?",
+    "options": [
+      "USB chips cause ADC2 errors",
+      "Power LEDs interfere with 868 MHz LoRa antennas",
+      "UART bridges erase flash memory in sleep",
+      "A single glowing power LED wastes 2–10 mA and a permanently powered UART bridge wastes ~5–15 mA, completely dwarfing a 15 µA sleeping MCU"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dev-kits prioritize convenience over battery life; production battery boards omit always-on LEDs and power USB bridges solely from USB 5V (or omit them entirely in favor of pogo-pin headers).",
+    "difficulty": "Easy",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "What is the role of 'Dynamic Voltage and Frequency Scaling' (DVFS) in embedded IoT processors?",
+    "options": [
+      "Increasing battery voltage chemically during cold weather",
+      "Disabling Deep Sleep timers",
+      "Dynamically lowering CPU clock frequency and core supply voltage during light background workloads and scaling up only during burst compute, since dynamic power scales roughly as C·V²·f",
+      "Converting buck regulators into linear LDOs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because active power scales linearly with frequency and quadratically with core voltage (V²), scaling both down during idle/light loops cuts active energy substantially.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "When storing energy harvested from indoor ambient light or piezo vibration (microamps of input), why is leakage current of the storage capacitor/supercapacitor a critical design parameter?",
+    "options": [
+      "Supercapacitors emit 2.4 GHz interference",
+      "If the supercapacitor's self-leakage exceeds the tiny harvested input current, the node never reaches its cold-start turn-on voltage",
+      "Leakage current turns DC into AC",
+      "Capacitors explode if charged slowly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Energy-harvesting PMICs (like BQ25570) pair low-leakage solid-state/ceramic/EDLC storage and hysteresis turn-on thresholds so harvested microjoules accumulate cleanly instead of leaking away.",
+    "difficulty": "Hard",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "Why does 'Batching' sensor readings in RTC memory and transmitting once per hour instead of every minute dramatically extend battery life?",
+    "options": [
+      "Amortizing the high fixed energy cost of radio wake, protocol handshakes, and packet headers across 60 bundled samples slashes energy per sample",
+      "RTC memory compresses temperatures to 1 bit each",
+      "Batteries recover capacity during hourly sleeps",
+      "MQTT brokers reject messages sent faster than once per hour"
+    ],
+    "correctIndex": 0,
+    "explanation": "If real-time alerting isn't needed (or only anomalies trigger immediate wake), buffering non-urgent samples in RAM and sending bulk telemetry avoids 59 expensive radio/TLS connection cycles.",
+    "difficulty": "Easy",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "In cold outdoor environments (-20°C), what happens to standard LiPo / Li-Ion batteries that IoT power engineers must handle?",
+    "options": [
+      "Li-Ion batteries become superconducting",
+      "LiPo capacity doubles at -20°C",
+      "Voltage rises to 5.5V automatically",
+      "Internal impedance rises sharply (reducing deliverable peak current and usable capacity), and charging Li-Ion below 0°C causes permanent lithium plating and safety hazards"
+    ],
+    "correctIndex": 3,
+    "explanation": "Solar chargers for cold climates must enforce low-temperature charge cutoff (via NTC thermistor monitoring) and account for cold voltage sag during TX bursts.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "Why can enabling internal MCU pull-up resistors on unused floating GPIO pins or leaving pins configured in high-leakage analog/input states affect Deep Sleep current?",
+    "options": [
+      "Internal pull-ups charge the battery",
+      "Unused pins automatically broadcast Wi-Fi beacons",
+      "Floating digital input buffers can sit near mid-rail (~VCC/2), causing both P and N transistors in the CMOS input stage to conduct continuously (shoot-through), wasting tens to hundreds of microamps",
+      "Unused pins crash FreeRTOS queues"
+    ],
+    "correctIndex": 2,
+    "explanation": "Configuring unused pins as analog/disabled input buffers (or cleanly pulled without external contention) prevents CMOS input buffer shoot-through currents during microamp sleep.",
+    "difficulty": "Hard",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "What is the purpose of a 'Load Switch' IC (e.g., TPS22918) compared to using a bare discrete MOSFET for gating power to an IoT cellular modem?",
+    "options": [
+      "Load switches replace the cellular SIM card",
+      "Load switches integrate controlled slew-rate turn-on (preventing huge inrush current spikes that brown out the MCU rail), ultra-low leakage, and reverse-current blocking in a tiny package",
+      "Load switches amplify RF antenna gain by 10 dB",
+      "Load switches run FreeRTOS tasks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Switching a modem's large bulk capacitors instantaneously causes an inrush dip that can reset the MCU; slew-rate-controlled load switches ramp power smoothly.",
+    "difficulty": "Medium",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "If a 3.7V LiPo cell (2500 mAh) powers an IoT tracker consuming 100 µA average current, what is the theoretical runtime (ignoring self-discharge and conversion losses)?",
+    "options": [
+      "25,000 hours (~2.85 years)",
+      "2,500 hours (~104 days)",
+      "250 hours (~10 days)",
+      "250,000 hours (~28 years)"
+    ],
+    "correctIndex": 0,
+    "explanation": "2500 mAh / 0.1 mA = 25,000 hours ≈ 1,041 days ≈ 2.85 years (real-world designs derate ~15–25% for battery self-discharge and temperature).",
+    "difficulty": "Easy",
+    "topic": "Power Management"
+  },
+  {
+    "questionText": "What does 'Secure Boot' verify on an IoT microcontroller every time the device powers on or resets?",
+    "options": [
+      "That the Wi-Fi router has a strong password",
+      "That all MQTT messages use QoS 2",
+      "That the battery is at least 50% charged",
+      "Using an immutable hardware root-of-trust key hash in ROM/eFuse, it cryptographically verifies the digital signature of the bootloader and application firmware before executing any code"
+    ],
+    "correctIndex": 3,
+    "explanation": "Secure Boot establishes a chain of trust from immutable silicon ROM/eFuse, blocking attackers with physical flash programmer access or tampered OTA files from running unauthorized firmware.",
+    "difficulty": "Easy",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "Why must 'Flash Encryption' be enabled alongside Secure Boot on physical field-deployed IoT devices?",
+    "options": [
+      "Secure Boot cannot run without encrypting RAM with RSA",
+      "Flash Encryption doubles CPU clock speed",
+      "Secure Boot only verifies authenticity/integrity—without Flash Encryption, an attacker with a physical SPI clip can still dump plaintext firmware, proprietary algorithms, and hardcoded strings from external SPI flash",
+      "Flash Encryption replaces TLS on MQTT"
+    ],
+    "correctIndex": 2,
+    "explanation": "External QSPI flash chips are trivially readable via SOIC test clips; hardware Flash Encryption (e.g., AES-XTS on ESP32) ensures dumped flash contents are ciphertext.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "How did the 2016 Mirai botnet compromise hundreds of thousands of IP cameras and DVRs within hours?",
+    "options": [
+      "By breaking AES-256 cryptography in TLS 1.3",
+      "By scanning the internet for open Telnet/SSH ports and logging in with factory default hardcoded usernames and passwords",
+      "By physically desoldering SPI flash chips",
+      "By exploiting LoRaWAN Class A RX2 windows"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mirai demonstrated the catastrophic risk of default shared credentials and exposed management ports—prompting regulations banning universal default passwords in consumer IoT.",
+    "difficulty": "Easy",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "Why is storing a shared master TLS client certificate or symmetric API secret inside the firmware image of 100,000 identical IoT devices a critical anti-pattern?",
+    "options": [
+      "Extracting the key from one $5 physical unit compromises the identity and trust of the entire 100,000-device fleet, making selective revocation impossible",
+      "TLS brokers reject identical device certificates automatically",
+      "Shared certificates double flash wear",
+      "Symmetric keys expire after 10 packets"
+    ],
+    "correctIndex": 0,
+    "explanation": "Every device must receive a unique per-device identity (unique X.509 certificate or hardware key pair), ideally generated inside a Secure Element so cloning one unit cannot impersonate others.",
+    "difficulty": "Easy",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "What security advantage does a dedicated Secure Element (e.g., ATECC608B, SE050, or TPM 2.0) provide over storing private keys in normal MCU flash?",
+    "options": [
+      "It removes the need for firmware updates",
+      "It automatically increases Wi-Fi transmit power",
+      "It allows running Python on 8-bit MCUs",
+      "Private keys are generated and stored inside tamper-resistant hardware slots that never expose the raw private key externally, performing ECDSA/ECDH operations internally"
+    ],
+    "correctIndex": 3,
+    "explanation": "Even if application firmware has a memory-read bug, the private key never enters MCU RAM—the MCU sends a digest/challenge over I2C/SPI and the Secure Element returns the signature.",
+    "difficulty": "Easy",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "Why must JTAG/SWD and UART bootloader write/read interfaces be permanently locked (via eFuses or readout protection RDP) on production IoT hardware?",
+    "options": [
+      "UART ports violate FCC radio emissions",
+      "JTAG pins consume 500 mA during Deep Sleep",
+      "Open debug ports let anyone with physical access attach a $5 probe to halt the CPU, dump SRAM secrets/keys, inject patches, or bypass firmware protections",
+      "Debug ports block OTA updates"
+    ],
+    "correctIndex": 2,
+    "explanation": "Leaving debug interfaces enabled in production turns physical access into complete device compromise; disable JTAG/SWD and ROM download modes in production eFuses.",
+    "difficulty": "Easy",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "What is an 'Anti-Rollback' security counter in Secure Boot / OTA firmware updates?",
+    "options": [
+      "A mechanical switch preventing battery reverse polarity",
+      "An incrementing security version stored in monotonic OTP/eFuse memory so an attacker cannot trick a patched device into downgrading ('rolling back') to an older signed firmware containing a known vulnerability",
+      "A filter preventing MQTT duplicate messages",
+      "A mechanism that blocks all OTA updates permanently"
+    ],
+    "correctIndex": 1,
+    "explanation": "Even when firmware is validly signed by the vendor, older versions remain valid targets unless monotonic hardware security-version counters reject older version numbers.",
+    "difficulty": "Hard",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "How does ARM TrustZone-M (on Cortex-M33/M55 MCUs) isolate IoT cryptographic keys and secure boot services from network-facing application code?",
+    "options": [
+      "By enforcing hardware-level partitioning between a Secure World (holding keys, crypto, secure storage) and a Non-Secure World (running RTOS/TCP/MQTT stacks) across memory, peripherals, and interrupts",
+      "By adding a second Wi-Fi antenna",
+      "By encrypting every RAM byte with RSA",
+      "By running Linux containers inside the bootloader"
+    ],
+    "correctIndex": 0,
+    "explanation": "If a buffer overflow compromises the Non-Secure MQTT/HTTP parser, hardware bus firewalls (SAU/IDAU) block it from reading Secure World keys or bypassing Secure gateway entry points.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "In enterprise and smart-building networks, why should IoT devices (cameras, HVAC controllers, smart TVs) be placed on isolated VLANs with strict egress/east-west firewall rules?",
+    "options": [
+      "To increase their 2.4 GHz Wi-Fi signal strength",
+      "To bypass TLS certificate checks",
+      "Because IoT devices cannot use DHCP on corporate subnets",
+      "To contain blast radius—preventing an under-patched IoT appliance from scanning or pivoting laterally onto corporate workstations, domain controllers, or databases"
+    ],
+    "correctIndex": 3,
+    "explanation": "IoT devices often have long lifecycles and limited endpoint protection; network segmentation restricts them strictly to required cloud/gateway endpoints.",
+    "difficulty": "Easy",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "What is 'Zero-Touch Provisioning' (ZTP) in large-scale IoT fleet onboarding (e.g., AWS IoT Fleet Provisioning, Azure DPS, or Matter DCL)?",
+    "options": [
+      "Shipping devices with no encryption until a technician manually enters passwords via USB",
+      "Leaving MQTT brokers open without authentication",
+      "Devices ship with a factory-burned birth certificate/claim token and automatically authenticate to a cloud provisioning service on first boot to receive tenant endpoints and unique operational credentials without manual IT staging",
+      "Hardcoding customer Wi-Fi SSIDs in factory firmware"
+    ],
+    "correctIndex": 2,
+    "explanation": "ZTP scales securely to millions of units by combining factory hardware identity attestation with automated cloud enrollment and credential rotation.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "What distinguishes LoRaWAN 1.1 security improvements over LoRaWAN 1.0.x regarding session key isolation?",
+    "options": [
+      "LoRaWAN 1.1 removes AES completely",
+      "LoRaWAN 1.1 splits root keys into NwkKey and AppKey (and separates Join Server from Network Server), ensuring a compromised Network Server cannot derive AppSKey or decrypt application payloads",
+      "LoRaWAN 1.1 uses 4096-bit RSA for every uplink",
+      "LoRaWAN 1.1 eliminates DevEUI identifiers"
+    ],
+    "correctIndex": 1,
+    "explanation": "In LoRaWAN 1.0, a single AppKey derived both NwkSKey and AppSKey; 1.1 introduces separate NwkKey/AppKey and a dedicated Join Server for stronger trust separation.",
+    "difficulty": "Hard",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "Why is using a cryptographic 'Root CA Pin' or bundled trusted CA store risky if an IoT device only pins a short-lived leaf certificate in immutable firmware?",
+    "options": [
+      "When the server's leaf certificate expires or rotates (every 47–90 days), devices with pinned leaf certificates and no fallback CA trust permanently lose connectivity ('bricked fleet')",
+      "Leaf certificates cannot use ECDSA",
+      "Root CAs expire every 7 days",
+      "MQTT brokers reject TLS 1.3 leaf pins"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pinning to stable Root CAs (with backup roots in the trust store) plus reliable NTP time synchronization ensures devices survive normal server leaf/intermediate certificate rotations.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "Why is accurate time synchronization (NTP/RTC) critical for IoT devices validating X.509 TLS server certificates?",
+    "options": [
+      "Without NTP, Wi-Fi radios stay in Deep Sleep",
+      "NTP keys encrypt AES-GCM frames",
+      "Certificates change their SHA-256 hash every minute",
+      "TLS certificates have NotBefore and NotAfter validity timestamps; a device booting with clock stuck at 1970-01-01 will fail certificate date validation and refuse to connect"
+    ],
+    "correctIndex": 3,
+    "explanation": "Embedded MCUs lacking a battery-backed RTC boot with epoch time 0, rejecting valid TLS certificates as 'not yet valid' unless time is synced securely or safely bounded.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "What is a 'Fault Injection' (Voltage/Clock Glitching or EMFI) hardware attack against an IoT microcontroller?",
+    "options": [
+      "Sending malformed JSON to an MQTT broker",
+      "Overheating a battery until it swells",
+      "Delivering precisely timed millisecond/nanosecond power-rail dips, clock pulses, or EM pulses to cause the CPU to skip an instruction—potentially bypassing Secure Boot signature checks or RDP locks",
+      "Flooding a BLE peripheral with advertising packets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Physical attackers use glitching to skip conditional branch checks in bootloaders; hardened MCUs counter this with glitch detectors, redundant double-checks, randomized delays, and shielded silicon.",
+    "difficulty": "Hard",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "What does Side-Channel Analysis (such as Differential Power Analysis, DPA) exploit on unprotected embedded crypto implementations?",
+    "options": [
+      "Weak Wi-Fi WPA2 passwords",
+      "Tiny variations in instantaneous power draw or electromagnetic radiation during AES/RSA/ECC computations that correlate with secret key bits",
+      "Unauthenticated CoAP /.well-known/core endpoints",
+      "Open telnet ports on routers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hardware crypto accelerators and Secure Elements apply masking, constant-time execution, and noise injection to defeat DPA/SPA key extraction.",
+    "difficulty": "Hard",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "Why is 'Security by Obscurity' (e.g., relying on a proprietary XOR obfuscation or hidden BLE GATT UUIDs without real authentication) inadequate for IoT products?",
+    "options": [
+      "Reverse engineers routinely extract firmware, sniff BLE/RF traffic with $20 SDR/dongles, and decompile companion mobile apps to uncover hidden protocols and static XOR keys rapidly",
+      "XOR obfuscation violates IEEE 802.15.4 FCC rules",
+      "Custom protocols cannot traverse Wi-Fi routers",
+      "Hidden UUIDs consume twice as much flash"
+    ],
+    "correctIndex": 0,
+    "explanation": "Once millions of units ship into untrusted environments, proprietary obfuscation is quickly broken; security must rest on vetted cryptographic standards and per-device keys.",
+    "difficulty": "Easy",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "In Matter smart-home security, how does a new device prove to a Matter Controller during commissioning that it is genuine certified hardware rather than a counterfeit clone?",
+    "options": [
+      "By sharing a single global AES key across all brands",
+      "By sending its plaintext Wi-Fi password over unencrypted BLE",
+      "By blinking an LED three times",
+      "By presenting a Device Attestation Certificate (DAC) chained to a vendor Product Attestation Intermediate (PAI) and signing a commissioning challenge, verified against the Distributed Compliance Ledger (DCL)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Matter enforces cryptographic Device Attestation via unique DACs plus SPAKE2+ passcode-authenticated session establishment (PASE) and CASE operational mTLS.",
+    "difficulty": "Hard",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "Why must IoT devices validate MQTT/CoAP/BLE input payload lengths and types strictly in C/C++ firmware?",
+    "options": [
+      "Unchecked buffers slow down ADC sampling",
+      "C/C++ compilers automatically convert MQTT payloads to Python",
+      "Embedded MCUs often lack ASLR, stack canaries, or MMUs—making classic stack/heap buffer overflows from unchecked `memcpy`/`strcpy` directly exploitable for remote code execution or crashes",
+      "MQTT brokers reject unvalidated C strings"
+    ],
+    "correctIndex": 2,
+    "explanation": "Resource-constrained RTOS firmware frequently runs in flat physical memory without memory protection; bounded parsing (`snprintf`, length-checked CBOR/Protobuf decoders) and memory-safe languages (Rust) prevent memory corruption.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "What is the purpose of 'PSA Certified' and 'ETSI EN 303 645' standards in consumer and industrial IoT?",
+    "options": [
+      "Standardizing USB-C fast charging wattages",
+      "Establishing baseline security requirements—such as unique device identities, no universal default passwords, secure storage, cryptographic OTA updates, and vulnerability disclosure policies",
+      "Defining LoRaWAN EU868 radio frequencies",
+      "Regulating PCB copper thickness"
+    ],
+    "correctIndex": 1,
+    "explanation": "ETSI EN 303 645 (and frameworks like PSA Certified / NISTIR 8259 / EU CRA) codify practical baseline cybersecurity expectations across the IoT device lifecycle.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "When an IoT gateway uses mutual TLS (mTLS) to authenticate to an MQTT broker, what additional authorization check must the broker enforce beyond verifying the client certificate's signature?",
+    "options": [
+      "Binding the authenticated certificate identity (Common Name / SAN) to fine-grained topic ACLs so Device A cannot publish or subscribe to Device B's topics",
+      "Checking the client's battery percentage",
+      "Allowing every valid certificate to subscribe to '#' globally",
+      "Disabling TLS session tickets"
+    ],
+    "correctIndex": 0,
+    "explanation": "Authentication proves who the device is, while topic-level authorization (e.g., permitting publish only to `devices/${clientId}/telemetry`) prevents horizontal privilege escalation across devices.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "Why is Bluetooth/Wi-Fi 'BLE/SoftAP Onboarding' vulnerable if the device leaves its provisioning interface open continuously after initial setup?",
+    "options": [
+      "BLE provisioning drains the cloud server's CPU",
+      "Leaving SoftAP open improves LoRa range",
+      "SoftAP disables the brownout detector",
+      "Nearby attackers could connect to the unauthenticated provisioning GATT characteristic or SoftAP to overwrite Wi-Fi credentials, inject rogue MQTT broker URLs, or factory-reset the device"
+    ],
+    "correctIndex": 3,
+    "explanation": "Provisioning modes should require physical user intent (button press / proof-of-possession PIN/QR), authenticate setup sessions, and automatically disable provisioning endpoints once configured.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "What is 'Firmware Extraction' via exposed UART boot logs or interactive root shells, and how should production firmware mitigate it?",
+    "options": [
+      "Increase UART baud rate to 921600 bps",
+      "Print the device's private key once at boot so technicians can verify it",
+      "Production devices should disable interactive debug shells/U-Boot consoles (or require secure auth), suppress verbose secret-leaking logs, and fuse off bootloader memory-dump commands",
+      "Route UART TX to the antenna"
+    ],
+    "correctIndex": 2,
+    "explanation": "Many compromised IoT routers/cameras fall trivially when an attacker wires a USB-TTL adapter to PCB UART pads and hits Enter for an unauthenticated root shell.",
+    "difficulty": "Easy",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "How does 'Signed + Encrypted OTA' protect firmware distribution over untrusted networks compared to signed-only OTA?",
+    "options": [
+      "Encrypted-only OTA eliminates the need for signature verification",
+      "Signing prevents tampering/unauthorized code, while encrypting the firmware binary protects proprietary IP and embedded assets from passive interception or reverse engineering of downloaded update files",
+      "Signed + Encrypted OTA doubles flash storage size",
+      "Signed OTA cannot run over HTTPS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Signatures guarantee authenticity and integrity; encrypting the firmware payload ensures eavesdroppers or researchers downloading CDN update binaries cannot trivially disassemble the image.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "In an IoT device decommissioning / resale workflow (e.g., selling a used smart camera or gateway), what security step protects the previous owner's data?",
+    "options": [
+      "Cryptographic erasure—destroying/rotating per-owner NVS encryption keys and wiping all Wi-Fi credentials, cloud device associations, and local buffers",
+      "Merely unplugging the power adapter for 10 seconds",
+      "Changing the device's plastic casing",
+      "Enabling Deep Sleep mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Factory reset must zeroize credentials, unlink cloud ownership bindings, and regenerate/destroy local encryption keys so a subsequent owner cannot access prior recordings or cloud tokens.",
+    "difficulty": "Medium",
+    "topic": "IoT Security"
+  },
+  {
+    "questionText": "Why is 'Hardware Watchdog + Secure Failure Mode' important when designing physical IoT actuators (smart door locks, industrial valves, medical pumps)?",
+    "options": [
+      "Fail-safe modes consume zero flash memory",
+      "Actuators should always unlock all doors whenever Wi-Fi disconnects",
+      "Watchdogs replace TLS encryption on smart locks",
+      "If a cyberattack, firmware crash, or power glitch disrupts normal control, the actuator must transition deterministically to a safe fail-safe or fail-secure physical state rather than remaining stuck open or energized"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cyber-physical systems bridge digital faults into physical safety; hardware interlocks and defined fail-safe/fail-secure defaults protect people and property under faults or attacks.",
+    "difficulty": "Hard",
+    "topic": "IoT Security"
+  }
+]

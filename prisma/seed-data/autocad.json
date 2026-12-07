@@ -1,0 +1,2602 @@
+[
+  {
+    "questionText": "Which command alias creates a straight line segment between two specified points in AutoCAD?",
+    "options": [
+      "L",
+      "PL",
+      "ML",
+      "XL"
+    ],
+    "correctIndex": 0,
+    "explanation": "The alias L invokes the LINE command, which creates individual straight line segments. PL starts POLYLINE, ML starts MLINE, and XL starts XLINE.",
+    "difficulty": "Easy",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "What is the primary difference between a LINE object and a POLYLINE object?",
+    "options": [
+      "A polyline cannot contain arc segments",
+      "A line automatically closes into a polygon after three points",
+      "A polyline treats connected segments as a single object and supports variable width",
+      "A line can only be drawn orthogonally"
+    ],
+    "correctIndex": 2,
+    "explanation": "A POLYLINE (PLINE) combines multiple line and arc segments into a single unified object that can also hold global or tapered segment widths.",
+    "difficulty": "Easy",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which command creates concentric circles, parallel lines, and parallel curves at a specified distance?",
+    "options": [
+      "COPY",
+      "OFFSET",
+      "ARRAY",
+      "MIRROR"
+    ],
+    "correctIndex": 1,
+    "explanation": "The OFFSET command generates a new parallel copy of a selected line, arc, circle, or polyline at a user-defined perpendicular distance or through a chosen point.",
+    "difficulty": "Easy",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "In AutoCAD, what happens when you press Enter twice after starting the TRIM command in recent versions (or Quick mode)?",
+    "options": [
+      "The command cancels immediately",
+      "Only circles and arcs can be trimmed",
+      "Trimmed segments are converted into construction lines",
+      "All objects in the drawing act as potential cutting edges"
+    ],
+    "correctIndex": 3,
+    "explanation": "When TRIM starts in Quick mode (or when pressing Enter at the Select cutting edges prompt in Standard mode), every visible object automatically acts as a cutting boundary.",
+    "difficulty": "Easy",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which command rounds and fillets the edges of two intersecting or non-intersecting 2D objects with an arc of a specified radius?",
+    "options": [
+      "CHAMFER",
+      "BLEND",
+      "JOIN",
+      "FILLET"
+    ],
+    "correctIndex": 3,
+    "explanation": "FILLET connects two objects with a tangent arc of a specified radius, whereas CHAMFER connects them with a beveled straight line.",
+    "difficulty": "Easy",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "How can you quickly create a sharp 90-degree corner between two non-parallel lines using the FILLET command?",
+    "options": [
+      "Hold the Ctrl key while selecting the lines",
+      "Set the fillet radius to 0 and select both lines",
+      "Use the Trim=No option with a radius of 1",
+      "Convert both lines to splines first"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setting the FILLET radius to 0 trims or extends the two selected lines until they meet cleanly at a sharp intersection.",
+    "difficulty": "Easy",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which command alias invokes the RECTANG command to draw a rectangular polyline?",
+    "options": [
+      "REC",
+      "RT",
+      "RC",
+      "RG"
+    ],
+    "correctIndex": 0,
+    "explanation": "REC is the standard command alias for RECTANG, which draws a closed four-sided polyline rectangle.",
+    "difficulty": "Easy",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which option in the POLYGON command creates a regular polygon whose vertices lie on the circumference of an imaginary circle?",
+    "options": [
+      "Circumscribed about circle",
+      "Edge method",
+      "Inscribed in circle",
+      "Tangent method"
+    ],
+    "correctIndex": 2,
+    "explanation": "An Inscribed polygon places all polygon corners (vertices) on the specified circle, whereas a Circumscribed polygon makes the circle tangent to the midpoints of the polygon's edges.",
+    "difficulty": "Easy",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "What does the XLINE (Construction Line) command create?",
+    "options": [
+      "A dashed line with fixed endpoints",
+      "A ray that extends infinitely in one direction only",
+      "A line of infinite length in both directions",
+      "A 3D polyline with elevation"
+    ],
+    "correctIndex": 2,
+    "explanation": "XLINE creates an infinite line extending in both directions, commonly used as temporary reference geometry; RAY extends infinitely in only one direction.",
+    "difficulty": "Easy",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "When using the STRETCH command, how must you select the geometry so that vertices move while anchored endpoints stay fixed?",
+    "options": [
+      "Use a crossing window or crossing polygon (green) over the vertices to move",
+      "Use a standard blue window selection enclosing the entire object",
+      "Pick each line individually by clicking its midpoint",
+      "Use Select All (Ctrl+A) before running STRETCH"
+    ],
+    "correctIndex": 0,
+    "explanation": "STRETCH requires a crossing window or crossing polygon: vertices inside the crossing box are relocated, while vertices outside remain anchored.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which command breaks a compound object such as a polyline, block, or hatch into its individual component objects?",
+    "options": [
+      "BURST",
+      "UNGROUP",
+      "SEPARATE",
+      "EXPLODE"
+    ],
+    "correctIndex": 3,
+    "explanation": "EXPLODE decomposes compound entities like polylines, blocks, dimensions, and hatches into simpler constituent objects such as lines and arcs.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "When you need to double the size of an existing floor plan using SCALE without calculating the factor manually from a known wall length, which option should you use?",
+    "options": [
+      "Copy",
+      "Reference",
+      "Basepoint",
+      "Align"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Reference option in SCALE lets you pick or enter the current reference length and then specify the desired new length, letting AutoCAD compute the exact scale factor.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which command combines collinear lines, contiguous arcs, and polylines that touch end-to-end into a single polyline?",
+    "options": [
+      "GROUP",
+      "JOIN",
+      "WELD",
+      "OVERKILL"
+    ],
+    "correctIndex": 1,
+    "explanation": "The JOIN command merges touching or collinear lines, arcs, and open polylines into a single continuous polyline or arc/circle.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "If you select objects from right to left with a rectangle in the drawing area, what selection mode is activated?",
+    "options": [
+      "Window selection (solid blue), selecting only completely enclosed objects",
+      "Fence selection, selecting objects crossed by a single line",
+      "Lasso selection, selecting objects inside a freehand loop",
+      "Crossing selection (dashed green), selecting enclosed and intersected objects"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dragging from right to left triggers a green dashed Crossing window that selects every object completely inside or touched by the boundary.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "What does the LENGTHEN command with the Delta (DE) option do to a selected line or open arc?",
+    "options": [
+      "Sets its total length to an exact percentage of the original",
+      "Forces the line to match the length of another selected object",
+      "Changes its length by adding or subtracting a specified increment from the picked end",
+      "Divides the line into equal segments using point nodes"
+    ],
+    "correctIndex": 2,
+    "explanation": "LENGTHEN's Delta option adds (positive value) or subtracts (negative value) a fixed distance at the endpoint closest to where you pick the object.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which command creates a tangent smooth spline connecting the open endpoints of two existing lines or curves?",
+    "options": [
+      "BLEND",
+      "FILLET",
+      "PEDIT",
+      "SPLINEDIT"
+    ],
+    "correctIndex": 0,
+    "explanation": "The BLEND command creates a tangent or smooth G2 spline curve bridging the gap between the endpoints of two open curves.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "During the TRIM command, how do you temporarily switch to extending objects without exiting TRIM?",
+    "options": [
+      "Hold the Shift key while clicking the object to extend",
+      "Hold the Alt key while clicking the object",
+      "Double-click the cutting edge",
+      "Press the Tab key to toggle Extend mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Holding Shift inside TRIM temporarily invokes EXTEND (and holding Shift inside EXTEND temporarily invokes TRIM).",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which command removes duplicate or overlapping line segments and merges collinear segments in a 2D drawing?",
+    "options": [
+      "PURGE",
+      "AUDIT",
+      "OVERKILL",
+      "RECOVER"
+    ],
+    "correctIndex": 2,
+    "explanation": "OVERKILL deletes redundant overlapping geometry and combines collinear segments within a specified tolerance to clean up messy drawings.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "What does the MIRRTEXT system variable control when mirroring objects that include single-line or multiline text?",
+    "options": [
+      "Whether text is deleted during a mirror operation",
+      "Whether mirrored text is reversed backward (1) or remains readable (0)",
+      "Whether text height scales proportionally during mirroring",
+      "Whether MTEXT converts to DTEXT when mirrored"
+    ],
+    "correctIndex": 1,
+    "explanation": "When MIRRTEXT is 0 (default), mirrored text retains readable orientation; when set to 1, text is mirrored backward like geometry.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which command lets you move, rotate, and optionally scale an object in a single step by specifying one or two source-to-destination point pairs?",
+    "options": [
+      "MOCORO",
+      "TRANSFORM",
+      "ORIENT",
+      "ALIGN"
+    ],
+    "correctIndex": 3,
+    "explanation": "ALIGN maps 1, 2, or 3 source points to destination points, simultaneously translating, rotating, and (with 2 points) optionally scaling the selection.",
+    "difficulty": "Medium",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "When using ARRAYPATH to distribute light fixtures along a curved corridor polyline, which setting keeps every fixture rotated perpendicular to the curve?",
+    "options": [
+      "Tangent Direction",
+      "Z Direction",
+      "Associative",
+      "Align Items"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Align Items option in ARRAYPATH rotates each arrayed instance so its orientation stays aligned relative to the path's changing tangent direction.",
+    "difficulty": "Hard",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "How does the DIVIDE command differ from the MEASURE command?",
+    "options": [
+      "DIVIDE cuts the object into separate segments; MEASURE only places temporary markers",
+      "DIVIDE places points or blocks at a specified number of equal intervals; MEASURE places them at a fixed segment length",
+      "DIVIDE works only on polylines; MEASURE works only on circles",
+      "DIVIDE calculates area; MEASURE calculates perimeter"
+    ],
+    "correctIndex": 1,
+    "explanation": "DIVIDE splits an object's length into N equal parts by placing point objects or blocks, while MEASURE places them at exact user-specified distance intervals.",
+    "difficulty": "Hard",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "What happens to a polyline's curve representation if you use PEDIT with the Fit option versus the Spline option?",
+    "options": [
+      "Fit passes smoothly through every original vertex; Spline uses vertices as control points and generally does not pass through intermediate vertices",
+      "Spline passes through every vertex; Fit converts the polyline to straight chords",
+      "Both options produce identical mathematical NURBS curves",
+      "Fit deletes half the vertices to reduce file size"
+    ],
+    "correctIndex": 0,
+    "explanation": "PEDIT Fit creates arc segments passing directly through all existing vertices, whereas PEDIT Spline treats vertices as a control frame for a B-spline approximation.",
+    "difficulty": "Hard",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "Which command breaks a single line or polyline into two separate objects at a single clicked point without leaving a gap?",
+    "options": [
+      "BREAK",
+      "SPLIT",
+      "BREAKATPOINT",
+      "CHOP"
+    ],
+    "correctIndex": 2,
+    "explanation": "BREAKATPOINT (or using BREAK with the First point and entering @ for the second point) splits an object cleanly at one exact location with zero gap.",
+    "difficulty": "Hard",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "When using the CHAMFER command with the Distance method, what happens if both chamfer distances are set to 0?",
+    "options": [
+      "AutoCAD displays an invalid input error",
+      "A 45-degree bevel of 1 unit is created automatically",
+      "The two selected lines are trimmed or extended to meet at a sharp corner",
+      "Only polylines can be chamfered"
+    ],
+    "correctIndex": 2,
+    "explanation": "Setting both chamfer distances to 0 acts like a zero-radius fillet, trimming or extending non-parallel lines to a clean sharp intersection.",
+    "difficulty": "Hard",
+    "topic": "Draw & Modify Commands"
+  },
+  {
+    "questionText": "In AutoCAD's default World Coordinate System (WCS), which direction does the positive Y-axis point on a standard top-down 2D plan view?",
+    "options": [
+      "Straight up toward the top of the screen",
+      "To the right",
+      "To the left",
+      "Out of the screen toward the user"
+    ],
+    "correctIndex": 0,
+    "explanation": "In the default WCS plan view, +X points right, +Y points straight up, and +Z points out of the screen toward the viewer.",
+    "difficulty": "Easy",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which prefix symbol tells AutoCAD that an entered coordinate is relative to the last specified point rather than the origin (0,0)?",
+    "options": [
+      "#",
+      "$",
+      "&",
+      "@"
+    ],
+    "correctIndex": 3,
+    "explanation": "The @ symbol denotes relative coordinates measured from the previously picked point, such as @10,5 or @25<45.",
+    "difficulty": "Easy",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "What does the coordinate input @50<30 mean when drawing a line from a picked start point?",
+    "options": [
+      "Move 50 units along X and 30 units along Y",
+      "Draw a segment 50 units long at an angle of 30 degrees from the positive X-axis",
+      "Draw an arc of radius 50 sweeping 30 degrees",
+      "Move to absolute coordinate (50, 30)"
+    ],
+    "correctIndex": 1,
+    "explanation": "The < operator specifies relative polar coordinates: distance 50 units at a counterclockwise angle of 30 degrees from the 0-degree (positive X) direction.",
+    "difficulty": "Easy",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which symbol overrides Dynamic Input's default relative behavior to force an absolute coordinate entry?",
+    "options": [
+      "@",
+      "#",
+      "*",
+      "~"
+    ],
+    "correctIndex": 1,
+    "explanation": "When Dynamic Input is active, second-point coordinates default to relative; prefixing with # (for example, #0,0) forces an absolute coordinate.",
+    "difficulty": "Easy",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "What does WCS stand for in AutoCAD?",
+    "options": [
+      "Window Coordinate Standard",
+      "Workplane Control System",
+      "Wireframe Coordinate Setup",
+      "World Coordinate System"
+    ],
+    "correctIndex": 3,
+    "explanation": "WCS stands for World Coordinate System, the fixed master Cartesian coordinate system in every AutoCAD drawing.",
+    "difficulty": "Easy",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "What is the purpose of a User Coordinate System (UCS)?",
+    "options": [
+      "To change the drawing's plot scale",
+      "To convert Imperial drawings into Metric units",
+      "To temporarily relocate the origin and rotate the X, Y, and Z axes to simplify angled or 3D drafting",
+      "To lock layer colors against editing"
+    ],
+    "correctIndex": 2,
+    "explanation": "A UCS lets you reposition (0,0,0) and reorient the XY workplane—for instance, aligning axes with an angled wing of a building or a sloped 3D face.",
+    "difficulty": "Easy",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "In AutoCAD's default angle settings, which direction corresponds to 0 degrees and which rotation direction is positive?",
+    "options": [
+      "East (right) is 0 degrees; counterclockwise is positive",
+      "North (up) is 0 degrees; clockwise is positive",
+      "West (left) is 0 degrees; clockwise is positive",
+      "South (down) is 0 degrees; counterclockwise is positive"
+    ],
+    "correctIndex": 0,
+    "explanation": "By default, 0 degrees points East (+X) and positive angles increase counterclockwise, though this can be changed in UNITS.",
+    "difficulty": "Easy",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which command opens the Drawing Units dialog box to set length format (Decimal, Architectural) and angular precision?",
+    "options": [
+      "UNITS",
+      "LIMITS",
+      "DSETTINGS",
+      "FORMAT"
+    ],
+    "correctIndex": 0,
+    "explanation": "The UNITS (UN) command configures linear and angular unit types, precision, and insertion scale.",
+    "difficulty": "Easy",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which icon appears at the origin or lower-left corner of the viewport to display the current X, Y (and Z) axis orientation?",
+    "options": [
+      "ViewCube",
+      "Navigation Bar",
+      "UCS Icon",
+      "Status Tray"
+    ],
+    "correctIndex": 2,
+    "explanation": "The UCS Icon visually indicates the orientation of the active coordinate axes and shows a square at its vertex when aligned with the WCS.",
+    "difficulty": "Easy",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "You need to enter a surveyor's bearing of N 45°30'15\" E at a distance of 120 feet from the last point. Which command-line syntax is valid when Surveyor's Units are enabled?",
+    "options": [
+      "#120,N45.30.15E",
+      "@120<N45d30'15\"E",
+      "@N45d30'15\"E<120",
+      "120'@45d30'15\"NE"
+    ],
+    "correctIndex": 1,
+    "explanation": "Relative polar syntax places distance first, followed by < and the angle; in AutoCAD, degrees are typed with 'd' (N45d30'15\"E).",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which UCS command option quickly rotates the coordinate system so the X-axis aligns with a selected 2D line or polyline segment?",
+    "options": [
+      "UCS > World",
+      "UCS > View",
+      "UCS > Face",
+      "UCS > Object"
+    ],
+    "correctIndex": 3,
+    "explanation": "UCS > Object aligns the XY plane with a picked 2D entity, placing the origin at the nearest endpoint and aligning +X along the object.",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "After aligning your UCS to a rotated building wing, which command rotates the 2D plan view so the new X-axis appears completely horizontal on screen?",
+    "options": [
+      "ZOOM",
+      "UCSICON",
+      "DVIEW",
+      "PLAN"
+    ],
+    "correctIndex": 3,
+    "explanation": "Running PLAN (and choosing Current UCS) orients the viewport camera straight down along the Z-axis of the active UCS so X is horizontal and Y is vertical.",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "What does the ID command report when you click a point in the drawing area?",
+    "options": [
+      "The object's internal handle ID and layer name",
+      "The exact X, Y, and Z coordinates of the picked point in the current UCS",
+      "The distance and angle from the origin",
+      "The block definition name at that location"
+    ],
+    "correctIndex": 1,
+    "explanation": "The ID command returns the precise X, Y, and Z coordinates of a selected point relative to the active coordinate system.",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "What happens when you enter an Architectural distance like 5'-6\" into AutoCAD while UNITS is set to Architectural?",
+    "options": [
+      "AutoCAD interprets it as 66 inches (5 feet 6 inches)",
+      "AutoCAD subtracts 6 inches from 5 feet",
+      "AutoCAD rejects the hyphen as a syntax error",
+      "AutoCAD converts it to 5.6 meters"
+    ],
+    "correctIndex": 0,
+    "explanation": "In Architectural units, the base drawing unit is inches, and a hyphen separates feet and inches (5'-6\" equals 66 drawing units).",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "If Dynamic Input (F12) is turned OFF and you type 10,10 at the 'Specify next point:' prompt of the LINE command, how does AutoCAD interpret 10,10?",
+    "options": [
+      "As a relative offset of 10 in X and 10 in Y",
+      "As a polar distance of 10 at 10 degrees",
+      "As the absolute coordinate (10, 10) in the active UCS",
+      "As a syntax error requiring @"
+    ],
+    "correctIndex": 2,
+    "explanation": "With Dynamic Input off, typed coordinates without @ are always interpreted as absolute coordinates in the active UCS.",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which system variable controls whether the UCS icon stays at the lower-left corner of the viewport or moves to the coordinate origin (0,0,0) when visible?",
+    "options": [
+      "UCSFOLLOW",
+      "UCSDETECT",
+      "UCSICON (Origin option)",
+      "ORTHOMODE"
+    ],
+    "correctIndex": 2,
+    "explanation": "The UCSICON command's Origin (OR) option places the icon at the current UCS (0,0,0) origin whenever the origin fits inside the viewport.",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "What does enabling the UCSFOLLOW system variable (setting it to 1) do automatically?",
+    "options": [
+      "Automatically generates a plan view of the new coordinate system whenever you change the UCS",
+      "Rotates all blocks to match the UCS",
+      "Locks the UCS to the WCS permanently",
+      "Activates Dynamic UCS on 3D faces"
+    ],
+    "correctIndex": 0,
+    "explanation": "When UCSFOLLOW is set to 1 in a viewport, switching to a different UCS automatically executes a PLAN view transition to match it.",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which command measures the linear distance, angle in XY plane, and delta X/Y/Z between two picked points without creating any geometry?",
+    "options": [
+      "MEASURE",
+      "AREA",
+      "LIST",
+      "DIST (DI)"
+    ],
+    "correctIndex": 3,
+    "explanation": "DIST (or MEASUREGEOM > Distance) reports the 3D distance, XY distance, angle in XY, and Delta X, Y, Z values between two points.",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "How does Dynamic UCS (F6) assist when modeling or drawing on 3D objects?",
+    "options": [
+      "It converts 2D polylines into 3D solids automatically",
+      "It temporarily aligns the XY plane with any planar face of a 3D solid as you hover the cursor over it",
+      "It saves every coordinate entered to an external CSV file",
+      "It locks the Z-coordinate to 0 at all times"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dynamic UCS temporarily reorients the active XY plane to match whichever planar 3D solid face your cursor hovers over during a draw command.",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "When using Point Filters such as .XY while specifying a 3D point, what does AutoCAD prompt you for next?",
+    "options": [
+      "The angle from the WCS origin",
+      "The Z value (of the point)",
+      "The layer name for the vertex",
+      "The polar radius"
+    ],
+    "correctIndex": 1,
+    "explanation": "Coordinate point filters like .XY let you pick a point to supply only the X and Y values, after which AutoCAD prompts specifically for the remaining Z value.",
+    "difficulty": "Medium",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which command sets the 'Base' insertion point of an entire drawing file when it will later be inserted as a block or Xref into another drawing?",
+    "options": [
+      "ORIGIN",
+      "INSBASE",
+      "UCSORIGIN",
+      "BASE"
+    ],
+    "correctIndex": 3,
+    "explanation": "The BASE command sets the INSBASE system variable, defining which coordinate in the drawing acts as its insertion base point when referenced elsewhere.",
+    "difficulty": "Hard",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "What happens when you type an asterisk before @ in a coordinate like *@10,5,0?",
+    "options": [
+      "It repeats the coordinate 10 times",
+      "It enters a cylindrical coordinate",
+      "Nothing; * is not valid with @, whereas *10,5,0 forces a WCS coordinate rather than current UCS",
+      "It scales the coordinate by the drawing unit factor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Prefixing an absolute coordinate with an asterisk (e.g., *10,5,0) tells AutoCAD to evaluate the coordinate in the World Coordinate System (WCS) instead of the active UCS.",
+    "difficulty": "Hard",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which coordinate format uses a distance in the XY plane, an angle from +X, and a height along Z (for example, 10<45,5)?",
+    "options": [
+      "Cylindrical coordinates",
+      "Spherical coordinates",
+      "Surveyor coordinates",
+      "Barycentric coordinates"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cylindrical coordinates use distance<angle,Z (e.g., 10<45,5), whereas spherical coordinates use distance<angle1<angle2.",
+    "difficulty": "Hard",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "Which system variable determines whether OSNAPZ replaces the Z value of picked object snaps with the current ELEVATION value?",
+    "options": [
+      "OSNAPZ",
+      "ELEV",
+      "THICKNESS",
+      "ZLOCK"
+    ],
+    "correctIndex": 0,
+    "explanation": "Setting OSNAPZ to 1 forces snapped 3D points to ignore their actual Z coordinate and use the current ELEVATION value instead, preventing accidental sloped 2D lines.",
+    "difficulty": "Hard",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "If you receive a civil site drawing whose geometry is located millions of units from (0,0) in State Plane coordinates and experience jittery panning, what is the safest AutoCAD coordinate practice?",
+    "options": [
+      "Move all geometry to (0,0) and delete the survey benchmarks",
+      "Scale the entire drawing down by 0.001",
+      "Create a saved local UCS near the project site while preserving true WCS coordinates for civil coordination",
+      "Explode all blocks and run PURGE"
+    ],
+    "correctIndex": 2,
+    "explanation": "Using a named local UCS (or coordinating via Xref insertion offsets) keeps drafting clean near a local origin without destroying the georeferenced WCS coordinates.",
+    "difficulty": "Hard",
+    "topic": "Coordinate Systems"
+  },
+  {
+    "questionText": "What is the name of the default layer present in every new AutoCAD drawing that cannot be deleted or renamed?",
+    "options": [
+      "Defpoints",
+      "Layer 0",
+      "Standard",
+      "Base"
+    ],
+    "correctIndex": 1,
+    "explanation": "Layer 0 exists in every AutoCAD drawing by default, cannot be purged, deleted, or renamed, and plays a special role in block definitions.",
+    "difficulty": "Easy",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Which command opens the Layer Properties Manager palette?",
+    "options": [
+      "LP",
+      "LM",
+      "LY",
+      "LA"
+    ],
+    "correctIndex": 3,
+    "explanation": "LA is the standard alias for the LAYER command, which opens the Layer Properties Manager.",
+    "difficulty": "Easy",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What is the recommended best practice for assigning Color, Linetype, and Lineweight to individual objects in a well-organized CAD drawing?",
+    "options": [
+      "Assign explicit colors and lineweights to every object individually",
+      "Set all properties to ByBlock",
+      "Put all geometry on Layer 0 with different colors",
+      "Set object properties to ByLayer so they inherit settings from their assigned layer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Setting object properties to ByLayer ensures consistent visual standards and allows global updates simply by modifying the layer's properties.",
+    "difficulty": "Easy",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What is the main difference between turning a layer OFF and FREEZING a layer?",
+    "options": [
+      "Off layers cannot be turned back on; Frozen layers can",
+      "Frozen layers are ignored during drawing regeneration (improving performance) and excluded from Zoom Extents, whereas Off layers are still included in regens",
+      "Off layers plot on paper; Frozen layers never plot",
+      "Frozen layers cannot be unlocked"
+    ],
+    "correctIndex": 1,
+    "explanation": "Turning a layer Off hides it visually while still regenerating it and considering it in Zoom Extents; Freezing excludes it from display regeneration and extents calculations.",
+    "difficulty": "Easy",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What does LOCKING a layer allow you to do?",
+    "options": [
+      "Keep objects visible and snappable while preventing accidental selection-based edits or deletion",
+      "Hide the layer from view and prevent plotting",
+      "Delete the layer even if it contains blocks",
+      "Prevent new layers from being created"
+    ],
+    "correctIndex": 0,
+    "explanation": "Objects on a locked layer remain visible (often faded) and can still be snapped to for reference, but they cannot be modified or erased.",
+    "difficulty": "Easy",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Which command copies properties such as layer, color, linetype, and text style from one source object to one or more destination objects?",
+    "options": [
+      "COPYPROP",
+      "LAYTRANS",
+      "MATCHPROP (MA)",
+      "PROPCLONE"
+    ],
+    "correctIndex": 2,
+    "explanation": "MATCHPROP (alias MA) samples properties from a selected source object and applies them to subsequently selected target objects.",
+    "difficulty": "Easy",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What is special about the 'Defpoints' layer created automatically when you place associative dimensions?",
+    "options": [
+      "Objects on Defpoints are always plotted in bold black",
+      "Defpoints automatically locks itself after saving",
+      "Objects on Defpoints are visible on screen but never plot",
+      "Defpoints stores only 3D solid history"
+    ],
+    "correctIndex": 2,
+    "explanation": "Defpoints is a non-plotting system layer automatically generated for dimension definition points; anything placed on it will not print.",
+    "difficulty": "Easy",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Which palette displays and lets you directly edit properties like Length, Area, Color, Layer, and Coordinates of currently selected objects?",
+    "options": [
+      "Properties Palette (Ctrl+1)",
+      "DesignCenter",
+      "Tool Palettes (Ctrl+3)",
+      "Sheet Set Manager (Ctrl+4)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pressing Ctrl+1 (or running PROPERTIES) toggles the Properties palette, which inspects and edits attributes of the current selection.",
+    "difficulty": "Easy",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "How do you remove unused, unreferenced layers, blocks, and linetypes from a drawing file?",
+    "options": [
+      "AUDIT",
+      "CLEANUP",
+      "OVERKILL",
+      "PURGE"
+    ],
+    "correctIndex": 3,
+    "explanation": "The PURGE command removes unreferenced named definitions—such as empty layers, unused blocks, text styles, and linetypes—from the drawing database.",
+    "difficulty": "Easy",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Which command allows you to freeze a layer simply by clicking an object that belongs to that layer in the drawing?",
+    "options": [
+      "LAYOFF",
+      "LAYFRZ",
+      "LAYISO",
+      "LAYMCUR"
+    ],
+    "correctIndex": 1,
+    "explanation": "LAYFRZ freezes the layer of any selected object directly on screen (or freezes it in the current layout viewport when inside a paper space viewport).",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What does the LAYISO command do when you select one or two objects in a complex drawing?",
+    "options": [
+      "Deletes all other layers permanently",
+      "Turns off or locks and fades all layers except the layers of the selected objects",
+      "Moves the selected objects to Layer 0",
+      "Merges all other layers into Defpoints"
+    ],
+    "correctIndex": 1,
+    "explanation": "LAYISO isolates the layers of picked objects by hiding or locking/fading every other layer, and LAYUNISO restores the previous state.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Which system variable scales the dash-and-gap spacing of non-continuous linetypes (such as Dashed or Center) globally in model space?",
+    "options": [
+      "DIMSCALE",
+      "PSLTSCALE",
+      "CELTSCALE",
+      "LTSCALE"
+    ],
+    "correctIndex": 3,
+    "explanation": "LTSCALE sets the global linetype scale factor for the drawing, whereas CELTSCALE sets the per-object scale for newly created objects.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "When dashed lines appear dashed in Model space but look completely solid inside a Layout viewport, which system variable usually needs to be checked or matched with REGEN?",
+    "options": [
+      "MIRRTEXT",
+      "FILLMODE",
+      "PSLTSCALE",
+      "PDMODE"
+    ],
+    "correctIndex": 2,
+    "explanation": "PSLTSCALE (Paper Space Linetype Scale, typically 1) scales linetypes uniformly relative to paper space viewport scale; running REGENALL updates viewport display.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What happens to a layer that cannot be deleted with PURGE even though you erased all visible lines on it?",
+    "options": [
+      "It may still be the current layer, frozen inside a block definition, or referenced by a nested/empty block",
+      "It is permanently corrupt and requires WBLOCK",
+      "AutoCAD limits deletions to five layers per session",
+      "You must unlock Layer 0 before purging any other layer"
+    ],
+    "correctIndex": 0,
+    "explanation": "A layer cannot be purged if it is currently active, is Layer 0 or Defpoints, or is still referenced inside any block definition or viewport override.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Which command forces all selected objects to adopt ByLayer for their Color, Linetype, and Lineweight, removing manual overrides?",
+    "options": [
+      "SETBYLAYER",
+      "LAYMRG",
+      "CHPROP",
+      "RESETPROP"
+    ],
+    "correctIndex": 0,
+    "explanation": "SETBYLAYER clears explicit color, linetype, lineweight, and transparency overrides on selected objects (including nested block objects) back to ByLayer.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Which command moves all objects from one or more source layers onto a target layer and then automatically purges the empty source layers?",
+    "options": [
+      "LAYDEL",
+      "LAYTRANS",
+      "LAYMRG",
+      "LAYWALK"
+    ],
+    "correctIndex": 2,
+    "explanation": "LAYMRG (Layer Merge) consolidates objects from chosen source layers onto a single destination layer and deletes the source layer definitions.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "How does a Viewport Layer Override (VP Freeze, VP Color, VP Lineweight) work?",
+    "options": [
+      "It permanently alters the layer across Model space and all Layouts",
+      "It changes how a layer displays and plots only inside that specific Layout viewport without affecting Model space or other viewports",
+      "It converts Xref layers into local layers",
+      "It applies only to 3D wireframe visual styles"
+    ],
+    "correctIndex": 1,
+    "explanation": "Viewport overrides let you customize visibility (VP Freeze), color, linetype, or lineweight independently per viewport—ideal for showing dimmed existing walls on one sheet and bold walls on another.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What is the purpose of Layer States in the Layer Properties Manager?",
+    "options": [
+      "To convert AutoCAD layers into Adobe Illustrator layers",
+      "To check spelling in layer names",
+      "To lock layer names against renaming",
+      "To save and restore snapshots of layer visibility, freeze/thaw, lock, and property settings"
+    ],
+    "correctIndex": 3,
+    "explanation": "Layer States (LAYERSTATE) capture a named configuration of on/off, freeze, lock, color, and viewport overrides so you can switch drafting or plotting setups instantly.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Why might lineweights not appear thicker on screen even though you assigned 0.50 mm to a wall layer?",
+    "options": [
+      "AutoCAD never displays lineweights on screen, only in PDFs",
+      "Lineweights only work on Layer 0",
+      "The drawing must be in 3D Shaded mode",
+      "The Show/Hide Lineweight toggle (LWDISPLAY) on the status bar is turned off"
+    ],
+    "correctIndex": 3,
+    "explanation": "LWDISPLAY (status bar Show/Hide Lineweight icon) must be enabled to preview relative lineweights in the drawing area.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Which command lets you interactively step through layers one by one in a list to inspect what geometry resides on each layer?",
+    "options": [
+      "LAYCUR",
+      "LAYWALK",
+      "QSELECT",
+      "FILTER"
+    ],
+    "correctIndex": 1,
+    "explanation": "LAYWALK displays only the objects on the layer(s) currently highlighted in its dialog, making it easy to audit misplaced geometry.",
+    "difficulty": "Medium",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What happens when you run LAYDEL on a layer that still contains objects?",
+    "options": [
+      "It permanently deletes every object on that layer across Model space, Layouts, and even inside blocks, then removes the layer",
+      "AutoCAD refuses and requires you to erase the objects manually",
+      "It moves the objects to Layer 0 before deleting the layer",
+      "It freezes the layer instead of deleting it"
+    ],
+    "correctIndex": 0,
+    "explanation": "LAYDEL forcefully removes a layer and deletes every entity assigned to it—even inside block definitions—so it must be used carefully.",
+    "difficulty": "Hard",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "Which tool allows you to map layer names and properties from a consultant's non-standard drawing to your company's CAD standard (DWS/DWT)?",
+    "options": [
+      "DESIGNCENTER",
+      "STANDARDS",
+      "LAYTRANS (Layer Translator)",
+      "PURGE"
+    ],
+    "correctIndex": 2,
+    "explanation": "LAYTRANS translates incoming layer names and properties to match a target template or standards file, consolidating mismatched conventions.",
+    "difficulty": "Hard",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "If objects inside a block were drawn on Layer 0 with Color set to ByBlock, how do they behave when inserted on layer 'A-FURN' (Blue) with object Color set to Red?",
+    "options": [
+      "They remain white because of Layer 0",
+      "They turn Blue because of A-FURN",
+      "They turn Red because ByBlock inherits the override color applied to the block reference itself",
+      "They become invisible"
+    ],
+    "correctIndex": 2,
+    "explanation": "Properties set to ByBlock inside a block definition inherit whatever explicit color/linetype is assigned to the inserted block reference (or the block's insertion layer if the reference is ByLayer).",
+    "difficulty": "Hard",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What does the XREFOVERRIDE system variable do when set to 1?",
+    "options": [
+      "Forces objects inside attached Xrefs that have explicit color/linetype overrides to behave as if set to ByLayer so host layer overrides can control them",
+      "Prevents Xrefs from being unloaded",
+      "Allows editing Xrefs without saving",
+      "Merges Xref layers into Layer 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "Setting XREFOVERRIDE to 1 makes hard-coded entity properties inside Xrefs respond to host viewport and layer property overrides as if they were ByLayer.",
+    "difficulty": "Hard",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "In the Layer Properties Manager, what is a Property Filter versus a Group Filter?",
+    "options": [
+      "Group Filters delete unmatched layers; Property Filters freeze them",
+      "Property Filters apply only to Xrefs; Group Filters apply only to Model space",
+      "There is no difference; they are synonyms",
+      "Property Filters dynamically match layers by wildcards/rules (like A-*); Group Filters contain a manually curated list of specific layers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Property Filters automatically populate based on criteria (such as Name = 'E-*' or Color = Red), whereas Group Filters hold any layers you manually drag into them.",
+    "difficulty": "Hard",
+    "topic": "Layers & Properties"
+  },
+  {
+    "questionText": "What is the primary advantage of converting repeated symbols (like doors, sinks, or bolts) into a Block?",
+    "options": [
+      "Blocks automatically convert 2D lines to 3D solids",
+      "All instances share one definition, reducing file size and allowing all copies to update when the block definition is edited",
+      "Blocks cannot be moved or rotated accidentally",
+      "Blocks bypass layer visibility controls"
+    ],
+    "correctIndex": 1,
+    "explanation": "A block stores one master definition in the drawing database and places lightweight references; editing the definition updates every inserted instance.",
+    "difficulty": "Easy",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Which command creates an internal block definition saved only inside the current drawing?",
+    "options": [
+      "WBLOCK",
+      "BLOCK (B)",
+      "INSERT (I)",
+      "GROUP"
+    ],
+    "correctIndex": 1,
+    "explanation": "BLOCK (alias B) defines a named block stored internally within the active drawing file.",
+    "difficulty": "Easy",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Which command writes a block or selected objects out to a separate external .DWG file on disk?",
+    "options": [
+      "EXPORTDWG",
+      "XATTACH",
+      "SAVEAS",
+      "WBLOCK (W)"
+    ],
+    "correctIndex": 3,
+    "explanation": "WBLOCK (Write Block) exports selected objects or an existing block definition into a standalone .DWG file that can be inserted into any project.",
+    "difficulty": "Easy",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "What does Xref stand for in AutoCAD?",
+    "options": [
+      "Extended Reference",
+      "XML Reference",
+      "External Reference",
+      "Extra Reference"
+    ],
+    "correctIndex": 2,
+    "explanation": "Xref stands for External Reference, which links another drawing (DWG), image, PDF, or DWF file into the current drawing without permanently copying its geometry.",
+    "difficulty": "Easy",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "If you place geometry on Layer 0 before creating a Block, what layer properties do the objects adopt when you insert that block onto a layer named 'DOOR'?",
+    "options": [
+      "They inherit the color, linetype, and visibility of the DOOR layer",
+      "They remain permanently white and ignore the DOOR layer",
+      "They move onto Defpoints",
+      "They cause a circular reference error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Objects drawn on Layer 0 with ByLayer properties act like a chameleon inside blocks, inheriting the properties of whichever layer the block is inserted onto.",
+    "difficulty": "Easy",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Which palette lets you drag and drop blocks, layers, and dimension styles from other closed .DWG files directly into your open drawing?",
+    "options": [
+      "DesignCenter (Ctrl+2)",
+      "Properties Palette",
+      "External References Palette",
+      "Layer Properties Manager"
+    ],
+    "correctIndex": 0,
+    "explanation": "DesignCenter (ADCENTER / Ctrl+2) browses content inside other drawings and lets you drag blocks, layers, layouts, and styles into the current file.",
+    "difficulty": "Easy",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "What is the key difference between Attaching an Xref and Inserting a Block?",
+    "options": [
+      "Blocks cannot contain text",
+      "Xrefs can only be placed in Paper space",
+      "An Xref remains linked to the external file and updates automatically when that file changes, whereas an inserted block is independent inside the host file",
+      "Blocks cannot be scaled"
+    ],
+    "correctIndex": 2,
+    "explanation": "Xrefs dynamically reference an external source drawing so updates propagate on reload, while standard inserted blocks become static internal copies.",
+    "difficulty": "Easy",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Which command opens a dialog or palette to manage attached DWGs, images, and PDFs (reload, unload, detach, bind)?",
+    "options": [
+      "INSERT",
+      "XREF (XR)",
+      "BEDIT",
+      "ATTDEF"
+    ],
+    "correctIndex": 1,
+    "explanation": "XREF (or EXTERNALREFERENCES) opens the External References palette for attaching, reloading, unloading, detaching, and binding linked files.",
+    "difficulty": "Easy",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "What is a Block Attribute (ATTDEF)?",
+    "options": [
+      "The file size of a block",
+      "A 3D constraint applied to a block",
+      "A password protecting a block from editing",
+      "A customizable text tag embedded in a block (such as door number or room name) that can hold unique values per instance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Attributes are editable metadata labels attached to blocks—such as room tags or title block fields—that can also be extracted to schedules or Excel.",
+    "difficulty": "Easy",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "When attaching an Xref in a multi-discipline team workflow, why is the 'Overlay' type preferred over 'Attachment'?",
+    "options": [
+      "Overlay files plot in higher resolution",
+      "Overlay automatically converts Xrefs into local blocks",
+      "Attachment does not support relative paths",
+      "Overlay prevents nested Xrefs from propagating into downstream drawings, avoiding circular references"
+    ],
+    "correctIndex": 3,
+    "explanation": "An Overlay Xref is visible in the host drawing but is ignored if that host drawing is later Xref'd into a third file, preventing circular reference loops.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "What is the difference between Unloading and Detaching an Xref?",
+    "options": [
+      "Detaching temporarily hides the Xref; Unloading deletes the external file from disk",
+      "Unloading hides the Xref from display and regens while keeping its link and layer overrides intact; Detaching completely removes the Xref link",
+      "Both perform the exact same operation",
+      "Unloading converts the Xref into a block"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unloading temporarily suppresses an Xref to speed up work while preserving its path, position, and layer settings; Detaching severs the reference entirely.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "When you Bind an Xref before archiving or sending a drawing to a client, what is the difference between Bind > Bind and Bind > Insert?",
+    "options": [
+      "Bind prefixes Xref layer names (e.g., XREF$0$WALL) to keep them separate; Insert merges Xref layer names directly with matching host layers",
+      "Insert deletes all Xref layers; Bind keeps them as external links",
+      "Bind converts objects to 3D; Insert keeps them 2D",
+      "Insert leaves the Xref linked; Bind detaches it"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bind preserves unique prefixes ($0$) for layers and styles to avoid name collisions, whereas Insert strips prefixes and merges matching names with host layers.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "If you explode a block that contains Attributes using EXPLODE, the attribute values revert to their tag names. Which Express Tool preserves the visible text values instead?",
+    "options": [
+      "BATTMAN",
+      "ATTSYNC",
+      "BURST",
+      "NCOPY"
+    ],
+    "correctIndex": 2,
+    "explanation": "The BURST command explodes blocks while converting attribute values into plain text objects rather than reverting them to raw attribute tags.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "What does the XCLIP command allow you to do to an Xref or Block?",
+    "options": [
+      "Copy an Xref to the Windows clipboard",
+      "Crop and permanently delete geometry from the external source file",
+      "Define a rectangular or polygonal clipping boundary to hide everything outside (or inside) the boundary",
+      "Rotate an Xref in 3D space"
+    ],
+    "correctIndex": 2,
+    "explanation": "XCLIP crops the visible display of an Xref or block instance to a boundary without altering the underlying definition or source file.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "After editing an existing block definition in Block Editor (BEDIT) to add a new attribute, existing instances do not show the new attribute. Which command updates them?",
+    "options": [
+      "ATTSYNC",
+      "REGENALL",
+      "AUDIT",
+      "REDEFINE"
+    ],
+    "correctIndex": 0,
+    "explanation": "ATTSYNC synchronizes existing block insertions with the updated attribute definitions inside the edited block.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "In the Block Editor (BEDIT), what pair of elements must you combine to create a Dynamic Block that can stretch, flip, or rotate?",
+    "options": [
+      "Constraints and Viewports",
+      "Attributes and Fields",
+      "Layers and Linetypes",
+      "Parameters and Actions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dynamic Blocks use Parameters (such as Linear, Flip, or Visibility) paired with Actions (such as Stretch, Flip, or Rotate) to add interactive grip behaviors.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Which Xref path type is generally best when a project folder containing the host drawing and Xrefs will be moved between computers or shared via zip?",
+    "options": [
+      "Full (Absolute) path",
+      "Relative path",
+      "No path",
+      "UNC server path"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Relative path stores the subfolder relationship (e.g., ..\\Xrefs\\plan.dwg), keeping links intact as long as the project folder hierarchy moves together.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Which Express Tool lets you copy individual lines or blocks out of an attached Xref directly into your active drawing without opening or binding the Xref?",
+    "options": [
+      "REFEDIT",
+      "NCOPY",
+      "XOPEN",
+      "COPYCLIP"
+    ],
+    "correctIndex": 1,
+    "explanation": "NCOPY extracts nested entities from inside an Xref or block and copies them directly into the current drawing space.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "What happens when you change the INSUNITS setting in a block source drawing to Millimeters and insert it into a host drawing set to Meters?",
+    "options": [
+      "AutoCAD refuses to insert the block",
+      "AutoCAD scales the block up by 1000",
+      "AutoCAD ignores units and inserts 1:1",
+      "AutoCAD automatically applies a scale factor of 0.001 during insertion"
+    ],
+    "correctIndex": 3,
+    "explanation": "When both drawings have valid INSUNITS (and INSUNITSDEFSOURCE/TARGET aren't overriding Unitless), AutoCAD automatically scales millimeters to meters by 0.001.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Which command lets you edit an Xref or block directly in-place inside the context of the host drawing?",
+    "options": [
+      "BEDIT",
+      "XATTACH",
+      "REFEDIT",
+      "BCOUNT"
+    ],
+    "correctIndex": 2,
+    "explanation": "REFEDIT enables Edit Reference In-Place, allowing you to modify an Xref or block while viewing surrounding host geometry, then save changes back.",
+    "difficulty": "Medium",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Why is it critical to choose a deliberate Base Point (such as a corner or center) instead of leaving (0,0,0) when creating a block?",
+    "options": [
+      "If the geometry is far from (0,0,0), the insertion grip will float far away from the block when inserting or rotating",
+      "Leaving (0,0,0) prevents the block from plotting",
+      "Blocks without a base point cannot be mirrored",
+      "AutoCAD deletes geometry farther than 100 units from (0,0,0)"
+    ],
+    "correctIndex": 0,
+    "explanation": "The block's base point becomes its insertion handle and rotation pivot; if left at (0,0,0) while geometry is elsewhere, the grip floats awkwardly off the object.",
+    "difficulty": "Hard",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Which command bundles a host drawing along with all of its dependent Xrefs, plot styles, fonts, and images into a self-contained ZIP archive?",
+    "options": [
+      "ETRANSMIT",
+      "WBLOCK",
+      "BINDALL",
+      "ARCHIVE"
+    ],
+    "correctIndex": 0,
+    "explanation": "ETRANSMIT packages the drawing and every external dependency (Xrefs, CTB/STB files, SHX/TTF fonts, images) into a clean transmittal folder or ZIP.",
+    "difficulty": "Hard",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "What does the XLOADCTL system variable control when set to 2?",
+    "options": [
+      "Disables Xref loading completely",
+      "Forces all Xrefs to bind upon saving",
+      "Enables Demand Loading using temporary copies of Xref files so collaborators can still open and edit the original Xref DWGs",
+      "Locks Xref clipping boundaries"
+    ],
+    "correctIndex": 2,
+    "explanation": "XLOADCTL = 2 turns on Demand Loading with Copy, allowing AutoCAD to lock only a temporary copy so team members are not locked out of editing the source Xref.",
+    "difficulty": "Hard",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "When creating a Dynamic Block with multiple configurations (such as Door 30\", 36\", and 42\" sizes) controlled via a single dropdown grip, which parameter do you use?",
+    "options": [
+      "Alignment Parameter",
+      "Visibility Parameter (or Lookup Parameter)",
+      "Point Parameter",
+      "Basepoint Parameter"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Visibility Parameter toggles which geometry states are shown, while a Lookup Parameter maps table values to dimensional/stretch parameters via a dropdown.",
+    "difficulty": "Hard",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "In a block definition, if a user sets the 'Allow exploding' checkbox to OFF during BLOCK creation, what happens if someone runs EXPLODE on an instance?",
+    "options": [
+      "The drawing crashes",
+      "Only the attributes explode",
+      "AutoCAD converts it to a group",
+      "AutoCAD states the block cannot be exploded until the setting is re-enabled in Block Editor Properties"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unchecking 'Allow exploding' prevents EXPLODE from breaking the block apart; it can be toggled back on inside BEDIT via the Properties palette.",
+    "difficulty": "Hard",
+    "topic": "Blocks & Xrefs"
+  },
+  {
+    "questionText": "Which dimension command creates horizontal, vertical, or aligned dimensions depending on how you move the cursor after picking two points?",
+    "options": [
+      "DIMALIGNED",
+      "DIMORDINATE",
+      "DIMANGULAR",
+      "DIMLINEAR"
+    ],
+    "correctIndex": 3,
+    "explanation": "DIMLINEAR measures either pure horizontal (X) or pure vertical (Y) distance based on cursor placement, whereas DIMALIGNED measures true point-to-point distance along an angle.",
+    "difficulty": "Easy",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "What is the main difference between MTEXT (Multiline Text) and DTEXT (Single-Line Text)?",
+    "options": [
+      "DTEXT supports bullets and columns; MTEXT does not",
+      "MTEXT creates a unified text object with word wrap, paragraph formatting, and mixed styles; DTEXT creates separate independent lines",
+      "MTEXT cannot be rotated",
+      "DTEXT is only for 3D models"
+    ],
+    "correctIndex": 1,
+    "explanation": "MTEXT behaves like a mini word processor with wrapping, columns, bullets, and mixed fonts in one entity, while DTEXT creates simple independent single-line strings.",
+    "difficulty": "Easy",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which command opens the Dimension Style Manager to customize arrow sizes, text height, and precision?",
+    "options": [
+      "DIMSTYLE (D)",
+      "DIMEDIT",
+      "STYLE (ST)",
+      "MLEADERSTYLE"
+    ],
+    "correctIndex": 0,
+    "explanation": "DIMSTYLE (alias D) opens the Dimension Style Manager where dimension styles are created, modified, and set current.",
+    "difficulty": "Easy",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which command creates a chain of end-to-end dimensions automatically starting from the second extension line of the previous dimension?",
+    "options": [
+      "DIMBASELINE",
+      "QDIM",
+      "DIMCONTINUE",
+      "DIMSPACE"
+    ],
+    "correctIndex": 2,
+    "explanation": "DIMCONTINUE (Continue Dimension) chains consecutive dimensions seamlessly from the last extension line of an existing linear, angular, or ordinate dimension.",
+    "difficulty": "Easy",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "What does DIMBASELINE do differently from DIMCONTINUE?",
+    "options": [
+      "DIMBASELINE measures angles only",
+      "DIMBASELINE deletes extension lines",
+      "DIMBASELINE measures every subsequent point from the same starting origin (first extension line) and stacks them at a set offset",
+      "DIMBASELINE converts dimensions into text"
+    ],
+    "correctIndex": 2,
+    "explanation": "DIMBASELINE anchors all stacked dimensions to a single shared baseline origin, offsetting each tier by the Baseline Spacing value in the dimstyle.",
+    "difficulty": "Easy",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which tool creates an arrow pointer line attached to a text note or block callout?",
+    "options": [
+      "MLEADER (Multileader)",
+      "DIMRADIUS",
+      "REVCLOUD",
+      "TABLE"
+    ],
+    "correctIndex": 0,
+    "explanation": "MLEADER creates smart callouts combining a leader line, arrowhead, landing, and MTEXT or block content.",
+    "difficulty": "Easy",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "In a Dimension Style, which setting should you adjust if all arrows, text, and gaps in a non-annotative dimension are too tiny when plotted at 1:100?",
+    "options": [
+      "DIMLFAC",
+      "DIMDEC",
+      "DIMTOH",
+      "Use Overall Scale of (DIMSCALE)"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Overall Scale (DIMSCALE) multiplies all dimension size parameters (text height, arrow size, extension offsets) uniformly to match the drawing scale.",
+    "difficulty": "Easy",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which command creates a wavy cloud shape commonly used to highlight recent drawing changes or revisions?",
+    "options": [
+      "WIPEOUT",
+      "REVCLOUD",
+      "SPLINE",
+      "HATCH"
+    ],
+    "correctIndex": 1,
+    "explanation": "REVCLOUD draws a polyline of sequential arcs forming a revision cloud around modified areas of a sheet.",
+    "difficulty": "Easy",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which command fills an enclosed boundary with patterns such as brick, concrete, or solid color?",
+    "options": [
+      "GRADIENT",
+      "HATCH (H)",
+      "BOUNDARY",
+      "REGION"
+    ],
+    "correctIndex": 1,
+    "explanation": "HATCH fills closed areas or selected closed boundaries with ANSI, ISO, architectural, or custom patterns.",
+    "difficulty": "Easy",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "What is the key advantage of enabling 'Annotative' on Text, Dimension, Hatch, and Multileader styles?",
+    "options": [
+      "It automatically translates text into multiple languages",
+      "It locks text on Layer 0",
+      "It prevents users from editing dimension values",
+      "It automatically scales annotation sizes across viewports of different scales so plotted text height remains consistent on paper"
+    ],
+    "correctIndex": 3,
+    "explanation": "Annotative objects store multiple scale representations and automatically display at the exact desired paper height regardless of each viewport's zoom scale.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "When a dimension is 'Associative' (DIMASSOC = 2), what happens when you stretch the wall it is measuring in Model space?",
+    "options": [
+      "The dimension stays frozen at the old value",
+      "The dimension turns red to indicate an error",
+      "The dimension automatically moves its extension lines and updates its measured value to match the stretched wall",
+      "The dimension explodes into lines and text"
+    ],
+    "correctIndex": 2,
+    "explanation": "Associative dimensions maintain geometric links to object snap points so modifying the geometry automatically updates the dimension location and measurement.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "What does the DIMBREAK command do?",
+    "options": [
+      "Creates clean gaps where dimension lines or extension lines cross other dimension lines or geometry",
+      "Explodes a dimension into raw lines",
+      "Deletes half of a dimension string",
+      "Resets dimension text overrides"
+    ],
+    "correctIndex": 0,
+    "explanation": "DIMBREAK adds intelligent associative breaks in dimension or extension lines where they intersect other lines or dimensions, keeping drawings legible.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which dimension command spaces parallel overlapping linear dimensions at an exact uniform distance apart?",
+    "options": [
+      "DIMSPACE",
+      "DIMJOGLINE",
+      "DIMCONTINUE",
+      "DIMTEDIT"
+    ],
+    "correctIndex": 0,
+    "explanation": "DIMSPACE adjusts selected parallel linear or angular dimensions to a uniform spacing distance (or aligns them collinearly with spacing 0).",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "In MTEXT, what is a Background Mask?",
+    "options": [
+      "A watermark image behind the entire layout",
+      "A layer filter for text objects",
+      "An opaque rectangular fill behind text (often matching drawing background color) that hides crossing hatch or linework underneath",
+      "A spell-check highlight"
+    ],
+    "correctIndex": 2,
+    "explanation": "MTEXT Background Mask puts a clean Wipeout-like buffer behind text so underlying hatches or grid lines do not obscure the wording.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "In a Dimension Style, what does DIMLFAC (Scale Factor on the Primary Units tab) control?",
+    "options": [
+      "The height of dimension text",
+      "A multiplier applied to all measured linear dimension values (for example, 2.0 when drawing a 2x enlarged detail in Model space)",
+      "The size of arrowheads",
+      "The number of decimal places"
+    ],
+    "correctIndex": 1,
+    "explanation": "DIMLFAC scales the reported numerical measurement—useful when drafting an enlarged detail directly in Model space rather than scaling via a viewport.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Why is it considered poor CAD practice to manually type a fake number over a dimension value (overriding it) instead of fixing the geometry?",
+    "options": [
+      "Overridden dimensions cannot be plotted",
+      "AutoCAD charges extra memory per overridden character",
+      "Overridden dimensions turn into blocks",
+      "The dimension loses its true link to geometry, risking costly construction errors if the wall is later stretched"
+    ],
+    "correctIndex": 3,
+    "explanation": "Manually overriding dimension text breaks measurement truthfulness; subsequent geometry edits will not update the hardcoded number, leading to coordination errors.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which command creates dynamic text fields inside MTEXT or Attributes that automatically display values like Plot Date, File Name, or a Polyline's Area?",
+    "options": [
+      "TEXTEDIT",
+      "QTEXT",
+      "ATTEXT",
+      "FIELD"
+    ],
+    "correctIndex": 3,
+    "explanation": "The FIELD command inserts live updating metadata linked to drawing properties, sheet set info, or object geometry such as area and length.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "When hatching an area that has a small accidental gap in its perimeter walls, which HATCH setting lets AutoCAD ignore gaps up to a specified tolerance?",
+    "options": [
+      "Island Detection",
+      "Gap Tolerance (HPGAPTOL)",
+      "Associative Hatch",
+      "Origin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setting Gap Tolerance (HPGAPTOL) allows HATCH to treat nearly closed boundaries with small gaps up to that value as closed.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "In the STYLE (Text Style) dialog, what happens if you set the Height property to a non-zero number (e.g., 2.5) instead of 0?",
+    "options": [
+      "Every DTEXT or Dimension using that style is forced to that fixed height and AutoCAD stops prompting for height",
+      "Text becomes invisible",
+      "Text rotates 2.5 degrees",
+      "The style becomes Annotative automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Setting Text Style Height to 0 allows each command or Dimension Style to specify its own height; setting a fixed non-zero height overrides Dimension Style text height controls.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which command draws a masking polygon that hides underlying objects behind a detail callout or note without trimming them?",
+    "options": [
+      "HIDE",
+      "XCLIP",
+      "WIPEOUT",
+      "DRAWORDER"
+    ],
+    "correctIndex": 2,
+    "explanation": "WIPEOUT creates a blank area matching the background color that masks objects behind it according to Draw Order.",
+    "difficulty": "Medium",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "What happens when an Annotative block or text object does not contain the scale matching a newly zoomed Layout viewport (e.g., 1:50) and ANNOALLVISIBLE is set to 0?",
+    "options": [
+      "It displays at 1:1 scale",
+      "It prints twice as large",
+      "It disappears completely in that viewport until the 1:50 annotative scale is added to the object",
+      "It turns into a bounding box"
+    ],
+    "correctIndex": 2,
+    "explanation": "With ANNOALLVISIBLE = 0, annotative objects only display in viewports whose scale has been assigned to their Annotative Scale list.",
+    "difficulty": "Hard",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "In MTEXT, how do you force a fraction like 1/2 to stack diagonally or horizontally without using external symbols?",
+    "options": [
+      "Type 1/2 and highlight it, then click Stack (or use / for horizontal and # for diagonal fraction stacking)",
+      "Press Ctrl+Shift+F after typing",
+      "Insert a table with two rows",
+      "Use single-line DTEXT with underline"
+    ],
+    "correctIndex": 0,
+    "explanation": "In MTEXT, characters separated by / (horizontal bar), # (diagonal bar), or ^ (tolerance stack) can be formatted via AutoStack or the Stack button.",
+    "difficulty": "Hard",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which command restores broken associativity between existing dimensions and moved or replaced geometry?",
+    "options": [
+      "DIMREGEN",
+      "DIMEDIT",
+      "DIMOVERRIDE",
+      "DIMREASSOCIATE"
+    ],
+    "correctIndex": 3,
+    "explanation": "DIMREASSOCIATE lets you reattach existing disassociated dimensions to valid object snap points on geometry.",
+    "difficulty": "Hard",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "When creating a Table linked to an external Microsoft Excel spreadsheet so edits synchronize bidirectionally, which feature do you use?",
+    "options": [
+      "OLE Paste Special",
+      "DATALINK",
+      "ATTEXT",
+      "ETRANSMIT"
+    ],
+    "correctIndex": 1,
+    "explanation": "DATALINK creates a live connection between an AutoCAD Table and an Excel workbook (.xlsx), supporting updates in either direction.",
+    "difficulty": "Hard",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Why does a HATCH pattern like ANSI31 sometimes break into chaotic distorted lines when placed at coordinates far from (0,0)?",
+    "options": [
+      "ANSI31 only works in Metric drawings",
+      "Floating-point precision degrades when the hatch origin defaults to (0,0) millions of units away; setting a local Hatch Origin fixes it",
+      "The hatch scale is negative",
+      "Solid hatches must be drawn first"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hatches calculate pattern lines relative to their Hatch Origin; when geometry sits millions of units from (0,0), setting a local Origin near the boundary restores crisp alignment.",
+    "difficulty": "Hard",
+    "topic": "Dimensioning & Annotation"
+  },
+  {
+    "questionText": "Which function key toggles Object Snap (OSNAP) on and off?",
+    "options": [
+      "F7",
+      "F8",
+      "F9",
+      "F3"
+    ],
+    "correctIndex": 3,
+    "explanation": "F3 toggles running Object Snaps (OSNAP). F7 toggles Grid, F8 toggles Ortho, and F9 toggles Grid Snap.",
+    "difficulty": "Easy",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which function key toggles Ortho Mode, restricting cursor movement strictly to horizontal and vertical directions?",
+    "options": [
+      "F3",
+      "F10",
+      "F8",
+      "F12"
+    ],
+    "correctIndex": 2,
+    "explanation": "F8 toggles ORTHOMODE, constraining cursor input to 0, 90, 180, and 270 degrees relative to the active UCS.",
+    "difficulty": "Easy",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "What is the visual marker symbol shown by AutoCAD for the Endpoint object snap?",
+    "options": [
+      "A square",
+      "A triangle",
+      "A circle",
+      "An X"
+    ],
+    "correctIndex": 0,
+    "explanation": "Endpoint displays a square marker; Midpoint shows a triangle, Center shows a circle, and Intersection shows an X.",
+    "difficulty": "Easy",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which Object Snap displays a triangle marker and snaps precisely to the exact halfway point of a line or arc?",
+    "options": [
+      "Midpoint",
+      "Center",
+      "Quadrant",
+      "Geometric Center"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Midpoint (MID) object snap displays a triangle and snaps to the exact center along a line, arc, or polyline segment.",
+    "difficulty": "Easy",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which Object Snap targets the 0°, 90°, 180°, and 270° cardinal points around a circle, arc, or ellipse?",
+    "options": [
+      "Tangent",
+      "Node",
+      "Quadrant",
+      "Center"
+    ],
+    "correctIndex": 2,
+    "explanation": "Quadrant (QUA) snaps to the four cardinal points at 0, 90, 180, and 270 degrees on circular and elliptical curves.",
+    "difficulty": "Easy",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which function key enables Polar Tracking, snapping the cursor along customizable angle increments such as 15°, 30°, or 45°?",
+    "options": [
+      "F8",
+      "F10",
+      "F9",
+      "F11"
+    ],
+    "correctIndex": 1,
+    "explanation": "F10 toggles Polar Tracking, which displays alignment paths at user-defined angular increments (and turns off Ortho Mode automatically).",
+    "difficulty": "Easy",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Why can turning on EVERY Object Snap (including Nearest) at the same time cause drafting errors?",
+    "options": [
+      "It slows down AutoCAD's plot speed",
+      "AutoCAD only allows three snaps at a time",
+      "It disables Ortho Mode",
+      "Nearest overrides other snaps and grabs random points along edges instead of exact endpoints or intersections"
+    ],
+    "correctIndex": 3,
+    "explanation": "Keeping Nearest (and excessive snaps) permanently active causes accidental off-endpoint picks, introducing microscopic gaps and non-orthogonal lines.",
+    "difficulty": "Easy",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which Object Snap is specifically designed to snap to Point objects created by POINT, DIVIDE, or MEASURE?",
+    "options": [
+      "Insertion",
+      "Geometric Center",
+      "Apparent Intersection",
+      "Node"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Node (NOD) object snap locks onto point entities, dimension definition points, and text origin nodes.",
+    "difficulty": "Easy",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "How do you open the temporary single-use Object Snap override menu during any drawing or modify command?",
+    "options": [
+      "Alt + Left-click",
+      "Ctrl + Right-click or Shift + Right-click",
+      "Double-click the status bar",
+      "Press F1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Holding Shift (or Ctrl) and right-clicking brings up the temporary OSNAP override menu for a single pick without altering your running snaps.",
+    "difficulty": "Easy",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which command or temporary OSNAP override lets you pick two points and automatically snap to the exact point halfway between them without drawing a construction line?",
+    "options": [
+      "M2P (Mid Between 2 Points)",
+      "MID",
+      "CENTER",
+      "FROM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Typing M2P (or MTP) or choosing 'Mid Between 2 Points' from Shift+Right-click calculates the exact midpoint between any two clicked locations.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "What is the purpose of Object Snap Tracking (F11)?",
+    "options": [
+      "It records all snaps in a log file",
+      "It automatically moves objects to match other endpoints",
+      "It projects temporary horizontal, vertical, or polar alignment paths from hovered snap points so you can locate intersections without construction lines",
+      "It converts lines into splines"
+    ],
+    "correctIndex": 2,
+    "explanation": "Object Snap Tracking (OTRACK / F11) acquires one or more snap points by hovering (marking a small +) and projects alignment vectors to find inferred intersections.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "How do you acquire a tracking point in Object Snap Tracking without accidentally clicking and starting a line there?",
+    "options": [
+      "Double-click the point",
+      "Hold the Alt key and click",
+      "Hover the cursor briefly over the OSNAP point until a small '+' marker appears, then move along the desired direction",
+      "Press the Spacebar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Simply pausing over an OSNAP marker acquires it with a '+' symbol (hovering again clears it), allowing you to track away cleanly.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which Object Snap finds the centroid of a closed polyline such as an irregular polygon or rectangle?",
+    "options": [
+      "Geometric Center (GCE)",
+      "Center",
+      "Midpoint",
+      "Insertion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Geometric Center (GCE) snaps to the centroid of closed polylines and splines, whereas Center snaps to arcs, circles, and ellipses.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "When using the Temporary Tracking Point (TT) or FROM snap override during LINE, what does FROM allow you to do?",
+    "options": [
+      "Copy a line from another drawing",
+      "Snap to the origin of Layer 0",
+      "Reverse the direction of an arc",
+      "Specify a base reference point and then enter a relative offset (like @50,0) to locate the actual start point"
+    ],
+    "correctIndex": 3,
+    "explanation": "The FROM override picks a temporary reference point first and then accepts a relative offset such as @12,0 to place the actual point cleanly.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "What happens to a running Object Snap when you hold the Shift key and right-click to select 'Tangent'?",
+    "options": [
+      "Tangent becomes permanently enabled in your running OSNAP list",
+      "All running snaps are temporarily suspended for that one pick and only Tangent is active",
+      "AutoCAD disables Ortho Mode permanently",
+      "The command cancels"
+    ],
+    "correctIndex": 1,
+    "explanation": "Typing a snap alias (like TAN) or picking from Shift+Right-click applies a one-shot override that suppresses other running snaps for that single click.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Why is Deferred Tangent different from standard Tangent when drawing a line tangent to two circles?",
+    "options": [
+      "Deferred Tangent only works on ellipses",
+      "Deferred Tangent waits until you pick the second tangent point before solving the exact tangent contact point on the first circle",
+      "Deferred Tangent rounds the angle to 45 degrees",
+      "They are identical in behavior"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because infinitely many lines can be tangent to a single circle, AutoCAD shows Deferred Tangent on the first circle and computes the exact contact point once the second circle is picked.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which Object Snap should you use to find where two non-coplanar 3D lines appear to cross from your current viewpoint, or where two 2D lines would meet if extended?",
+    "options": [
+      "Intersection",
+      "Extension",
+      "Parallel",
+      "Apparent Intersection (APP)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Apparent Intersection (APP) locates the visual intersection of 3D objects from the current view as well as the extended intersection of two 2D lines.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "How does Grid Snap (F9) differ from Object Snap (F3)?",
+    "options": [
+      "Grid Snap only works in Paper space; Object Snap only works in Model space",
+      "Grid Snap is for 3D; Object Snap is for 2D",
+      "Grid Snap locks the cursor to invisible/visible spacing increments on the coordinate grid; Object Snap locks to exact features on existing geometry",
+      "There is no difference"
+    ],
+    "correctIndex": 2,
+    "explanation": "Grid Snap (SNAPMODE / F9) restricts cursor motion to fixed grid intervals, whereas OSNAP (F3) locks onto existing geometric vertices and centers.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which Object Snap locks onto the insertion base point of a Block, Text object, or Attribute?",
+    "options": [
+      "Insertion (INS)",
+      "Node",
+      "Center",
+      "Endpoint"
+    ],
+    "correctIndex": 0,
+    "explanation": "Insertion (INS) snaps specifically to the insertion base point of blocks, shapes, text, and attributes.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which setting in Drafting Settings (DSETTINGS) allows you to disable Object Snaps when hovering over Hatch objects so hatch lines don't clutter your picks?",
+    "options": [
+      "Options > Drafting > Ignore hatch objects (OSOPTIONS)",
+      "OSNAPCOORD",
+      "HATCHASSOC",
+      "SNAPTYPE"
+    ],
+    "correctIndex": 0,
+    "explanation": "Enabling 'Ignore hatch objects' (controlled by the OSOPTIONS system variable) prevents OSNAP from snapping to dense hatch pattern geometry.",
+    "difficulty": "Medium",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "When Ortho Mode (F8) is ON and you pick an Endpoint OSNAP at an arbitrary angle using the cursor, which takes priority by default?",
+    "options": [
+      "Ortho Mode always overrides Object Snaps",
+      "AutoCAD displays an error",
+      "Object Snap overrides Ortho Mode when you click directly on an acquired snap marker",
+      "The cursor jumps to (0,0)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Object Snaps take precedence over Ortho Mode when picking existing geometry—except when using Direct Distance Entry without snapping, where Ortho constrains the direction.",
+    "difficulty": "Hard",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "Which system variable stores the current running Object Snap selection as a bitcode sum (for example, 1 = Endpoint, 2 = Midpoint, 4 = Center)?",
+    "options": [
+      "SNAPMODE",
+      "OSMODE",
+      "PICKBOX",
+      "APERTURE"
+    ],
+    "correctIndex": 1,
+    "explanation": "OSMODE stores active running OSNAPs as a bitcode integer (e.g., 35 = 1+2+32 for Endpoint, Midpoint, Intersection), commonly used in scripts and LISP routines.",
+    "difficulty": "Hard",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "What happens in an automated script or LISP routine if OSMODE is left enabled while the script feeds coordinate points to the LINE command?",
+    "options": [
+      "The script ignores all snaps automatically",
+      "AutoCAD pauses for user confirmation",
+      "Ortho Mode shuts down",
+      "The running OSNAP may accidentally pull scripted coordinates onto nearby geometry unless OSNAPCOORD is set to 2 or 'NON' is used"
+    ],
+    "correctIndex": 3,
+    "explanation": "By default (OSNAPCOORD = 2), keyboard/script coordinates override running OSNAPs, but if OSNAPCOORD is 0, running snaps can hijack scripted coordinates unless disabled.",
+    "difficulty": "Hard",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "How do you use the Parallel (PAR) object snap override to draw a new line parallel to an existing angled wall?",
+    "options": [
+      "Click directly on the wall midpoint",
+      "Double-click the wall with Shift held down",
+      "Set Polar Tracking to 0 degrees",
+      "Start the new line, invoke PAR, hover over the existing wall until the parallel icon appears, then move the cursor near the parallel angle until the tracking vector locks"
+    ],
+    "correctIndex": 3,
+    "explanation": "Parallel requires hovering over the reference segment to acquire its angle (marked with //) and then swinging the cursor into the parallel direction to lock onto the alignment path.",
+    "difficulty": "Hard",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "What is the difference between APERTURE and PICKBOX in AutoCAD's drafting settings?",
+    "options": [
+      "PICKBOX controls Object Snaps; APERTURE controls viewport zoom speed",
+      "APERTURE controls the invisible target radius around the crosshairs that detects Object Snaps; PICKBOX controls the square box size for selecting objects",
+      "They are two names for the same cursor box",
+      "APERTURE only affects 3D rendering"
+    ],
+    "correctIndex": 1,
+    "explanation": "APERTURE defines how close the cursor must be to detect an OSNAP feature, whereas PICKBOX sizes the small selection square displayed at the center of the crosshairs.",
+    "difficulty": "Hard",
+    "topic": "Object Snaps & Ortho"
+  },
+  {
+    "questionText": "In AutoCAD, what is the primary conceptual difference between Model Space and Paper Space (Layout)?",
+    "options": [
+      "You draft real-world geometry at full 1:1 scale in Model Space and compose title blocks, notes, and scaled viewports for printing in Paper Space",
+      "Model Space is for 3D only; Paper Space is for 2D only",
+      "Paper Space stores blocks; Model Space stores layers",
+      "Model Space cannot be plotted"
+    ],
+    "correctIndex": 0,
+    "explanation": "Best practice is drawing everything at true 1:1 dimensions in Model Space and using Paper Space Layouts to arrange sheets, title blocks, and scaled viewports.",
+    "difficulty": "Easy",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "Which command creates rectangular, polygonal, or object-based viewports inside a Paper Space Layout?",
+    "options": [
+      "VIEW",
+      "VPORTS",
+      "MVIEW (MV)",
+      "PAGE"
+    ],
+    "correctIndex": 2,
+    "explanation": "MVIEW (alias MV) creates layout viewports in Paper Space that look into Model Space at controlled scales.",
+    "difficulty": "Easy",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "What happens if you accidentally zoom with the mouse wheel while inside an unlocked Layout viewport?",
+    "options": [
+      "Only the paper sheet moves",
+      "The title block resizes",
+      "The viewport's calibrated drawing scale changes",
+      "Nothing changes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zooming inside an active, unlocked viewport alters its scale factor, ruining the calibrated plot scale; locking the viewport prevents this.",
+    "difficulty": "Easy",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "How do you exit Model Space back to Paper Space after double-clicking inside a Layout viewport?",
+    "options": [
+      "Double-click outside the viewport boundary (or type PS / click MODEL on the status bar)",
+      "Press Esc",
+      "Close and reopen the drawing",
+      "Run ZOOM Extents"
+    ],
+    "correctIndex": 0,
+    "explanation": "Typing PS (PSPACE), double-clicking outside the viewport frame, or clicking the status bar MODEL/PAPER toggle returns you to Paper Space.",
+    "difficulty": "Easy",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "Which command opens the Plot dialog box to print or export a drawing to PDF?",
+    "options": [
+      "PUBLISH",
+      "PAGESETUP",
+      "EXPORT",
+      "PLOT (Ctrl+P)"
+    ],
+    "correctIndex": 3,
+    "explanation": "PLOT (Ctrl+P) opens the Plot dialog for configuring printer/PDF driver, paper size, plot area, plot scale, and plot style table.",
+    "difficulty": "Easy",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "In a standard Paper Space Layout workflow, what plot scale should be set in the Plot/Page Setup dialog for the Layout sheet itself?",
+    "options": [
+      "1:100",
+      "1:1 (since the viewport already scales the model)",
+      "1/4\" = 1'-0\"",
+      "Fit to Paper"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because the Layout title block is drawn at true paper dimensions (e.g., 36\"x24\" or 841x594 mm) and viewports hold the drawing scale, the Layout plots at 1:1.",
+    "difficulty": "Easy",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "Which built-in plotter driver is optimized in AutoCAD for generating crisp vector PDFs with searchable text and optional layers?",
+    "options": [
+      "Microsoft Print to PDF",
+      "DWG To PDF.pc3 (or AutoCAD PDF)",
+      "Default Windows System Printer",
+      "PublishToWeb JPG.pc3"
+    ],
+    "correctIndex": 1,
+    "explanation": "AutoCAD's DWG To PDF.pc3 / AutoCAD PDF drivers preserve vector geometry, PDF layers, and searchable TrueType text natively.",
+    "difficulty": "Easy",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "What is the best way to make viewport border rectangles invisible on the final printed sheet while still keeping the geometry inside them visible?",
+    "options": [
+      "Delete the viewport",
+      "Set the viewport color to White",
+      "Turn the viewport layer Off",
+      "Place the viewport objects on a dedicated non-plotting layer (such as VPORTS with Plot disabled)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Putting viewports on a non-plotting layer hides the frame in plots while keeping them clickable on screen (turning the layer Off hides the frame, whereas Freezing it hides the viewport contents too).",
+    "difficulty": "Easy",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "What does a Color-Dependent Plot Style Table (.CTB) control during plotting?",
+    "options": [
+      "The scale of layout viewports",
+      "The paper size of the printer",
+      "How each ACI object color (1–255) maps to plotted ink color (e.g., black), lineweight, and screening",
+      "Which layers are frozen in Model Space"
+    ],
+    "correctIndex": 2,
+    "explanation": "A .CTB file assigns plotted color, lineweight, linetype, and screening based strictly on the object's AutoCAD Color Index (1–255).",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "How does a Named Plot Style Table (.STB) differ from a Color-Dependent Plot Style Table (.CTB)?",
+    "options": [
+      ".STB assigns plot lineweights and colors via named Plot Styles independent of the object's display color",
+      ".STB only plots in grayscale",
+      ".STB cannot plot to PDF",
+      ".STB is only used in 3D rendering"
+    ],
+    "correctIndex": 0,
+    "explanation": "In an STB drawing, display colors can be chosen purely for visual clarity on screen while plotting appearance is governed by assigned Plot Style names.",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "Which command lets you batch-plot multiple Layout tabs across several open or closed DWG files into a single multi-page PDF?",
+    "options": [
+      "PUBLISH",
+      "PLOT",
+      "PAGESETUP",
+      "VIEWPLOT"
+    ],
+    "correctIndex": 0,
+    "explanation": "PUBLISH (Batch Plot) compiles layouts and model views from one or many drawings into a multi-sheet PDF or plot queue.",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "If you double-click inside a maximized viewport and accidentally lose access to the Layout frame outside the screen, which command brings you back to Paper Space?",
+    "options": [
+      "MSPACE",
+      "VPMAX",
+      "PSPACE (PS)",
+      "VPMIN"
+    ],
+    "correctIndex": 2,
+    "explanation": "Typing PS (PSPACE) switches back to Paper Space even when the viewport border fills or exceeds the screen.",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "In a Metric drawing drawn in millimeters (1 unit = 1 mm), what custom viewport scale factor displays the model at 1:50 on a millimeter Paper Space layout?",
+    "options": [
+      "50",
+      "0.02 (1/50)",
+      "0.2",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since 1 mm in Model space equals 1 mm on Paper space, 1:50 requires a scale factor of 1/50 = 0.02 (or ZOOM > 1/50xp).",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "In an Imperial Architectural drawing (1 unit = 1 inch) plotted on an inch-based Layout, what is the decimal scale factor equivalent to 1/4\" = 1'-0\"?",
+    "options": [
+      "0.25",
+      "1/12 (approx. 0.0833)",
+      "1/96",
+      "1/48 (approx. 0.02083)"
+    ],
+    "correctIndex": 3,
+    "explanation": "1 foot equals 12 inches, so 1/4\" = 12\" reduces to 1/48 (0.25 / 12 = 1/48).",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "What happens if your viewport is placed on a layer and you FREEZE that layer instead of merely marking it as Non-Plot?",
+    "options": [
+      "Only the frame disappears; the plan still plots",
+      "The viewport locks automatically",
+      "The plot scale resets to 1:1",
+      "Both the viewport frame and all Model Space geometry inside that viewport vanish"
+    ],
+    "correctIndex": 3,
+    "explanation": "Freezing the layer holding a viewport turns off the entire viewport object, hiding all Model Space geometry inside it.",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "Why do True Color (RGB) objects print in full color even when using a monochrome.ctb plot style table?",
+    "options": [
+      "monochrome.ctb is corrupted",
+      "CTB tables only map the 255 AutoCAD Index Colors (ACI); True Color (RGB) and Color Book colors always plot in their native color",
+      "True Color only applies to hatches",
+      "You must restart AutoCAD for CTB changes to affect RGB"
+    ],
+    "correctIndex": 1,
+    "explanation": "CTB pen assignments apply solely to ACI colors 1–255; objects assigned RGB True Colors bypass CTB color overrides and print in color.",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "Which command configures reusable page settings (plotter, paper size, CTB, orientation) that can be applied across multiple Layouts?",
+    "options": [
+      "PAGESETUP",
+      "PLOTSTYLE",
+      "LAYOUTWIZARD",
+      "SHEETSET"
+    ],
+    "correctIndex": 0,
+    "explanation": "PAGESETUP creates named Page Setups stored in the drawing that can be assigned to any layout or imported during PUBLISH.",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "What does the VPMAX command (or Maximize Viewport button) allow you to do?",
+    "options": [
+      "Scale the viewport to fill the paper sheet permanently",
+      "Increase the DPI of plotted PDFs",
+      "Temporarily expand a Layout viewport to fill the screen for comfortable Model Space editing without disturbing its saved scale or boundaries",
+      "Convert a viewport into a 3D perspective camera"
+    ],
+    "correctIndex": 2,
+    "explanation": "VPMAX temporarily maximizes the selected viewport for editing; VPMIN restores the Paper Space layout with the viewport scale completely intact.",
+    "difficulty": "Medium",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "In a single Layout, you have two viewports showing the same floor plan: one is rotated 45 degrees while the other remains upright. Which command rotates the view inside one viewport without rotating Model Space geometry?",
+    "options": [
+      "ROTATE",
+      "TORIENT",
+      "MVSETUP > Align > Rotate view (or UCS + PLAN / VPROTATEASSOC)",
+      "MIRROR"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rotating the viewport frame (when VPROTATEASSOC = 1) or using UCS > Z + PLAN or DVIEW > Twist rotates the view within that specific viewport while keeping Model Space untouched.",
+    "difficulty": "Hard",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "Why might a Layout display black and white lines on screen in Paper Space instead of yellow/cyan/red Model Space colors?",
+    "options": [
+      "'Display plot styles' is checked in Page Setup, previewing the monochrome CTB directly in Paper Space",
+      "The monitor driver failed",
+      "All layers were turned into Defpoints",
+      "LWDISPLAY is turned on"
+    ],
+    "correctIndex": 0,
+    "explanation": "Checking 'Display plot styles' inside a Layout's Page Setup causes Paper Space and its viewports to preview the exact plotted colors and lineweights of the assigned CTB/STB.",
+    "difficulty": "Hard",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "Which command converts an existing drawing between Color-Dependent (.CTB) and Named (.STB) plot style modes?",
+    "options": [
+      "PLOTTERMANAGER",
+      "STYLESMANAGER",
+      "PURGE",
+      "CONVERTCTB / CONVERTPSTYLES"
+    ],
+    "correctIndex": 3,
+    "explanation": "CONVERTCTB creates a matching STB from a CTB, and CONVERTPSTYLES switches a drawing file between CTB and STB plot style modes.",
+    "difficulty": "Hard",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "When plotting a drawing with overlapping solid hatches or colored shading where transparency was assigned to a layer, what must be enabled in the Plot dialog for the transparency to actually print?",
+    "options": [
+      "Plot in Background",
+      "Plot Transparency",
+      "Hide Paperspace Objects",
+      "Plot Object Lineweights"
+    ],
+    "correctIndex": 1,
+    "explanation": "AutoCAD disables 'Plot transparency' by default for speed because rasterizing transparent regions increases plot time; it must be checked explicitly to print transparency.",
+    "difficulty": "Hard",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "What is the purpose of Sheet Set Manager (SSM / Ctrl+4) in large multi-sheet CAD projects?",
+    "options": [
+      "To edit 3D meshes",
+      "To organize drawings from multiple DWG files into a unified numbered sheet list with automated callout fields, title block properties, and one-click batch publishing",
+      "To compress DWG file textures",
+      "To replace Layer Properties Manager"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sheet Set Manager centralizes project layouts across many DWGs, synchronizing sheet numbers, title block fields, view callouts, and eTransmit/Publish packages.",
+    "difficulty": "Hard",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "When plotting a 3D shaded or conceptual viewport so it prints cleanly as crisp hidden-line vector geometry rather than raster pixels, which Viewport Shade Plot setting should you choose?",
+    "options": [
+      "Rendered",
+      "Conceptual",
+      "Draft",
+      "Legacy Hidden (or 3D Hidden)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Legacy Hidden removes obscured back edges while outputting sharp vector linework, whereas Conceptual or Realistic plot as rasterized images.",
+    "difficulty": "Hard",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "What happens if MAXACTVP is set to 16 and you place 20 viewports on a single Layout?",
+    "options": [
+      "AutoCAD deletes the extra 4 viewports",
+      "The file refuses to save",
+      "All 20 viewports exist, but 4 of them will appear blank on screen until another viewport is turned off or MAXACTVP is increased (up to 64)",
+      "All viewports merge into one"
+    ],
+    "correctIndex": 2,
+    "explanation": "MAXACTVP limits how many viewports regenerate simultaneously on screen (default 64 in modern versions, previously 16); exceeding it leaves extra viewports blank visually though they still plot.",
+    "difficulty": "Hard",
+    "topic": "Layouts & Plotting"
+  },
+  {
+    "questionText": "Which 2D-to-3D command pushes a closed 2D profile or region straight out along a vertical height or path to create a 3D solid?",
+    "options": [
+      "EXTRUDE",
+      "REVOLVE",
+      "SWEEP",
+      "LOFT"
+    ],
+    "correctIndex": 0,
+    "explanation": "EXTRUDE extends a 2D closed profile (or open curve to create a surface) along a straight distance or path into 3D space.",
+    "difficulty": "Easy",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which command creates a 3D solid by spinning a 2D profile around an axis line (ideal for bottles, columns, or wheels)?",
+    "options": [
+      "REVOLVE",
+      "EXTRUDE",
+      "LOFT",
+      "SHELL"
+    ],
+    "correctIndex": 0,
+    "explanation": "REVOLVE sweeps a 2D profile circularly around a specified axis by up to 360 degrees to form symmetrical 3D solids or surfaces.",
+    "difficulty": "Easy",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which three Boolean commands combine, carve out, and find the overlapping volume of 3D solids?",
+    "options": [
+      "JOIN, TRIM, EXTEND",
+      "MERGE, SPLIT, CLIP",
+      "UNION, SUBTRACT, INTERSECT",
+      "GROUP, EXPLODE, SLICE"
+    ],
+    "correctIndex": 2,
+    "explanation": "UNION merges solids, SUBTRACT removes the volume of one solid from another, and INTERSECT retains only their shared overlapping volume.",
+    "difficulty": "Easy",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which mouse/keyboard combination lets you interactively orbit around a 3D model in real time?",
+    "options": [
+      "Ctrl + Left-click drag",
+      "Shift + Middle mouse button (scroll wheel) drag",
+      "Alt + Right-click drag",
+      "Double-clicking the ViewCube"
+    ],
+    "correctIndex": 1,
+    "explanation": "Holding Shift while dragging the middle scroll wheel activates 3DORBIT temporarily, allowing smooth 3D rotation around the model.",
+    "difficulty": "Easy",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "In 2D Isometric Drafting (ISODRAFT), what are the three standard isoplane orientations you cycle through with F5 (or Ctrl+E)?",
+    "options": [
+      "Front, Back, Center",
+      "North, South, East",
+      "XY, XZ, YZ",
+      "Isoplane Left, Isoplane Top, Isoplane Right"
+    ],
+    "correctIndex": 3,
+    "explanation": "2D Isometric Drafting cycles through Isoplane Left, Isoplane Top, and Isoplane Right (aligned at 30°, 90°, and 150°) using F5.",
+    "difficulty": "Easy",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "When drawing a circle (such as a hole or cylinder end) in a 2D Isometric drawing, which command option must you use?",
+    "options": [
+      "CIRCLE > 2P",
+      "ARC > Start, End, Radius",
+      "SPLINE > Fit",
+      "ELLIPSE > Isocircle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Circles viewed isometrically project as ellipses; with Isometric Drafting enabled, the ELLIPSE command exposes the Isocircle option aligned to the active isoplane.",
+    "difficulty": "Easy",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which command creates a 3D solid by smoothly blending between two or more cross-section profiles positioned at different heights?",
+    "options": [
+      "SWEEP",
+      "LOFT",
+      "PRESSPULL",
+      "EXTRUDE"
+    ],
+    "correctIndex": 1,
+    "explanation": "LOFT generates a 3D solid or surface transitioning across a sequence of cross-sectional shapes (such as a square duct transitioning to a round duct).",
+    "difficulty": "Easy",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which on-screen navigation widget in the upper-right corner lets you click faces, edges, and corners to snap to Top, Front, Right, or Isometric 3D views?",
+    "options": [
+      "ViewCube",
+      "UCS Icon",
+      "SteeringWheels",
+      "Quick Access Toolbar"
+    ],
+    "correctIndex": 0,
+    "explanation": "The ViewCube provides clickable faces, edges, and corners for switching effortlessly between orthographic and isometric 3D viewpoints.",
+    "difficulty": "Easy",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "How does PRESSPULL differ from EXTRUDE when modifying 3D models?",
+    "options": [
+      "PRESSPULL only works on circles",
+      "EXTRUDE creates hollow shells; PRESSPULL creates meshes",
+      "PRESSPULL automatically detects bounded areas (even overlapping lines without joining them into a polyline) and can directly push/pull existing 3D solid faces to add or subtract volume",
+      "PRESSPULL deletes the original 2D profile"
+    ],
+    "correctIndex": 2,
+    "explanation": "PRESSPULL detects closed bounded islands automatically and pushes/pulls faces on existing solids—adding material outward or subtracting holes straight through.",
+    "difficulty": "Medium",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "What is the key difference between 2D Isometric Drafting (ISODRAFT) and true 3D Solid Modeling viewed in SE Isometric?",
+    "options": [
+      "True 3D models cannot be dimensioned",
+      "2D Isometric automatically generates shadows",
+      "2D Isometric creates flat 2D lines at 30° angles that cannot be rotated to other angles, whereas true 3D modeling builds actual 3D geometry viewable from any angle",
+      "They produce identical 3D solid objects"
+    ],
+    "correctIndex": 2,
+    "explanation": "ISODRAFT is a 2D pictorial illusion drawn on a flat XY plane; true 3D modeling creates spatial solids/surfaces that can be orbited, sectioned, and projected into any view.",
+    "difficulty": "Medium",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which command pushes a 2D profile along a curved 3D path—such as creating a handrail, pipe, or spring—while keeping the profile perpendicular to the path?",
+    "options": [
+      "SWEEP",
+      "EXTRUDE",
+      "LOFT",
+      "THICKEN"
+    ],
+    "correctIndex": 0,
+    "explanation": "SWEEP moves a 2D cross-section along an open or closed 2D/3D path, automatically aligning the profile perpendicular to the path and optionally twisting or scaling it.",
+    "difficulty": "Medium",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which command cuts an existing 3D solid cleanly in half along a defined plane and lets you keep one or both sides?",
+    "options": [
+      "SPLIT",
+      "TRIM3D",
+      "SECTION",
+      "SLICE"
+    ],
+    "correctIndex": 3,
+    "explanation": "SLICE divides a 3D solid with a cutting plane or surface, allowing you to retain either side or both separated solids.",
+    "difficulty": "Medium",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which command hollows out a 3D solid into a thin-walled container by offsetting faces inward and optionally removing selected open faces?",
+    "options": [
+      "OFFSET3D",
+      "SOLIDEDIT > Shell",
+      "HOLLOW",
+      "THICKEN"
+    ],
+    "correctIndex": 1,
+    "explanation": "SOLIDEDIT > Body > Shell converts a solid block into a thin-walled shell of specified wall thickness, removing any faces you select as openings.",
+    "difficulty": "Medium",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "What does the THICKEN command do to a 3D Surface object?",
+    "options": [
+      "Increases its plot lineweight",
+      "Converts a zero-thickness 3D surface into a watertight 3D solid of specified thickness",
+      "Smooths a mesh",
+      "Duplicates the surface vertically"
+    ],
+    "correctIndex": 1,
+    "explanation": "THICKEN adds depth to a 3D surface, turning it into a true solid object.",
+    "difficulty": "Medium",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which command generates a flat 2D wireframe projection (including hidden lines) of all 3D solids seen from the current camera angle?",
+    "options": [
+      "PROJ2D",
+      "EXPLODE",
+      "FLATTEN",
+      "FLATSHOT"
+    ],
+    "correctIndex": 3,
+    "explanation": "FLATSHOT projects a 2D block representation of all 3D solids, surfaces, and meshes onto the XY plane, separating visible and obscured lines.",
+    "difficulty": "Medium",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "In AutoCAD 3D, what is the difference between a 3D Solid, a Surface, and a Mesh?",
+    "options": [
+      "Meshes have mass; Solids are hollow wireframes",
+      "Surfaces cannot be curved",
+      "Solids represent enclosed mass/volume; Surfaces are infinitesimally thin NURBS skins; Meshes are faceted polygon cages editable by vertices, edges, and faces",
+      "They are identical object types"
+    ],
+    "correctIndex": 2,
+    "explanation": "3D Solids define volumetric mass properties (supporting Booleans), Surfaces define zero-thickness precise NURBS faces, and Meshes provide subdividable polygonal sculpting.",
+    "difficulty": "Medium",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which toolset in Paper Space creates associative 2D orthographic (Top, Front, Right) and Isometric drawing views directly from a 3D Model Space solid?",
+    "options": [
+      "VIEWBASE / VIEWPROJ (Model Documentation)",
+      "MVIEW only",
+      "FLATSHOT only",
+      "PLOT3D"
+    ],
+    "correctIndex": 0,
+    "explanation": "VIEWBASE and VIEWPROJ automatically generate linked Base, Projected, Section, and Detail views on Paper Space sheets that update when the 3D solid changes.",
+    "difficulty": "Medium",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which command rotates a 3D object precisely around an arbitrary axis (such as tilting a door open 45 degrees or standing a flat 2D profile upright into the Z direction)?",
+    "options": [
+      "3DROTATE (Gizmo)",
+      "ROTATE",
+      "ALIGN2D",
+      "ORBIT"
+    ],
+    "correctIndex": 0,
+    "explanation": "3DROTATE displays the 3D Rotate Gizmo with X, Y, and Z rotation rings, allowing rotation in any spatial plane rather than just the active XY plane.",
+    "difficulty": "Hard",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "How do you select and delete or move a single sub-object (one face, edge, or vertex) of a 3D Solid without exploding the solid?",
+    "options": [
+      "Run EXPLODE first",
+      "Use Shift + Click",
+      "Hold Ctrl while clicking the face, edge, or vertex (or set the Subobject Selection Filter)",
+      "Freeze the solid's layer"
+    ],
+    "correctIndex": 2,
+    "explanation": "Holding Ctrl while picking highlights individual solid faces, edges, or vertices as sub-objects that can be moved, rotated, or deleted directly with gizmos.",
+    "difficulty": "Hard",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "What happens if you run the EXTRUDE command on an open 2D polyline (whose start and end points do not meet)?",
+    "options": [
+      "AutoCAD automatically closes the polyline and creates a solid",
+      "AutoCAD creates a 3D Surface (hollow ribbon) instead of a 3D Solid",
+      "AutoCAD rejects the selection completely",
+      "It turns into a 3D Mesh"
+    ],
+    "correctIndex": 1,
+    "explanation": "Extruding an open curve produces a zero-thickness 3D Surface; only closed planar loops or regions extrude into true volumetric 3D Solids.",
+    "difficulty": "Hard",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which command creates a dynamic, live cross-sectional cut plane through 3D solids that can slide across a building model and generate 2D/3D section blocks?",
+    "options": [
+      "SLICE",
+      "TRIM",
+      "VIEWCUBE",
+      "SECTIONPLANE"
+    ],
+    "correctIndex": 3,
+    "explanation": "SECTIONPLANE creates a live interactive section object with Live Sectioning toggle, jogs, and exportable 2D/3D section blocks.",
+    "difficulty": "Hard",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "What does the DELOBJ system variable control when you extrude, revolve, or sweep a 2D profile into a 3D solid?",
+    "options": [
+      "Whether deleted 3D solids go to the Windows Recycle Bin",
+      "Whether Booleans retain history",
+      "Whether back faces are culled",
+      "Whether the original 2D defining profile and path geometry are automatically deleted or retained after creating the 3D object"
+    ],
+    "correctIndex": 3,
+    "explanation": "DELOBJ determines if source 2D profiles/paths are erased (1, 2, or 3) or kept (0) after generating 3D solids or surfaces.",
+    "difficulty": "Hard",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "When a 3D Solid was created via UNION or SUBTRACT with SOLIDHIST set to 1, what can you do later?",
+    "options": [
+      "Nothing; Booleans are always destructive",
+      "Hold Ctrl and click a hidden subtracted/unioned sub-component to resize or reposition the cutout dynamically",
+      "Automatically export to STL",
+      "Convert the solid into a 2D isometric drawing"
+    ],
+    "correctIndex": 1,
+    "explanation": "With SOLIDHIST = 1, AutoCAD records composite solid history so you can Ctrl-select original primitive operands and modify hole positions or sizes retroactively.",
+    "difficulty": "Hard",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which command verifies if multiple 3D solids collide or overlap in an assembly and optionally creates temporary red interference solids at the clash zones?",
+    "options": [
+      "INTERFERE",
+      "INTERSECT",
+      "MASSPROP",
+      "AUDIT"
+    ],
+    "correctIndex": 0,
+    "explanation": "INTERFERE checks one or two selection sets of 3D solids for spatial clashes and highlights or generates temporary interference volume objects.",
+    "difficulty": "Hard",
+    "topic": "3D Modeling & Isometric"
+  },
+  {
+    "questionText": "Which Visual Style displays smooth shaded 3D surfaces with realistic edge highlights and soft warm-to-cool shading ideal for architectural and mechanical design review?",
+    "options": [
+      "2D Wireframe",
+      "Hidden",
+      "Conceptual",
+      "X-Ray"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Conceptual visual style uses Gooch shading (warm and cool tones) with crisp silhouette edges, making 3D forms easy to read without full lighting setup.",
+    "difficulty": "Hard",
+    "topic": "3D Modeling & Isometric"
+  }
+]
